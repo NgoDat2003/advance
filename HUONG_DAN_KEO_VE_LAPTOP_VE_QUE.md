@@ -102,6 +102,15 @@ pnpm dev
 
 ---
 
-## 5. Nhắc Nhở Trước Khi Đem Laptop Lên Xe
-- Nhớ copy thêm file `.env` cá nhân của `D:\study\hoc\nest\.env` (và `D:\study\career-ops\.env` nếu có dùng AI API key) qua USB/Zalo Cloud cá nhân vì `.env` bị `.gitignore` chặn **không được đẩy lên GitHub công khai**.
+## 5. Khởi Chạy Tự Động Bằng 1 Lệnh (Hoặc Cho AI Agent Đọc File Handoff)
+
+- **Chạy 1 lệnh tạo sẵn toàn bộ workspace + tự sinh `.env` (`PORT=4000`, Postgres `:5436`, Redis `:6380`, random JWT secrets):**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File D:\study\advance-be\setup-laptop-all.ps1
+  ```
+- **Hoặc mở phiên AI Agent mới trên laptop và gửi đúng câu:**
+  `Read D:\study\advance-be\plans\handoffs\laptop-3day-sprint-full-setup-20261128-1735.md and verify the Current state section against the repo before acting.`
+- **Phần giữ ngoài GitHub để bảo mật:**
+  - `.env` thật không bao giờ push plaintext lên GitHub; script `setup-laptop-all.ps1` tự tạo `.env` từ `.env.example` ngay trên máy laptop.
+  - Phiên đăng nhập Facebook (`.fb-browser-profile` / FB token) bạn tự đăng nhập/thêm token vào ngày mai trên laptop.
 - Mở file Cockpit HTML bấm **"📤 Xuất JSON"** lấy file `dat-7day-sprint-progress.json` (nếu đã tick tiến độ) để import vào trình duyệt laptop.

@@ -1,0 +1,3 @@
+# Local User-Layer extensions for this checkout (preserved across update-system.mjs)
+local/
+.agent/

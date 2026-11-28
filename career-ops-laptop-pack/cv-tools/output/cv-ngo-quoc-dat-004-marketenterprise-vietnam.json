@@ -1,0 +1,103 @@
+{
+  "lang": "vi",
+  "page_format": "a4",
+  "country": "VN",
+  "candidate": {
+    "name": "Ngô Quốc Đạt",
+    "title": "Fullstack Engineer (ReactJS / Next.js, Node.js / NestJS, PostgreSQL / MongoDB)",
+    "phone": "(+84) 377 574 337",
+    "email": "ngodat200319@gmail.com",
+    "linkedin": {
+      "url": "https://linkedin.com/in/dat-ngo-028b3427b",
+      "display": "linkedin.com/in/dat-ngo-028b3427b"
+    },
+    "github": {
+      "url": "https://github.com/NgoDat2003",
+      "display": "github.com/NgoDat2003"
+    },
+    "portfolio": {
+      "url": "https://ngodat-portfolio.vercel.app",
+      "display": "ngodat-portfolio.vercel.app"
+    },
+    "location": "TP. Hồ Chí Minh"
+  },
+  "sections": {
+    "summary": "Professional Summary",
+    "competencies": "Core Competencies",
+    "experience": "Work Experience",
+    "education": "Education",
+    "skills": "Skills"
+  },
+  "summary": "Fullstack Engineer / Developer gần 2 năm kinh nghiệm phát triển Web App và hệ thống vận hành với **ReactJS / Next.js**, **TypeScript** và **Node.js (NodeJS, NestJS, Express.js)**, **Python**: thiết kế RESTful API, tối ưu cơ sở dữ liệu SQL (**PostgreSQL, MySQL**) và NoSQL (**MongoDB, Redis**) cho chuỗi **200+ cửa hàng**. Có kinh nghiệm trực tiếp trao đổi với các phòng ban trong tập đoàn để tìm hiểu vấn đề, đề xuất giải pháp thiết kế hệ thống (System Design) cho Users, kiểm thử chất lượng sản phẩm (**Playwright**, **Docker**, **GitHub Actions CI**) và thành thạo ứng dụng công cụ AI (**Claude Code, Cursor, Gemini, Oh My Pi**) để research, refactor, debug và nâng cao hiệu quả phát triển phần mềm (Portfolio: ngodat-portfolio.vercel.app).",
+  "competencies": [
+    "ReactJS / Next.js & TypeScript",
+    "Node.js (NestJS, Express) & Python",
+    "PostgreSQL, MySQL & MongoDB",
+    "Phân tích vấn đề & Đề xuất giải pháp",
+    "AI-Assisted Dev (Claude Code, Cursor, Gemini)",
+    "Docker, GitHub Actions CI & Playwright"
+  ],
+  "experience": [
+    {
+      "company": "Tập đoàn Thịnh Thế Vinh Hoa",
+      "role": "Fullstack Web Developer",
+      "location": "TP. Hồ Chí Minh",
+      "context": "Tập đoàn F&B vận hành chuỗi 200+ cửa hàng (MayCha, Tam Hảo, Thức Coffee, Trà Hú, Gà Giòn Sốt)",
+      "dates": "04/2026 - Hiện tại",
+      "bullets": [
+        "Thiết kế và phát triển toàn bộ hệ thống quản lý vòng đời **100+ hợp đồng** thuê mặt bằng (**Next.js**, REST API **NestJS**, **PostgreSQL**), từ ký mới, phụ lục đến thanh lý, quản lý cơ sở dữ liệu tối ưu giúp kế toán xuất bút toán sang SAP B1 đúng kỳ và không trùng lặp.",
+        "Trực tiếp thu thập yêu cầu và trao đổi với các phòng ban trong tập đoàn (Pháp chế, Kế toán, QA/QC, Vận hành) để tìm hiểu vấn đề thực tế của Users, phân tích nghiệp vụ, research và đề xuất giải pháp thiết kế hệ thống phù hợp.",
+        "Xây dựng giao diện trực quan cho Dashboard theo dõi điểm chất lượng, tính phí QC và xuất bảng lương cho hệ thống kiểm toán chất lượng (QA/QC) của **200+ cửa hàng**; phát triển website thương hiệu và trang quản trị nội dung Thức Coffee thay thế hệ thống cũ.",
+        "Triển khai công cụ giám sát dữ liệu SAP B1: tự động đối soát doanh thu hằng ngày từ iPOS qua 6 DB trung gian bằng **n8n** và phát hiện chứng từ bị kẹt trong quy trình mua bán, giúp kế toán tiết kiệm **1-2 giờ/ngày**.",
+        "**Công nghệ & Quy trình:** TypeScript, Next.js, NestJS, PostgreSQL, Prisma, MongoDB, SQL Server, Redis, n8n, SAP B1, Microsoft SSO (OAuth2/OIDC), JWT, Docker, GitHub Actions CI, Playwright."
+      ]
+    },
+    {
+      "company": "TADALABS",
+      "role": "Fullstack Web Developer",
+      "location": "TP. Hồ Chí Minh",
+      "context": "Công ty phần mềm ERP/POS cho chuỗi bán lẻ",
+      "dates": "03/2025 - 03/2026",
+      "bullets": [
+        "Phát triển hệ thống chat đa kênh (**OmniChat**, **Socket.IO**) giúp nhân viên chăm sóc khách hàng trả lời tin nhắn từ Shopee, Lazada, TikTok Shop, Facebook, Zalo OA trên cùng một màn hình trực quan.",
+        "Trực tiếp xây dựng phân hệ bán hàng tại quầy (POS) bằng **ReactJS**, **TypeScript**, Zustand, TanStack Query, giúp thu ngân xử lý nhiều hóa đơn cùng lúc và tra cứu tồn kho của các chi nhánh khác.",
+        "Phụ trách chức năng khuyến mãi 3 tầng (theo món, theo hóa đơn, coupon), thanh toán nhiều đợt qua VietQR, hoàn tiền khi đổi trả hàng và tham gia nhóm phát triển hệ thống ERP trên nền tảng **Python (ERPNext)**, **MySQL**."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Kỹ sư Kỹ thuật Phần mềm",
+      "org": "Đại học Công nghiệp TP. Hồ Chí Minh (IUH)",
+      "location": "TP. Hồ Chí Minh",
+      "year": "2021 - 2025",
+      "description": "Tốt nghiệp loại Giỏi, GPA **3.53 / 4.00**"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend",
+      "items": "ReactJS (React 19), Next.js, TypeScript, JavaScript, HTML5/CSS3 (HTML/CSS), Zustand, TanStack Query, React Hook Form, Tailwind CSS"
+    },
+    {
+      "category": "Backend",
+      "items": "Node.js, NestJS, Express.js, Python (ERPNext), RESTful API, OpenAPI (Orval), Socket.IO, JWT"
+    },
+    {
+      "category": "Cơ sở dữ liệu",
+      "items": "SQL: PostgreSQL, MySQL, SQL Server, Prisma | NoSQL: MongoDB, Redis"
+    },
+    {
+      "category": "Công cụ & Kiểm thử",
+      "items": "Git, GitHub Actions CI, Docker, Playwright, n8n, SAP B1"
+    },
+    {
+      "category": "Công cụ AI",
+      "items": "Claude Code, Cursor, Gemini, Oh My Pi (OMP)"
+    },
+    {
+      "category": "Ngoại ngữ & Kỹ năng mềm",
+      "items": "Tiếng Anh (TOEIC 475) | Research và giải quyết vấn đề, phân tích nghiệp vụ, lấy yêu cầu người dùng, làm việc nhóm và độc lập"
+    }
+  ]
+}

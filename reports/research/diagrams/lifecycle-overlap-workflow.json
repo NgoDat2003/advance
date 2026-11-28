@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Engineering Lifecycle Overlap: Matt Pocock Flow vs AgentKit",
+    "subtitle": "Mapping every stage from idea to post-session tuning to spot duplicates versus genuine value-adds",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "w1",
+        "title": "1. Alignment & Planning",
+        "narrative": "Grilling + GLOSSARY.md overlaps ak:brainstorm, but adds persistent ubiquitous language and multi-session Wayfinder fog-of-war.",
+        "focus_nodes": ["s-idea", "s-grill", "s-spec", "s-ak-plan"]
+      },
+      {
+        "id": "w2",
+        "title": "2. Build & Seam TDD (Highest Value Gap)",
+        "narrative": "AgentKit has ak:cook and ak:test but lacks a strict red-green vertical-slice TDD skill and deep-module boundary enforcer.",
+        "focus_nodes": ["s-tickets", "s-tdd", "s-ak-cook"]
+      },
+      {
+        "id": "w3",
+        "title": "3. Review, Ship & Env Retro",
+        "narrative": "AgentKit wins on shipping and git metrics (ak:retro), while Matt Pocock retro uniquely tunes the agent harness and linters.",
+        "focus_nodes": ["s-review", "s-ak-ship", "s-mp-retro", "s-ak-retro"]
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "l-mp", "label": "Matt Pocock Skills (Process Craft)", "role": "orchestrator" },
+    { "id": "l-ak", "label": "AgentKit v2.19.0 (Full-Stack Engine)", "role": "system" },
+    { "id": "l-verdict", "label": "Recommended Adoption Strategy", "role": "approver" }
+  ],
+  "steps": [
+    { "id": "s-idea", "lane": "l-mp", "label": "Idea / Foggy Goal", "kind": "start" },
+    { "id": "s-grill", "lane": "l-mp", "label": "grill-with-docs + domain-modeling", "kind": "action" },
+    { "id": "s-spec", "lane": "l-mp", "label": "to-spec + to-tickets (DAG)", "kind": "action" },
+    { "id": "s-tickets", "lane": "l-mp", "label": "implement-spec (Fresh Worktrees)", "kind": "subprocess" },
+    { "id": "s-tdd", "lane": "l-mp", "label": "tdd + codebase-design (Seams)", "kind": "action" },
+    { "id": "s-review", "lane": "l-mp", "label": "2-Axis code-review (Std | Spec)", "kind": "decision" },
+    { "id": "s-mp-retro", "lane": "l-mp", "label": "retro (Harness & Linter Tuning)", "kind": "terminal-success" },
+
+    { "id": "s-ak-brain", "lane": "l-ak", "label": "ak:brainstorm (--ask / --ultra)", "kind": "action" },
+    { "id": "s-ak-plan", "lane": "l-ak", "label": "ak:plan + ak:issue-to-plan", "kind": "action" },
+    { "id": "s-ak-cook", "lane": "l-ak", "label": "ak:cook + ak:test (No ak:tdd)", "kind": "action" },
+    { "id": "s-ak-rev", "lane": "l-ak", "label": "ak:code-review + ak:review-pr", "kind": "action" },
+    { "id": "s-ak-ship", "lane": "l-ak", "label": "ak:ship + ak:git + ak:handoff", "kind": "action" },
+    { "id": "s-ak-retro", "lane": "l-ak", "label": "ak:retro (Git Velocity Metrics)", "kind": "terminal-success" },
+
+    { "id": "v-domain", "lane": "l-verdict", "label": "KEEP AK Brainstorm + ADD GLOSSARY", "kind": "action" },
+    { "id": "v-tdd", "lane": "l-verdict", "label": "ADOPT MP tdd + deep-modules", "kind": "action" },
+    { "id": "v-ship", "lane": "l-verdict", "label": "KEEP AK Review/Ship + ADD MP retro", "kind": "terminal-success" }
+  ],
+  "transitions": [
+    { "from": "s-idea", "to": "s-grill", "kind": "normal", "label": "align" },
+    { "from": "s-grill", "to": "s-spec", "kind": "normal", "label": "freeze decisions" },
+    { "from": "s-spec", "to": "s-tickets", "kind": "normal", "label": "tracer bullets" },
+    { "from": "s-tickets", "to": "s-tdd", "kind": "normal", "label": "red-green" },
+    { "from": "s-tdd", "to": "s-review", "kind": "normal", "label": "diff check" },
+    { "from": "s-review", "to": "s-mp-retro", "kind": "branch-true", "label": "pass -> tune env" },
+    { "from": "s-review", "to": "s-tdd", "kind": "retry", "label": "fix findings" },
+
+    { "from": "s-idea", "to": "s-ak-brain", "kind": "normal", "label": "AK path" },
+    { "from": "s-ak-brain", "to": "s-ak-plan", "kind": "normal" },
+    { "from": "s-ak-plan", "to": "s-ak-cook", "kind": "normal" },
+    { "from": "s-ak-cook", "to": "s-ak-rev", "kind": "normal" },
+    { "from": "s-ak-rev", "to": "s-ak-ship", "kind": "normal" },
+    { "from": "s-ak-ship", "to": "s-ak-retro", "kind": "normal" },
+
+    { "from": "s-grill", "to": "v-domain", "kind": "normal", "label": "cherry-pick" },
+    { "from": "s-ak-brain", "to": "v-domain", "kind": "normal" },
+    { "from": "s-tdd", "to": "v-tdd", "kind": "normal", "label": "fills AK gap" },
+    { "from": "s-ak-cook", "to": "v-tdd", "kind": "normal" },
+    { "from": "s-mp-retro", "to": "v-ship", "kind": "normal", "label": "complementary" },
+    { "from": "s-ak-ship", "to": "v-ship", "kind": "normal" }
+  ]
+}

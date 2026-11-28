@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo Scout Ultra — Đánh giá qa-automation vs. Outsource Repos & Lộ trình Nâng cấp Stack</title>
+<style>
+:root {
+  --bg: #f5f7f9;
+  --surface: #ffffff;
+  --surface-2: #edf2f6;
+  --fg: #17202a;
+  --muted: #5b6876;
+  --line: #d9e0e7;
+  --accent: #0b6e79;
+  --accent-soft: #dff0f1;
+  --ok: #1f7a3f;
+  --ok-soft: #e1f3e7;
+  --part: #9a6200;
+  --part-soft: #fbefd8;
+  --no: #a3332b;
+  --no-soft: #f8e3e1;
+  --tc: #5a3fa8;
+  --tc-soft: #ece6fa;
+  --f-display: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-body: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1116;
+    --surface: #141b22;
+    --surface-2: #1b242e;
+    --fg: #e6edf3;
+    --muted: #95a3b3;
+    --line: #28333f;
+    --accent: #39c5cf;
+    --accent-soft: #133136;
+    --ok: #56d364;
+    --ok-soft: #14301f;
+    --part: #e3b341;
+    --part-soft: #382a10;
+    --no: #f85149;
+    --no-soft: #3a1a19;
+    --tc: #bc8cff;
+    --tc-soft: #291f3f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1116;
+  --surface: #141b22;
+  --surface-2: #1b242e;
+  --fg: #e6edf3;
+  --muted: #95a3b3;
+  --line: #28333f;
+  --accent: #39c5cf;
+  --accent-soft: #133136;
+  --ok: #56d364;
+  --ok-soft: #14301f;
+  --part: #e3b341;
+  --part-soft: #382a10;
+  --no: #f85149;
+  --no-soft: #3a1a19;
+  --tc: #bc8cff;
+  --tc-soft: #291f3f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.65 var(--f-body);
+  margin: 0;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.topbar-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font: 600 12px var(--f-mono);
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+.topbar-nav a:hover {
+  color: var(--fg);
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+.theme-btn {
+  background: var(--surface-2);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font: 600 12px var(--f-mono);
+  cursor: pointer;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 20px 88px;
+  display: grid;
+  gap: 52px;
+}
+h1, h2, h3, h4 {
+  font-family: var(--f-display);
+  line-height: 1.28;
+  margin: 0;
+}
+h1 { font-size: clamp(26px, 3.8vw, 38px); font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: 23px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+h3 { font-size: 16.5px; font-weight: 700; }
+p { margin: 0; max-width: 78ch; }
+code, .mono { font-family: var(--f-mono); font-size: .86em; }
+code {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 4px;
+  word-break: break-word;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+section { display: grid; gap: 18px; min-width: 0; scroll-margin-top: 68px; }
+.eyebrow {
+  font: 600 12px var(--f-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lead { font-size: 16.5px; color: var(--muted); max-width: 82ch; }
+.stack { display: grid; gap: 10px; }
+ul, ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip {
+  font: 600 11px var(--f-mono);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  display: inline-block;
+}
+.c-ok { background: var(--ok-soft); color: var(--ok); }
+.c-part { background: var(--part-soft); color: var(--part); }
+.c-no { background: var(--no-soft); color: var(--no); }
+.c-tc { background: var(--tc-soft); color: var(--tc); }
+.c-acc { background: var(--accent-soft); color: var(--accent); }
+
+.tldr {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+.tldr-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.tldr-card.ok { border-top-color: var(--ok); }
+.tldr-card.warn { border-top-color: var(--part); }
+.tldr-card.tc { border-top-color: var(--tc); }
+.tldr-card b { font-size: 15.5px; }
+.tldr-card span { color: var(--muted); font-size: 13.8px; }
+
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--part);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 8px;
+}
+.callout.info { border-left-color: var(--accent); }
+.callout.ok { border-left-color: var(--ok); }
+.callout.danger { border-left-color: var(--no); }
+
+/* Rail 5-Step Pipeline */
+.rail { overflow-x: auto; padding-bottom: 6px; }
+.rail ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(200px, 1fr));
+  gap: 10px;
+  min-width: 1020px;
+}
+.rail li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.rail li.new-stage {
+  border-color: var(--tc);
+  box-shadow: inset 0 -3px 0 var(--tc);
+}
+.rail li.core-stage {
+  border-color: var(--ok);
+  box-shadow: inset 0 -3px 0 var(--ok);
+}
+.rail .n { font: 700 11px var(--f-mono); color: var(--accent); }
+.rail .t { font-weight: 700; font-size: 14px; }
+.rail .g { font-size: 12.8px; color: var(--muted); line-height: 1.45; }
+
+/* Tables */
+.tbl {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+table { border-collapse: collapse; width: 100%; font-size: 13.8px; }
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  font: 600 11px var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr.highlight td { background: color-mix(in srgb, var(--ok-soft) 45%, transparent); }
+
+/* Details / Accordions */
+.steps { display: grid; gap: 10px; }
+details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary .n { font: 700 12px var(--f-mono); color: var(--accent); min-width: 68px; }
+summary h3 { flex: 1; min-width: 220px; }
+details[open] summary { border-bottom: 1px solid var(--line); background: var(--surface-2); border-radius: 8px 8px 0 0; }
+.body { padding: 16px 18px; display: grid; gap: 12px; }
+.kv { display: grid; grid-template-columns: 165px 1fr; gap: 8px 16px; margin: 0; }
+.kv dt { font: 600 11.5px var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
+.kv dd { margin: 0; min-width: 0; }
+@media (max-width: 640px) { .kv { grid-template-columns: 1fr; } }
+
+/* Cards Grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.card.rec { border: 2px solid var(--ok); }
+.card header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+pre {
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  overflow-x: auto;
+  font: 12.8px/1.55 var(--f-mono);
+}
+.diagram-box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Điều hướng báo cáo">
+  <div class="topbar-nav">
+    <a href="#tldr">1. Tổng quan</a>
+    <a href="#diagram">2. Sơ đồ Kiến trúc</a>
+    <a href="#prior-session">3. Đối chiếu Session trước</a>
+    <a href="#qa-anatomy">4. Giải phẫu qa-automation</a>
+    <a href="#bugs">5. 6 Bugs nội tại</a>
+    <a href="#upgrades">6. 5 Nâng cấp cho Stack</a>
+    <a href="#decisions">7. Chốt phương án</a>
+    <a href="#rubric">8. Kongming Rubric</a>
+  </div>
+  <button type="button" class="theme-btn" id="pageThemeBtn" aria-label="Đổi giao diện Sáng/Tối">☀️ / 🌙 Giao diện</button>
+</nav>
+
+<main class="wrap">
+
+  <!-- HERO HEADER -->
+  <header class="stack" id="tldr">
+    <span class="eyebrow">Scout Report (--ultra · Best-of-5 Union) · 10/11/2026 · D:\study\qa-automation</span>
+    <h1>Đánh giá <code>qa-automation</code> so với các Repo Outsource &amp; Lộ trình Nâng cấp cho Stack Next.js + NestJS</h1>
+    <p class="lead">
+      Báo cáo hợp nhất từ <b>5 ứng viên Explore độc lập</b> và kiểm chứng bởi <b>Verifier Kongming</b> (giữ <code>30/32</code> phát hiện, <code>9</code> phát hiện độc bản). Đối chiếu trực tiếp source code <code>D:\study\qa-automation</code> (TadaLabs) với <b>21 repo mã nguồn mở</b> ở phiên trước (<code>TrueCourse</code>, <code>AIUP</code>, <code>infer-spec</code>, <code>spec-kit</code>, <code>Schemathesis</code>, <code>Stryker</code>) trên 2 dự án đích: <code>quan-ly-hop-dong</code> và <code>omnipos-finledger-hub</code>.
+    </p>
+    <div class="badges">
+      <span class="chip c-ok">ultra: union=30/32</span>
+      <span class="chip c-tc">single_candidate_only=9</span>
+      <span class="chip c-acc">Target 1: quan-ly-hop-dong (NestJS 10 + Next 15)</span>
+      <span class="chip c-acc">Target 2: omnipos-finledger-hub (NestJS 11 + Next 16)</span>
+      <span class="chip c-part">6 Bugs cần fix ngay trong qa-automation</span>
+    </div>
+  </header>
+
+  <!-- TL;DR CARDS -->
+  <section aria-label="Tóm tắt cốt lõi">
+    <div class="tldr">
+      <div class="tldr-card ok">
+        <span class="chip c-ok">Điểm ăn tiền nhất</span>
+        <b>Bộ 4 AI Skills trong <code>.claude/commands/</code></b>
+        <span><code>/gen-tc</code> (DoR Gate + Pairwise + BVA + Negative Library) &rarr; <code>/review-tc</code> (36 checks) &rarr; <code>/implement-feature</code> (Playwright cào DOM thật ở 8 trạng thái UI + tự học qua <code>update_skill.py</code>).</span>
+      </div>
+      <div class="tldr-card ok">
+        <span class="chip c-ok">Hơn đứt TrueCourse khi chạy CI/CD</span>
+        <b>Chạy Regression 0 tốn Token LLM &amp; 0 đụng Port K-01</b>
+        <span>AI chỉ chạy 1 lần lúc thiết kế/viết code test. Lúc chạy <code>runner.py</code> là thuần Python Playwright/Requests đa tiến trình, xuất <b>Allure Report + Video + Trace + SMTP Email</b>.</span>
+      </div>
+      <div class="tldr-card tc">
+        <span class="chip c-tc">Mảnh ghép còn thiếu duy nhất</span>
+        <b>Chưa có bước "Dịch ngược Code <code>src/</code> ra BA Spec"</b>
+        <span><code>/gen-tc</code> hiện chờ sẵn User Story từ OpenProject. Cần lắp thêm <b>Stage -1 (<code>/reverse-tc</code>)</b> từ <code>AIUP</code> + <code>infer-spec</code> để đọc thẳng code NestJS/Next.js và hỏi trắc nghiệm Option A/B/C.</span>
+      </div>
+      <div class="tldr-card warn">
+        <span class="chip c-part">Cần sửa &amp; nâng cấp cho Stack mình</span>
+        <b>Đang gắn cứng Frappe ERP + Có 6 Bug cấu hình</b>
+        <span>Cần fix ngay lỗi <code>browser="chrome"</code> crash, lỗi <code>.gitignore</code> nuốt mất <code>config/env/</code>, tháo khớp Frappe ERP để thay bằng <b>Next.js 15/16 + shadcn/Radix + NestJS Cookie JWT + SQL Invariants</b>.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: VISUAL MENTAL MODEL (INTERACTIVE AK:DIAGRAM) -->
+  <section id="diagram">
+    <div class="stack">
+      <span class="eyebrow">2. Visual Mental Model (Interactive System Map)</span>
+      <h2>Kiến trúc <code>qa-automation</code> sau khi nâng cấp cho Stack của mình</h2>
+      <p class="lead">
+        Sơ đồ tương tác bên dưới mô tả toàn bộ vòng đời khép kín: từ lúc đọc code <code>apps/api</code> &amp; <code>apps/web</code> bằng <code>/reverse-tc</code>, qua chuỗi <code>/gen-tc</code> &rarr; <code>/review-tc</code> &rarr; <code>/implement-feature</code>, đến khi chạy đa luồng trên <code>runner.py</code>. Bạn có thể bấm nút <b>‹ / › (Chapters 1/4..4/4)</b>, click vào từng node, hoặc bấm <b>F</b> để phóng toàn màn hình.
+      </p>
+    </div>
+    <div class="diagram-box">
+      <div class="ak-diagram-root" data-instance-id="fe83842c" data-preset="signal-flow" data-theme="dark" data-animation="trace">
+    <style>/* AgentKit Diagram Reader Styles & Presets (Archify-informed) */
+
+.ak-diagram-root {
+  --ak-bg: #ffffff;
+  --ak-surface: #f8fafc;
+  --ak-surface-border: #e2e8f0;
+  --ak-text-primary: #0f172a;
+  --ak-text-secondary: #475569;
+  --ak-text-muted: #94a3b8;
+  --ak-accent: #2563eb;
+  --ak-accent-light: #dbeafe;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #cbd5e1;
+  --ak-edge-stroke: #64748b;
+  --ak-edge-active: #2563eb;
+  --ak-badge-bg: #f1f5f9;
+  --ak-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ak-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ak-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  font-family: var(--ak-font-sans);
+  background-color: var(--ak-bg);
+  color: var(--ak-text-primary);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ak-surface-border);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Preset: Classic (Light / Dark) */
+.ak-diagram-root[data-preset="classic"][data-theme="light"],
+.ak-diagram-root[data-preset="classic"]:not([data-theme="dark"]) {
+  --ak-bg: #ffffff;
+  --ak-surface: #f8fafc;
+  --ak-surface-border: #e2e8f0;
+  --ak-text-primary: #0f172a;
+  --ak-text-secondary: #475569;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #cbd5e1;
+  --ak-edge-stroke: #64748b;
+  --ak-edge-active: #2563eb;
+}
+.ak-diagram-root[data-preset="classic"][data-theme="dark"] {
+  --ak-bg: #090d16;
+  --ak-surface: #0f172a;
+  --ak-surface-border: #1e293b;
+  --ak-text-primary: #f8fafc;
+  --ak-text-secondary: #94a3b8;
+  --ak-node-bg: #0f172a;
+  --ak-node-border: #334155;
+  --ak-edge-stroke: #475569;
+  --ak-edge-active: #38bdf8;
+}
+
+/* Preset: Signal Flow (Light / Dark) */
+.ak-diagram-root[data-preset="signal-flow"][data-theme="light"],
+.ak-diagram-root[data-preset="signal-flow"]:not([data-theme="dark"]) {
+  --ak-bg: #f0fdf4;
+  --ak-surface: #dcfce7;
+  --ak-surface-border: #86efac;
+  --ak-text-primary: #14532d;
+  --ak-text-secondary: #166534;
+  --ak-accent: #059669;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #10b981;
+  --ak-edge-stroke: #059669;
+  --ak-edge-active: #047857;
+}
+.ak-diagram-root[data-preset="signal-flow"][data-theme="dark"] {
+  --ak-bg: #031c18;
+  --ak-surface: #064e3b;
+  --ak-surface-border: #047857;
+  --ak-text-primary: #ecfdf5;
+  --ak-text-secondary: #a7f3d0;
+  --ak-accent: #34d399;
+  --ak-node-bg: #064e3b;
+  --ak-node-border: #10b981;
+  --ak-edge-stroke: #34d399;
+  --ak-edge-active: #6ee7b7;
+}
+
+/* Preset: Blueprint (Light / Dark) */
+.ak-diagram-root[data-preset="blueprint"][data-theme="light"],
+.ak-diagram-root[data-preset="blueprint"]:not([data-theme="dark"]) {
+  --ak-bg: #f0f9ff;
+  --ak-surface: #e0f2fe;
+  --ak-surface-border: #7dd3fc;
+  --ak-text-primary: #0369a1;
+  --ak-text-secondary: #0284c7;
+  --ak-accent: #0284c7;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #0ea5e9;
+  --ak-edge-stroke: #0284c7;
+  --ak-edge-active: #0369a1;
+  --ak-font-sans: var(--ak-font-mono);
+}
+.ak-diagram-root[data-preset="blueprint"][data-theme="dark"] {
+  --ak-bg: #081d33;
+  --ak-surface: #0c2a4a;
+  --ak-surface-border: #1e4976;
+  --ak-text-primary: #e0f2fe;
+  --ak-text-secondary: #bae6fd;
+  --ak-accent: #38bdf8;
+  --ak-node-bg: #0c213a;
+  --ak-node-border: #38bdf8;
+  --ak-edge-stroke: #7dd3fc;
+  --ak-edge-active: #38bdf8;
+  --ak-font-sans: var(--ak-font-mono);
+}
+
+/* Preset: Editorial (Light / Dark) */
+.ak-diagram-root[data-preset="editorial"][data-theme="light"],
+.ak-diagram-root[data-preset="editorial"]:not([data-theme="dark"]) {
+  --ak-bg: #faf8f5;
+  --ak-surface: #f3efe6;
+  --ak-surface-border: #e2dacb;
+  --ak-text-primary: #1c1917;
+  --ak-text-secondary: #57534e;
+  --ak-accent: #991b1b;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #d6cfc4;
+  --ak-edge-stroke: #78716c;
+  --ak-edge-active: #991b1b;
+}
+.ak-diagram-root[data-preset="editorial"][data-theme="dark"] {
+  --ak-bg: #1c1917;
+  --ak-surface: #292524;
+  --ak-surface-border: #44403c;
+  --ak-text-primary: #fafaf9;
+  --ak-text-secondary: #d6d3d1;
+  --ak-accent: #ef4444;
+  --ak-node-bg: #292524;
+  --ak-node-border: #78716c;
+  --ak-edge-stroke: #a8a29e;
+  --ak-edge-active: #f87171;
+}
+
+/* Toolbar & Reader Controls */
+.ak-diagram-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: var(--ak-surface);
+  border-bottom: 1px solid var(--ak-surface-border);
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ak-diagram-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ak-text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ak-diagram-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ak-chapter-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.ak-chapter-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ak-text-secondary);
+}
+
+.ak-diagram-btn {
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  color: var(--ak-text-primary);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+.ak-diagram-btn:hover {
+  background-color: var(--ak-surface);
+  border-color: var(--ak-accent);
+}
+.ak-diagram-btn:focus-visible {
+  outline: 2px solid var(--ak-accent);
+  outline-offset: 1px;
+}
+
+.ak-diagram-search-input {
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  color: var(--ak-text-primary);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  width: 140px;
+}
+.ak-diagram-search-input:focus {
+  outline: 2px solid var(--ak-accent);
+  border-color: transparent;
+}
+
+/* Main Viewport */
+.ak-diagram-viewport {
+  position: relative;
+  overflow: auto;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--ak-bg);
+}
+
+.ak-diagram-svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Node, Boundary & Edge Styling */
+.ak-node {
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.ak-node:hover {
+  transform: translateY(-2px);
+}
+.ak-node.is-dimmed {
+  opacity: 0.25;
+}
+.ak-node.is-focused rect,
+.ak-node.is-focused circle {
+  stroke: var(--ak-accent) !important;
+  stroke-width: 3px !important;
+}
+
+.ak-edge path,
+.ak-edge line,
+.ak-edge polyline {
+  transition: stroke 0.2s ease, opacity 0.2s ease;
+}
+.ak-edge.is-dimmed {
+  opacity: 0.15;
+}
+.ak-edge.is-highlighted path,
+.ak-edge.is-highlighted line,
+.ak-edge.is-highlighted polyline {
+  stroke: var(--ak-edge-active) !important;
+  stroke-width: 2.5px !important;
+}
+.ak-edge text {
+  stroke: none !important;
+  stroke-width: 0 !important;
+  stroke-dasharray: none !important;
+  animation: none !important;
+  fill: var(--ak-text-secondary);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Trace Motion Animation (Finite, <= 8s) */
+@keyframes ak-trace-stroke {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace path,
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace line,
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace polyline {
+  stroke-dasharray: 6 4;
+  animation: ak-trace-stroke 2.5s ease-in-out forwards;
+}
+
+/* Presentation Stage (F) */
+.ak-diagram-root.is-presentation {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  border-radius: 0;
+  border: none;
+  height: 100vh;
+  width: 100vw;
+}
+.ak-diagram-root.is-presentation .ak-diagram-viewport {
+  height: calc(100vh - 48px);
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .ak-node, .ak-edge, .ak-diagram-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.ak-diagram-root,svg.ak-diagram-svg{--ak-role-client-stroke:#0e7490;--ak-role-client-fill:rgba(14,116,144,0.1);--ak-role-service-stroke:#4f46e5;--ak-role-service-fill:rgba(79,70,229,0.1);--ak-role-data-stroke:#b45309;--ak-role-data-fill:rgba(180,83,9,0.1);--ak-role-queue-stroke:#7c3aed;--ak-role-queue-fill:rgba(124,58,237,0.1);--ak-role-cache-stroke:#c2410c;--ak-role-cache-fill:rgba(194,65,12,0.1);--ak-role-gateway-stroke:#0369a1;--ak-role-gateway-fill:rgba(3,105,161,0.1);--ak-role-security-stroke:#be123c;--ak-role-security-fill:rgba(190,18,60,0.1);--ak-role-external-stroke:#475569;--ak-role-external-fill:rgba(71,85,105,0.1);--ak-role-worker-stroke:#0f766e;--ak-role-worker-fill:rgba(15,118,110,0.1);--ak-role-start-stroke:#047857;--ak-role-start-fill:rgba(4,120,87,0.1);--ak-role-success-stroke:#059669;--ak-role-success-fill:rgba(5,150,105,0.1);--ak-role-failure-stroke:#b91c1c;--ak-role-failure-fill:rgba(185,28,28,0.1);--ak-role-waiting-stroke:#a16207;--ak-role-waiting-fill:rgba(161,98,7,0.1);--ak-role-decision-stroke:#a21caf;--ak-role-decision-fill:rgba(162,28,175,0.1);--ak-role-process-stroke:#1d4ed8;--ak-role-process-fill:rgba(29,78,216,0.1);--ak-role-governance-stroke:#6d28d9;--ak-role-governance-fill:rgba(109,40,217,0.1);--ak-role-transform-stroke:#4338ca;--ak-role-transform-fill:rgba(67,56,202,0.1);--ak-role-filter-stroke:#4d7c0f;--ak-role-filter-fill:rgba(77,124,15,0.1);}
+.ak-diagram-root[data-theme="dark"],svg.ak-diagram-svg[data-theme="dark"]{--ak-role-client-stroke:#22d3ee;--ak-role-client-fill:rgba(34,211,238,0.16);--ak-role-service-stroke:#818cf8;--ak-role-service-fill:rgba(129,140,248,0.16);--ak-role-data-stroke:#fbbf24;--ak-role-data-fill:rgba(251,191,36,0.16);--ak-role-queue-stroke:#a78bfa;--ak-role-queue-fill:rgba(167,139,250,0.16);--ak-role-cache-stroke:#fb923c;--ak-role-cache-fill:rgba(251,146,60,0.16);--ak-role-gateway-stroke:#38bdf8;--ak-role-gateway-fill:rgba(56,189,248,0.16);--ak-role-security-stroke:#fb7185;--ak-role-security-fill:rgba(251,113,133,0.16);--ak-role-external-stroke:#94a3b8;--ak-role-external-fill:rgba(148,163,184,0.16);--ak-role-worker-stroke:#2dd4bf;--ak-role-worker-fill:rgba(45,212,191,0.16);--ak-role-start-stroke:#34d399;--ak-role-start-fill:rgba(52,211,153,0.16);--ak-role-success-stroke:#34d399;--ak-role-success-fill:rgba(52,211,153,0.16);--ak-role-failure-stroke:#f87171;--ak-role-failure-fill:rgba(248,113,113,0.16);--ak-role-waiting-stroke:#facc15;--ak-role-waiting-fill:rgba(250,204,21,0.16);--ak-role-decision-stroke:#e879f9;--ak-role-decision-fill:rgba(232,121,249,0.16);--ak-role-process-stroke:#60a5fa;--ak-role-process-fill:rgba(96,165,250,0.16);--ak-role-governance-stroke:#c4b5fd;--ak-role-governance-fill:rgba(196,181,253,0.16);--ak-role-transform-stroke:#a5b4fc;--ak-role-transform-fill:rgba(165,180,252,0.16);--ak-role-filter-stroke:#a3e635;--ak-role-filter-fill:rgba(163,230,53,0.16);}
+.ak-node[data-family="client"]{--ak-node-stroke:var(--ak-role-client-stroke);--ak-node-fill:var(--ak-role-client-fill);}.ak-legend-item[data-family="client"] .ak-legend-swatch{fill:var(--ak-role-client-fill);stroke:var(--ak-role-client-stroke);}
+.ak-node[data-family="service"]{--ak-node-stroke:var(--ak-role-service-stroke);--ak-node-fill:var(--ak-role-service-fill);}.ak-legend-item[data-family="service"] .ak-legend-swatch{fill:var(--ak-role-service-fill);stroke:var(--ak-role-service-stroke);}
+.ak-node[data-family="data"]{--ak-node-stroke:var(--ak-role-data-stroke);--ak-node-fill:var(--ak-role-data-fill);}.ak-legend-item[data-family="data"] .ak-legend-swatch{fill:var(--ak-role-data-fill);stroke:var(--ak-role-data-stroke);}
+.ak-node[data-family="queue"]{--ak-node-stroke:var(--ak-role-queue-stroke);--ak-node-fill:var(--ak-role-queue-fill);}.ak-legend-item[data-family="queue"] .ak-legend-swatch{fill:var(--ak-role-queue-fill);stroke:var(--ak-role-queue-stroke);}
+.ak-node[data-family="cache"]{--ak-node-stroke:var(--ak-role-cache-stroke);--ak-node-fill:var(--ak-role-cache-fill);}.ak-legend-item[data-family="cache"] .ak-legend-swatch{fill:var(--ak-role-cache-fill);stroke:var(--ak-role-cache-stroke);}
+.ak-node[data-family="gateway"]{--ak-node-stroke:var(--ak-role-gateway-stroke);--ak-node-fill:var(--ak-role-gateway-fill);}.ak-legend-item[data-family="gateway"] .ak-legend-swatch{fill:var(--ak-role-gateway-fill);stroke:var(--ak-role-gateway-stroke);}
+.ak-node[data-family="security"]{--ak-node-stroke:var(--ak-role-security-stroke);--ak-node-fill:var(--ak-role-security-fill);}.ak-legend-item[data-family="security"] .ak-legend-swatch{fill:var(--ak-role-security-fill);stroke:var(--ak-role-security-stroke);}
+.ak-node[data-family="external"]{--ak-node-stroke:var(--ak-role-external-stroke);--ak-node-fill:var(--ak-role-external-fill);}.ak-legend-item[data-family="external"] .ak-legend-swatch{fill:var(--ak-role-external-fill);stroke:var(--ak-role-external-stroke);}
+.ak-node[data-family="worker"]{--ak-node-stroke:var(--ak-role-worker-stroke);--ak-node-fill:var(--ak-role-worker-fill);}.ak-legend-item[data-family="worker"] .ak-legend-swatch{fill:var(--ak-role-worker-fill);stroke:var(--ak-role-worker-stroke);}
+.ak-node[data-family="start"]{--ak-node-stroke:var(--ak-role-start-stroke);--ak-node-fill:var(--ak-role-start-fill);}.ak-legend-item[data-family="start"] .ak-legend-swatch{fill:var(--ak-role-start-fill);stroke:var(--ak-role-start-stroke);}
+.ak-node[data-family="success"]{--ak-node-stroke:var(--ak-role-success-stroke);--ak-node-fill:var(--ak-role-success-fill);}.ak-legend-item[data-family="success"] .ak-legend-swatch{fill:var(--ak-role-success-fill);stroke:var(--ak-role-success-stroke);}
+.ak-node[data-family="failure"]{--ak-node-stroke:var(--ak-role-failure-stroke);--ak-node-fill:var(--ak-role-failure-fill);}.ak-legend-item[data-family="failure"] .ak-legend-swatch{fill:var(--ak-role-failure-fill);stroke:var(--ak-role-failure-stroke);}
+.ak-node[data-family="waiting"]{--ak-node-stroke:var(--ak-role-waiting-stroke);--ak-node-fill:var(--ak-role-waiting-fill);}.ak-legend-item[data-family="waiting"] .ak-legend-swatch{fill:var(--ak-role-waiting-fill);stroke:var(--ak-role-waiting-stroke);}
+.ak-node[data-family="decision"]{--ak-node-stroke:var(--ak-role-decision-stroke);--ak-node-fill:var(--ak-role-decision-fill);}.ak-legend-item[data-family="decision"] .ak-legend-swatch{fill:var(--ak-role-decision-fill);stroke:var(--ak-role-decision-stroke);}
+.ak-node[data-family="process"]{--ak-node-stroke:var(--ak-role-process-stroke);--ak-node-fill:var(--ak-role-process-fill);}.ak-legend-item[data-family="process"] .ak-legend-swatch{fill:var(--ak-role-process-fill);stroke:var(--ak-role-process-stroke);}
+.ak-node[data-family="governance"]{--ak-node-stroke:var(--ak-role-governance-stroke);--ak-node-fill:var(--ak-role-governance-fill);}.ak-legend-item[data-family="governance"] .ak-legend-swatch{fill:var(--ak-role-governance-fill);stroke:var(--ak-role-governance-stroke);}
+.ak-node[data-family="transform"]{--ak-node-stroke:var(--ak-role-transform-stroke);--ak-node-fill:var(--ak-role-transform-fill);}.ak-legend-item[data-family="transform"] .ak-legend-swatch{fill:var(--ak-role-transform-fill);stroke:var(--ak-role-transform-stroke);}
+.ak-node[data-family="filter"]{--ak-node-stroke:var(--ak-role-filter-stroke);--ak-node-fill:var(--ak-role-filter-fill);}.ak-legend-item[data-family="filter"] .ak-legend-swatch{fill:var(--ak-role-filter-fill);stroke:var(--ak-role-filter-stroke);}
+/* ak:diagram core SVG styles: shared by the reader fragment and standalone SVG.
+   Colour comes from --ak-* palette variables and --ak-role-* family tokens. */
+
+.ak-diagram-svg { font-family: var(--ak-font-sans); display: block; }
+.ak-diagram-svg text { user-select: none; }
+
+.ak-canvas { fill: var(--ak-bg); }
+.ak-grid-dot { fill: var(--ak-text-muted); opacity: 0.28; }
+
+.ak-title { font-size: 16px; font-weight: 700; fill: var(--ak-text-primary); letter-spacing: -0.01em; }
+.ak-subtitle { font-size: 11px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Frames: boundaries, lanes, stages */
+.ak-frame { fill: var(--ak-surface); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-frame-boundary { fill: transparent; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.ak-frame-stage { stroke-dasharray: 4 3; }
+.ak-frame-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-secondary); }
+.ak-frame-role { font-size: 10px; fill: var(--ak-text-muted); }
+
+/* Nodes */
+.ak-node { cursor: pointer; }
+.ak-node-mask { fill: var(--ak-node-bg); }
+.ak-node-card { fill: var(--ak-node-fill, var(--ak-node-bg)); stroke: var(--ak-node-stroke, var(--ak-node-border)); stroke-width: 1.5; transition: stroke-width 160ms ease; }
+.ak-node[data-shape="notch"] .ak-node-card { stroke-width: 2; }
+.ak-node-accent { fill: var(--ak-node-stroke, var(--ak-accent)); }
+.ak-sigil path { fill: none; stroke: var(--ak-node-stroke, var(--ak-accent)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-node-label { font-size: 13px; font-weight: 600; fill: var(--ak-text-primary); }
+.ak-node-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-muted); }
+.ak-node:hover .ak-node-card, .ak-node:focus-visible .ak-node-card { stroke-width: 2.5; }
+.ak-node:focus-visible { outline: none; }
+
+/* Edges */
+.ak-edge-path { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, stroke-width 160ms ease; }
+.ak-edge-dashed { stroke-dasharray: 5 4; }
+.ak-edge[data-tone="failure"] .ak-edge-path { stroke: var(--ak-role-failure-stroke); }
+.ak-edge[data-tone="decision"] .ak-edge-path { stroke: var(--ak-role-decision-stroke); }
+.ak-edge-flow { fill: none; stroke: var(--ak-edge-active); stroke-width: 2.25; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.ak-edge-label-mask { fill: var(--ak-bg); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-edge-label text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+.ak-arrowhead { fill: var(--ak-edge-stroke); }
+.ak-arrowhead-open { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.25; }
+
+/* Sequence extras */
+.ak-lifeline { stroke: var(--ak-edge-stroke); stroke-width: 1.25; stroke-dasharray: 4 4; opacity: 0.55; }
+.ak-activation { fill: var(--ak-accent-light); stroke: var(--ak-accent); stroke-width: 1; }
+
+/* Legend */
+.ak-legend-swatch { stroke-width: 1.5; }
+.ak-legend-item text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Motion: staggered entrance, edge draw, optional finite trace pass.
+   Total budget stays under 8 s because --step is capped at 40 by the compiler. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="play"] [data-animate="node"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ak-node-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--step, 0) * 110ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: ak-edge-draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 140ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-dashed {
+    animation-name: ak-edge-draw-dashed;
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-label {
+    opacity: 0;
+    animation: ak-fade-in 0.4s ease forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 520ms);
+  }
+  [data-motion="play"] [data-animate="frame"] {
+    opacity: 0;
+    animation: ak-fade-in 0.5s ease forwards;
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="edge"] .ak-edge-flow,
+  [data-motion="play"] [data-animation="trace"] [data-animate="edge"] .ak-edge-flow {
+    stroke-dasharray: 5 9;
+    animation: ak-edge-flow 1.3s linear 3;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="node"] .ak-node-card,
+  [data-motion="play"] [data-animation="trace"] [data-animate="node"] .ak-node-card {
+    animation: ak-node-pulse 1.6s ease-in-out 1;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-diagram-svg *, .ak-diagram-svg { animation: none !important; transition: none !important; }
+}
+
+@keyframes ak-node-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ak-edge-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-edge-draw-dashed {
+  to { stroke-dashoffset: 0; stroke-dasharray: 5 4; }
+}
+@keyframes ak-fade-in {
+  to { opacity: 1; }
+}
+@keyframes ak-edge-flow {
+  0% { stroke-dashoffset: 28; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ak-node-pulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 3; }
+}
+</style>
+    <div class="ak-diagram-toolbar">
+      <h4 class="ak-diagram-title"><span>&#128202;</span> Kiến trúc qa-automation (Nâng cấp cho Stack Next.js + NestJS)<span class="ak-diagram-subtitle"> - Luồng từ Reverse Spec (Code-to-BA) -&gt; /gen-tc -&gt; /review-tc -&gt; /implement-feature -&gt; Behave Runner</span></h4>
+      <div class="ak-diagram-controls">
+        <input type="text" class="ak-diagram-search-input" placeholder="Search (/) ..." aria-label="Search diagram nodes and descriptions" />
+        <button type="button" class="ak-diagram-btn ak-btn-reach-down" title="Downstream Reach">&#8595; Reach</button>
+        <button type="button" class="ak-diagram-btn ak-btn-reach-up" title="Upstream Reach">&#8593; Reach</button>
+        <button type="button" class="ak-diagram-btn ak-btn-route" title="Route Inspection (R)">&#128205; Route</button>
+        <button type="button" class="ak-diagram-btn ak-btn-lens" title="Role Lens (L)">&#128269; Lens</button>
+        <div class="ak-chapter-controls">
+    <button type="button" class="ak-diagram-btn ak-btn-prev-chapter" title="Previous Chapter ([)">&#8249;</button>
+    <span class="ak-chapter-label">1/4</span>
+    <button type="button" class="ak-diagram-btn ak-btn-next-chapter" title="Next Chapter (])">&#8250;</button>
+  </div>
+        <button type="button" class="ak-diagram-btn ak-btn-motion" title="Replay motion (M)">&#9654; Replay</button>
+        <button type="button" class="ak-diagram-btn ak-btn-theme" title="Toggle Light/Dark">&#9728;&#65039;</button>
+        <button type="button" class="ak-diagram-btn ak-btn-present" title="Presentation Stage (F)">&#9974;</button>
+        <button type="button" class="ak-diagram-btn ak-btn-share" title="Export 1200x630 Share Card">&#128228; Card</button>
+      </div>
+    </div>
+    <div class="ak-diagram-viewport">
+      <svg class="ak-diagram-svg" viewBox="-10 0 2596.3 450" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kiến trúc qa-automation (Nâng cấp cho Stack Next.js + NestJS)" data-diagram-type="architecture" data-preset="signal-flow" data-theme="dark" data-animation="trace" data-motion="play"><title>Kiến trúc qa-automation (Nâng cấp cho Stack Next.js + NestJS)</title><defs><marker id="ak-arrowhead-fe83842c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead" d="M0 0L9 3.5L0 7z"/></marker><marker id="ak-arrowhead-open-fe83842c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead-open" d="M0 0L8 3.5L0 7"/></marker><pattern id="ak-grid-fe83842c" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="ak-grid-dot" cx="1" cy="1" r="1"/></pattern></defs><rect class="ak-canvas" x="-10" y="0" width="2596.3" height="450"/><rect class="ak-canvas-grid" x="-10" y="0" width="2596.3" height="450" fill="url(#ak-grid-fe83842c)"/><g class="ak-header"><text class="ak-title" x="30" y="34">Kiến trúc qa-automation (Nâng cấp cho Stack Next.js + NestJS)</text><text class="ak-subtitle" x="30" y="52">Luồng từ Reverse Spec (Code-to-BA) -&gt; /gen-tc -&gt; /review-tc -&gt; /implement-feature -&gt; Behave Runner</text></g><g class="ak-boundary" data-boundary-id="b-ai-skills" data-animate="frame"><rect class="ak-frame ak-frame-boundary" x="24" y="134" width="1233.9" height="140" rx="12"/><text class="ak-frame-label" x="38" y="155">Claude Code Design-Time Skills (.claude/commands/)</text><text class="ak-frame-role" x="423.9" y="155">cluster</text></g><g class="ak-boundary" data-boundary-id="b-qa-core" data-animate="frame"><rect class="ak-frame ak-frame-boundary" x="1317.9" y="92" width="923.3" height="266" rx="12"/><text class="ak-frame-label" x="1331.9" y="113">qa-automation Runtime Engine (Python 3.11 + Behave)</text><text class="ak-frame-role" x="1713.7" y="113">vpc</text></g><g class="ak-boundary" data-boundary-id="b-targets" data-animate="frame"><rect class="ak-frame ak-frame-boundary" x="338.7" y="92" width="2207.6" height="224" rx="12"/><text class="ak-frame-label" x="352.7" y="113">Target Monorepos (quan-ly-hop-dong &amp; omnipos-finledger-hub)</text><text class="ak-frame-role" x="814.1" y="113">trust-boundary</text></g><g class="ak-edge" data-from="target-api" data-to="skill-reverse" data-edge-id="e0" data-kind="back" data-animate="edge" data-route="2225.2,233 2271.2,233 2271.2,370 18,370 18,240 40,240" style="--step:7"><path class="ak-edge-path" d="M2225.2 233 L2261.2 233 Q2271.2 233 2271.2 243 L2271.2 360 Q2271.2 370 2261.2 370 L28 370 Q18 370 18 360 L18 250 Q18 240 28 240 L40 240" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M2225.2 233 L2261.2 233 Q2271.2 233 2271.2 243 L2271.2 360 Q2271.2 370 2261.2 370 L28 370 Q18 370 18 360 L18 250 Q18 240 28 240 L40 240" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1068.3" y="349" width="152.6" height="18" rx="9"/><text x="1144.6" y="361.5" text-anchor="middle">Đọc Controller/DTO/OpenAPI</text></g></g><g class="ak-edge" data-from="target-web" data-to="skill-reverse" data-edge-id="e1" data-kind="back" data-animate="edge" data-route="2225.2,149 2259.2,149 2259.2,84 6,84 6,226 40,226" style="--step:7"><path class="ak-edge-path" d="M2225.2 149 L2249.2 149 Q2259.2 149 2259.2 139 L2259.2 94 Q2259.2 84 2249.2 84 L16 84 Q6 84 6 94 L6 216 Q6 226 16 226 L40 226" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M2225.2 149 L2249.2 149 Q2259.2 149 2259.2 139 L2259.2 94 Q2259.2 84 2249.2 84 L16 84 Q6 84 6 94 L6 216 Q6 226 16 226 L40 226" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1072" y="63" width="121.3" height="18" rx="9"/><text x="1132.6" y="75.5" text-anchor="middle">Đọc Route/Form/Hook</text></g></g><g class="ak-edge" data-from="skill-reverse" data-to="truecourse-ide" data-edge-id="e2" data-kind="forward" data-animate="edge" data-route="262.7,240 314.7,240 314.7,275 354.7,275" style="--step:1"><path class="ak-edge-path" d="M262.7 240 L304.7 240 Q314.7 240 314.7 250 L314.7 265 Q314.7 275 324.7 275 L354.7 275" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M262.7 240 L304.7 240 Q314.7 240 314.7 250 L314.7 265 Q314.7 275 324.7 275 L354.7 275" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="238.5" y="219" width="100.5" height="18" rx="9"/><text x="288.7" y="231.5" text-anchor="middle">Xuất BA Spec .md</text></g></g><g class="ak-edge" data-from="skill-reverse" data-to="skill-gentc" data-edge-id="e3" data-kind="forward" data-animate="edge" data-route="262.7,226 302.7,226 302.7,191 354.7,191" style="--step:1"><path class="ak-edge-path" d="M262.7 226 L292.7 226 Q302.7 226 302.7 216 L302.7 201 Q302.7 191 312.7 191 L354.7 191" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M262.7 226 L292.7 226 Q302.7 226 302.7 216 L302.7 201 Q302.7 191 312.7 191 L354.7 191" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="251.8" y="170" width="153.9" height="18" rx="9"/><text x="328.7" y="182.5" text-anchor="middle">Chốt Option A/B/C -&gt; R-E-A</text></g></g><g class="ak-edge" data-from="skill-gentc" data-to="skill-reviewtc" data-edge-id="e4" data-kind="forward" data-animate="edge" data-route="604.7,191 650.7,191 650.7,233 696.7,233" style="--step:2"><path class="ak-edge-path" d="M604.7 191 L640.7 191 Q650.7 191 650.7 201 L650.7 223 Q650.7 233 660.7 233 L696.7 233" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M604.7 191 L640.7 191 Q650.7 191 650.7 201 L650.7 223 Q650.7 233 660.7 233 L696.7 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="562.7" y="170" width="130.1" height="18" rx="9"/><text x="627.7" y="182.5" text-anchor="middle">Sinh .feature + .trace.md</text></g></g><g class="ak-edge" data-from="skill-reviewtc" data-to="skill-impl" data-edge-id="e5" data-kind="forward" data-animate="edge" data-route="899.9,233 991.9,233" style="--step:3"><path class="ak-edge-path" d="M899.9 233 L991.9 233" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M899.9 233 L991.9 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="883.6" y="212" width="124.7" height="18" rx="9"/><text x="945.9" y="224.5" text-anchor="middle">Pass 36 Rubric Checks</text></g></g><g class="ak-edge" data-from="skill-impl" data-to="target-web" data-edge-id="e6" data-kind="forward" data-animate="edge" data-route="1241.9,226 1281.9,226 1281.9,96 1911.2,96 1911.2,156 1975.2,156" style="--step:4"><path class="ak-edge-path" d="M1241.9 226 L1271.9 226 Q1281.9 226 1281.9 216 L1281.9 106 Q1281.9 96 1291.9 96 L1901.2 96 Q1911.2 96 1911.2 106 L1911.2 146 Q1911.2 156 1921.2 156 L1975.2 156" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M1241.9 226 L1271.9 226 Q1281.9 226 1281.9 216 L1281.9 106 Q1281.9 96 1291.9 96 L1901.2 96 Q1911.2 96 1911.2 106 L1911.2 146 Q1911.2 156 1921.2 156 L1975.2 156" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1514" y="75" width="165.2" height="18" rx="9"/><text x="1596.6" y="87.5" text-anchor="middle">Phase 7b: Cào DOM 8 trạng thái</text></g></g><g class="ak-edge" data-from="skill-impl" data-to="behave-runner" data-edge-id="e7" data-kind="forward" data-animate="edge" data-route="1241.9,240 1293.9,240 1293.9,233 1333.9,233" style="--step:4"><path class="ak-edge-path" d="M1241.9 240 L1290.4 240 Q1293.9 240 1293.9 236.5 L1293.9 236.5 Q1293.9 233 1297.4 233 L1333.9 233" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M1241.9 240 L1290.4 240 Q1293.9 240 1293.9 236.5 L1293.9 236.5 Q1293.9 233 1297.4 233 L1333.9 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1189.4" y="219" width="157" height="18" rx="9"/><text x="1267.9" y="231.5" text-anchor="middle">Sinh _const, _page, _steps.py</text></g></g><g class="ak-edge" data-from="behave-runner" data-to="pw-driver" data-edge-id="e8" data-kind="forward" data-animate="edge" data-route="1541.2,214 1569.2,214 1569.2,149 1633.2,149" style="--step:5"><path class="ak-edge-path" d="M1541.2 214 L1559.2 214 Q1569.2 214 1569.2 204 L1569.2 159 Q1569.2 149 1579.2 149 L1633.2 149" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M1541.2 214 L1559.2 214 Q1569.2 214 1569.2 204 L1569.2 159 Q1569.2 149 1579.2 149 L1633.2 149" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1563.2" y="128" width="75.9" height="18" rx="9"/><text x="1601.2" y="140.5" text-anchor="middle">Web Session</text></g></g><g class="ak-edge" data-from="behave-runner" data-to="api-client" data-edge-id="e9" data-kind="forward" data-animate="edge" data-route="1541.2,226.7 1581.2,226.7 1581.2,233 1633.2,233" style="--step:5"><path class="ak-edge-path" d="M1541.2 226.7 L1578 226.7 Q1581.2 226.7 1581.2 229.8 L1581.2 229.8 Q1581.2 233 1584.4 233 L1633.2 233" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M1541.2 226.7 L1578 226.7 Q1581.2 226.7 1581.2 229.8 L1581.2 229.8 Q1581.2 233 1584.4 233 L1633.2 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1553" y="212" width="108.5" height="18" rx="9"/><text x="1607.2" y="224.5" text-anchor="middle">API &amp; Race Session</text></g></g><g class="ak-edge" data-from="behave-runner" data-to="db-client" data-edge-id="e10" data-kind="forward" data-animate="edge" data-route="1541.2,239.3 1593.2,239.3 1593.2,317 1633.2,317" style="--step:5"><path class="ak-edge-path" d="M1541.2 239.3 L1583.2 239.3 Q1593.2 239.3 1593.2 249.3 L1593.2 307 Q1593.2 317 1603.2 317 L1633.2 317" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M1541.2 239.3 L1583.2 239.3 Q1593.2 239.3 1593.2 249.3 L1593.2 307 Q1593.2 317 1603.2 317 L1633.2 317" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1497.2" y="240.3" width="140" height="18" rx="9"/><text x="1567.2" y="252.8" text-anchor="middle">After-Scenario SQL Check</text></g></g><g class="ak-edge" data-from="pw-driver" data-to="target-web" data-edge-id="e11" data-kind="forward" data-animate="edge" data-route="1883.2,149 1923.2,149 1923.2,142 1975.2,142" style="--step:6"><path class="ak-edge-path" d="M1883.2 149 L1919.7 149 Q1923.2 149 1923.2 145.5 L1923.2 145.5 Q1923.2 142 1926.7 142 L1975.2 142" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M1883.2 149 L1919.7 149 Q1923.2 149 1923.2 145.5 L1923.2 145.5 Q1923.2 142 1926.7 142 L1975.2 142" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1876.1" y="121" width="146.3" height="18" rx="9"/><text x="1949.2" y="133.5" text-anchor="middle">E2E UI Test (:3000 / :3100)</text></g></g><g class="ak-edge" data-from="api-client" data-to="target-api" data-edge-id="e12" data-kind="forward" data-animate="edge" data-route="1883.2,233 1975.2,233" style="--step:6"><path class="ak-edge-path" d="M1883.2 233 L1975.2 233" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M1883.2 233 L1975.2 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1854.9" y="212" width="148.6" height="18" rx="9"/><text x="1929.2" y="224.5" text-anchor="middle">REST + Cookie JWT (:3101)</text></g></g><g class="ak-edge" data-from="db-client" data-to="target-db" data-edge-id="e13" data-kind="forward" data-animate="edge" data-route="1883.2,317 1935.2,317 1935.2,370 2283.2,370 2283.2,233 2317.2,233" style="--step:6"><path class="ak-edge-path" d="M1883.2 317 L1925.2 317 Q1935.2 317 1935.2 327 L1935.2 360 Q1935.2 370 1945.2 370 L2273.2 370 Q2283.2 370 2283.2 360 L2283.2 243 Q2283.2 233 2293.2 233 L2317.2 233" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M1883.2 317 L1925.2 317 Q1935.2 317 1935.2 327 L1935.2 360 Q1935.2 370 1945.2 370 L2273.2 370 Q2283.2 370 2283.2 360 L2283.2 243 Q2283.2 233 2293.2 233 L2317.2 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="2028.8" y="349" width="160.8" height="18" rx="9"/><text x="2109.2" y="361.5" text-anchor="middle">Verify I-01..I-15 (:5433/:5434)</text></g></g><g class="ak-edge" data-from="behave-runner" data-to="allure-report" data-edge-id="e14" data-kind="forward" data-animate="edge" data-route="1541.2,252 1605.2,252 1605.2,370 1947.2,370 1947.2,317 1975.2,317" style="--step:5"><path class="ak-edge-path" d="M1541.2 252 L1595.2 252 Q1605.2 252 1605.2 262 L1605.2 360 Q1605.2 370 1615.2 370 L1937.2 370 Q1947.2 370 1947.2 360 L1947.2 327 Q1947.2 317 1957.2 317 L1975.2 317" pathLength="100" marker-end="url(#ak-arrowhead-fe83842c)"/><path class="ak-edge-flow" d="M1541.2 252 L1595.2 252 Q1605.2 252 1605.2 262 L1605.2 360 Q1605.2 370 1615.2 370 L1937.2 370 Q1947.2 370 1947.2 360 L1947.2 327 Q1947.2 317 1957.2 317 L1975.2 317" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1705.6" y="349" width="141.3" height="18" rx="9"/><text x="1776.2" y="361.5" text-anchor="middle">Gộp JSON + Video + Trace</text></g></g><g class="ak-node" data-node-id="skill-reverse" data-label="/reverse-tc (Stage -1 Mới)" data-role="worker" data-desc="Kết hợp AIUP /reverse-engineer + /open-questions: đọc code .ts &amp; schema.prisma -&gt; xuất BA Spec .md + bảng hỏi Option A/B/C." data-family="worker" data-shape="card" tabindex="0" data-animate="node" style="--step:0"><rect class="ak-node-mask" x="40" y="206" width="222.7" height="54" rx="10"/><rect class="ak-node-card" x="40" y="206" width="222.7" height="54" rx="10"/><rect class="ak-node-accent" x="41" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(54 225)"><path d="M3 13l4-4M6 3l7 7-2 2-7-7zM10 4l2 2"/></g><text class="ak-node-label" x="80" y="231">/reverse-tc (Stage -1 Mới)</text><text class="ak-node-sub" x="80" y="246">Worker</text></g><g class="ak-node" data-node-id="skill-gentc" data-label="/gen-tc (5 Stages)" data-role="worker" data-desc="DoR Gate -&gt; R-E-A -&gt; Ma trận Pairwise + BVA + Negative -&gt; sinh Gherkin tiếng Việt (.feature) + &lt;UC&gt;-trace.md." data-family="worker" data-shape="card" tabindex="0" data-animate="node" style="--step:1"><rect class="ak-node-mask" x="354.7" y="164" width="250" height="54" rx="10"/><rect class="ak-node-card" x="354.7" y="164" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="355.7" y="174" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(368.7 183)"><path d="M3 13l4-4M6 3l7 7-2 2-7-7zM10 4l2 2"/></g><text class="ak-node-label" x="394.7" y="189">/gen-tc (5 Stages)</text><text class="ak-node-sub" x="394.7" y="204">Worker</text></g><g class="ak-node" data-node-id="skill-reviewtc" data-label="/review-tc (36 Checks)" data-role="auth" data-desc="Cổng QA Gate độc lập chấm 36 tiêu chí (Coverage, Style, Metadata, Negative, Step Reuse) trước khi viết code." data-family="security" data-shape="card" tabindex="0" data-animate="node" style="--step:2"><rect class="ak-node-mask" x="696.7" y="206" width="203.2" height="54" rx="10"/><rect class="ak-node-card" x="696.7" y="206" width="203.2" height="54" rx="10"/><rect class="ak-node-accent" x="697.7" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(710.7 225)"><path d="M8 2l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V4zM5.5 8l2 2 3-3"/></g><text class="ak-node-label" x="736.7" y="231">/review-tc (36 Checks)</text><text class="ak-node-sub" x="736.7" y="246">Auth / security</text></g><g class="ak-node" data-node-id="skill-impl" data-label="/implement-feature (10 Phases)" data-role="worker" data-desc="Phase 7b mở Playwright cào DOM 8 trạng thái UI (shadcn/Radix) -&gt; sinh _const.py, _page.py, _steps.py + update_skill.py." data-family="worker" data-shape="card" tabindex="0" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="991.9" y="206" width="250" height="54" rx="10"/><rect class="ak-node-card" x="991.9" y="206" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="992.9" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1005.9 225)"><path d="M3 13l4-4M6 3l7 7-2 2-7-7zM10 4l2 2"/></g><text class="ak-node-label" x="1031.9" y="231">/implement-feature (10 Phase…</text><text class="ak-node-sub" x="1031.9" y="246">Worker</text></g><g class="ak-node" data-node-id="behave-runner" data-label="runner.py + Behave Pool" data-role="gateway" data-desc="Chạy song song đa tiến trình (0 tốn token LLM), chia shard theo feature, tự retry @flaky, quản lý SessionManager." data-family="gateway" data-shape="card" tabindex="0" data-animate="node" style="--step:4"><rect class="ak-node-mask" x="1333.9" y="206" width="207.3" height="54" rx="10"/><rect class="ak-node-card" x="1333.9" y="206" width="207.3" height="54" rx="10"/><rect class="ak-node-accent" x="1334.9" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1347.9 225)"><path d="M8 2v12M3 6l5-4 5 4M3 10l5 4 5-4"/></g><text class="ak-node-label" x="1373.9" y="231">runner.py + Behave Pool</text><text class="ak-node-sub" x="1373.9" y="246">Gateway</text></g><g class="ak-node" data-node-id="pw-driver" data-label="PlaywrightDriver (nextjs-shadcn)" data-role="frontend" data-desc="Điều khiển trình duyệt cô lập per-scenario, xử lý Radix Portal, React 19 hydration, lưu Video .mp4 &amp; Trace .zip." data-family="client" data-shape="card" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1633.2" y="122" width="250" height="54" rx="10"/><rect class="ak-node-card" x="1633.2" y="122" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="1634.2" y="132" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1647.2 141)"><path d="M2 3h12v8H2zM6 14h4M8 11v3"/></g><text class="ak-node-label" x="1673.2" y="147">PlaywrightDriver (nextjs-shad…</text><text class="ak-node-sub" x="1673.2" y="162">Client</text></g><g class="ak-node" data-node-id="api-client" data-label="ApiClient + Concurrency" data-role="backend" data-desc="Gọi REST API NestJS (Cookie JWT + Bearer + Idempotency-Key), validate Pydantic từ openapi.json, bắn N luồng race condition." data-family="service" data-shape="card" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1633.2" y="206" width="250" height="54" rx="10"/><rect class="ak-node-card" x="1633.2" y="206" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="1634.2" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1647.2 225)"><path d="M3 3h10v10H3zM6 6h4M6 8h4M6 10h2"/></g><text class="ak-node-label" x="1673.2" y="231">ApiClient + Concurrency</text><text class="ak-node-sub" x="1673.2" y="246">Service</text></g><g class="ak-node" data-node-id="db-client" data-label="DbClient (SQL Invariants)" data-role="database" data-desc="Chạy đối soát trực tiếp m1-reconcile.sql (I-01..I-15: tổng Nợ = tổng Có, chống âm quỹ, khóa FOR UPDATE) sau mỗi scenario." data-family="data" data-shape="card" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1633.2" y="290" width="250" height="54" rx="10"/><rect class="ak-node-card" x="1633.2" y="290" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="1634.2" y="300" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1647.2 309)"><path d="M3 4c0-1.5 10-1.5 10 0v8c0 1.5-10 1.5-10 0zM3 4c0 1.5 10 1.5 10 0M3 8c0 1.5 10 1.5 10 0"/></g><text class="ak-node-label" x="1673.2" y="315">DbClient (SQL Invariants)</text><text class="ak-node-sub" x="1673.2" y="330">Data store</text></g><g class="ak-node" data-node-id="allure-report" data-label="Allure + FailureClassifier + Email" data-role="storage" data-desc="Tự phân loại lỗi (Product Bug vs Automation Bug vs System Issue), xuất Allure HTML và gửi báo cáo SMTP Email." data-family="data" data-shape="card" tabindex="0" data-animate="node" style="--step:6"><rect class="ak-node-mask" x="1975.2" y="290" width="250" height="54" rx="10"/><rect class="ak-node-card" x="1975.2" y="290" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="1976.2" y="300" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1989.2 309)"><path d="M3 4c0-1.5 10-1.5 10 0v8c0 1.5-10 1.5-10 0zM3 4c0 1.5 10 1.5 10 0M3 8c0 1.5 10 1.5 10 0"/></g><text class="ak-node-label" x="2015.2" y="315">Allure + FailureClassifier + E…</text><text class="ak-node-sub" x="2015.2" y="330">Data store</text></g><g class="ak-node" data-node-id="target-web" data-label="Next.js 15/16 + shadcn/Radix" data-role="frontend" data-desc="Frontend apps/web (qlhd :3000 / omnipos :3100) dùng React 19, Orval, TanStack Query v5, Radix/Base UI." data-family="client" data-shape="card" tabindex="0" data-animate="node" style="--step:6"><rect class="ak-node-mask" x="1975.2" y="122" width="250" height="54" rx="10"/><rect class="ak-node-card" x="1975.2" y="122" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="1976.2" y="132" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1989.2 141)"><path d="M2 3h12v8H2zM6 14h4M8 11v3"/></g><text class="ak-node-label" x="2015.2" y="147">Next.js 15/16 + shadcn/Radix</text><text class="ak-node-sub" x="2015.2" y="162">Client</text></g><g class="ak-node" data-node-id="target-api" data-label="NestJS 10/11 + OpenAPI" data-role="backend" data-desc="Backend apps/api (qlhd :4000 / omnipos :3101) dùng Passport-JWT, Cookie-Parser, PBAC, xuất openapi.json." data-family="service" data-shape="card" tabindex="0" data-animate="node" style="--step:6"><rect class="ak-node-mask" x="1975.2" y="206" width="250" height="54" rx="10"/><rect class="ak-node-card" x="1975.2" y="206" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="1976.2" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1989.2 225)"><path d="M3 3h10v10H3zM6 6h4M6 8h4M6 10h2"/></g><text class="ak-node-label" x="2015.2" y="231">NestJS 10/11 + OpenAPI</text><text class="ak-node-sub" x="2015.2" y="246">Service</text></g><g class="ak-node" data-node-id="target-db" data-label="PostgreSQL 16 + Redis 7" data-role="database" data-desc="Database Prisma 7 (qlhd :5433 / omnipos :5434) và Redis Lua locks." data-family="data" data-shape="card" tabindex="0" data-animate="node" style="--step:7"><rect class="ak-node-mask" x="2317.2" y="206" width="213.1" height="54" rx="10"/><rect class="ak-node-card" x="2317.2" y="206" width="213.1" height="54" rx="10"/><rect class="ak-node-accent" x="2318.2" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(2331.2 225)"><path d="M3 4c0-1.5 10-1.5 10 0v8c0 1.5-10 1.5-10 0zM3 4c0 1.5 10 1.5 10 0M3 8c0 1.5 10 1.5 10 0"/></g><text class="ak-node-label" x="2357.2" y="231">PostgreSQL 16 + Redis 7</text><text class="ak-node-sub" x="2357.2" y="246">Data store</text></g><g class="ak-node" data-node-id="truecourse-ide" data-label="TrueCourse (Tùy chọn Doc Drift)" data-role="external" data-desc="Nhận các file BA Spec .md do /reverse-tc sinh ra để đối soát mâu thuẫn tài liệu (SpecConflict)." data-family="external" data-shape="card" tabindex="0" data-animate="node" style="--step:1"><rect class="ak-node-mask" x="354.7" y="248" width="250" height="54" rx="10"/><rect class="ak-node-card" x="354.7" y="248" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="355.7" y="258" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(368.7 267)"><path d="M3 8a5 5 0 0 1 10 0 5 5 0 0 1-10 0zM3 8h10M8 3c-2 2-2 8 0 10M8 3c2 2 2 8 0 10"/></g><text class="ak-node-label" x="394.7" y="273">TrueCourse (Tùy chọn Doc Dri…</text><text class="ak-node-sub" x="394.7" y="288">External</text></g><g class="ak-legend"><g class="ak-legend-item" data-family="client"><rect class="ak-legend-swatch" x="30" y="404" width="12" height="12" rx="3"/><text x="48" y="414">Client</text></g><g class="ak-legend-item" data-family="service"><rect class="ak-legend-swatch" x="97.7" y="404" width="12" height="12" rx="3"/><text x="115.7" y="414">Service</text></g><g class="ak-legend-item" data-family="data"><rect class="ak-legend-swatch" x="173.6" y="404" width="12" height="12" rx="3"/><text x="191.6" y="414">Data store</text></g><g class="ak-legend-item" data-family="gateway"><rect class="ak-legend-swatch" x="261.5" y="404" width="12" height="12" rx="3"/><text x="279.5" y="414">Gateway</text></g><g class="ak-legend-item" data-family="security"><rect class="ak-legend-swatch" x="343.3" y="404" width="12" height="12" rx="3"/><text x="361.3" y="414">Auth / security</text></g><g class="ak-legend-item" data-family="external"><rect class="ak-legend-swatch" x="454.5" y="404" width="12" height="12" rx="3"/><text x="472.5" y="414">External</text></g><g class="ak-legend-item" data-family="worker"><rect class="ak-legend-swatch" x="533.6" y="404" width="12" height="12" rx="3"/><text x="551.6" y="414">Worker</text></g></g></svg>
+    </div>
+    <script type="application/json" class="ak-diagram-data">{"schema_version":1,"diagram_type":"architecture","meta":{"title":"Kiến trúc qa-automation (Nâng cấp cho Stack Next.js + NestJS)","subtitle":"Luồng từ Reverse Spec (Code-to-BA) -\u003e /gen-tc -\u003e /review-tc -\u003e /implement-feature -\u003e Behave Runner","visual_preset":"signal-flow","theme":"dark","animation":"trace","views":[{"id":"ch1","title":"1. Dịch ngược Code sang Spec \u0026 Hỏi đáp BA","narrative":"/reverse-tc đọc thẳng code NestJS/Next.js/Prisma + OpenAPI để xuất BA Spec .md và bảng hỏi Option A/B/C cho các điểm mập mờ [GAP].","focus_nodes":["target-api","target-web","skill-reverse","truecourse-ide"]},{"id":"ch2","title":"2. Thiết kế \u0026 Chấm điểm Test Case (/gen-tc \u0026 /review-tc)","narrative":"/gen-tc kiểm tra cổng DoR, bóc tách R-E-A, lập ma trận Pairwise + BVA + Negative Library, xuất .feature tiếng Việt. /review-tc chấm 36 tiêu chí QA Gate.","focus_nodes":["skill-reverse","skill-gentc","skill-reviewtc"]},{"id":"ch3","title":"3. Cào DOM 8 Trạng thái \u0026 Sinh Page Object (/implement-feature)","narrative":"/implement-feature mở Playwright thật cào 8 trạng thái UI (shadcn/Radix portal, form, toast, dialog) để sinh _const.py, _page.py, _steps.py chuẩn xác.","focus_nodes":["skill-reviewtc","skill-impl","target-web","pw-driver"]},{"id":"ch4","title":"4. Chạy Đa Luồng \u0026 Đối soát Sổ Cái (0 tốn Token LLM)","narrative":"runner.py chạy song song Behave + Playwright + NestJS API + DbClient (SQL Invariants I-01..I-15) và xuất Allure Report + Email HTML.","focus_nodes":["behave-runner","pw-driver","api-client","db-client","allure-report"]}]},"boundaries":[{"id":"b-ai-skills","label":"Claude Code Design-Time Skills (.claude/commands/)","role":"cluster","components":["skill-reverse","skill-gentc","skill-reviewtc","skill-impl"]},{"id":"b-qa-core","label":"qa-automation Runtime Engine (Python 3.11 + Behave)","role":"vpc","components":["behave-runner","pw-driver","api-client","db-client","allure-report"]},{"id":"b-targets","label":"Target Monorepos (quan-ly-hop-dong \u0026 omnipos-finledger-hub)","role":"trust-boundary","components":["target-web","target-api","target-db","truecourse-ide"]}],"components":[{"id":"skill-reverse","label":"/reverse-tc (Stage -1 Mới)","role":"worker","layer":0,"description":"Kết hợp AIUP /reverse-engineer + /open-questions: đọc code .ts \u0026 schema.prisma -\u003e xuất BA Spec .md + bảng hỏi Option A/B/C."},{"id":"skill-gentc","label":"/gen-tc (5 Stages)","role":"worker","layer":1,"description":"DoR Gate -\u003e R-E-A -\u003e Ma trận Pairwise + BVA + Negative -\u003e sinh Gherkin tiếng Việt (.feature) + \u003cUC\u003e-trace.md."},{"id":"skill-reviewtc","label":"/review-tc (36 Checks)","role":"auth","layer":2,"description":"Cổng QA Gate độc lập chấm 36 tiêu chí (Coverage, Style, Metadata, Negative, Step Reuse) trước khi viết code."},{"id":"skill-impl","label":"/implement-feature (10 Phases)","role":"worker","layer":3,"description":"Phase 7b mở Playwright cào DOM 8 trạng thái UI (shadcn/Radix) -\u003e sinh _const.py, _page.py, _steps.py + update_skill.py."},{"id":"behave-runner","label":"runner.py + Behave Pool","role":"gateway","layer":4,"description":"Chạy song song đa tiến trình (0 tốn token LLM), chia shard theo feature, tự retry @flaky, quản lý SessionManager."},{"id":"pw-driver","label":"PlaywrightDriver (nextjs-shadcn)","role":"frontend","layer":5,"description":"Điều khiển trình duyệt cô lập per-scenario, xử lý Radix Portal, React 19 hydration, lưu Video .mp4 \u0026 Trace .zip."},{"id":"api-client","label":"ApiClient + Concurrency","role":"backend","layer":5,"description":"Gọi REST API NestJS (Cookie JWT + Bearer + Idempotency-Key), validate Pydantic từ openapi.json, bắn N luồng race condition."},{"id":"db-client","label":"DbClient (SQL Invariants)","role":"database","layer":5,"description":"Chạy đối soát trực tiếp m1-reconcile.sql (I-01..I-15: tổng Nợ = tổng Có, chống âm quỹ, khóa FOR UPDATE) sau mỗi scenario."},{"id":"allure-report","label":"Allure + FailureClassifier + Email","role":"storage","layer":6,"description":"Tự phân loại lỗi (Product Bug vs Automation Bug vs System Issue), xuất Allure HTML và gửi báo cáo SMTP Email."},{"id":"target-web","label":"Next.js 15/16 + shadcn/Radix","role":"frontend","layer":6,"description":"Frontend apps/web (qlhd :3000 / omnipos :3100) dùng React 19, Orval, TanStack Query v5, Radix/Base UI."},{"id":"target-api","label":"NestJS 10/11 + OpenAPI","role":"backend","layer":6,"description":"Backend apps/api (qlhd :4000 / omnipos :3101) dùng Passport-JWT, Cookie-Parser, PBAC, xuất openapi.json."},{"id":"target-db","label":"PostgreSQL 16 + Redis 7","role":"database","layer":7,"description":"Database Prisma 7 (qlhd :5433 / omnipos :5434) và Redis Lua locks."},{"id":"truecourse-ide","label":"TrueCourse (Tùy chọn Doc Drift)","role":"external","layer":1,"description":"Nhận các file BA Spec .md do /reverse-tc sinh ra để đối soát mâu thuẫn tài liệu (SpecConflict)."}],"connections":[{"from":"target-api","to":"skill-reverse","label":"Đọc Controller/DTO/OpenAPI","kind":"sync"},{"from":"target-web","to":"skill-reverse","label":"Đọc Route/Form/Hook","kind":"sync"},{"from":"skill-reverse","to":"truecourse-ide","label":"Xuất BA Spec .md","kind":"async"},{"from":"skill-reverse","to":"skill-gentc","label":"Chốt Option A/B/C -\u003e R-E-A","kind":"sync"},{"from":"skill-gentc","to":"skill-reviewtc","label":"Sinh .feature + .trace.md","kind":"sync"},{"from":"skill-reviewtc","to":"skill-impl","label":"Pass 36 Rubric Checks","kind":"sync"},{"from":"skill-impl","to":"target-web","label":"Phase 7b: Cào DOM 8 trạng thái","kind":"bi-directional"},{"from":"skill-impl","to":"behave-runner","label":"Sinh _const, _page, _steps.py","kind":"sync"},{"from":"behave-runner","to":"pw-driver","label":"Web Session","kind":"sync"},{"from":"behave-runner","to":"api-client","label":"API \u0026 Race Session","kind":"sync"},{"from":"behave-runner","to":"db-client","label":"After-Scenario SQL Check","kind":"sync"},{"from":"pw-driver","to":"target-web","label":"E2E UI Test (:3000 / :3100)","kind":"sync"},{"from":"api-client","to":"target-api","label":"REST + Cookie JWT (:3101)","kind":"sync"},{"from":"db-client","to":"target-db","label":"Verify I-01..I-15 (:5433/:5434)","kind":"sync"},{"from":"behave-runner","to":"allure-report","label":"Gộp JSON + Video + Trace","kind":"async"}]}</script>
+    <script>/**
+ * AgentKit Diagram Reader Runtime (Archify-informed)
+ * Pure vanilla JavaScript, zero runtime dependencies.
+ */
+(function() {
+  function escapeXml(unsafe) {
+    if (typeof unsafe !== 'string') return '';
+    return unsafe
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function initDiagram(container) {
+    if (!container || container.__ak_initialized) return;
+    container.__ak_initialized = true;
+
+    const dataEl = container.querySelector('script[type="application/json"].ak-diagram-data');
+    if (!dataEl) return;
+
+    let irData;
+    try {
+      irData = JSON.parse(dataEl.textContent);
+    } catch (e) {
+      console.error('Failed to parse diagram data:', e);
+      return;
+    }
+
+    const state = {
+      focusedNodeId: null,
+      activeReach: null, // 'upstream' | 'downstream'
+      activeRoute: null,
+      activeLensIndex: -1,
+      currentChapterIndex: 0,
+      isPresentation: false
+    };
+
+    // DOM Elements
+    const root = container;
+    const searchInput = container.querySelector('.ak-diagram-search-input');
+    const nodes = Array.from(container.querySelectorAll('.ak-node'));
+    const edges = Array.from(container.querySelectorAll('.ak-edge'));
+    const themeBtn = container.querySelector('.ak-btn-theme');
+    const presentBtn = container.querySelector('.ak-btn-present');
+    const shareBtn = container.querySelector('.ak-btn-share');
+    const reachDownBtn = container.querySelector('.ak-btn-reach-down');
+    const reachUpBtn = container.querySelector('.ak-btn-reach-up');
+    const routeBtn = container.querySelector('.ak-btn-route');
+    const lensBtn = container.querySelector('.ak-btn-lens');
+    const chapterPrevBtn = container.querySelector('.ak-btn-prev-chapter');
+    const chapterNextBtn = container.querySelector('.ak-btn-next-chapter');
+    const chapterLabel = container.querySelector('.ak-chapter-label');
+    const motionBtn = container.querySelector('.ak-btn-motion');
+    const svgEl = container.querySelector('.ak-diagram-svg');
+
+    // Replay the finite entrance/trace motion by re-arming data-motion on the svg.
+    function replayMotion() {
+      if (!svgEl) return;
+      svgEl.removeAttribute('data-motion');
+      void svgEl.getBoundingClientRect();
+      svgEl.setAttribute('data-motion', 'play');
+    }
+    if (motionBtn) motionBtn.addEventListener('click', replayMotion);
+
+    // Build Graph Adjacency & Distinct Roles
+    const outgoing = new Map();
+    const incoming = new Map();
+    const allRoles = new Set();
+
+    nodes.forEach(n => {
+      const role = n.getAttribute('data-role');
+      if (role) allRoles.add(role);
+    });
+    const rolesList = Array.from(allRoles).sort();
+
+    edges.forEach(edgeEl => {
+      const from = edgeEl.getAttribute('data-from');
+      const to = edgeEl.getAttribute('data-to');
+      const edgeId = edgeEl.getAttribute('data-edge-id') || `${from}->${to}`;
+      if (from && to) {
+        if (!outgoing.has(from)) outgoing.set(from, []);
+        outgoing.get(from).push({ to, edgeEl, edgeId });
+
+        if (!incoming.has(to)) incoming.set(to, []);
+        incoming.get(to).push({ from, edgeEl, edgeId });
+      }
+    });
+
+    function clearHighlights() {
+      nodes.forEach(n => {
+        n.classList.remove('is-focused', 'is-dimmed');
+      });
+      edges.forEach(e => {
+        e.classList.remove('is-highlighted', 'is-dimmed', 'is-active-trace');
+      });
+      state.focusedNodeId = null;
+      state.activeReach = null;
+      state.activeRoute = null;
+    }
+
+    function focusNodes(nodeIds) {
+      const ids = (nodeIds || []).filter(Boolean);
+      clearHighlights();
+      if (ids.length === 0) {
+        state.focusedNodeId = null;
+        return;
+      }
+      state.focusedNodeId = ids[0];
+
+      const focusSet = new Set(ids);
+      const connectedNodeIds = new Set(ids);
+      ids.forEach(id => {
+        (outgoing.get(id) || []).forEach(e => connectedNodeIds.add(e.to));
+        (incoming.get(id) || []).forEach(e => connectedNodeIds.add(e.from));
+      });
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (focusSet.has(id)) {
+          n.classList.add('is-focused');
+        } else if (!connectedNodeIds.has(id)) {
+          n.classList.add('is-dimmed');
+        }
+      });
+
+      edges.forEach(e => {
+        const from = e.getAttribute('data-from');
+        const to = e.getAttribute('data-to');
+        if (focusSet.has(from) || focusSet.has(to)) {
+          e.classList.add('is-highlighted');
+        } else {
+          e.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    function focusNode(nodeId) {
+      focusNodes(nodeId ? [nodeId] : []);
+    }
+
+    function traceReach(nodeId, direction) {
+      const targetId = nodeId || state.focusedNodeId || (nodes[0] ? nodes[0].getAttribute('data-node-id') : null);
+      if (!targetId) return;
+      clearHighlights();
+      state.focusedNodeId = targetId;
+      state.activeReach = direction;
+
+      const reachedNodes = new Set([targetId]);
+      const reachedEdges = new Set();
+      const queue = [targetId];
+
+      while (queue.length > 0) {
+        const current = queue.shift();
+        const neighbors = (direction === 'downstream') ? (outgoing.get(current) || []) : (incoming.get(current) || []);
+        neighbors.forEach(item => {
+          const nextNode = (direction === 'downstream') ? item.to : item.from;
+          reachedEdges.add(item.edgeEl);
+          if (!reachedNodes.has(nextNode)) {
+            reachedNodes.add(nextNode);
+            queue.push(nextNode);
+          }
+        });
+      }
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (id === targetId) {
+          n.classList.add('is-focused');
+        } else if (!reachedNodes.has(id)) {
+          n.classList.add('is-dimmed');
+        }
+      });
+
+      edges.forEach(e => {
+        if (reachedEdges.has(e)) {
+          e.classList.add('is-highlighted', 'is-active-trace');
+        } else {
+          e.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    function traceShortestRoute(sourceId, targetId) {
+      if (!sourceId || !targetId || sourceId === targetId) return;
+      clearHighlights();
+
+      const queue = [[sourceId]];
+      const visited = new Set([sourceId]);
+      let shortestPath = null;
+
+      while (queue.length > 0) {
+        const path = queue.shift();
+        const current = path[path.length - 1];
+        if (current === targetId) {
+          shortestPath = path;
+          break;
+        }
+        const neighbors = outgoing.get(current) || [];
+        const sorted = [...neighbors].sort((a, b) => a.to.localeCompare(b.to));
+        for (const item of sorted) {
+          if (!visited.has(item.to)) {
+            visited.add(item.to);
+            queue.push([...path, item.to]);
+          }
+        }
+      }
+
+      if (!shortestPath) return;
+
+      const pathNodes = new Set(shortestPath);
+      const pathEdges = new Set();
+
+      for (let i = 0; i < shortestPath.length - 1; i++) {
+        const u = shortestPath[i];
+        const v = shortestPath[i + 1];
+        const edgeObj = (outgoing.get(u) || []).find(e => e.to === v);
+        if (edgeObj) pathEdges.add(edgeObj.edgeEl);
+      }
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (!pathNodes.has(id)) n.classList.add('is-dimmed');
+        else if (id === sourceId || id === targetId) n.classList.add('is-focused');
+      });
+
+      edges.forEach(e => {
+        if (pathEdges.has(e)) e.classList.add('is-highlighted', 'is-active-trace');
+        else e.classList.add('is-dimmed');
+      });
+    }
+
+    function cycleRoleLens() {
+      if (rolesList.length === 0) return;
+      state.activeLensIndex = (state.activeLensIndex + 1) % (rolesList.length + 1);
+
+      if (state.activeLensIndex === rolesList.length) {
+        clearHighlights();
+        state.activeLens = null;
+        return;
+      }
+
+      const roleName = rolesList[state.activeLensIndex];
+      clearHighlights();
+      state.activeLens = roleName;
+
+      nodes.forEach(n => {
+        const role = n.getAttribute('data-role');
+        if (role !== roleName) {
+          n.classList.add('is-dimmed');
+        } else {
+          n.classList.add('is-focused');
+        }
+      });
+    }
+
+    function cycleRoute() {
+      if (nodes.length < 2) return;
+      const src = nodes[0].getAttribute('data-node-id');
+      const dst = nodes[nodes.length - 1].getAttribute('data-node-id');
+      traceShortestRoute(src, dst);
+    }
+
+    function togglePresentation() {
+      state.isPresentation = !state.isPresentation;
+      root.classList.toggle('is-presentation', state.isPresentation);
+    }
+
+    function setChapter(index) {
+      const views = (irData.meta && irData.meta.views) || [];
+      if (views.length === 0) return;
+      if (index < 0) index = 0;
+      if (index >= views.length) index = views.length - 1;
+      state.currentChapterIndex = index;
+      const chapter = views[index];
+
+      if (chapterLabel) {
+        chapterLabel.textContent = `${index + 1}/${views.length}: ${chapter.title || chapter.id}`;
+      }
+
+      clearHighlights();
+      if (chapter.focus_nodes && chapter.focus_nodes.length > 0) {
+        focusNodes(chapter.focus_nodes);
+      } else if (chapter.highlight_route && chapter.highlight_route.length >= 2) {
+        traceShortestRoute(chapter.highlight_route[0], chapter.highlight_route[chapter.highlight_route.length - 1]);
+      }
+    }
+    const PRESET_THEME_PALETTES = {
+      'classic:light': {
+        '--ak-bg': '#ffffff', '--ak-surface': '#f8fafc', '--ak-surface-border': '#e2e8f0',
+        '--ak-text-primary': '#0f172a', '--ak-text-secondary': '#475569', '--ak-text-muted': '#94a3b8',
+        '--ak-accent': '#2563eb', '--ak-accent-light': '#dbeafe',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#cbd5e1',
+        '--ak-edge-stroke': '#64748b', '--ak-edge-active': '#2563eb',
+        '--ak-badge-bg': '#f1f5f9', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'classic:dark': {
+        '--ak-bg': '#090d16', '--ak-surface': '#0f172a', '--ak-surface-border': '#1e293b',
+        '--ak-text-primary': '#f8fafc', '--ak-text-secondary': '#94a3b8', '--ak-text-muted': '#64748b',
+        '--ak-accent': '#38bdf8', '--ak-accent-light': '#0369a1',
+        '--ak-node-bg': '#0f172a', '--ak-node-border': '#334155',
+        '--ak-edge-stroke': '#475569', '--ak-edge-active': '#38bdf8',
+        '--ak-badge-bg': '#1e293b', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'signal-flow:light': {
+        '--ak-bg': '#f0fdf4', '--ak-surface': '#dcfce7', '--ak-surface-border': '#86efac',
+        '--ak-text-primary': '#14532d', '--ak-text-secondary': '#166534', '--ak-text-muted': '#4ade80',
+        '--ak-accent': '#059669', '--ak-accent-light': '#d1fae5',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#10b981',
+        '--ak-edge-stroke': '#059669', '--ak-edge-active': '#047857',
+        '--ak-badge-bg': '#dcfce7', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'signal-flow:dark': {
+        '--ak-bg': '#031c18', '--ak-surface': '#064e3b', '--ak-surface-border': '#047857',
+        '--ak-text-primary': '#ecfdf5', '--ak-text-secondary': '#a7f3d0', '--ak-text-muted': '#34d399',
+        '--ak-accent': '#34d399', '--ak-accent-light': '#065f46',
+        '--ak-node-bg': '#064e3b', '--ak-node-border': '#10b981',
+        '--ak-edge-stroke': '#34d399', '--ak-edge-active': '#6ee7b7',
+        '--ak-badge-bg': '#064e3b', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'blueprint:light': {
+        '--ak-bg': '#f0f9ff', '--ak-surface': '#e0f2fe', '--ak-surface-border': '#7dd3fc',
+        '--ak-text-primary': '#0369a1', '--ak-text-secondary': '#0284c7', '--ak-text-muted': '#38bdf8',
+        '--ak-accent': '#0284c7', '--ak-accent-light': '#bae6fd',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#0ea5e9',
+        '--ak-edge-stroke': '#0284c7', '--ak-edge-active': '#0369a1',
+        '--ak-badge-bg': '#e0f2fe', '--ak-font-sans': 'ui-monospace, monospace',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'blueprint:dark': {
+        '--ak-bg': '#081d33', '--ak-surface': '#0c2a4a', '--ak-surface-border': '#1e4976',
+        '--ak-text-primary': '#e0f2fe', '--ak-text-secondary': '#bae6fd', '--ak-text-muted': '#38bdf8',
+        '--ak-accent': '#38bdf8', '--ak-accent-light': '#0369a1',
+        '--ak-node-bg': '#0c213a', '--ak-node-border': '#38bdf8',
+        '--ak-edge-stroke': '#7dd3fc', '--ak-edge-active': '#38bdf8',
+        '--ak-badge-bg': '#0c213a', '--ak-font-sans': 'ui-monospace, monospace',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'editorial:light': {
+        '--ak-bg': '#faf8f5', '--ak-surface': '#f3efe6', '--ak-surface-border': '#e2dacb',
+        '--ak-text-primary': '#1c1917', '--ak-text-secondary': '#57534e', '--ak-text-muted': '#a8a29e',
+        '--ak-accent': '#991b1b', '--ak-accent-light': '#fecaca',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#d6cfc4',
+        '--ak-edge-stroke': '#78716c', '--ak-edge-active': '#991b1b',
+        '--ak-badge-bg': '#f3efe6', '--ak-font-sans': 'system-ui, serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'editorial:dark': {
+        '--ak-bg': '#1c1917', '--ak-surface': '#292524', '--ak-surface-border': '#44403c',
+        '--ak-text-primary': '#fafaf9', '--ak-text-secondary': '#d6d3d1', '--ak-text-muted': '#78716c',
+        '--ak-accent': '#ef4444', '--ak-accent-light': '#7f1d1d',
+        '--ak-node-bg': '#292524', '--ak-node-border': '#78716c',
+        '--ak-edge-stroke': '#a8a29e', '--ak-edge-active': '#f87171',
+        '--ak-badge-bg': '#292524', '--ak-font-sans': 'system-ui, serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      }
+    };
+
+    function exportShareCard() {
+      const svg = root.querySelector('.ak-diagram-svg');
+      if (!svg) return;
+
+      const title = (irData.meta && irData.meta.title) || 'AgentKit System Map';
+      const preset = root.getAttribute('data-preset') || 'classic';
+      const theme = root.getAttribute('data-theme') || 'light';
+
+      const VAR_WHITELIST = [
+        '--ak-bg', '--ak-surface', '--ak-surface-border',
+        '--ak-text-primary', '--ak-text-secondary', '--ak-text-muted',
+        '--ak-accent', '--ak-accent-light',
+        '--ak-node-bg', '--ak-node-border',
+        '--ak-edge-stroke', '--ak-edge-active',
+        '--ak-badge-bg', '--ak-font-sans', '--ak-font-mono'
+      ];
+
+      const paletteKey = `${preset}:${theme}`;
+      const fallbackPalette = PRESET_THEME_PALETTES[paletteKey] || PRESET_THEME_PALETTES['classic:light'];
+
+      let computed = null;
+      if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+        try { computed = window.getComputedStyle(root); } catch (e) { computed = null; }
+      }
+
+      const resolvedVars = {};
+      VAR_WHITELIST.forEach(varName => {
+        let val = '';
+        if (computed && typeof computed.getPropertyValue === 'function') {
+          val = computed.getPropertyValue(varName);
+        }
+        resolvedVars[varName] = (val && val.trim()) ? val.trim() : (fallbackPalette[varName] || '#000000');
+      });
+
+      const cardBg = resolvedVars['--ak-bg'];
+      const cardSurface = resolvedVars['--ak-surface'];
+      const cardBorder = resolvedVars['--ak-surface-border'];
+      const textPrimary = resolvedVars['--ak-text-primary'];
+      const textMuted = resolvedVars['--ak-text-muted'];
+      const accent = resolvedVars['--ak-accent'];
+
+      const cssDeclarations = Object.entries(resolvedVars)
+        .map(([k, v]) => `${k}: ${v};`)
+        .join(' ');
+
+      const styleBlock = `<style>
+        svg {
+          ${cssDeclarations}
+          font-family: var(--ak-font-sans);
+        }
+      </style>`;
+
+      // Construct canonical 1200x630 Share Card SVG with self-contained resolved variables
+      const shareCardSvg = `<svg viewBox="0 0 1200 630" width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          ${styleBlock}
+        </defs>
+        <rect width="1200" height="630" fill="${cardBg}" rx="12" stroke="${cardBorder}" stroke-width="2"/>
+        <g transform="translate(48, 56)">
+          <text x="0" y="0" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="${textPrimary}">${escapeXml(title)}</text>
+          <text x="0" y="28" font-family="system-ui, sans-serif" font-size="14" fill="${textMuted}">AgentKit System Map • Preset: ${escapeXml(preset)} • Theme: ${escapeXml(theme)}</text>
+        </g>
+        <g transform="translate(48, 120)">
+          <rect width="1104" height="450" fill="${cardSurface}" rx="8" stroke="${cardBorder}" stroke-width="1.5"/>
+          <svg x="20" y="20" width="1064" height="410" viewBox="${svg.getAttribute('viewBox') || '0 0 1000 600'}">
+            ${svg.innerHTML}
+          </svg>
+        </g>
+        <g transform="translate(1050, 595)">
+          <text x="0" y="0" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="${accent}">AgentKit • Archify v2.16</text>
+        </g>
+      </svg>`;
+
+      const blob = new Blob([shareCardSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-share-card-1200x630.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Attach Node Click Handlers
+    nodes.forEach(nodeEl => {
+      nodeEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = nodeEl.getAttribute('data-node-id');
+        if (state.focusedNodeId === id) {
+          clearHighlights();
+        } else {
+          focusNode(id);
+        }
+      });
+    });
+
+    const viewport = container.querySelector('.ak-diagram-viewport');
+    if (viewport) {
+      viewport.addEventListener('click', () => {
+        clearHighlights();
+      });
+    }
+
+    // Search Input (Searches Label, ID, Description, Role)
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        if (!q) {
+          clearHighlights();
+          return;
+        }
+        clearHighlights();
+        nodes.forEach(n => {
+          const label = (n.getAttribute('data-label') || '').toLowerCase();
+          const id = (n.getAttribute('data-node-id') || '').toLowerCase();
+          const desc = (n.getAttribute('data-desc') || '').toLowerCase();
+          const role = (n.getAttribute('data-role') || '').toLowerCase();
+          if (label.includes(q) || id.includes(q) || desc.includes(q) || role.includes(q)) {
+            n.classList.remove('is-dimmed');
+            n.classList.add('is-focused');
+          } else {
+            n.classList.add('is-dimmed');
+          }
+        });
+      });
+    }
+
+    // Control Buttons
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const currentTheme = root.getAttribute('data-theme') || 'light';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', nextTheme);
+        themeBtn.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
+      });
+    }
+
+    if (presentBtn) presentBtn.addEventListener('click', togglePresentation);
+    if (shareBtn) shareBtn.addEventListener('click', exportShareCard);
+    if (reachDownBtn) reachDownBtn.addEventListener('click', () => traceReach(null, 'downstream'));
+    if (reachUpBtn) reachUpBtn.addEventListener('click', () => traceReach(null, 'upstream'));
+    if (routeBtn) routeBtn.addEventListener('click', cycleRoute);
+    if (lensBtn) lensBtn.addEventListener('click', cycleRoleLens);
+
+    if (chapterPrevBtn) {
+      chapterPrevBtn.addEventListener('click', () => setChapter(state.currentChapterIndex - 1));
+    }
+    if (chapterNextBtn) {
+      chapterNextBtn.addEventListener('click', () => setChapter(state.currentChapterIndex + 1));
+    }
+
+    // Global Scoped Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
+        if (e.key === 'Escape') activeEl.blur();
+        return;
+      }
+
+      if (e.key === '/') {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        togglePresentation();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        cycleRoute();
+      } else if (e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        cycleRoleLens();
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        replayMotion();
+      } else if (e.key === '[') {
+        e.preventDefault();
+        setChapter(state.currentChapterIndex - 1);
+      } else if (e.key === ']') {
+        e.preventDefault();
+        setChapter(state.currentChapterIndex + 1);
+      } else if (e.key === 'Escape') {
+        if (state.isPresentation) {
+          togglePresentation();
+        } else {
+          clearHighlights();
+        }
+      }
+    });
+
+    if (irData.meta && irData.meta.views && irData.meta.views.length > 0) {
+      setChapter(0);
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.ak-diagram-root').forEach(initDiagram);
+      });
+    } else {
+      document.querySelectorAll('.ak-diagram-root').forEach(initDiagram);
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.AgentKitDiagram = { init: initDiagram };
+  }
+})();
+</script>
+  </div>
+    </div>
+    <div class="rail" aria-label="Chuỗi 5 pha thực thi">
+      <ol>
+        <li class="new-stage">
+          <span class="n">STAGE -1 · NÂNG CẤP MỚI</span>
+          <div class="t"><code>/reverse-tc</code> (Code &rarr; BA Spec)</div>
+          <div class="g">Đọc NestJS Controller/Service/DTO, <code>schema.prisma</code>, <code>openapi.json</code> &amp; Next.js route &rarr; xuất BA Spec <code>.md</code> + bảng hỏi <b>Option A/B/C</b> cho các <code>[GAP]</code>.</div>
+        </li>
+        <li class="core-stage">
+          <span class="n">STAGE 1 · CÓ SẴN TRONG REPO</span>
+          <div class="t"><code>/gen-tc</code> (Spec &rarr; Gherkin)</div>
+          <div class="g">Chặn cổng DoR &rarr; trích xuất <code>R-E-A</code> &rarr; lập ma trận <b>Pairwise + Biên 3 điểm (BVA) + Negative + OWASP</b> (<code>acBullets*2 + 2</code>) &rarr; ghi <code>.feature</code> tiếng Việt + <code>.trace.md</code>.</div>
+        </li>
+        <li class="core-stage">
+          <span class="n">STAGE 2 · CÓ SẴN TRONG REPO</span>
+          <div class="t"><code>/review-tc</code> (36-Check Gate)</div>
+          <div class="g">Độc lập chấm 36 tiêu chí (<code>C1..C11</code> độ phủ, <code>S1..S7</code> văn phong, <code>M1..M7</code> tag, <code>N1..N7</code> negative, <code>R1..R4</code> reuse step) trước khi cho phép code.</div>
+        </li>
+        <li class="core-stage">
+          <span class="n">STAGE 3 · CẦN ĐỔI PROFILE UI</span>
+          <div class="t"><code>/implement-feature</code> (8-State DOM)</div>
+          <div class="g">Mở Playwright thật đăng nhập và cào DOM ở 8 trạng thái UI &rarr; sinh <code>_const.py</code>, <code>_page.py</code>, <code>_steps.py</code> &rarr; tự vá bài học vào skill qua <code>update_skill.py</code>.</div>
+        </li>
+        <li class="core-stage">
+          <span class="n">STAGE 4 · THÊM DB &amp; CONCURRENCY</span>
+          <div class="t"><code>runner.py</code> + Allure + SQL Check</div>
+          <div class="g">Chạy đa tiến trình (0 tốn LLM), bắn race condition 30 luồng, đối soát SQL <code>I-01..I-15</code>, phân loại lỗi tự động và gửi báo cáo Allure + Email.</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COMPARISON VS PRIOR SESSION REPOS -->
+  <section id="prior-session">
+    <div class="stack">
+      <span class="eyebrow">3. Đối chiếu với Session trước (21 Repo Open-Source / Outsource)</span>
+      <h2><code>qa-automation</code> đứng ở đâu so với <code>TrueCourse</code>, <code>AIUP</code>, <code>Schemathesis</code>?</h2>
+      <p class="lead">
+        Ở phiên trước ([research-261110-1058-qa-qc-senior-flow.html](file:///D:/study/advance-be/plans/reports/research-261110-1058-qa-qc-senior-flow.html)), mình đã mổ xẻ quy trình 10 bước của Senior QA/QC và thử dựng <code>TrueCourse</code> ([tools/truecourse](file:///D:/study/advance-be/tools/truecourse)). Bảng dưới đây đặt <code>qa-automation</code> cạnh các ứng viên đó:
+      </p>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>Tiêu chí Kỹ thuật</th>
+            <th><code>qa-automation</code> (Repo mới xin được)</th>
+            <th><code>TrueCourse</code> (<code>tools/truecourse</code>)</th>
+            <th><code>AIUP</code> + <code>infer-spec</code> + <code>spec-kit</code></th>
+            <th><code>Schemathesis</code> + <code>audit-logic</code> + <code>Stryker</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><b>1. Thiết kế Test Case chuẩn ISTQB (EP, BVA, Pairwise, Negative)</b></td>
+            <td><span class="chip c-ok">Mạnh nhất (10/10)</span><br><code>/gen-tc</code> ép công thức <code>acBullets*2 + 2</code>, tổ hợp Pairwise, BVA 3 điểm, Negative Library, cộng thêm cổng <code>/review-tc</code> 36 tiêu chí.</td>
+            <td><span class="chip c-part">Yếu (4/10)</span><br>Chỉ gom các câu khẳng định (Claims) thành luồng Happy Path (Flows), không có ma trận tổ hợp hay biên.</td>
+            <td><span class="chip c-ok">Khá (7.5/10)</span><br><code>/test-case</code> sinh TC từ <code>UC-XXX</code> và <code>BR-XXX</code> có bảng RTM, nhưng không chặt bằng 36 rubric checks của <code>qa-automation</code>.</td>
+            <td><span class="chip c-ok">Tốt ở tầng API/Unit</span><br><code>Schemathesis</code> fuzz biên OpenAPI; <code>Stryker</code> đo khả năng bắt lỗi của Jest unit test.</td>
+          </tr>
+          <tr>
+            <td><b>2. Dịch ngược Code <code>src/</code> ra Tài liệu BA &amp; Hỏi Option A/B/C</b></td>
+            <td><span class="chip c-no">Chưa có (0/10)</span><br>Đầu vào của <code>/gen-tc</code> hiện tại là ticket OpenProject hoặc mô tả có sẵn; chưa tự quét <code>apps/api/src</code>.</td>
+            <td><span class="chip c-no">Không hỗ trợ (2/10)</span><br>Đã chứng minh trong <code>discovery.ts</code>: chỉ đọc file <code>.md</code>/OpenAPI, bỏ qua logic ẩn trong file <code>.ts</code>.</td>
+            <td><span class="chip c-ok">Mạnh nhất (9.5/10)</span><br>Đọc thẳng Controller/Service/Prisma &rarr; sinh <code>UC-XXX.md</code>, <code>BR-XXX</code>, đánh dấu <code>[GAP]</code> và lập bảng <b>Option A/B/C</b>.</td>
+            <td><span class="chip c-part">Một phần (<code>audit-logic</code>)</span><br>Dò bug logic từng dòng trong hàm <code>.ts</code> nhưng không viết thành tài liệu Use Case cho BA.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>3. Tự động dò DOM thật &amp; Sinh Code E2E</b></td>
+            <td><span class="chip c-ok">Rất thực dụng (9/10)</span><br>Phase 7b của <code>/implement-feature</code> chạy script Playwright cào DOM ở <b>8 trạng thái UI</b> rồi sinh Page Object 3 lớp (<code>_const</code>, <code>_page</code>, <code>_steps</code>) tái sử dụng cao.</td>
+            <td><span class="chip c-ok">Tự động hóa cao (8.5/10)</span><br>Tự dựng worktree <code>.truecourse/</code>, tự viết seed script và sinh file <code>.spec.ts</code> phẳng, nhưng tốn nhiều token LLM mỗi lần chạy.</td>
+            <td><span class="chip c-part">Cơ bản (5/10)</span><br>Có plugin <code>aiup-playwright</code> gợi ý viết test nhưng không có crawler 8 trạng thái hay bộ khung Page Object.</td>
+            <td><span class="chip c-no">Không có UI</span><br>Chỉ chạy ở tầng HTTP API / Static AST / Unit Test.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>4. Chi phí Runtime &amp; Xung đột Cổng <code>K-01</code></b></td>
+            <td><span class="chip c-ok">0 Token Runtime · 0 Đụng Port</span><br>Chỉ là CLI Python gọi vào URL đích; chạy CI/CD hoàn toàn miễn phí và cực nhanh.</td>
+            <td><span class="chip c-no">Đụng cổng 3000/3001 (K-01)</span><br>Cần nuôi Express <code>:3001</code>, Vite <code>:3000</code>, Postgres <code>:5435</code> và proxy <code>agy-bridge.mjs :4010</code>.</td>
+            <td><span class="chip c-ok">0 Daemon</span><br>Chạy dưới dạng bộ prompt/skill trong Claude Code.</td>
+            <td><span class="chip c-ok">0 Daemon</span><br>Chạy CLI khi cần kiểm tra.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>5. Báo cáo &amp; Đa nền tảng (Web + API + Mobile)</b></td>
+            <td><span class="chip c-ok">Chuẩn Outsource/Enterprise</span><br>Gherkin tiếng Việt, Allure Report (kèm Video, Trace, Screenshot), <code>FailureClassifier</code>, gửi Email HTML, hỗ trợ cả <b>Appium Android/iOS</b>.</td>
+            <td><span class="chip c-part">Web Dashboard nội bộ</span><br>Có giao diện React xem Claims/Flows và MCP server, không có báo cáo Allure/Email gửi khách hàng hay Mobile Appium.</td>
+            <td><span class="chip c-part">Tài liệu Markdown</span><br>Xuất các file <code>docs/*.md</code>.</td>
+            <td><span class="chip c-part">CLI / JSON / HTML</span><br>Báo cáo kỹ thuật cho Dev.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: ANATOMY OF QA-AUTOMATION -->
+  <section id="qa-anatomy">
+    <div class="stack">
+      <span class="eyebrow">4. Giải phẫu Chi tiết <code>D:studyqa-automation</code></span>
+      <h2>Cấu trúc 6 Tầng &amp; Bộ 4 AI Skills trong <code>qa-automation</code></h2>
+      <p class="lead">
+        Bấm vào từng thẻ bên dưới để xem chi tiết cơ chế hoạt động và đường dẫn file thực tế trong repo <code>D:studyqa-automation</code>:
+      </p>
+    </div>
+
+    <div class="steps">
+      <details open>
+        <summary>
+          <span class="n">LAYER 1</span>
+          <h3>Bộ 4 AI Skills (<code>.claude/commands/</code>) — Trái tim tự động hóa thiết kế &amp; code test</h3>
+          <span class="chip c-ok">Giá trị cao nhất</span>
+        </summary>
+        <div class="body">
+          <dl class="kv">
+            <dt>1. <code>/setup-project</code></dt>
+            <dd><a href="file:///D:/study/qa-automation/.claude/commands/setup-project/SKILL.md"><code>.claude/commands/setup-project/SKILL.md</code></a> — Wizard 5 giai đoạn cho cả QA không chuyên code: kiểm tra OS, cài Python 3.11 + <code>.venv</code> + Playwright Chromium + Allure, khởi tạo cấu hình cho khách hàng/dự án mới và xác nhận bằng <a href="file:///D:/study/qa-automation/scripts/doctor.py"><code>scripts/doctor.py</code></a>.</dd>
+            <dt>2. <code>/gen-tc</code></dt>
+            <dd><a href="file:///D:/study/qa-automation/.claude/commands/gen-tc/SKILL.md"><code>.claude/commands/gen-tc/SKILL.md</code></a> + 5 stages (<a href="file:///D:/study/qa-automation/.claude/commands/gen-tc/stages/0-clarify.md"><code>0-clarify.md</code></a>, <a href="file:///D:/study/qa-automation/.claude/commands/gen-tc/stages/A-plan.md"><code>A-plan.md</code></a>, <a href="file:///D:/study/qa-automation/.claude/commands/gen-tc/stages/A5-matrix.md"><code>A5-matrix.md</code></a>, <a href="file:///D:/study/qa-automation/.claude/commands/gen-tc/stages/B-write.md"><code>B-write.md</code></a>, <a href="file:///D:/study/qa-automation/.claude/commands/gen-tc/stages/C-verify.md"><code>C-verify.md</code></a>) — Chặn cổng DoR, bóc tách YAML <code>R &rarr; E &rarr; A</code> (<a href="file:///D:/study/qa-automation/.claude/commands/gen-tc/references/spec-schema.md"><code>spec-schema.md</code></a>), sinh ma trận <b>Pairwise + Boundary 3 điểm + Negative Library + OWASP</b> (ép số lượng TC theo công thức <code>totalPlanned == acBullets*2 + 2</code> trong khoảng <code>[8, 18]</code>), tái sử dụng step nguyên văn từ <a href="file:///D:/study/qa-automation/.claude/commands/gen-tc/references/steps-catalog.md"><code>steps-catalog.md</code></a> và xuất file <code>.feature</code> + <code>&lt;UC-ID&gt;-trace.md</code>.</dd>
+            <dt>3. <code>/review-tc</code></dt>
+            <dd><a href="file:///D:/study/qa-automation/.claude/commands/review-tc/SKILL.md"><code>.claude/commands/review-tc/SKILL.md</code></a> &amp; <a href="file:///D:/study/qa-automation/.claude/commands/review-tc/references/review-rubric.md"><code>review-rubric.md</code></a> — Cổng kiểm duyệt độc lập gồm 8 pha, chấm <b>36 tiêu chí</b> (<code>C1..C11</code> độ phủ AC/BR, <code>S1..S7</code> chuẩn Gherkin tiếng Việt, <code>M1..M7</code> tag/ID, <code>N1..N7</code> kịch bản âm/biên, <code>R1..R4</code> chống trùng step). Xuất báo cáo kép cho cả BA/PM và QA Automation.</dd>
+            <dt>4. <code>/implement-feature</code></dt>
+            <dd><a href="file:///D:/study/qa-automation/.claude/commands/implement-feature.md"><code>.claude/commands/implement-feature.md</code></a> (1.209 dòng) — Biên dịch <code>.feature</code> sang code Python qua 10 pha. Nổi bật nhất là <b>Phase 7b</b> (tự sinh script <code>_tmp_discover.py</code> mở Playwright cào DOM ở 8 trạng thái UI để lấy locator thật), <b>Phase 8b</b> (6 quy tắc grep bắt lỗi kiến trúc như dùng <code>time.sleep</code>, quên <code>register_teardown</code>), và <b>Phase 10</b> (<a href="file:///D:/study/qa-automation/.claude/scripts/update_skill.py"><code>.claude/scripts/update_skill.py</code></a> tự động cập nhật bài học mới ngược vào lại <code>implement-feature.md</code>).</dd>
+          </dl>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="n">LAYER 2</span>
+          <h3>Core Config 3 Lớp, Data Manager &amp; Session Manager (<code>core/</code>)</h3>
+          <span class="chip c-acc">Multi-tenant Ready</span>
+        </summary>
+        <div class="body">
+          <dl class="kv">
+            <dt>Trộn YAML 3 Lớp</dt>
+            <dd><a href="file:///D:/study/qa-automation/core/config_loader.py"><code>core/config_loader.py</code></a> — Tự động deep-merge cấu hình theo thứ tự ưu tiên: <code>config/env/default/{env}.yaml</code> &rarr; <code>config/env/{customer}/{env}.yaml</code> &rarr; <code>config/env/{customer}/{project}/{env}.yaml</code> kèm nội suy biến môi trường <code>${VAR}</code>.</dd>
+            <dt>Trộn Data JSON 3 Lớp</dt>
+            <dd><a href="file:///D:/study/qa-automation/core/data_manager.py"><code>core/data_manager.py</code></a> — Nạp fixture từ <code>data/common/</code> &rarr; <code>data/default/{env}/</code> &rarr; <code>data/{customer}/{env}/</code> (ví dụ <a href="file:///D:/study/qa-automation/data/minhtuan/qa/users.json"><code>data/minhtuan/qa/users.json</code></a>).</dd>
+            <dt>Hybrid Session &amp; LIFO Teardown</dt>
+            <dd><a href="file:///D:/study/qa-automation/core/session_manager.py"><code>core/session_manager.py</code></a> giữ đồng thời phiên <code>web</code>, <code>mobile</code>, <code>api</code> trong cùng 1 kịch bản; <a href="file:///D:/study/qa-automation/core/scenario_data.py"><code>core/scenario_data.py</code></a> cung cấp ngăn xếp <code>register_teardown()</code> chạy ngược chiều LIFO trong <code>after_scenario</code> để xóa sạch dữ liệu test vừa tạo.</dd>
+          </dl>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="n">LAYER 3</span>
+          <h3>Drivers (Playwright Web, Appium Mobile, Requests + Pydantic API)</h3>
+          <span class="chip c-acc">Web + API + Mobile</span>
+        </summary>
+        <div class="body">
+          <dl class="kv">
+            <dt>Locator &amp; Web Driver</dt>
+            <dd><a href="file:///D:/study/qa-automation/core/driver/locator.py"><code>core/driver/locator.py</code></a> (factory <code>L.test_id</code>, <code>L.role</code>, <code>L.label</code>, <code>L.placeholder</code>, <code>L.text</code>, <code>L.css</code>) + <a href="file:///D:/study/qa-automation/core/driver/playwright_driver.py"><code>core/driver/playwright_driver.py</code></a> + <a href="file:///D:/study/qa-automation/core/driver/playwright_context.py"><code>core/driver/playwright_context.py</code></a> (tạo context riêng mỗi scenario, quay video <code>.mp4</code> và lưu Playwright trace <code>.zip</code> khi fail).</dd>
+            <dt>API &amp; Cookie Sharing</dt>
+            <dd><a href="file:///D:/study/qa-automation/core/driver/api_client.py"><code>core/driver/api_client.py</code></a> — Bọc <code>requests.Session</code> có retry <code>500/502/503/504</code>, che mật khẩu trong log, ép kiểu Pydantic qua <code>resp.model(Model)</code>, và có <code>PlaywrightApiClient</code> dùng chung cookie với trình duyệt.</dd>
+            <dt>Mobile &amp; Device Farm</dt>
+            <dd><a href="file:///D:/study/qa-automation/core/driver/mobile_driver.py"><code>core/driver/mobile_driver.py</code></a>, <a href="file:///D:/study/qa-automation/core/driver/driver_manager.py"><code>core/driver/driver_manager.py</code></a>, <a href="file:///D:/study/qa-automation/integrations/device_farm.py"><code>integrations/device_farm.py</code></a> — Hỗ trợ Android/iOS với cặp locator <code>[android_loc, ios_loc]</code>, tự cấp phát thiết bị từ Device Farm và tự khởi động lại app nếu crash giữa chừng.</dd>
+          </dl>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="n">LAYER 4</span>
+          <h3>Parallel Runner, Failure Classifier &amp; Allure / Email Reporting</h3>
+          <span class="chip c-acc">CI/CD Ready</span>
+        </summary>
+        <div class="body">
+          <dl class="kv">
+            <dt>Parallel Runner</dt>
+            <dd><a href="file:///D:/study/qa-automation/runner.py"><code>runner.py</code></a> — Chia shard theo file <code>.feature</code> qua <code>multiprocessing.Pool</code>, tự động chạy lại lần 2 cho các kịch bản gắn tag <code>@flaky</code> bị fail, và gộp kết quả qua <a href="file:///D:/study/qa-automation/run_results.py"><code>run_results.py</code></a>.</dd>
+            <dt>Phân loại lỗi &amp; Báo cáo</dt>
+            <dd><a href="file:///D:/study/qa-automation/reporting/reporter.py"><code>reporting/reporter.py</code></a> (<code>FailureClassifier</code> tự phân loại <code>product_bug</code>, <code>automation_bug</code>, <code>system_issue</code>, <code>flaky_passed</code>), <a href="file:///D:/study/qa-automation/reporting/allure_reporter.py"><code>allure_reporter.py</code></a>, <a href="file:///D:/study/qa-automation/reporting/console_reporter.py"><code>console_reporter.py</code></a>, và <a href="file:///D:/study/qa-automation/reporting/email_report.py"><code>email_report.py</code></a> (gửi bảng tổng hợp HTML qua SMTP).</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 6 VERIFIED BUGS INSIDE QA-AUTOMATION -->
+  <section id="bugs">
+    <div class="stack">
+      <span class="eyebrow">5. Warnings &amp; Failure Modes (Kiểm chứng trực tiếp trên đĩa)</span>
+      <h2>6 Lỗi Nội Tại (Bugs) đang có sẵn trong <code>qa-automation</code> cần sửa ngay</h2>
+      <p class="lead">
+        Nhờ chạy <code>--ultra</code> 5 ứng viên song song, hệ thống đã bắt được <b>6 lỗi code/cấu hình thực tế</b> trong repo <code>D:studyqa-automation</code> sẽ làm crash nếu chạy ngay mà chưa sửa:
+      </p>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Mức độ</th>
+            <th>Vị trí File : Dòng</th>
+            <th>Hiện tượng &amp; Nguyên nhân gốc (Root Cause)</th>
+            <th>Cách sửa (Fix)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>1</b></td>
+            <td><span class="chip c-no">BLOCKER</span></td>
+            <td><a href="file:///D:/study/qa-automation/core/config_loader.py#L110"><code>core/config_loader.py:110</code></a><br><a href="file:///D:/study/qa-automation/core/driver/playwright_context.py#L28"><code>playwright_context.py:28</code></a></td>
+            <td><code>load_config()</code> đặt mặc định <code>browser = userdata.get("browser", "chrome")</code> và <code>platform = "android"</code>. Khi truyền <code>"chrome"</code> sang <code>getattr(self._playwright, "chrome")</code>, Playwright văng ngay <code>AttributeError: 'Playwright' object has no attribute 'chrome'</code> (vì Playwright chỉ có <code>chromium</code>, <code>firefox</code>, <code>webkit</code>).</td>
+            <td>Đổi mặc định trong <code>config_loader.py</code> thành <code>browser = "chromium"</code> và <code>platform = "web"</code>.</td>
+          </tr>
+          <tr>
+            <td><b>2</b></td>
+            <td><span class="chip c-no">BLOCKER</span></td>
+            <td><a href="file:///D:/study/qa-automation/.gitignore#L15"><code>.gitignore:15</code></a><br><a href="file:///D:/study/qa-automation/screens/web/minhtuan/erp/login/login_page.py#L28"><code>erp/login_page.py:28</code></a></td>
+            <td>Dòng 15 trong <code>.gitignore</code> ghi <code>env/</code> (ý định ignore virtualenv) nhưng không có dấu <code>/</code> ở đầu, khiến Git ignore luôn toàn bộ thư mục <code>config/env/minhtuan/**</code>! Hệ quả là repo thiếu file YAML của <code>minhtuan</code>, chạy test văng <code>KeyError: 'web'</code>.</td>
+            <td>Sửa <code>env/</code> thành <code>/env/</code> trong <code>.gitignore</code> và tạo đầy đủ <code>config/env/{qlhd,omnipos}/...</code>.</td>
+          </tr>
+          <tr>
+            <td><b>3</b></td>
+            <td><span class="chip c-part">MAJOR</span></td>
+            <td><a href="file:///D:/study/qa-automation/steps/web/minhtuan/storefront/login_steps.py#L9"><code>storefront/login_steps.py:9</code></a> vs.<br><a href="file:///D:/study/qa-automation/steps/web/minhtuan/storefront/home_steps.py#L9"><code>storefront/home_steps.py:9</code></a></td>
+            <td><code>login_steps.py</code> đọc <code>config.env_config["web"]["sf_base_url"]</code>, trong khi <code>home_steps.py</code> lại đọc <code>config.env_config["app"]["web_base_url"]</code> (không thống nhất schema YAML).</td>
+            <td>Chuẩn hóa schema YAML thống nhất về <code>app.web_base_url</code> và <code>app.api_base_url</code>.</td>
+          </tr>
+          <tr>
+            <td><b>4</b></td>
+            <td><span class="chip c-part">MAJOR</span></td>
+            <td><a href="file:///D:/study/qa-automation/tests/test_runner.py#L22"><code>tests/test_runner.py:22</code></a> vs.<br><a href="file:///D:/study/qa-automation/runner.py#L25"><code>runner.py:25</code></a></td>
+            <td>Unit test gọi <code>build_worker_env(worker_id=2, udid="emulator-5556", appium_port=4725, system_port=8202)</code>, nhưng hàm <code>build_worker_env(worker_id: int)</code> trong <code>runner.py</code> đã rút gọn chỉ còn 1 tham số &rarr; chạy <code>pytest</code> gãy ngay với <code>TypeError</code>.</td>
+            <td>Đồng bộ lại chữ ký hàm <code>build_worker_env</code> và cập nhật <code>tests/test_runner.py</code>.</td>
+          </tr>
+          <tr>
+            <td><b>5</b></td>
+            <td><span class="chip c-part">MAJOR</span></td>
+            <td><a href="file:///D:/study/qa-automation/core/driver/api_client.py"><code>core/driver/api_client.py</code></a> vs.<br><a href="file:///D:/study/qa-automation/api/clients/api_client.py"><code>api/clients/api_client.py</code></a></td>
+            <td>Tồn tại 2 class <code>ApiClient</code> trùng tên: bản trong <code>core/driver/</code> rất xịn (có retry, mask secret, Pydantic <code>.model()</code>), còn bản trong <code>api/clients/</code> sơ sài và bỏ qua <code>context.sessions.api</code>.</td>
+            <td>Xóa bản trùng ở <code>api/clients/api_client.py</code>, cho <code>AuthClient</code> và các domain client kế thừa từ <code>core.driver.api_client.ApiClient</code>.</td>
+          </tr>
+          <tr>
+            <td><b>6</b></td>
+            <td><span class="chip c-part">MINOR (Windows)</span></td>
+            <td><a href="file:///D:/study/qa-automation/.pre-commit-config.yaml#L27"><code>.pre-commit-config.yaml:27</code></a><br><a href="file:///D:/study/qa-automation/lint/check_tc_ids.py#L1"><code>lint/check_tc_ids.py:1</code></a></td>
+            <td>Gọi cứng lệnh <code>python3</code> và đường dẫn POSIX <code>.venv/bin/activate</code>, khi chạy trên Windows PowerShell dễ gọi nhầm Microsoft Store alias thay vì <code>.venv\Scripts\python.exe</code>.</td>
+            <td>Đổi sang <code>python</code> / <code>sys.executable</code> và thêm script <code>scripts/run.ps1</code> cho Windows.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 5 UPGRADES FOR OUR STACK -->
+  <section id="upgrades">
+    <div class="stack">
+      <span class="eyebrow">6. Lộ trình Nâng cấp Cụ thể cho Stack của Mình</span>
+      <h2>5 Nâng cấp Biến <code>qa-automation</code> Thành Vũ Khí Riêng Cho <code>qlhd</code> &amp; <code>omnipos</code></h2>
+      <p class="lead">
+        Để <code>qa-automation</code> phục vụ mượt mà cả dự án công ty/outsource (<code>quan-ly-hop-dong</code>) lẫn dự án thực chiến (<code>omnipos-finledger-hub</code>), ta chỉ cần nâng cấp 5 hạng mục sau:
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <header>
+          <h3>Nâng cấp 1: Thêm Skill <code>/reverse-tc</code> (Code &rarr; BA Spec + Option A/B/C)</h3>
+          <span class="chip c-tc">Stage -1 Mới</span>
+        </header>
+        <p>Tạo <a href="file:///D:/study/qa-automation/.claude/commands/"><code>.claude/commands/reverse-tc/SKILL.md</code></a> kết hợp tinh hoa của <code>AIUP</code> (<code>/reverse-engineer</code> + <code>/open-questions</code>) và <code>infer-spec</code>:</p>
+        <ul>
+          <li>Đọc thẳng NestJS Controller, Service, DTO, <code>schema.prisma</code>, <code>openapi.json</code> và Next.js <code>features/*</code>.</li>
+          <li>Trích xuất <code>Rules (R)</code>, <code>Entities (E)</code>, <code>Actions (A)</code> kèm trích dẫn <code>file:line</code>.</li>
+          <li>Lập bảng hỏi trắc nghiệm <b>Option A / Option B / Option C</b> cho mọi chỗ code mập mờ (<code>[GAP]</code>).</li>
+          <li>Sau khi chốt đáp án: xuất file BA Spec <code>.md</code> chuẩn VÀ đẩy thẳng sang <code>/gen-tc</code> để sinh <code>.feature</code>!</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <header>
+          <h3>Nâng cấp 2: Đổi Profile UI từ Frappe ERP sang <code>nextjs-shadcn</code></h3>
+          <span class="chip c-acc">Next.js 15/16 + React 19</span>
+        </header>
+        <p>Tháo sự phụ thuộc cứng vào Frappe ERP (<a href="file:///D:/study/qa-automation/screens/web/minhtuan/erp/common/frappe_list_page.py"><code>frappe_list_page.py</code></a>, <code>data-fieldname</code>, <code>cur_frm</code>) trong <a href="file:///D:/study/qa-automation/.claude/commands/implement-feature.md"><code>implement-feature.md</code></a>:</p>
+        <ul>
+          <li>Tạo <code>screens/web/common/shadcn_base_page.py</code> xử lý <b>Radix UI / Base UI Portal</b> (<code>role="dialog"</code>, <code>role="listbox"</code>, <code>role="option"</code>, <code>[data-slot]</code>, <code>[data-state="open"]</code>).</li>
+          <li>Bắt thông báo toast của <b>Sonner</b> (<code>[data-sonner-toast]</code>) và lỗi form của <b>React Hook Form + Zod</b> (<code>[aria-invalid="true"]</code>).</li>
+          <li>Nâng cấp script cào DOM 8 trạng thái (Phase 7b <code>_tmp_discover.py</code>) để ưu tiên <code>data-testid</code>, <code>role</code>, <code>data-slot</code> của shadcn.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <header>
+          <h3>Nâng cấp 3: Auth <code>storage_state</code> Đa Role &amp; Sinh Pydantic từ <code>openapi.json</code></h3>
+          <span class="chip c-acc">NestJS 10/11 + Orval</span>
+        </header>
+        <p>Tối ưu tốc độ chạy E2E và độ chặt chẽ khi test API NestJS:</p>
+        <ul>
+          <li>Hỗ trợ cả <b>HTTP-only Cookie JWT</b> (<code>cookie-parser</code>) lẫn <b>Bearer Token</b> và <code>Idempotency-Key</code> trong <a href="file:///D:/study/qa-automation/core/driver/api_client.py"><code>core/driver/api_client.py</code></a>.</li>
+          <li>Đăng nhập 1 lần qua API cho từng Role (<code>ADMIN</code>, <code>ACCOUNTANT</code>, <code>LEGAL</code>, <code>CASHIER</code>), lưu <code>storage_state</code> / gắn cookie vào <code>BrowserContext</code> để các scenario Web không phải gõ lại trang Login.</li>
+          <li>Dùng file <a href="file:///D:/study/omnipos-finledger-hub/apps/api/openapi.json"><code>openapi.json</code></a> có sẵn của NestJS để tự sinh Pydantic v2 models kiểm tra chặt envelope <code>{ statusCode, data, message, meta }</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <header>
+          <h3>Nâng cấp 4: Thêm <code>DbClient</code> (SQL Invariants) &amp; <code>ConcurrencyRunner</code></h3>
+          <span class="chip c-ok">FinLedger Invariants I-01..I-15</span>
+        </header>
+        <p>Thay thế hoàn toàn các script rời rạc trong <a href="file:///D:/study/omnipos-finledger-hub/checks/m1/overdraw.sh"><code>checks/m1/*.sh</code></a> bằng các bước Gherkin có báo cáo Allure:</p>
+        <ul>
+          <li>Thêm <code>core/driver/db_client.py</code> chạy trực tiếp <a href="file:///D:/study/omnipos-finledger-hub/checks/sql/m1-reconcile.sql"><code>checks/sql/m1-reconcile.sql</code></a> sau mỗi scenario để đảm bảo tổng Nợ == tổng Có (<code>I-01</code>) và không âm quỹ (<code>I-03</code>).</li>
+          <li>Thêm helper bắn đồng thời <code>N</code> luồng (<code>ThreadPoolExecutor</code> + <code>threading.Barrier</code>) để test khóa bi quan <code>FOR UPDATE</code>, <code>SKIP LOCKED</code>, và Redis Lua lock ngay trong step <code>Khi gửi đồng thời 30 request...</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CONCRETE EXAMPLE -->
+    <div class="callout info">
+      <b>Ví dụ Cụ thể (Concrete Trace sau khi nâng cấp cho <code>omnipos-finledger-hub</code> &amp; <code>quan-ly-hop-dong</code>):</b>
+      <pre># language: vi
+@customer.omnipos @project.finledger @smoke @ledger
+Tính năng: Thanh toán đơn hàng và bảo toàn bất biến sổ cái kép (I-01..I-06)
+
+  @test_case_id.TC-10001
+  Kịch bản: Chống xuất âm quỹ khi 30 luồng đồng thời rút ví vượt số dư (Race Condition FOR UPDATE)
+    Giả sử api: tài khoản ví "ACC_CASH_01" đang có số dư khả dụng là "100000" VND
+    Khi api: 30 luồng đồng thời gửi yêu cầu thanh toán "100000" VND từ ví "ACC_CASH_01" với Idempotency-Key riêng biệt
+    Thì api: chỉ có đúng 1 yêu cầu trả về mã 201 và 29 yêu cầu trả về mã 409
+    Và db: đối soát sổ cái "m1-reconcile.sql" cho các bất biến "I-01, I-02, I-03, I-06" đều đạt trạng thái PASS</pre>
+    </div>
+  </section>
+
+  <!-- SECTION 7: ARCHITECTURAL DECISION OPTIONS -->
+  <section id="decisions">
+    <div class="stack">
+      <span class="eyebrow">7. Quyết định Kiến trúc Cần Chốt</span>
+      <h2>Hai Phương Án Triển Khai <code>qa-automation</code></h2>
+      <p class="lead">
+        Trước khi bắt tay vào sửa code và nâng cấp, Đạt chọn 1 trong 2 hướng dưới đây:
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card rec">
+        <header>
+          <h3>Hướng 1 (Khuyên dùng): Giữ Runtime Python <code>qa-automation</code> Độc Lập + Nâng cấp AI Skills</h3>
+          <span class="chip c-ok">Khuyên dùng · Nhanh &amp; Chuẩn Outsource</span>
+        </header>
+        <p>Giữ <code>D:studyqa-automation</code> làm "kho vũ khí QA" độc lập ở ngoài, thêm 2 tenant <code>qlhd</code> (port <code>3000/4000</code>) và <code>omnipos</code> (port <code>3100/3101</code>):</p>
+        <ul>
+          <li><b>Ưu điểm 1 (An toàn tuyệt đối cho <code>quan-ly-hop-dong</code>):</b> Không thêm bất kỳ file hay dependency lạ nào vào repo công ty (tuân thủ 100% <code>CLAUDE.md</code>).</li>
+          <li><b>Ưu điểm 2 (Tận dụng 100% đồ có sẵn):</b> Dùng ngay <code>runner.py</code> đa tiến trình, <code>Allure + Email report</code>, <code>FailureClassifier</code>, <code>ScenarioData</code> LIFO, và giữ nguyên <code>Appium Mobile</code> nếu dự án outsource sau này có App Android/iOS.</li>
+          <li><b>Ưu điểm 3 (Nhanh nhất):</b> Chỉ mất ~1 buổi để fix 6 bugs, thêm <code>/reverse-tc</code>, và đổi profile cào DOM sang <code>nextjs-shadcn</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <header>
+          <h3>Hướng 2: Chuyển đổi <code>.claude/commands/</code> sang sinh code TypeScript (<code>@playwright/test</code> / <code>playwright-bdd</code>)</h3>
+          <span class="chip c-acc">100% TypeScript Stack</span>
+        </header>
+        <p>Giữ nguyên bộ não prompt (<code>/gen-tc</code>, <code>/review-tc</code>, <code>/implement-feature</code> + <code>update_skill.py</code>) nhưng sửa template sinh code từ Python Behave sang TypeScript <code>@playwright/test</code>:</p>
+        <ul>
+          <li><b>Ưu điểm:</b> Đồng nhất 100% ngôn ngữ TypeScript/Node.js với <code>quan-ly-hop-dong</code> và <code>omnipos-finledger-hub</code>; import trực tiếp được kiểu dữ liệu từ Orval/Prisma.</li>
+          <li><b>Nhược điểm:</b> Phải viết lại từ đầu tầng <code>runner.py</code>, <code>FailureClassifier</code>, <code>email_report.py</code>, <code>SessionManager</code> sang TypeScript và mất đi tầng Appium Mobile + Device Farm có sẵn của <code>qa-automation</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: KONGMING RUBRIC SCORES & GLOSSARY -->
+  <section id="rubric">
+    <div class="stack">
+      <span class="eyebrow">8. Phụ lục Kiểm chứng <code>--ultra</code> (Kongming Verifier Receipt)</span>
+      <h2>Bảng Điểm 5 Ứng Viên &amp; Giải Nghĩa Thuật Ngữ</h2>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>Ứng viên (Ẩn danh)</th>
+            <th>1. Coverage (/20)</th>
+            <th>2. Evidence (/20)</th>
+            <th>3. Signal (/20)</th>
+            <th>4. Honesty (/20)</th>
+            <th>Tổng (/80)</th>
+            <th>Đóng góp nổi bật trong bản Union (<code>30/32 kept, 9 unique</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><b>Candidate A</b> (<code>Explore #3</code>)</td>
+            <td>19</td>
+            <td>17</td>
+            <td>19</td>
+            <td>19</td>
+            <td><b>74 / 80</b></td>
+            <td>Duy nhất tìm thấy trọn bộ báo cáo 21 repo phiên trước (<code>plans/reports/*</code>), <code>tools/agy-bridge.mjs</code>, và cả 2 dự án đích <code>quan-ly-hop-dong</code> + <code>omnipos-finledger-hub</code>.</td>
+          </tr>
+          <tr>
+            <td><b>Candidate D</b> (<code>Explore #4</code>)</td>
+            <td>14</td>
+            <td>19</td>
+            <td>18</td>
+            <td>18</td>
+            <td><b>69 / 80</b></td>
+            <td>Bắt chuẩn lỗi <code>.gitignore:15</code> (<code>env/</code>), lệch key <code>sf_base_url</code> vs <code>web_base_url</code>, lỗi <code>test_runner.py:22</code>, và nhánh remote <code>origin/TADA-Playwright</code>.</td>
+          </tr>
+          <tr>
+            <td><b>Candidate E</b> (<code>Explore #2</code>)</td>
+            <td>14</td>
+            <td>19</td>
+            <td>17</td>
+            <td>18</td>
+            <td><b>68 / 80</b></td>
+            <td>Bắt chuẩn lỗi <code>.gitignore:15</code>, <code>test_runner.py</code>, trùng lặp 2 class <code>ApiClient</code>, và phân tích đủ 4 skill <code>.claude/commands/</code>.</td>
+          </tr>
+          <tr>
+            <td><b>Candidate B</b> (<code>Explore #5</code>)</td>
+            <td>14</td>
+            <td>18</td>
+            <td>17</td>
+            <td>18</td>
+            <td><b>67 / 80</b></td>
+            <td>Phân tích sâu công thức ma trận <code>/gen-tc</code> (<code>spec-schema.md</code>: <code>totalPlanned == acBullets*2 + 2</code>) và lỗi tương thích Windows (<code>python3</code> hardcode).</td>
+          </tr>
+          <tr>
+            <td><b>Candidate C</b> (<code>Explore #1</code>)</td>
+            <td>14</td>
+            <td>15</td>
+            <td>18</td>
+            <td>17</td>
+            <td><b>64 / 80</b></td>
+            <td>Duy nhất bắt được bug nghiêm trọng <code>browser="chrome"</code> trong <code>config_loader.py:110</code>, cộng với <code>frappe_client.py</code> và <code>checks/sql/m1-reconcile.sql</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>Giải nghĩa nhanh Thuật ngữ &amp; Giới hạn Mô hình (Glossary &amp; Boundaries):</b>
+      <ul>
+        <li><code>DoR (Definition of Ready)</code>: Cổng kiểm tra xem tài liệu yêu cầu đã đủ rõ ràng để viết test chưa; nếu thiếu thông tin thì AI dừng lại hỏi BA chứ không tự đoán mò.</li>
+        <li><code>R &rarr; E &rarr; A (Rules &rarr; Entities &rarr; Actions)</code>: Khung bóc tách chuẩn của <code>/gen-tc</code> biến văn xuôi nghiệp vụ thành Quy tắc, Thực thể dữ liệu và Hành động kiểm thử.</li>
+        <li><code>Pairwise &amp; BVA (Boundary Value Analysis)</code>: Kỹ thuật giảm số lượng tổ hợp test nhưng vẫn bắt được hầu hết lỗi giao thoa và lỗi tại biên (<code>min - 1</code>, <code>min</code>, <code>max</code>, <code>max + 1</code>).</li>
+        <li><code>LIFO Teardown</code>: Dọn dẹp dữ liệu theo thứ tự "tạo sau xóa trước" (ví dụ: xóa Hóa đơn trước khi xóa Hợp đồng) để không bị dính lỗi khóa ngoại (Foreign Key) trong PostgreSQL.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>File báo cáo: <code>D:studyadvance-beplansisualsexplain-qa-automation-scout-ultra.html</code> (bản sao: <code>plans/reports/scout-261110-qa-automation-ultra.html</code>)</span>
+    <span class="mono">ultra: union=30/32 single_candidate_only=9</span>
+  </footer>
+
+</main>
+
+<script>
+(function() {
+  const btn = document.getElementById('pageThemeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function() {
+    const root = document.documentElement;
+    const current = root.getAttribute('data-theme') || 'dark';
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    const diag = document.querySelector('.ak-diagram-container');
+    if (diag) diag.setAttribute('data-theme', next);
+  });
+})();
+</script>
+</body>
+</html>

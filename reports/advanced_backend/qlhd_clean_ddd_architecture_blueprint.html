@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bản Vẽ Tái Cấu Trúc QLHD Backend · Clean Architecture &amp; DDD (Bài 04)</title>
+<style>
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #edf1f7;
+  --fg: #171b24;
+  --muted: #5a6478;
+  --line: #d6dce8;
+  --accent: #1d5bbf;
+  --accent-soft: #e6effd;
+  --accent-fg: #ffffff;
+
+  /* 4-Layer Actor Colors */
+  --api-bg: #e0f7f1; --api-bd: #15856b; --api-tx: #0d5947;
+  --app-bg: #fce4f2; --app-bd: #b83b82; --app-tx: #7d1e54;
+  --dom-bg: #fef0d1; --dom-bd: #b87a14; --dom-tx: #7a4d04;
+  --inf-bg: #e2ecfe; --inf-bd: #3965b8; --inf-tx: #1f4080;
+  --crud-bg: #eef1f6; --crud-bd: #6c778c; --crud-tx: #384152;
+
+  --ok: #197a4b; --ok-soft: #e1f5eb;
+  --warn: #995808; --warn-soft: #fef2de;
+  --bad: #b8251e; --bad-soft: #fde8e7;
+  --code-bg: #161922; --code-fg: #e8ecf4; --code-muted: #8b95a8;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1117;
+    --surface: #161b24;
+    --surface-2: #1f2633;
+    --fg: #e8ecf4;
+    --muted: #9aa4b8;
+    --line: #2c3547;
+    --accent: #7ab0ff;
+    --accent-soft: #1b2a44;
+    --accent-fg: #0e1117;
+
+    --api-bg: #13332c; --api-bd: #3bc9a7; --api-tx: #82ebd1;
+    --app-bg: #361b2d; --app-bd: #e378b5; --app-tx: #f7b5da;
+    --dom-bg: #382b12; --dom-bd: #e6ab45; --dom-tx: #fbd38d;
+    --inf-bg: #182742; --inf-bd: #739ef0; --inf-tx: #b3cdfa;
+    --crud-bg: #222834; --crud-bd: #8592a8; --crud-tx: #cbd4e3;
+
+    --ok: #52d195; --ok-soft: #132c20;
+    --warn: #f0b254; --warn-soft: #332510;
+    --bad: #f4837d; --bad-soft: #361919;
+    --code-bg: #0a0d12; --code-fg: #e8ecf4; --code-muted: #828da1;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1117;
+  --surface: #161b24;
+  --surface-2: #1f2633;
+  --fg: #e8ecf4;
+  --muted: #9aa4b8;
+  --line: #2c3547;
+  --accent: #7ab0ff;
+  --accent-soft: #1b2a44;
+  --accent-fg: #0e1117;
+
+  --api-bg: #13332c; --api-bd: #3bc9a7; --api-tx: #82ebd1;
+  --app-bg: #361b2d; --app-bd: #e378b5; --app-tx: #f7b5da;
+  --dom-bg: #382b12; --dom-bd: #e6ab45; --dom-tx: #fbd38d;
+  --inf-bg: #182742; --inf-bd: #739ef0; --inf-tx: #b3cdfa;
+  --crud-bg: #222834; --crud-bd: #8592a8; --crud-tx: #cbd4e3;
+
+  --ok: #52d195; --ok-soft: #132c20;
+  --warn: #f0b254; --warn-soft: #332510;
+  --bad: #f4837d; --bad-soft: #361919;
+  --code-bg: #0a0d12; --code-fg: #e8ecf4; --code-muted: #828da1;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 15.5px/1.65 var(--font-sans);
+  padding: 0 20px 72px;
+}
+
+.wrap { max-width: 1280px; margin: 0 auto; }
+
+/* Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  margin-bottom: 24px;
+}
+.topbar-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav-links a {
+  text-decoration: none; color: var(--muted); font-size: 0.86rem; font-weight: 600;
+  padding: 6px 11px; border-radius: 99px;
+}
+.nav-links a:hover { background: var(--surface-2); color: var(--fg); }
+.theme-btn {
+  font: 600 0.78rem/1 var(--font-mono);
+  padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg); cursor: pointer;
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+/* Hero */
+.hero {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 26px 28px; margin-bottom: 28px;
+}
+.eyebrow {
+  font: 700 0.74rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--accent); margin: 0 0 8px;
+}
+h1 { font-size: clamp(1.7rem, 3.6vw, 2.45rem); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.3rem, 2.5vw, 1.65rem); line-height: 1.25; margin: 0 0 8px; }
+h3 { font-size: 1.06rem; line-height: 1.35; margin: 0 0 8px; }
+p { margin: 0.5rem 0; }
+code {
+  font-family: var(--font-mono); font-size: 0.86em;
+  background: var(--surface-2); padding: 0.12em 0.4em; border-radius: 5px;
+}
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 18px;
+}
+.kpi {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+}
+.kpi .k { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.kpi .v { font: 800 1.35rem/1.25 var(--font-mono); margin-top: 4px; color: var(--fg); }
+.kpi .s { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+/* Layer pills */
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 700 0.72rem/1 var(--font-mono); padding: 4px 8px; border-radius: 6px; border: 1px solid;
+  white-space: nowrap;
+}
+.pill.api  { background: var(--api-bg);  border-color: var(--api-bd);  color: var(--api-tx); }
+.pill.app  { background: var(--app-bg);  border-color: var(--app-bd);  color: var(--app-tx); }
+.pill.dom  { background: var(--dom-bg);  border-color: var(--dom-bd);  color: var(--dom-tx); }
+.pill.inf  { background: var(--inf-bg);  border-color: var(--inf-bd);  color: var(--inf-tx); }
+.pill.crud { background: var(--crud-bg); border-color: var(--crud-bd); color: var(--crud-tx); }
+
+.legend-bar {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.85rem;
+}
+
+/* Section wrapper */
+.sec { margin-top: 38px; scroll-margin-top: 68px; }
+.sec-head { margin-bottom: 16px; }
+.sec-head p { color: var(--muted); max-width: 840px; }
+
+/* ---------- SECTION 1: BEFORE VS AFTER INTERACTIVE MAP ---------- */
+.map-grid {
+  display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 18px; align-items: start;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px;
+}
+.old-list { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+.old-btn {
+  text-align: left; font: 600 0.82rem/1.3 var(--font-mono);
+  padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); cursor: pointer; transition: border-color .15s, background .15s;
+}
+.old-btn:hover { border-color: var(--accent); }
+.old-btn.active { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.old-btn small { display: block; font: 400 0.72rem var(--font-sans); color: var(--muted); margin-top: 2px; }
+
+.zones-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.zone {
+  background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 14px;
+  transition: border-color .2s, transform .2s, background .2s;
+}
+.zone.highlight {
+  border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px);
+}
+.zone-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.zone h4 { margin: 0; font-size: 0.98rem; font-family: var(--font-mono); }
+.zone p { font-size: 0.85rem; color: var(--muted); margin: 4px 0 8px; }
+.zone-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.zone-tags span {
+  font: 500 0.75rem var(--font-mono); background: var(--surface); border: 1px solid var(--line);
+  padding: 3px 7px; border-radius: 6px;
+}
+.zone-tags span.match {
+  background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700;
+}
+
+.explain-banner {
+  margin-top: 14px; background: var(--surface); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 14px 16px; border: 1px solid var(--line); border-left-width: 4px;
+}
+.explain-banner .title { font-weight: 700; font-size: 0.96rem; margin-bottom: 4px; }
+
+/* ---------- SECTION 2: IDE TREE EXPLORER ---------- */
+.ide {
+  display: grid; grid-template-columns: 390px minmax(0, 1fr);
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface);
+  min-height: 580px;
+}
+.ide-tree {
+  background: var(--surface-2); border-right: 1px solid var(--line);
+  padding: 14px 10px; overflow-y: auto; max-height: 700px;
+}
+.ide-tree-head {
+  font: 700 0.74rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); padding: 0 8px 10px; border-bottom: 1px solid var(--line); margin-bottom: 8px;
+}
+.t-group { margin: 2px 0; }
+.t-group > summary {
+  list-style: none; cursor: pointer; user-select: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 6px 8px; border-radius: 7px; font: 600 0.84rem/1.3 var(--font-mono);
+}
+.t-group > summary::-webkit-details-marker { display: none; }
+.t-group > summary:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.t-children { padding-left: 16px; border-left: 1px dashed var(--line); margin-left: 11px; }
+.t-node {
+  width: 100%; text-align: left; border: 0; background: transparent; color: var(--fg);
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 6px 8px; border-radius: 7px; font: 500 0.82rem/1.3 var(--font-mono); cursor: pointer;
+}
+.t-node:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.t-node.active { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.t-node.active .pill { background: rgba(255,255,255,0.2); color: inherit; border-color: transparent; }
+
+.ide-inspector { padding: 22px 24px; display: grid; align-content: start; gap: 14px; overflow-y: auto; max-height: 700px; }
+.ins-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.ins-path { font: 700 1.08rem/1.3 var(--font-mono); color: var(--accent); }
+.ins-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.box { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.box h4 { margin: 0 0 6px; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-family: var(--font-mono); }
+.code-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.code-block { background: var(--code-bg); color: var(--code-fg); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.code-block .cb-head {
+  padding: 7px 12px; font: 600 0.75rem var(--font-mono); border-bottom: 1px solid rgba(255,255,255,0.1);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.code-block.before .cb-head { background: rgba(184, 37, 30, 0.28); color: #ffb4ab; }
+.code-block.after .cb-head  { background: rgba(25, 122, 75, 0.32); color: #87f5b8; }
+.code-block pre {
+  margin: 0; padding: 12px 14px; overflow-x: auto;
+  font: 400 0.79rem/1.55 var(--font-mono); tab-size: 2;
+}
+
+/* ---------- SECTION 3: SVG FLOW & DEPENDENCY DIAGRAM ---------- */
+.svg-wrap {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+}
+.mode-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.m-btn {
+  font: 600 0.86rem var(--font-sans); padding: 9px 15px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer;
+}
+.m-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.flow-svg { display: block; width: 100%; min-width: 720px; height: auto; }
+.scroll-x { overflow-x: auto; }
+
+/* ---------- SECTION 4: TRADE-OFFS & MIGRATION TABLE ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+th { background: var(--surface-2); font: 700 0.76rem var(--font-mono); text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: 0; }
+.good { color: var(--ok); font-weight: 700; }
+.badx { color: var(--bad); font-weight: 700; }
+
+.steps-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+.step-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 15px; }
+.step-no { font: 800 0.76rem var(--font-mono); color: var(--accent); text-transform: uppercase; }
+.step-card h4 { margin: 4px 0 6px; font-size: 0.98rem; }
+.step-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+@media (max-width: 980px) {
+  .map-grid, .ide { grid-template-columns: minmax(0, 1fr); }
+  .ide-tree { max-height: 320px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .zones-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Điều hướng nhanh">
+  <div class="topbar-inner">
+    <div class="nav-links">
+      <a href="#tong-quan">1. Bản đồ Cũ ➔ Mới</a>
+      <a href="#ide-explorer">2. Cây thư mục IDE (Click từng file)</a>
+      <a href="#so-do-luong">3. Sơ đồ Luồng chạy vs Import</a>
+      <a href="#trade-offs">4. So sánh 3 Phương án &amp; Lộ trình</a>
+    </div>
+    <button type="button" class="theme-btn" id="themeBtn">🌗 Đổi Sáng / Tối</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <p class="eyebrow">Advance Backend · Bài 04 (Codebase Structure) · Brainstorm Visual Blueprint</p>
+    <h1>Tổ Chức Lại Backend <code>qlhd</code> (<code>quan-ly-hop-dong</code>) Chuẩn Clean Architecture &amp; DDD</h1>
+    <p style="color:var(--muted);max-width:900px">
+      Bản thiết kế trực quan chuyển đổi <strong>15 thư mục phẳng lì</strong> hiện tại trong <code>apps/api/src/modules/</code> sang mô hình <strong>Pragmatic Modular DDD</strong>: kết hợp đúng cấu trúc <strong>4 ngăn <code>api / app / domain / infrastructure</code></strong> trên video bài giảng cho phần Lõi Hợp đồng &amp; Tài chính, đồng thời giữ nguyên độ gọn nhẹ cho các module CRUD theo <strong>Slide 17</strong>.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="k">Hiện trạng QLHD</div>
+        <div class="v">15 folders phẳng</div>
+        <div class="s">Trộn lẫn MinIO, Auth, Hợp đồng, Tỉnh/Thành chung 1 cấp</div>
+      </div>
+      <div class="kpi">
+        <div class="k">Sau quy hoạch (Slide 23–24)</div>
+        <div class="v">4 Bounded Contexts</div>
+        <div class="s"><code>leasing</code> · <code>billing</code> · <code>iam</code> · <code>supporting</code> (+ <code>shared</code>)</div>
+      </div>
+      <div class="kpi">
+        <div class="k">Bật Full 4 Tầng DDD (Slide 29)</div>
+        <div class="v">Chỉ 2 vùng Lõi</div>
+        <div class="s"><code>leasing</code> &amp; <code>billing</code> (chiếm &gt;70% luật tiền/pháp lý)</div>
+      </div>
+      <div class="kpi">
+        <div class="k">Tương thích Frontend Web</div>
+        <div class="v">100% An Toàn</div>
+        <div class="s">Giữ nguyên <code>operationId</code> &amp; DTO cho <code>pnpm codegen</code></div>
+      </div>
+    </div>
+
+    <div class="legend-bar">
+      <strong>Chú giải màu sắc xuyên suốt trang:</strong>
+      <span class="pill api">API · User Interface (Slide 15, 29)</span>
+      <span class="pill app">APP · Orchestrator (Slide 29)</span>
+      <span class="pill dom">DOMAIN · Luật thuần &amp; Port (Slide 16, 18, 26)</span>
+      <span class="pill inf">INFRA · Prisma / MinIO / Excel (Slide 16, 29)</span>
+      <span class="pill crud">3-LAYER GỌN · CRUD ít luật (Slide 17)</span>
+    </div>
+  </header>
+
+  <!-- ================= SECTION 1: OLD -> NEW INTERACTIVE MAPPER ================= -->
+  <section id="tong-quan" class="sec">
+    <div class="sec-head">
+      <h2>1. Bản Đồ Chuyển Đổi: 15 Module Cũ Đi Về Đâu?</h2>
+      <p>Bấm vào bất kỳ module nào bên cột trái (hiện trạng <code>src/modules/</code> của <code>qlhd</code>) để thấy ngay nó được gom về vùng nào bên phải và giải quyết dứt điểm vấn đề gì.</p>
+    </div>
+
+    <div class="map-grid">
+      <div class="card">
+        <h3>📦 Hiện tại: <code>src/modules/</code> (15 folders)</h3>
+        <p style="font-size:0.83rem;color:var(--muted)">Đang xếp ngang hàng từ hạ tầng S3 tới nghiệp vụ lõi:</p>
+        <div class="old-list" id="oldList"></div>
+      </div>
+
+      <div>
+        <div class="zones-grid" id="zonesGrid">
+          <div class="zone" data-zone="leasing">
+            <div class="zone-head">
+              <h4>⭐ modules/leasing/</h4>
+              <span class="pill dom">CORE · 4 Tầng DDD</span>
+            </div>
+            <p>Trái tim pháp lý: Hợp đồng thuê, Phụ lục bậc thang giá, Chấm dứt HĐ &amp; Cảnh báo hết hạn/tăng giá.</p>
+            <div class="zone-tags">
+              <span data-m="lease-contracts">lease-contracts</span>
+              <span data-m="alerts">alerts</span>
+            </div>
+          </div>
+
+          <div class="zone" data-zone="billing">
+            <div class="zone-head">
+              <h4>⭐ modules/billing/</h4>
+              <span class="pill dom">CORE · 4 Tầng DDD</span>
+            </div>
+            <p>Trái tim tài chính: Sinh kỳ thanh toán, Chốt mốc khóa tài chính (Anchor) &amp; Xuất bút toán kế toán SAP.</p>
+            <div class="zone-tags">
+              <span data-m="payment-schedules">payment-schedules</span>
+              <span data-m="payment-anchor">payment-anchor</span>
+              <span data-m="sap-export">sap-export</span>
+            </div>
+          </div>
+
+          <div class="zone" data-zone="iam">
+            <div class="zone-head">
+              <h4>🔐 modules/iam/</h4>
+              <span class="pill crud">GENERIC · Gộp gọn 4 làm 1</span>
+            </div>
+            <p>Xác thực JWT Cookie, Quản lý phiên đăng nhập, Phân quyền PBAC &amp; Quản trị người dùng.</p>
+            <div class="zone-tags">
+              <span data-m="auth">auth</span>
+              <span data-m="auth-sessions">auth-sessions</span>
+              <span data-m="access-control">access-control</span>
+              <span data-m="users">users</span>
+            </div>
+          </div>
+
+          <div class="zone" data-zone="supporting">
+            <div class="zone-head">
+              <h4>🧩 modules/supporting/</h4>
+              <span class="pill crud">SUPPORTIVE · Giữ 3-Layer mỏng</span>
+            </div>
+            <p>Danh mục SAP, Thống kê Dashboard (Read-only), Nhật ký Audit, Địa giới hành chính &amp; Healthcheck.</p>
+            <div class="zone-tags">
+              <span data-m="sap-master-data">sap-master-data</span>
+              <span data-m="dashboard">dashboard</span>
+              <span data-m="audit-logs">audit-logs</span>
+              <span data-m="geo">geo</span>
+              <span data-m="health">health</span>
+            </div>
+          </div>
+
+          <div class="zone" data-zone="shared" style="grid-column: 1 / -1">
+            <div class="zone-head">
+              <h4>🛠️ shared/infrastructure/ (Rút khỏi <code>modules/</code>!)</h4>
+              <span class="pill inf">PURE INFRASTRUCTURE</span>
+            </div>
+            <p>Các công cụ kỹ thuật dùng chung toàn hệ thống — tuyệt đối không phải một phân hệ nghiệp vụ kinh doanh.</p>
+            <div class="zone-tags">
+              <span data-m="storage">storage (MinIO S3)</span>
+              <span data-m="prisma">prisma (DB Client)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="explain-banner" id="mapExplain"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: INTERACTIVE IDE FOLDER TREE ================= -->
+  <section id="ide-explorer" class="sec">
+    <div class="sec-head">
+      <h2>2. Cây Thư Mục <code>apps/api/src</code> Mới (Bấm vào từng Folder/File để xem Code Trước &amp; Sau)</h2>
+      <p>Giao diện mô phỏng trực tiếp cửa sổ IDE giống trên video của thầy: bên trái là cấu trúc thư mục mới của <code>qlhd</code>, bên phải mổ xẻ chi tiết từng tầng và đoạn code thực tế thay đổi ra sao.</p>
+    </div>
+
+    <div class="ide">
+      <div class="ide-tree" role="navigation" aria-label="Cây thư mục apps/api/src">
+        <div class="ide-tree-head">📁 qlhd / apps / api / src</div>
+
+        <details class="t-group" open>
+          <summary><span>📂 shared/</span><span class="pill inf">Dùng chung</span></summary>
+          <div class="t-children">
+            <button type="button" class="t-node" data-node="shared-kernel"><span>📄 kernel/ (Money, DateRange)</span><span class="pill dom">VO</span></button>
+            <button type="button" class="t-node" data-node="shared-infra"><span>📂 infrastructure/ (Prisma, MinIO)</span><span class="pill inf">INFRA</span></button>
+          </div>
+        </details>
+
+        <details class="t-group" open>
+          <summary><span>📂 modules/leasing/</span><span class="pill dom">4-Tầng DDD</span></summary>
+          <div class="t-children">
+            <button type="button" class="t-node active" data-node="leasing-overview"><span>⭐ Tổng quan leasing/</span><span class="pill dom">CORE 1</span></button>
+            <button type="button" class="t-node" data-node="leasing-api"><span>📁 api/ (Controllers, Cron, DTOs)</span><span class="pill api">API</span></button>
+            <button type="button" class="t-node" data-node="leasing-app"><span>📁 app/ (Orchestrator Services)</span><span class="pill app">APP</span></button>
+            <button type="button" class="t-node" data-node="leasing-domain"><span>📁 domain/ (Contract, Alert VO, Port)</span><span class="pill dom">DOMAIN</span></button>
+            <button type="button" class="t-node" data-node="leasing-infra"><span>📁 infrastructure/ (PrismaRepo, OCR)</span><span class="pill inf">INFRA</span></button>
+          </div>
+        </details>
+
+        <details class="t-group" open>
+          <summary><span>📂 modules/billing/</span><span class="pill dom">4-Tầng DDD</span></summary>
+          <div class="t-children">
+            <button type="button" class="t-node" data-node="billing-overview"><span>⭐ api + app + domain + infra</span><span class="pill dom">CORE 2</span></button>
+          </div>
+        </details>
+
+        <details class="t-group" open>
+          <summary><span>📂 modules/iam/</span><span class="pill crud">Gộp 4 module</span></summary>
+          <div class="t-children">
+            <button type="button" class="t-node" data-node="iam-overview"><span>🔐 controllers + services + policies</span><span class="pill crud">3-LAYER</span></button>
+          </div>
+        </details>
+
+        <details class="t-group" open>
+          <summary><span>📂 modules/supporting/</span><span class="pill crud">Giữ gọn (Slide 17)</span></summary>
+          <div class="t-children">
+            <button type="button" class="t-node" data-node="supporting-overview"><span>🧩 dashboard, sap-master, audit, geo</span><span class="pill crud">3-LAYER</span></button>
+          </div>
+        </details>
+      </div>
+
+      <div class="ide-inspector" id="inspector"></div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3: RUNTIME FLOW VS DEPENDENCY RULE SVG ================= -->
+  <section id="so-do-luong" class="sec">
+    <div class="sec-head">
+      <h2>3. Nhìn Thấu Chiều Mũi Tên Trong <code>modules/leasing/</code> (Slide 5 vs Slide 16)</h2>
+      <p>Bấm chuyển đổi qua lại giữa 2 nút dưới đây để thấy tận mắt: <strong>Lúc chạy thật (Runtime)</strong> dữ liệu chảy xuyên từ trái sang phải, nhưng <strong>Chiều câu lệnh <code>import</code> trong Code</strong> ở đáy lại quay ngược vào tâm nhờ <code>LeaseContractRepository (Interface)</code>!</p>
+    </div>
+
+    <div class="svg-wrap">
+      <div class="mode-btns" role="group" aria-label="Chọn chế độ mũi tên">
+        <button type="button" class="m-btn" data-flow="runtime" aria-pressed="true">▶️ Chế độ 1: Luồng chạy lúc Runtime (Flow of Control — Slide 5)</button>
+        <button type="button" class="m-btn" data-flow="dep" aria-pressed="false">🧲 Chế độ 2: Chiều phụ thuộc Code import (Dependency Inversion — Slide 11 &amp; 16)</button>
+      </div>
+
+      <div class="scroll-x">
+        <svg id="flowSvg" class="flow-svg" viewBox="0 0 980 280" role="img" aria-labelledby="svgTitle svgDesc">
+          <title id="svgTitle">Sơ đồ luồng chạy và chiều phụ thuộc của module leasing trong QLHD</title>
+          <desc id="svgDesc">So sánh luồng điều khiển từ Driving Adapters qua Application, Domain tới Infrastructure và chiều đảo ngược phụ thuộc qua Repository Interface.</desc>
+        </svg>
+      </div>
+      <p id="flowCaption" style="margin:12px 0 0;font-size:0.9rem;color:var(--muted)"></p>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4: TRADE-OFFS & STEP-BY-STEP ROADMAP ================= -->
+  <section id="trade-offs" class="sec">
+    <div class="sec-head">
+      <h2>4. Bảng Quyết Định Kiến Trúc (Brainstorm Contract) &amp; 4 Bước Nâng Cấp Êm Ru</h2>
+      <p>Tại sao không copy máy móc 100% cây thư mục Java trên video, cũng không ép cả 15 module đều phải có 4 tầng?</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Phương án</th>
+            <th>Cách tổ chức</th>
+            <th>Giả định phụ thuộc lớn nhất</th>
+            <th>Điểm gãy đầu tiên (Khi nào toang?)</th>
+            <th>Phán quyết</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PA 1: Layer-First ở gốc</strong><br><code>src/{api,app,domain,infra}</code></td>
+            <td>Copy nguyên xi cấu trúc <code>airbnb</code> Java trên video ra thẳng ngoài cùng <code>src/</code>.</td>
+            <td>Toàn bộ hệ thống chỉ là 1 service nhỏ đồng nhất.</td>
+            <td><span class="badx">Gãy ngay trên NestJS Monolith:</span> Ngược với cơ chế đóng gói <code>@Module()</code>; sửa 1 API phải nhảy qua 4 thư mục gốc; trộn lẫn <code>auth</code>, <code>sap</code>, <code>contracts</code>.</td>
+            <td><span class="badx">✘ Loại</span></td>
+          </tr>
+          <tr>
+            <td><strong>PA 2: Ép 4 tầng cả 15 module</strong><br><code>Dogmatic Clean Arch</code></td>
+            <td>Kể cả <code>geo</code>, <code>health</code>, <code>audit-logs</code> cũng bắt tạo <code>api/app/domain/infra</code> + <code>IRepo</code>.</td>
+            <td>Mọi module danh mục đều phức tạp và sắp đổi Database.</td>
+            <td><span class="badx">Vi phạm thẳng Slide 17:</span> Nhân gấp ~2.5 lần số file rỗng vô nghĩa, làm chậm tốc độ code của team 1–3 người.</td>
+            <td><span class="badx">✘ Loại (Over-engineer)</span></td>
+          </tr>
+          <tr>
+            <td><strong>PA 3: Pragmatic Modular DDD</strong><br><em>(Bản vẽ trên trang này)</em></td>
+            <td>Chia theo <strong>Bounded Context</strong> ở ngoài; <strong>chỉ bật 4 tầng DDD cho <code>leasing</code> &amp; <code>billing</code></strong>; CRUD giữ 3-layer gọn.</td>
+            <td>Team phân biệt rõ đâu là Core ăn tiền (Hợp đồng/Lịch thu) và đâu là CRUD phụ trợ.</td>
+            <td>Khi 1 module phụ trợ đột nhiên phình to luật nghiệp vụ — lúc đó chỉ cần nâng cấp riêng thư mục module đó, 0 ảnh hưởng phần còn lại.</td>
+            <td><span class="good">✔ Chọn (Chuẩn Slide 5 + 17 + 23 + 29)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-no">Bước 1 · 15 phút · Rủi ro = 0</div>
+        <h4>Dọn Hạ tầng về <code>shared/</code></h4>
+        <p>Chuyển <code>modules/storage</code> (MinIO) và <code>prisma/</code> vào <code>shared/infrastructure/</code>. Không đổi bất kỳ URL hay DTO nào.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-no">Bước 2 · 30 phút · Diệt Bug Lệch Màu</div>
+        <h4>Tạo Value Object <code>AlertThresholds</code></h4>
+        <p>Gom 3 mốc <code>180 / 90 / 30</code> vào <code>leasing/domain/alert-thresholds.vo.ts</code> dùng chung cho cả màn Hợp đồng lẫn màn Cảnh báo; sửa Cron gọi qua <code>app/</code>.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-no">Bước 3 · 1 buổi · Nâng cấp Lõi <code>leasing/</code></div>
+        <h4>Quy hoạch 4 ngăn cho Hợp đồng</h4>
+        <p>Đưa các file <code>helpers/</code> &amp; <code>utils/</code> tính bậc thang giá sẵn có vào <code>leasing/domain/</code>, tách <code>PrismaLeaseContractRepository</code> xuống <code>infrastructure/</code>.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-no">Bước 4 · Khi rảnh · Gom <code>iam/</code> &amp; <code>billing/</code></div>
+        <h4>Khép kín các Bounded Contexts</h4>
+        <p>Gom 4 folder đăng nhập về <code>iam/</code> và gom <code>payment-schedules + anchor + sap-export</code> về <code>billing/</code>. Chạy <code>pnpm test</code> &amp; <code>pnpm codegen</code> xanh 100%.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- Theme Toggle ---------- */
+  const saved = localStorage.getItem('qlhd-bp-theme');
+  if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+  $('#themeBtn').addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme;
+    const isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('qlhd-bp-theme', next);
+  });
+
+  /* ---------- SECTION 1: 15 Old Modules -> 5 New Zones ---------- */
+  const OLD_MODULES = [
+    { id: 'lease-contracts', sub: '15 files · Lõi HĐ', zone: 'leasing', why: 'Core Subdomain số 1 (Slide 23): Chứa vòng đời Hợp đồng, Phụ lục bậc thang giá, OCR & chấm dứt HĐ ➔ Nâng cấp lên cấu trúc 4 tầng (api / app / domain / infrastructure) để bảo vệ các bất biến pháp lý.' },
+    { id: 'alerts', sub: '3 files · Cảnh báo & Cron', zone: 'leasing', why: 'Gắn chặt với ngày hết hạn hiệu lực và phụ lục của Hợp đồng ➔ Đưa chung vào Bounded Context leasing/ để dùng chung Value Object AlertThresholds(180, 90, 30) và chặn lỗi Cron 1h sáng tự chọc SQL bỏ quên phụ lục!' },
+    { id: 'payment-schedules', sub: '6 files · Kỳ thanh toán', zone: 'billing', why: 'Core Subdomain số 2 (Slide 23): Tính tiền thuê theo kỳ và kiểm tra điều kiện hạch toán ➔ Nằm trong billing/ với 4 tầng chuẩn DDD.' },
+    { id: 'payment-anchor', sub: '2 files · Khóa tài chính', zone: 'billing', why: 'Thực chất chỉ là 1 quy tắc bất biến (Domain Rule / Policy) chốt mốc ngày khóa tài chính của kỳ thanh toán, không đáng đứng riêng làm 1 module độc lập ➔ Gom vào billing/domain/!' },
+    { id: 'sap-export', sub: '7 files · Xuất JE Excel', zone: 'billing', why: 'Xuất bút toán kế toán từ các kỳ thanh toán đủ điều kiện ➔ Đặt trong billing/: luật xét duyệt đủ điều kiện (sap-eligibility) ở domain/, còn code vẽ file ExcelJS nằm ở infrastructure/.' },
+    { id: 'auth', sub: '6 files · Đăng nhập', zone: 'iam', why: 'Generic Subdomain (Slide 23): Cùng với users, auth-sessions và access-control tạo thành 1 Bounded Context duy nhất là iam/ (Identity & Access Management).' },
+    { id: 'auth-sessions', sub: '2 files · Refresh Token', zone: 'iam', why: 'Quản lý phiên đăng nhập xoay vòng token ➔ Gom gọn vào bên trong modules/iam/services/ thay vì phơi ra ngoài gốc modules/.' },
+    { id: 'access-control', sub: '8 files · Guards & PBAC', zone: 'iam', why: 'Chứa danh mục quyền, Role mapping và Guards ➔ Gom vào modules/iam/policies/ & guards/.' },
+    { id: 'users', sub: '11 files · Tài khoản', zone: 'iam', why: 'Quản lý tài khoản & phân quyền quản trị ➔ Nằm trong iam/, giữ nguyên cấu trúc 3-Layer gọn + DTO che passwordHash (Slide 15).' },
+    { id: 'sap-master-data', sub: '10 files · Danh mục SAP', zone: 'supporting', why: 'Supportive Subdomain (Slide 17 & 23): Chủ yếu CRUD & import danh mục Brand/Store/Vendor ➔ Giữ nguyên 3-Layer (controller + service + dto), KHÔNG bẻ 4 tầng để tránh over-engineering!' },
+    { id: 'dashboard', sub: '6 files · Thống kê đọc', zone: 'supporting', why: 'Read-Model thuần túy (chỉ SELECT gom nhóm số liệu lên biểu đồ, không có luật ghi phức tạp) ➔ Giữ 3-Layer mỏng gọi thẳng query tổng hợp trả DTO.' },
+    { id: 'audit-logs', sub: '6 files · Nhật ký', zone: 'supporting', why: 'Module bổ trợ ghi vết thay đổi ➔ Giữ nguyên 3-Layer gọn nhẹ trong supporting/audit-logs/.' },
+    { id: 'geo', sub: '4 files · Tỉnh/Thành', zone: 'supporting', why: 'Tra cứu dữ liệu tĩnh vietnam-geo.json ➔ Áp đúng Slide 17 ("having no / a few of business logic"): giữ 3 file đơn giản, cấm tạo Repository Interface rỗng!' },
+    { id: 'health', sub: '2 files · Ping sống/chết', zone: 'supporting', why: 'Chỉ có đúng 1 Controller kiểm tra trạng thái server ➔ Giữ tối giản tuyệt đối.' },
+    { id: 'storage', sub: '2 files · MinIO S3 Client', zone: 'shared', why: 'Phát hiện quan trọng! MinIO Client là Hạ tầng kỹ thuật thuần túy (Driven Adapter — Slide 9 & 29), KHÔNG PHẢI nghiệp vụ kinh doanh ➔ Phải rút khỏi modules/ đưa về shared/infrastructure/storage/!' }
+  ];
+
+  const oldListEl = $('#oldList');
+  const selectOld = (idx) => {
+    const item = OLD_MODULES[idx];
+    $$('.old-btn', oldListEl).forEach((b, i) => b.classList.toggle('active', i === idx));
+    $$('.zone').forEach((z) => z.classList.toggle('highlight', z.dataset.zone === item.zone));
+    $$('.zone-tags span').forEach((s) => s.classList.toggle('match', s.dataset.m === item.id));
+    $('#mapExplain').innerHTML = `
+      <div class="title">🔍 Giải phẫu chuyển đổi: <code>modules/${esc(item.id)}/</code> ➔ <code>${item.zone === 'shared' ? 'shared/infrastructure/' : 'modules/' + esc(item.zone) + '/'}</code></div>
+      <p style="margin:0">${esc(item.why)}</p>
+    `;
+  };
+
+  OLD_MODULES.forEach((m, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'old-btn';
+    btn.innerHTML = `${esc(m.id)}<small>${esc(m.sub)}</small>`;
+    btn.addEventListener('click', () => selectOld(idx));
+    oldListEl.appendChild(btn);
+  });
+  selectOld(1); // Mặc định chọn 'alerts' nối tiếp câu chuyện vừa mổ xẻ!
+
+  /* ---------- SECTION 2: Interactive IDE Tree Inspector ---------- */
+  const NODES = {
+    'shared-kernel': {
+      path: 'src/shared/kernel/',
+      badge: '<span class="pill dom">SHARED VALUE OBJECTS · Slide 26</span>',
+      summary: 'Chứa các Value Objects nhỏ, bất biến (Immutable) dùng chung cho cả leasing và billing để không bao giờ truyền số thô (number/string) dễ sai sót.',
+      moved: ['Money (VND Decimal/BigInt — chống lỗi cộng số thực Float)', 'DateRange (rentStartDate < endDate — chuẩn hóa UTC DateOnly)'],
+      rule: '0 phụ thuộc vào NestJS, Prisma hay HTTP.',
+      beforeTitle: '❌ Hiện tại: Truyền ngày/tiền rời rạc dễ lệch múi giờ',
+      beforeCode: `// Mỗi service tự cắt chuỗi ISO hoặc new Date() khác nhau:\nconst start = toUtcDateOnly(dto.rentStartDate);\nconst end = toUtcDateOnly(dto.endDate);\nif (start >= end) throw new BadRequestException(...);`,
+      afterTitle: '✅ Sau quy hoạch: Value Object tự bảo vệ bất biến (Slide 26)',
+      afterCode: `export class DateRange {\n  private constructor(readonly start: Date, readonly end: Date) {}\n  static of(startRaw: string | Date, endRaw: string | Date): DateRange {\n    const start = toUtcMidnight(startRaw);\n    const end = toUtcMidnight(endRaw);\n    if (start >= end) throw new DomainError('INVALID_DATE_RANGE');\n    return new DateRange(start, end);\n  }\n}`
+    },
+    'shared-infra': {
+      path: 'src/shared/infrastructure/',
+      badge: '<span class="pill inf">SHARED INFRASTRUCTURE · Slide 9 &amp; 29</span>',
+      summary: 'Nơi gom toàn bộ kết nối kỹ thuật cấp thấp (Database Pool, MinIO Object Storage). Rút storage/ ra khỏi modules/ giúp danh sách modules chỉ còn đúng các phân hệ nghiệp vụ sạch sẽ.',
+      moved: ['src/prisma/* ➔ shared/infrastructure/persistence/', 'src/modules/storage/* ➔ shared/infrastructure/storage/'],
+      rule: 'Thực thi các Output Ports (như FileStoragePort) cho các module nghiệp vụ gọi qua Interface.',
+      beforeTitle: '❌ Hiện tại: MinIO đứng ngang hàng với Hợp đồng trong modules/',
+      beforeCode: `src/modules/\n├── lease-contracts/   <-- Nghiệp vụ kinh doanh\n├── payment-schedules/ <-- Nghiệp vụ kinh doanh\n└── storage/           <-- Lạc quẻ! Đây là SDK MinIO kỹ thuật`,
+      afterTitle: '✅ Sau quy hoạch: Đẩy công nghệ về đúng tầng Infrastructure',
+      afterCode: `// shared/kernel/ports/file-storage.port.ts\nexport interface FileStoragePort {\n  upload(key: string, buf: Buffer, mime: string): Promise<void>;\n  getPresignedUrl(key: string, fileName?: string): Promise<string>;\n}\n// shared/infrastructure/storage/minio-storage.adapter.ts\nexport class MinioStorageAdapter implements FileStoragePort { ... }`
+    },
+    'leasing-overview': {
+      path: 'src/modules/leasing/ (4 Tầng chuẩn như video thầy giảng)',
+      badge: '<span class="pill dom">CORE SUBDOMAIN 1 · Slide 23 &amp; 29</span>',
+      summary: 'Trái tim quan trọng nhất của QLHD: Hợp nhất lease-contracts và alerts vào chung 1 Bounded Context và bật đầy đủ 4 ngăn (api / app / domain / infrastructure) giống hệt cấu trúc thầy mở trên IntelliJ.',
+      moved: ['modules/lease-contracts/* (15 files)', 'modules/alerts/* (4 files)'],
+      rule: 'Chiều phụ thuộc cứng: api ➔ app ➔ domain ◄── infrastructure. Trong domain/ tuyệt đối 0 có chữ Prisma nào!',
+      beforeTitle: '❌ Hiện tại: 11 file service + helper + prisma trộn lẫn',
+      beforeCode: `modules/lease-contracts/\n├── lease-contracts.controller.ts\n├── lease-contracts.service.ts\n├── helpers/ (chứa luật nghiệp vụ)\n├── utils/   (chứa cả bậc thang giá LẪN pii-masker, ocr)\n└── services/ (9 file vừa check luật vừa gọi this.prisma.*)`,
+      afterTitle: '✅ Sau quy hoạch: Mở ra 4 ngăn sáng trưng đúng chuẩn Slide 29',
+      afterCode: `modules/leasing/\n├── api/             # Controllers + Nightly Cron + HTTP DTOs\n├── app/             # Use Cases dẫn luồng (Orchestrators)\n├── domain/          # LeaseContract, Addendum, AlertThresholds, IRepo\n├── infrastructure/  # PrismaLeaseContractRepo, GeminiOcrAdapter\n└── leasing.module.ts`
+    },
+    'leasing-api': {
+      path: 'src/modules/leasing/api/',
+      badge: '<span class="pill api">TẦNG 1: USER INTERFACE / DRIVING ADAPTERS · Slide 9 &amp; 15</span>',
+      summary: 'Đón mọi tín hiệu kích hoạt từ bên ngoài đi vào hệ thống: cả người dùng bấm trên Web (HTTP Controllers) lẫn bộ hẹn giờ tự động 01:00 sáng (Nightly Cron Job).',
+      moved: ['lease-contracts.controller.ts', 'lease-contracts-addendum.controller.ts', 'alerts.controller.ts', 'alerts-cron.service.ts ➔ jobs/alerts-expiration.cron.ts', 'Toàn bộ thư mục dto/*.dto.ts (giữ nguyên cho Orval codegen)'],
+      rule: 'Crossing Boundary #1 (Slide 15): Chỉ nhận Request DTO, gọi 1 hàm bên trong app/, và trả về Response DTO. Cấm gọi thẳng PrismaService!',
+      beforeTitle: '❌ Hiện tại: Cron 1h sáng nhảy cóc chọc thẳng SQL (Bỏ sót Phụ lục!)',
+      beforeCode: `// alerts-cron.service.ts (Đang viết thẳng câu lệnh DB!)\n@Cron('0 1 * * *', { timeZone: 'Asia/Ho_Chi_Minh' })\nasync handleNightlyContractExpirationSync() {\n  await this.prisma.leaseContract.updateMany({\n    where: { status: 'ACTIVE', endDate: { lt: todayUtcMidnight } },\n    data: { status: 'EXPIRED' }, // ⚠️ Quên xét phụ lục gia hạn!\n  });\n}`,
+      afterTitle: '✅ Sau quy hoạch: Cron chỉ là Driving Adapter gọi vào app/',
+      afterCode: `// leasing/api/jobs/alerts-expiration.cron.ts\n@Cron('0 1 * * *', { timeZone: 'Asia/Ho_Chi_Minh' })\nasync handleNightlyExpiration() {\n  // Gọi chung Use Case với tầng nghiệp vụ -> xét đủ Phụ lục!\n  await this.expireOverdueContractsAppService.execute(new Date());\n}`
+    },
+    'leasing-app': {
+      path: 'src/modules/leasing/app/',
+      badge: '<span class="pill app">TẦNG 2: APPLICATION LAYER · Slide 29</span>',
+      summary: 'Giống hệt folder app/ (service + dto.response + aop) trên màn hình của thầy! Đây là nhạc trưởng điều phối (Orchestrator): mở transaction, nạp Aggregate từ Repository Port, gọi hàm tính toán của Domain rồi lưu lại.',
+      moved: ['Phần dẫn luồng của lease-contracts-lifecycle.service.ts', 'Phần dẫn luồng của lease-contracts-addendum.service.ts', 'Phần dẫn luồng của alerts.service.ts'],
+      rule: 'Slide 29: "an orchestrator of domain work, it does not know domain rules" — không tự viết if/else công thức bậc thang giá hay mức cảnh báo ở đây!',
+      beforeTitle: '❌ Hiện tại: Service ôm cả 3 việc (SQL + Luật + Map DTO)',
+      beforeCode: `async updateContractAlertConfig(id: string, dto: UpdateAlertConfigDto) {\n  const c = await this.prisma.leaseContract.findUnique({ where: { id } });\n  if (dto.greenAlertDays <= dto.yellowAlertDays || ...) throw ...;\n  const updated = await this.prisma.leaseContract.update(...);\n  return { contractId: updated.id, ... };\n}`,
+      afterTitle: '✅ Sau quy hoạch: App Service mỏng dính, đọc xuôi như văn xuôi',
+      afterCode: `// leasing/app/services/update-alert-config.app-service.ts\nasync execute(contractId: string, cmd: UpdateAlertCommand, now = new Date()) {\n  const thresholds = AlertThresholds.of(cmd.green, cmd.yellow, cmd.red);\n  const contract = await this.contractRepo.findByIdOrThrow(contractId);\n  contract.changeAlertThresholds(thresholds);\n  await this.contractRepo.save(contract);\n  return ContractAlertMapper.toDto(contract, now);\n}`
+    },
+    'leasing-domain': {
+      path: 'src/modules/leasing/domain/',
+      badge: '<span class="pill dom">TẦNG 3: DOMAIN LAYER · Slide 16, 18, 26–28</span>',
+      summary: 'Tài sản đắt giá nhất của QLHD! Toàn bộ luật nghiệp vụ mà m đã dày công viết trong helpers/ và utils/ được nâng cấp thành Entities, Value Objects, Pure Policies và Repository Interfaces.',
+      moved: ['contract-mutation-guard.helper.ts ➔ domain/contract/', 'addendum-price-ladder.util.ts & contract-terms-resolver.util.ts ➔ domain/contract/', 'AlertThresholds(180, 90, 30) ➔ domain/alert/alert-thresholds.vo.ts', 'interface LeaseContractRepository ➔ domain/repositories/'],
+      rule: 'Pure TypeScript 100% (Slide 18): 0 import @nestjs/*, 0 import @prisma/client, 0 new Date() ngầm! Chạy 500 bài Unit Test trong 50ms với 0 Mock!',
+      beforeTitle: '❌ Hiện tại: Lệch mặc định redDays=60 ở Alerts vs redDays=30 ở Query!',
+      beforeCode: `// Ở alerts.service.ts dòng 30:\nclassifyAlertLevel(days: number, green = 180, yellow = 90, red = 60)\n\n// Ở lease-contracts-query.service.ts dòng 25:\ncalculateAlertInfo(endDate: Date, green = 180, yellow = 90, red = 30)\n// ➔ Cùng 1 hợp đồng còn 45 ngày: 2 màn hình báo 2 màu khác nhau!`,
+      afterTitle: '✅ Sau quy hoạch: Value Object duy nhất khóa chặt toàn hệ thống',
+      afterCode: `// leasing/domain/alert/alert-thresholds.vo.ts\nexport class AlertThresholds {\n  static readonly DEFAULT = new AlertThresholds(180, 90, 30);\n  static of(g: number, y: number, r: number): AlertThresholds {\n    if (g <= y || y <= r || r <= 0) throw new DomainError('INVALID_THRESHOLDS');\n    return new AlertThresholds(g, y, r);\n  }\n  classify(daysLeft: number): AlertColor { ... }\n}`
+    },
+    'leasing-infra': {
+      path: 'src/modules/leasing/infrastructure/',
+      badge: '<span class="pill inf">TẦNG 4: INFRASTRUCTURE LAYER · Slide 16, 27, 29</span>',
+      summary: 'Chứa các Driven Adapters thực thi các Port của tầng Domain/App: viết câu truy vấn Prisma thực tế, bóc tách cột JSON priceTable từ Postgres, gọi AI OCR quét file PDF.',
+      moved: ['PrismaLeaseContractRepository implements LeaseContractRepository', 'parsePriceTable(json) từ alerts.service.ts chuyển về Mapper của Repo', 'lease-contracts-ocr.service.ts + ocr-sanitizer.util.ts ➔ gemini-ocr.adapter.ts', 'pii-masker.util.ts'],
+      rule: 'Crossing Boundary #2 (Slide 16): Class này nằm ở ngoài nhưng implements Interface nằm ở trong domain/!',
+      beforeTitle: '❌ Hiện tại: Logic bóc JSON DB nằm lẫn trong Service tính cảnh báo',
+      beforeCode: `// alerts.service.ts vừa query Prisma vừa tự parse JSON thô:\nconst contracts = await this.prisma.leaseContract.findMany(...);\nif (contract.priceTable) {\n  candidateSteps.push(...this.parsePriceTable(contract.priceTable));\n}`,
+      afterTitle: '✅ Sau quy hoạch: Repo Adapter dịch sẵn JSON DB sang Domain sạch sẽ',
+      afterCode: `// leasing/infrastructure/prisma-lease-contract.repository.ts\n@Injectable()\nexport class PrismaLeaseContractRepository implements LeaseContractRepository {\n  constructor(private readonly prisma: PrismaService) {}\n  async findActiveMainContracts(): Promise<LeaseContract[]> {\n    const rows = await this.prisma.leaseContract.findMany(...);\n    return rows.map((r) => LeaseContractOrmMapper.toDomain(r));\n  }\n}`
+    },
+    'billing-overview': {
+      path: 'src/modules/billing/ (api + app + domain + infrastructure)',
+      badge: '<span class="pill dom">CORE SUBDOMAIN 2 · 4 Tầng DDD</span>',
+      summary: 'Gom trọn vòng đời Tiền thuê & Kế toán: từ sinh lịch thanh toán (payment-schedules), chốt khóa tài chính (payment-anchor) cho tới xuất file bút toán SAP (sap-export).',
+      moved: ['payment-schedules/* (controller, mapper, payment-calculator.util)', 'payment-anchor/* ➔ biến thành Domain Rule trong billing/domain/', 'sap-export/* (sap-eligibility.util ở domain/, sap-excel-builder ở infrastructure/)'],
+      rule: 'Tách bạch tuyệt đối công thức tính tiền/xét điều kiện SAP (domain/) khỏi thư viện xuất file ExcelJS và template .xlsx (infrastructure/).',
+      beforeTitle: '❌ Hiện tại: 3 thư mục rời rạc gọi chéo nhau',
+      beforeCode: `src/modules/\n├── payment-anchor/     (chỉ có 1 file service nhỏ)\n├── payment-schedules/  (chứa cả sap-eligibility.util!)\n└── sap-export/         (gọi ngược sang payment-schedules)`,
+      afterTitle: '✅ Sau quy hoạch: Khép kín trong Bounded Context billing/',
+      afterCode: `modules/billing/\n├── api/            # PaymentSchedulesController, SapExportController + DTOs\n├── app/            # GenerateSchedulesAppService, ExportSapBatchAppService\n├── domain/         # PaymentSchedule, PaymentAnchorPolicy, SapEligibilityPolicy\n└── infrastructure/ # PrismaScheduleRepository, ExcelJsSapWriter`
+    },
+    'iam-overview': {
+      path: 'src/modules/iam/',
+      badge: '<span class="pill crud">GENERIC SUBDOMAIN · Gộp gọn 4 folder</span>',
+      summary: 'Gộp 4 module rời (auth, auth-sessions, access-control, users) về chung 1 mái nhà iam/. Vì đây là bài toán chuẩn (Generic Subdomain — Slide 23), giữ cấu trúc NestJS 3-Layer gọn gàng kèm thư mục policies/ cho các hàm kiểm tra quyền thuần túy.',
+      moved: ['modules/auth/*', 'modules/auth-sessions/*', 'modules/access-control/*', 'modules/users/*'],
+      rule: 'Giữ nguyên DTO che passwordHash (Slide 15) và các hàm thuần user-authorization.policy.ts (Slide 18). Không cần đẻ IUserRepository rườm rà (Slide 17).',
+      beforeTitle: '❌ Hiện tại: Tản mát 4 nơi trong src/modules/',
+      beforeCode: `modules/access-control/\nmodules/auth/\nmodules/auth-sessions/\nmodules/users/`,
+      afterTitle: '✅ Sau quy hoạch: Gom gọn thành 1 phân hệ IAM duy nhất',
+      afterCode: `modules/iam/\n├── controllers/  # auth.controller.ts, users.controller.ts\n├── services/     # auth.service.ts, auth-sessions.service.ts, users.service.ts\n├── policies/     # permission-catalog.ts, user-authorization.policy.ts\n├── guards/       # jwt-auth.guard.ts, permissions.guard.ts\n└── dto/`
+    },
+    'supporting-overview': {
+      path: 'src/modules/supporting/ (Áp dụng triệt để Slide 17!)',
+      badge: '<span class="pill crud">SUPPORTIVE SUBDOMAINS · Giữ 3-Layer Mỏng</span>',
+      summary: 'Slide 17 dặn rất kỹ: "Do not apply Clean Architecture if having no / a few of business logic". Các module danh mục, thống kê chỉ đọc (Dashboard) và tra cứu tỉnh/thành được giữ nguyên cấu trúc Controller + Service + DTO siêu gọn!',
+      moved: ['sap-master-data/', 'dashboard/ (Read-Model query thẳng Prisma trả DTO)', 'audit-logs/', 'geo/', 'health/'],
+      rule: 'Không vẽ thêm UseCase hay Repository Interface rỗng ở khu vực này — tiết kiệm 100% thời gian gõ boilerplate cho team!',
+      beforeTitle: '⚠️ Sai lầm hay gặp của người mới học Clean Architecture',
+      beforeCode: `// Cố chấp đẻ 4 tầng cho cả module đọc file JSON tỉnh/thành:\ngeo/api/geo.controller.ts\ngeo/app/get-provinces.use-case.ts\ngeo/domain/province.entity.ts + province.repository.ts\ngeo/infrastructure/json-province.repository.impl.ts // Quá thừa thãi!`,
+      afterTitle: '✅ Thực chiến chuẩn Slide 5 & 17 ("Use only what you need")',
+      afterCode: `modules/supporting/geo/\n├── geo.controller.ts\n├── geo.service.ts\n├── dto/geo-response.dto.ts\n└── data/vietnam-geo.json`
+    }
+  };
+
+  const paintInspector = (key) => {
+    const d = NODES[key];
+    if (!d) return;
+    $('#inspector').innerHTML = `
+      <div class="ins-header">
+        <div class="ins-path">${esc(d.path)}</div>
+        ${d.badge}
+      </div>
+      <p style="margin:0;font-size:0.96rem">${esc(d.summary)}</p>
+      <div class="ins-grid">
+        <div class="box">
+          <h4>📦 Các file từ QLHD cũ chuyển về đây</h4>
+          <ul style="margin:0;padding-left:18px;font-size:0.88rem">
+            ${d.moved.map((m) => `<li><code>${esc(m)}</code></li>`).join('')}
+          </ul>
+        </div>
+        <div class="box">
+          <h4>🛡️ Kỷ luật ranh giới (Boundary Rule)</h4>
+          <p style="margin:0;font-size:0.88rem">${esc(d.rule)}</p>
+        </div>
+      </div>
+      <div class="code-split">
+        <div class="code-block before">
+          <div class="cb-head"><span>${esc(d.beforeTitle)}</span></div>
+          <pre><code>${esc(d.beforeCode)}</code></pre>
+        </div>
+        <div class="code-block after">
+          <div class="cb-head"><span>${esc(d.afterTitle)}</span></div>
+          <pre><code>${esc(d.afterCode)}</code></pre>
+        </div>
+      </div>
+    `;
+  };
+
+  $$('.t-node').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('.t-node').forEach((x) => x.classList.toggle('active', x === btn));
+      paintInspector(btn.dataset.node);
+    });
+  });
+  paintInspector('leasing-overview');
+
+  /* ---------- SECTION 3: SVG Flow vs Dependency Diagram ---------- */
+  const renderSvg = (mode) => {
+    const isDep = mode === 'dep';
+    const svg = $('#flowSvg');
+    const arrowColor = isDep ? '#d97706' : '#1d5bbf';
+    const rightArrow = isDep
+      ? `<line x1="720" y1="145" x2="642" y2="145" stroke="#197a4b" stroke-width="3.5" marker-end="url(#arrGreen)"/>
+         <text x="681" y="133" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#197a4b">implements!</text>`
+      : `<line x1="638" y1="145" x2="718" y2="145" stroke="${arrowColor}" stroke-width="3" marker-end="url(#arrBlue)"/>
+         <text x="678" y="133" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="${arrowColor}">gọi lưu DB</text>`;
+
+    const banner = isDep
+      ? '🧲 CHIỀU IMPORT TRONG CODE: Cả api/ (Trái) LẪN infrastructure/ (Phải) đều chĩa mũi tên phụ thuộc VÀO TRONG! domain/ đứng ở tâm không phụ thuộc bất kỳ ai.'
+      : '▶️ LUỒNG CHẠY LÚC RUNTIME (Slide 5): HTTP Request hoặc Cron 1h sáng (Trái) ➔ đi qua app/ ➔ gọi domain/ kiểm tra luật ➔ lưu xuống Prisma/MinIO ở infrastructure/ (Phải).';
+
+    svg.innerHTML = `
+      <defs>
+        <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="${arrowColor}"/>
+        </marker>
+        <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#197a4b"/>
+        </marker>
+      </defs>
+
+      <text x="490" y="26" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="currentColor">${esc(banner)}</text>
+
+      <!-- Box 1: API (Driving) -->
+      <rect x="20" y="58" width="195" height="175" rx="12" fill="var(--api-bg)" stroke="var(--api-bd)" stroke-width="2"/>
+      <text x="117" y="84" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="var(--api-tx)">1. leasing/api/</text>
+      <text x="117" y="103" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="var(--api-tx)">(Driving Adapters)</text>
+      <rect x="34" y="116" width="167" height="44" rx="7" fill="var(--surface)" stroke="var(--api-bd)"/>
+      <text x="117" y="136" text-anchor="middle" font-family="monospace" font-size="11" fill="currentColor">LeaseContractsController</text>
+      <text x="117" y="151" text-anchor="middle" font-family="monospace" font-size="10.5" fill="var(--muted)">+ Request/Response DTO</text>
+      <rect x="34" y="170" width="167" height="46" rx="7" fill="var(--surface)" stroke="var(--api-bd)"/>
+      <text x="117" y="190" text-anchor="middle" font-family="monospace" font-size="11" fill="currentColor">AlertsExpirationCron</text>
+      <text x="117" y="206" text-anchor="middle" font-family="monospace" font-size="10.5" fill="var(--muted)">@Cron('0 1 * * *')</text>
+
+      <!-- Arrow 1 -> 2 -->
+      <line x1="217" y1="145" x2="275" y2="145" stroke="${arrowColor}" stroke-width="3" marker-end="url(#arrBlue)"/>
+      <text x="246" y="133" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="${arrowColor}">${isDep ? 'imports' : 'DTO'}</text>
+
+      <!-- Box 2: APP -->
+      <rect x="278" y="58" width="168" height="175" rx="12" fill="var(--app-bg)" stroke="var(--app-bd)" stroke-width="2"/>
+      <text x="362" y="84" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="var(--app-tx)">2. leasing/app/</text>
+      <text x="362" y="103" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="var(--app-tx)">(Orchestrator)</text>
+      <rect x="291" y="120" width="142" height="94" rx="7" fill="var(--surface)" stroke="var(--app-bd)"/>
+      <text x="362" y="145" text-anchor="middle" font-family="monospace" font-size="11" fill="currentColor">CreateContractApp</text>
+      <text x="362" y="165" text-anchor="middle" font-family="monospace" font-size="11" fill="currentColor">UpdateAlertApp</text>
+      <text x="362" y="185" text-anchor="middle" font-family="monospace" font-size="11" fill="currentColor">ExpireOverdueApp</text>
+      <text x="362" y="204" text-anchor="middle" font-family="sans-serif" font-size="10" fill="var(--muted)">(0 chứa if/else luật!)</text>
+
+      <!-- Arrow 2 -> 3 -->
+      <line x1="448" y1="145" x2="498" y2="145" stroke="${arrowColor}" stroke-width="3" marker-end="url(#arrBlue)"/>
+      <text x="473" y="133" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="${arrowColor}">${isDep ? 'imports' : 'gọi'}</text>
+
+      <!-- Box 3: DOMAIN -->
+      <rect x="501" y="48" width="138" height="195" rx="12" fill="var(--dom-bg)" stroke="var(--dom-bd)" stroke-width="3"/>
+      <text x="570" y="74" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="var(--dom-tx)">3. domain/</text>
+      <text x="570" y="92" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="var(--dom-tx)">★ TRÁI TIM THUẦN ★</text>
+      <rect x="512" y="104" width="116" height="68" rx="7" fill="var(--surface)" stroke="var(--dom-bd)"/>
+      <text x="570" y="124" text-anchor="middle" font-family="monospace" font-size="10.5" fill="currentColor">LeaseContract</text>
+      <text x="570" y="141" text-anchor="middle" font-family="monospace" font-size="10.5" fill="currentColor">PriceLadder VO</text>
+      <text x="570" y="158" text-anchor="middle" font-family="monospace" font-size="10.5" fill="currentColor">AlertThresholds</text>
+      <rect x="512" y="180" width="116" height="48" rx="7" fill="var(--surface)" stroke="var(--dom-bd)" stroke-dasharray="4 2"/>
+      <text x="570" y="200" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="var(--dom-tx)">«interface»</text>
+      <text x="570" y="216" text-anchor="middle" font-family="monospace" font-size="10" fill="currentColor">ContractRepoPort</text>
+
+      <!-- Arrow 3 <-> 4 (Inverted in Dep mode!) -->
+      ${rightArrow}
+
+      <!-- Box 4: INFRASTRUCTURE -->
+      <rect x="722" y="58" width="238" height="175" rx="12" fill="var(--inf-bg)" stroke="var(--inf-bd)" stroke-width="2"/>
+      <text x="841" y="84" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="var(--inf-tx)">4. infrastructure/</text>
+      <text x="841" y="103" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="var(--inf-tx)">(Driven Adapters)</text>
+      <rect x="736" y="116" width="210" height="50" rx="7" fill="var(--surface)" stroke="var(--inf-bd)"/>
+      <text x="841" y="137" text-anchor="middle" font-family="monospace" font-size="11" fill="currentColor">PrismaLeaseContractRepo</text>
+      <text x="841" y="154" text-anchor="middle" font-family="monospace" font-size="10" fill="var(--muted)">SQL + parsePriceTable(Json)</text>
+      <rect x="736" y="174" width="210" height="44" rx="7" fill="var(--surface)" stroke="var(--inf-bd)"/>
+      <text x="841" y="194" text-anchor="middle" font-family="monospace" font-size="11" fill="currentColor">GeminiOcr + MinioStorage</text>
+      <text x="841" y="209" text-anchor="middle" font-family="monospace" font-size="10" fill="var(--muted)">Quét PDF &amp; Lưu file đính kèm</text>
+    `;
+
+    $('#flowCaption').innerHTML = isDep
+      ? '💡 <strong>Điểm ăn tiền nhất của Slide 16:</strong> Nhìn mũi tên màu xanh lá giữa ô số 3 và số 4! Nhờ đặt <code>interface ContractRepoPort</code> ở trong <code>domain/</code>, thằng <code>PrismaLeaseContractRepo</code> ở ngoài phải <code>implements</code> ngược vào trong — đổi từ Prisma sang Drizzle hay viết Unit Test đều không đụng 1 dòng nào của <code>domain/</code> và <code>app/</code>!'
+      : '💡 <strong>Khớp 100% Slide 5 &amp; Slide 9:</strong> Dù là khách bấm nút trên Web (<code>Controller</code>) hay đồng hồ điểm 01:00 sáng (<code>Cron</code>), cả hai đều đi qua đúng 1 cửa <code>app/</code> ➔ kiểm tra đúng 1 bộ luật <code>domain/</code> rồi mới chạm tới <code>Prisma</code>.';
+  };
+
+  $$('.m-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      $$('.m-btn').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      renderSvg(b.dataset.flow);
+    });
+  });
+  renderSvg('runtime');
+})();
+</script>
+</body>
+</html>

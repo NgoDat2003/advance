@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lộ trình tăng tốc</title>
+<style>
+:root {
+  --bg: #f5f7f9; --surface: #ffffff; --surface-2: #edf2f6; --fg: #17202a; --muted: #5b6876; --line: #d9e0e7;
+  --accent: #0b6e79; --accent-soft: #dff0f1; --ok: #1f7a3f; --ok-soft: #e1f3e7; --part: #9a6200; --part-soft: #fbefd8;
+  --no: #a3332b; --no-soft: #f8e3e1; --tc: #5a3fa8; --tc-soft: #ece6fa;
+  --f-body: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1116; --surface: #141b22; --surface-2: #1b242e; --fg: #e6edf3; --muted: #95a3b3; --line: #28333f;
+    --accent: #39c5cf; --accent-soft: #133136; --ok: #56d364; --ok-soft: #14301f; --part: #e3b341; --part-soft: #382a10;
+    --no: #f85149; --no-soft: #3a1a19; --tc: #bc8cff; --tc-soft: #291f3f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1116; --surface: #141b22; --surface-2: #1b242e; --fg: #e6edf3; --muted: #95a3b3; --line: #28333f;
+  --accent: #39c5cf; --accent-soft: #133136; --ok: #56d364; --ok-soft: #14301f; --part: #e3b341; --part-soft: #382a10;
+  --no: #f85149; --no-soft: #3a1a19; --tc: #bc8cff; --tc-soft: #291f3f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--f-body); }
+main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 6px; }
+h2 { font-size: 1.2rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 24px 0 8px; }
+p, li { max-width: 72ch; }
+.muted { color: var(--muted); }
+code { font-family: var(--f-mono); font-size: .86em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.flags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.flag { font: 600 .8rem var(--f-mono); padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.tldr { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 20px; margin-top: 24px; }
+.tldr p { margin: 6px 0; }
+.wave { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px 12px; margin: 16px 0; }
+.wave-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.wave-head h3 { margin: 14px 0 4px; }
+.sessions { font: 600 .82rem var(--f-mono); color: var(--muted); }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+tr:last-child td { border-bottom: 0; }
+.tag { display: inline-block; font-size: .76rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.deep { background: var(--ok-soft); color: var(--ok); }
+.pages { background: var(--tc-soft); color: var(--tc); }
+.skim { background: var(--part-soft); color: var(--part); }
+.defer { background: var(--surface-2); color: var(--muted); }
+.drop { background: var(--no-soft); color: var(--no); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+.card h3 { margin-top: 4px; }
+.card ul { padding-left: 18px; margin: 6px 0; }
+.warn { border-left: 4px solid var(--no); }
+.okc { border-left: 4px solid var(--ok); }
+.receipt { font: .82rem var(--f-mono); color: var(--muted); margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Lộ trình tăng tốc: học cái quan trọng trước</h1>
+<p class="muted">Scout ultra kèm lời khuyên kongming, ngày 12/11/2026. Phạm vi gồm phần còn lại của Advanced Backend (AB), Khóa 3 System Design (K3) và Khóa 4 Kafka (K4).</p>
+<div class="flags"><span class="flag">--ultra</span><span class="flag">--advice</span><span class="flag">--html</span></div>
+
+<div class="tldr">
+  <p><strong>Tăng tốc bằng cách cắt, không bằng cách đảo thứ tự.</strong> Trong mỗi khóa vẫn học theo số bài tăng dần, vì bài tập về nhà của K3 nối thành chuỗi 02 → 03 → 04 → 05 → 06 → 07. Phần tiết kiệm thời gian đến từ việc chỉ đọc đúng những trang cần thiết, học lướt hoặc hoãn những bài ít giá trị.</p>
+  <p><strong>Phần quan trọng nhất không nằm trong slide.</strong> Event loop, memory leak, BullMQ, versioning API v1→v2, hủy request và DI không có ở slide nào. Chúng phải được ôn hằng chiều trong mock, mỗi chủ đề gắn với bài học gần nó nhất.</p>
+  <p>Tổng cộng khoảng <strong>20 buổi, tức gần 4 tuần</strong> nếu học từ 5 buổi mỗi tuần. Nếu học hết mọi bài như lộ trình 30 ngày cũ thì mất khoảng 39 buổi.</p>
+</div>
+
+<h2>1. Lộ trình 3 đợt</h2>
+
+<div class="wave">
+  <div class="wave-head"><h3>Đợt 1: Advanced Backend</h3><span class="sessions">khoảng 6,5 buổi</span></div>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Bài</th><th>Chế độ</th><th>Buổi</th><th>Lý do</th></tr>
+    <tr><td>1</td><td>AB5 Networking</td><td><span class="tag skim">học nốt</span></td><td>1</td><td>Bộ guide, lab và summary đã soạn xong, không làm lại.</td></tr>
+    <tr><td>2</td><td>AB8 Security</td><td><span class="tag deep">học kỹ</span></td><td>2</td><td>JWT ở Trang 31–33, bài tập JWT kèm RBAC ở Trang 43. Học xong thì tự cài <code>JwtStrategy</code> trong NestJS.</td></tr>
+    <tr><td>3</td><td>AB15 OS</td><td><span class="tag pages">Trang 10–31, 43–46</span></td><td>1,5</td><td>Process, thread, virtual memory và I/O model là nền để trả lời câu event loop và memory leak. Trang 33–42 chỉ đọc lướt.</td></tr>
+    <tr><td>4</td><td>AB16 Integration</td><td><span class="tag deep">học kỹ</span></td><td>2</td><td>HMAC, retry IPN, idempotent handler (Trang 31–39). Lưu ý: bài này <em>không</em> dạy versioning API.</td></tr>
+  </table></div>
+</div>
+
+<div class="wave">
+  <div class="wave-head"><h3>Đợt 2: System Design 01 → 06</h3><span class="sessions">khoảng 6 buổi</span></div>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Bài</th><th>Chế độ</th><th>Buổi</th><th>Lý do</th></tr>
+    <tr><td>5</td><td>K3-01 Intro</td><td><span class="tag skim">học lướt</span></td><td>0,5</td><td>Phương pháp làm bài phỏng vấn system design.</td></tr>
+    <tr><td>6</td><td>K3-02 Estimation</td><td><span class="tag deep">học kỹ</span></td><td>1</td><td>K3-08 và K3-09 dùng lại phần ước lượng. Bài tập Trang 34 dẫn sang K3-03.</td></tr>
+    <tr><td>7</td><td>K3-03 Database</td><td><span class="tag pages">Trang 13–17, 21–23, 34–35</span></td><td>1</td><td>Partition key, LSM so với B+Tree, contention. Phần còn lại trùng với AB3, AB12, AB14 đã học.</td></tr>
+    <tr><td>8</td><td>K3-04 Caching</td><td><span class="tag skim">học lướt + lab token bucket</span></td><td>1</td><td>Cache và Redis đã học ở AB2 và AB6. Giữ đúng vị trí để không đứt chuỗi bài tập.</td></tr>
+    <tr><td>9</td><td>K3-05 Communication</td><td><span class="tag pages">lướt Trang 8–14, kỹ Trang 16–27</span></td><td>1</td><td>Phần I/O đã học sâu ở AB15. Dành sức cho HTTP/2, gRPC, serialization và so sánh Kafka với RabbitMQ.</td></tr>
+    <tr><td>10</td><td>K3-06 Microservices</td><td><span class="tag deep">học kỹ</span></td><td>1,5</td><td>Saga cần idempotency, nối từ AB16. Cuối bài có đề Liveness: <strong>tự giải trước khi mở K3-07</strong>.</td></tr>
+  </table></div>
+</div>
+
+<div class="wave">
+  <div class="wave-head"><h3>Đợt 3: Case study và Kafka</h3><span class="sessions">khoảng 7 buổi</span></div>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Bài</th><th>Chế độ</th><th>Buổi</th><th>Lý do</th></tr>
+    <tr><td>11</td><td>K3-07 DSA</td><td><span class="tag pages">Trang 7–15</span></td><td>0,5</td><td>Lời giải đề Liveness của K3-06 (sorted set, timing wheel). K3-09 dùng lại heartbeat.</td></tr>
+    <tr><td>12</td><td>K3-08 URL Shortener<br>K3-09 Threads</td><td><span class="tag deep">kỹ</span> / <span class="tag skim">lướt</span></td><td>1 + 0,5</td><td>Hai đề phỏng vấn kinh điển. Ráp lại kiến thức 02, 03, 04.</td></tr>
+    <tr><td>13</td><td>K4 Why Kafka</td><td><span class="tag deep">học kỹ</span></td><td>1</td><td>Trang 6–7 nói về dùng DB và Redis làm hàng đợi, gần BullMQ nhất. Zero-copy nằm ở bài này.</td></tr>
+    <tr><td>14</td><td>K4 Message Broker, Introduction, Core Concepts</td><td><span class="tag skim">học lướt</span></td><td>1</td><td>Nắm từ vựng: topic, partition, offset, consumer group.</td></tr>
+    <tr><td>15</td><td>K4 Liveness, Group Membership<br>K4 Producer</td><td><span class="tag skim">lướt</span> / <span class="tag pages">Trang 3–11, 29–34</span></td><td>0,5 + 0,5</td><td>Bài Problems &amp; Patterns cần 3 bài này: §4.4 dùng Liveness, §5.7 dùng consumer group, §7 dùng <code>acks=all</code> và idempotence.</td></tr>
+    <tr><td>16</td><td>K4 Problems &amp; Patterns</td><td><span class="tag pages">kỹ §4, §6, §7, lướt §1–3, §5</span></td><td>1,5</td><td>Lag, Outbox (Trang 47–61) và exactly-once là phần ăn điểm khi phỏng vấn.</td></tr>
+  </table></div>
+</div>
+
+<h3>Hoãn và bỏ</h3>
+<div class="tbl"><table>
+  <tr><th>Mục</th><th>Chế độ</th><th>Lý do</th></tr>
+  <tr><td>AB13 Clean Code</td><td><span class="tag defer">hoãn</span></td><td>Chỉ đọc dòng 140–147 về SOLID/DIP, dùng cho câu DI.</td></tr>
+  <tr><td>AB11 Regex</td><td><span class="tag defer">hoãn</span></td><td>Ít khi bị hỏi phỏng vấn, không bài nào phụ thuộc.</td></tr>
+  <tr><td>K4 Serialization, Fraud Detection</td><td><span class="tag defer">hoãn</span></td><td>Chi tiết vận hành và case study, không trúng lỗ hổng nào.</td></tr>
+  <tr><td>K4 CCDAK (3 file), <code>master-software-architecture.md</code></td><td><span class="tag defer">hoãn</span></td><td>Luyện thi chứng chỉ và sách 400 trang. Chỉ đọc sau khi đã có offer.</td></tr>
+  <tr><td>AB10 Index 01</td><td><span class="tag drop">bỏ</span></td><td>File nguồn chỉ 86 byte, không có nội dung.</td></tr>
+</table></div>
+
+<h2>2. Ôn lỗ hổng phỏng vấn mỗi chiều</h2>
+<p>Các chủ đề dưới đây không có trong slide nào. Mỗi chủ đề được gắn với bài đang học gần nhất để ôn trong mock buổi chiều. Câu hỏi lấy từ <code>interview-bank/sources/</code> (có <code>nodejs-basics</code>, <code>NestJS-Interview-Questions-And-Answers</code>, <code>fullstack-interviews</code>).</p>
+<div class="tbl"><table>
+  <tr><th>Lỗ hổng</th><th>Gắn với bài</th></tr>
+  <tr><td>Event loop, memory leak</td><td>AB15 (process, memory, I/O model)</td></tr>
+  <tr><td>JWT, JwtStrategy</td><td>AB8</td></tr>
+  <tr><td>Hủy request (AbortController, timeout)</td><td>AB5</td></tr>
+  <tr><td>DI so với DIP trong NestJS</td><td>AB4 dòng 417 (đã học) và AB13 dòng 140–147</td></tr>
+  <tr><td>BullMQ, hàng đợi</td><td>AB16 (retry, idempotent) và K4 Why Kafka Trang 6–7</td></tr>
+  <tr><td>Versioning API v1→v2</td><td>Ôn lại AB1 REST API Design</td></tr>
+  <tr><td>JS/TS và SQL cơ bản</td><td>Luyện hằng ngày, không gắn với bài nào</td></tr>
+</table></div>
+
+<h2>3. Thay đổi so với đề xuất brainstorm sáng nay</h2>
+<div class="grid2">
+  <div class="card warn">
+    <h3>Đã sửa</h3>
+    <ul>
+      <li>Bỏ việc đưa K3-05 lên đợt 1. Bài tập về nhà của K3 nối thành chuỗi, nên phải học từ 02 tới 07 đúng thứ tự.</li>
+      <li>Kéo K4 Liveness, Group và Producer lên trước Problems &amp; Patterns.</li>
+      <li>Kéo K3-07 (chỉ Trang 7–15) lên ngay sau K3-06.</li>
+      <li>Học sâu phần I/O ở AB15, còn ở K3-05 chỉ đọc lướt, để không học sâu trùng hai lần.</li>
+      <li>Thôi gắn AB16 với "versioning v1→v2". Mục Version ở Trang 35 là phiên bản thư viện.</li>
+    </ul>
+  </div>
+  <div class="card okc">
+    <h3>Giữ nguyên</h3>
+    <ul>
+      <li>AB5 chỉ học nốt, AB8 học kỹ.</li>
+      <li>K3-03 có nội dung mới (sharding, LSM), không trùng hoàn toàn với các bài AB đã học.</li>
+      <li>Hoãn AB11, CCDAK và cuốn sách kiến trúc. Bỏ AB10.</li>
+      <li>Thứ tự trong từng khóa vẫn tăng dần, nên lý do Đạt chọn học tuần tự hôm 10/11 vẫn được tôn trọng.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>4. Các cạnh phụ thuộc đã kiểm chứng</h2>
+<div class="tbl"><table>
+  <tr><th>Từ</th><th>Đến</th><th>Bằng chứng</th></tr>
+  <tr><td>AB15 Trang 28–31, 44–45</td><td>K3-05 Trang 8–14</td><td>Cùng dạy blocking, non-blocking và multiplexing I/O. Hai phần chỉ trùng một phần: K3-05 có thêm Reactor.</td></tr>
+  <tr><td>AB1 → AB16 Trang 38–39</td><td>K3-06 dòng 260</td><td>Retry IPN dẫn tới idempotent handler, và Saga cần idempotency.</td></tr>
+  <tr><td>K3-06 Trang 36</td><td>K3-07 Trang 8–14 → K3-09 dòng 276</td><td>Đề Liveness có lời giải ở K3-07. K3-09 dùng lại heartbeat.</td></tr>
+  <tr><td>K3-02 Trang 34 → 03 Trang 37 → 04 Trang 32 → 05 Trang 29 → 06 Trang 38</td><td>Bài kế tiếp</td><td>Chuỗi bài tập về nhà: mỗi bài giao đề cho bài sau.</td></tr>
+  <tr><td>K3-05 Trang 17–18, 22, 27</td><td>K4 Serialization, Why Kafka, Fraud</td><td>K3-05 giới thiệu các chủ đề mà K4 dạy sâu.</td></tr>
+  <tr><td>K4 Liveness, Group, Producer</td><td>K4 Problems &amp; Patterns §4.4, §5.7, §7</td><td><code>session.timeout.ms</code>, consumer group per instance, <code>acks=all</code> và idempotence.</td></tr>
+  <tr><td>K4 P&amp;P §6 Trang 47–61</td><td>K3-06 dòng 376–397</td><td>Outbox được dạy đầy đủ ở K4. K3-06 chỉ nhắc như một hiểu lầm. Chữ "outbox" ở K3-09 là bảng fan-out, không phải Transactional Outbox.</td></tr>
+  <tr><td>AB3, AB14 (đã học)</td><td>K3-03 dòng 286–310, Trang 34–35</td><td>Từ B+Tree sang LSM, và contention với optimistic lock.</td></tr>
+  <tr><td>AB4 dòng 417, AB13 dòng 145–147</td><td>Lỗ hổng DI</td><td>Dependency Inversion so với Dependency Injection.</td></tr>
+</table></div>
+
+<h2>5. Bản phân tích cũ: dùng được đến đâu</h2>
+<div class="tbl"><table>
+  <tr><th>File</th><th>Trạng thái</th></tr>
+  <tr><td><code>reports/TONG_QUAN_3_KHOA_HOC_MASTER_CURRICULUM.md</code></td><td><span class="tag drop">không dùng để xếp lộ trình</span> File gọi System Design là "Khóa 2" và Kafka là "Khóa 3". File cũng gán cho AB15 nội dung Zero-Copy/Page Cache (thực tế nằm ở K4 Why Kafka Trang 18) và gán cho AB16 Circuit Breaker/Backoff/Jitter. Slide gốc không có các nội dung này.</td></tr>
+  <tr><td><code>reports/LO_TRINH_HOC_CHI_TIET_A_Z_TANG_TOC.md</code></td><td><span class="tag defer">lỗi thời</span> Kế hoạch 30 ngày không bỏ bài nào, học Kafka trước System Design, và đánh số khóa lệch như trên.</td></tr>
+  <tr><td><code>TONG_QUAN_KHOA_HOC_ADVANCED_BACKEND.md</code> §3</td><td><span class="tag defer">chỉ xếp trong AB</span></td></tr>
+  <tr><td><code>reports/candidate_a_*</code>, <code>candidate_d_*</code>, lộ trình 6 cụm</td><td><span class="tag defer">đã bỏ</span></td></tr>
+  <tr><td>Memory <code>study-order-sequential</code> (10/11)</td><td><span class="tag skim">cần cập nhật</span> Lộ trình này thay quyết định 10/11 ở chỗ cắt bớt bài và cho phép xen Kafka sau K3-06. Memory cũng còn ghi bài kế tiếp là AB4, trong khi AB4 đã xong.</td></tr>
+</table></div>
+
+<h2>6. Nên tránh và cách đo tiến độ</h2>
+<div class="grid2">
+  <div class="card warn">
+    <h3>Tránh</h3>
+    <ul>
+      <li>Dùng master curriculum làm nguồn. Chỉ tin slide gốc <code>Tài Liệu/**/*.md</code>.</li>
+      <li>Soạn teacher guide hay lab đầy đủ cho các bài học lướt.</li>
+      <li>Học Kafka trước khi xong K3-05 và K3-06.</li>
+      <li>Đọc CCDAK hay cuốn sách kiến trúc trước khi có offer.</li>
+    </ul>
+  </div>
+  <div class="card okc">
+    <h3>Cách đo</h3>
+    <ul>
+      <li>Sau đợt 1: trả lời miệng 8 chủ đề từng trượt, mỗi chủ đề không quá 3 phút, kèm 10–25 dòng code tự gõ.</li>
+      <li>Sau đợt 2: tự giải đề Liveness trước khi mở K3-07.</li>
+      <li>Sau đợt 3: vẽ được Outbox và luồng exactly-once mà không nhìn slide.</li>
+      <li>Giữ nhịp từ 5 buổi mỗi tuần.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>7. Câu hỏi còn mở</h2>
+<ol>
+  <li>AB5 đã học xong chưa? Nếu đã xong thì trừ 1 buổi.</li>
+  <li>K3-04 đã xem video hoặc làm lab chưa? Nếu đã xong thì trừ 1 buổi.</li>
+  <li>Thứ tự thật của các bài K4 trong video là gì? Các file nguồn không đánh số. Nếu thứ tự video khác, cứ theo video và chỉ áp chế độ học ở trên.</li>
+  <li>Đạt có đồng ý cập nhật memory <code>study-order-sequential</code> theo lộ trình này không?</li>
+</ol>
+
+<p class="receipt">ultra: union of 5 passes, validated=9 edges, dropped=3 · verifier + advice: kongming</p>
+</main>
+</body>
+</html>

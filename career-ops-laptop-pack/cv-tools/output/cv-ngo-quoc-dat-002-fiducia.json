@@ -1,0 +1,100 @@
+{
+  "lang": "vi",
+  "page_format": "a4",
+  "candidate": {
+    "name": "Ngô Quốc Đạt",
+    "title": "Frontend Developer (ReactJS, TypeScript, Redux Toolkit, WebSocket)",
+    "phone": "(+84) 377 574 337",
+    "email": "ngodat200319@gmail.com",
+    "linkedin": {
+      "url": "https://linkedin.com/in/dat-ngo-028b3427b",
+      "display": "linkedin.com/in/dat-ngo-028b3427b"
+    },
+    "github": {
+      "url": "https://github.com/NgoDat2003",
+      "display": "github.com/NgoDat2003"
+    },
+    "portfolio": {
+      "url": "https://ngodat-portfolio.vercel.app",
+      "display": "ngodat-portfolio.vercel.app"
+    },
+    "location": "TP. Hồ Chí Minh"
+  },
+  "sections": {
+    "summary": "TÓM TẮT CHUYÊN MÔN (PROFESSIONAL SUMMARY)",
+    "competencies": "NĂNG LỰC CỐT LÕI (CORE COMPETENCIES)",
+    "experience": "KINH NGHIỆM LÀM VIỆC (WORK EXPERIENCE)",
+    "education": "HỌC VẤN (EDUCATION)",
+    "skills": "KỸ NĂNG CHUYÊN MÔN (TECHNICAL SKILLS)"
+  },
+  "summary": "Frontend Developer với gần 2 năm kinh nghiệm phát triển giao diện Web quản trị, **Dashboard giám sát thời gian thực (Realtime Monitoring)**, quản lý dữ liệu kiểm tra chất lượng (QA/QC), cảnh báo lỗi và tích hợp hệ thống **ERP** theo kiến trúc **Microservices**. Thành thạo **ReactJS, TypeScript, JavaScript (ES6+), HTML5, CSS3**, quản lý trạng thái bằng **Redux Toolkit, Context API, Zustand, TanStack Query** và xây dựng **Reusable Components** với **Ant Design, Material UI (MUI), Tailwind CSS**. Có kinh nghiệm thực chiến tích hợp **RESTful API**, xử lý dữ liệu Realtime bằng **WebSocket**, tối ưu hiệu năng, đảm bảo **Responsive Design** đa trình duyệt và làm việc với **Git, Docker, CI/CD**.",
+  "competencies": [
+    "ReactJS & TypeScript",
+    "Redux Toolkit & Context API",
+    "Realtime WebSocket & RESTful API",
+    "Monitoring Dashboard & Alerting",
+    "Ant Design, Material UI & Tailwind CSS",
+    "Reusable Components & Responsive Design",
+    "Performance Optimization",
+    "Git, Docker & CI/CD"
+  ],
+  "experience": [
+    {
+      "company": "TẬP ĐOÀN THỊNH THẾ VINH HOA",
+      "role": "Fullstack Web Developer",
+      "location": "TP. Hồ Chí Minh",
+      "context": "Tập đoàn F&B đa thương hiệu vận hành chuỗi 300+ cửa hàng trên toàn quốc (MayCha, Tam Hảo, Thức Coffee 24/7) tích hợp hệ thống quản trị ERP SAP Business One.",
+      "dates": "04/2026 - Hiện tại",
+      "bullets": [
+        "**Dashboard Giám Sát Chất Lượng & Cảnh Báo Dữ Liệu (ReactJS, TypeScript, Ant Design, Tailwind CSS):** Xây dựng giao diện Web quản trị và **Dashboard giám sát** dữ liệu kiểm tra chất lượng (QA/QC), cảnh báo lỗi đồng bộ và báo cáo vận hành theo thời gian thực cho chuỗi **300+ cửa hàng**.",
+        "**Hệ Thống Giám Sát Thiết Bị POS & Tích Hợp ERP (Microservices, RESTful API, n8n):** Phát triển công cụ giám sát trạng thái dữ liệu từ hệ thống thiết bị POS tại cửa hàng về CSDL trung tâm và **ERP SAP Business One**; chủ động phát hiện giao dịch gián đoạn/lỗi đồng bộ và kích hoạt cảnh báo tức thì hỗ trợ đội ngũ kỹ thuật bảo trì, xử lý sự cố.",
+        "**Quản Lý Người Dùng, Phân Quyền & Hợp Đồng (Next.js, Redux Toolkit, Context API):** Phát triển các chức năng quản lý người dùng (RBAC), phân quyền truy cập nội bộ với Microsoft Entra ID (MSAL) và quản lý vòng đời **100+ hợp đồng** kèm báo cáo tài chính (Dry-run, Period-locking).",
+        "**Reusable Components & Responsive UI:** Xây dựng bộ **component có khả năng tái sử dụng** cao, tối ưu hiệu năng render và đảm bảo giao diện **Responsive Design** tương thích trên nhiều trình duyệt; phối hợp chặt chẽ với **UI/UX Designer, Backend Developer và Tester (QA)** cùng quy trình **Git, Docker, CI/CD**."
+      ]
+    },
+    {
+      "company": "TADALABS",
+      "role": "Frontend Developer",
+      "location": "TP. Hồ Chí Minh",
+      "context": "Công ty công nghệ phát triển giải pháp phần mềm quản trị bán lẻ đa kênh (Omni-channel Retail Tech) và hệ sinh thái thiết bị bán hàng Inno POS Enterprise.",
+      "dates": "06/2025 - 03/2026",
+      "bullets": [
+        "**Xử Lý Dữ Liệu Realtime Bằng WebSocket (ReactJS, TypeScript, Socket.IO):** Phát triển giao diện **Realtime** nhận và hiển thị luồng dữ liệu, trạng thái kết nối và tin nhắn tức thì từ 5 kênh trên một màn hình điều hành duy nhất mà không cần tải lại trang.",
+        "**Quản Lý Thiết Bị Quầy, Kho & Bảo Trì / Bảo Hành (ReactJS, TypeScript, Vite):** Phát triển các chức năng quản lý bán hàng tại thiết bị POS, theo dõi tồn kho và quy trình quản lý **phiếu bảo trì, sửa chữa, đổi trả / bảo hành sản phẩm** đa chi nhánh tích hợp hệ thống **ERP**.",
+        "**Quản Lý State & Component Architecture (Redux Toolkit, Context API, Zustand):** Tổ chức state đa tab phức tạp và xây dựng các component tái sử dụng bằng **Material UI, Ant Design, Tailwind CSS** kết hợp **React Hook Form + Zod**.",
+        "**Tối Ưu Hiệu Năng & Trải Nghiệm Người Dùng:** Áp dụng **TanStack Query caching**, kỹ thuật **Virtualized Lists** và tối ưu re-render giúp bảng dữ liệu hàng nghìn bản ghi phản hồi tức thì; viết kiểm thử tự động **Playwright E2E**."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Kỹ sư Kỹ thuật Phần mềm",
+      "org": "Đại học Công nghiệp TP.HCM (IUH)",
+      "location": "TP. Hồ Chí Minh",
+      "year": "2021 - 2025",
+      "description": "GPA: 3.53 / 4.00 (Tốt nghiệp loại Giỏi) | Tiếng Anh: Đọc hiểu tài liệu chuyên ngành & giao tiếp kỹ thuật tốt"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend Core",
+      "items": "ReactJS (React 18/19), Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Responsive Design, Cross-browser Compatibility"
+    },
+    {
+      "category": "State Management",
+      "items": "Redux Toolkit, React Context API, Zustand, TanStack Query (React Query), React Hook Form, Zod"
+    },
+    {
+      "category": "UI Libraries & Charts",
+      "items": "Ant Design (Antd), Material UI (MUI), Tailwind CSS, Radix UI, ECharts, Recharts, Chart.js, Reusable Component Architecture"
+    },
+    {
+      "category": "API, Realtime & Architecture",
+      "items": "RESTful API, WebSocket (Socket.IO, SignalR), Microservices Integration, OpenAPI (Orval), ERP / POS / Monitoring Systems"
+    },
+    {
+      "category": "DevOps, Testing & Tools",
+      "items": "Git (GitHub/GitLab), Docker, CI/CD (GitHub Actions), Playwright E2E, Vite, Turborepo, n8n Automation, Postman"
+    }
+  ]
+}

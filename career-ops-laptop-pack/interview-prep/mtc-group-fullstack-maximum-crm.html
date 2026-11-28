@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn phỏng vấn MTC Group — Full-stack Maximum &amp; CRM (27/11)</title>
+<style>
+:root{
+  --bg:#f6f5f1;--surface:#ffffff;--surface-2:#f1efe9;--fg:#1c1c1f;--muted:#5c5c66;--border:#e2dfd7;
+  --accent:#1f57b8;--accent-soft:#e8eefc;
+  --ok:#167146;--ok-soft:#e2f3e9;--warn:#935600;--warn-soft:#fcf0d9;--bad:#b3261e;--bad-soft:#fde7e4;--fall:#475467;--fall-soft:#eceef2;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.04);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#111214;--surface:#1a1c20;--surface-2:#23262c;--fg:#ececf0;--muted:#a4a7b1;--border:#30333a;
+  --accent:#8fb1ff;--accent-soft:#1c2945;
+  --ok:#64d39d;--ok-soft:#13301f;--warn:#f1b85c;--warn-soft:#352812;--bad:#ff8d82;--bad-soft:#3b1714;--fall:#b8bfcb;--fall-soft:#262a31;
+  --shadow:none;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+code{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:.87em;background:var(--surface-2);padding:.06em .32em;border-radius:4px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top-in{max-width:960px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px;line-height:1.3;flex:1;min-width:220px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.btn{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+nav.toc{max-width:960px;margin:0 auto;padding:8px 16px 9px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--muted);font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+nav.toc a:hover,nav.toc a.on{color:var(--accent);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+main{max-width:960px;margin:0 auto;padding:18px 16px 96px;overflow-wrap:anywhere}
+section{margin:0 0 32px}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+h2 .n{flex:none;width:27px;height:27px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:700;display:grid;place-items:center}
+h3{font-size:16px;margin:16px 0 8px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin:0 0 10px}
+.card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.callout{border-radius:12px;padding:12px 15px;margin:0 0 10px;border:1px solid}
+.callout>:first-child{margin-top:0}.callout>:last-child{margin-bottom:0}
+.callout.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.callout.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.callout.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.callout.info{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.b{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.35;padding:1px 7px;border-radius:999px;vertical-align:1px;white-space:nowrap}
+.b.ok{background:var(--ok-soft);color:var(--ok)}
+.b.warn{background:var(--warn-soft);color:var(--warn)}
+.b.bad{background:var(--bad-soft);color:var(--bad)}
+.b.fall{background:var(--fall-soft);color:var(--fall)}
+.b.info{background:var(--accent-soft);color:var(--accent)}
+.say{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin:0 0 10px;font-size:15px}
+.say p{margin:0 0 7px}.say p:last-child{margin:0}
+.muted{color:var(--muted)}
+ul,ol{padding-left:1.3em;margin:6px 0}
+li{margin:.22em 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:12.5px;background:var(--surface-2);border:1px solid var(--border);border-radius:7px;padding:2px 8px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0}
+.five{counter-reset:f;list-style:none;padding:0;display:grid;gap:8px;margin:0}
+.five li{counter-increment:f;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 13px 10px 44px;position:relative;margin:0}
+.five li::before{content:counter(f);position:absolute;left:12px;top:11px;width:23px;height:23px;border-radius:7px;background:var(--accent);color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center}
+details.fc{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin:0 0 8px;box-shadow:var(--shadow)}
+details.fc>summary{list-style:none;cursor:pointer;padding:11px 105px 11px 14px;position:relative;font-weight:600;font-size:14.5px}
+details.fc>summary::-webkit-details-marker{display:none}
+details.fc>summary::after{content:"Hiện đáp án";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px}
+details.fc[open]>summary::after{content:"Ẩn"}
+details.fc .ans{padding:0 14px 12px;border-top:1px dashed var(--border);font-size:14.5px}
+details.fc .ans>:first-child{margin-top:10px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--border)}
+th{font-size:12px;color:var(--muted);font-weight:700;background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border);cursor:pointer;font-size:14px}
+.chk:last-child{border-bottom:0}
+.chk input{width:17px;height:17px;margin-top:3px;flex:none;accent-color:var(--accent)}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.status-sel{font:inherit;font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 5px;background:var(--surface-2);color:var(--fg)}
+.print-header{display:none}
+
+@media print{
+  @page{size:A4;margin:11mm 12mm}
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--surface:#fff;--surface-2:#f4f5f7;--fg:#111;--muted:#444;--border:#d4d7dd;
+    --accent:#1a4ea8;--accent-soft:#eef3fc;--ok:#15653d;--ok-soft:#ebf7f0;--warn:#8a4f00;--warn-soft:#fef6e6;--bad:#a51d1a;--bad-soft:#fdecec;
+    --shadow:none;
+  }
+  header.top,.no-print{display:none!important}
+  .print-header{display:block;border-bottom:2px solid #1a4ea8;padding-bottom:6px;margin-bottom:10px}
+  .print-header h1{margin:0;font-size:17px;color:#111}
+  .print-header p{margin:2px 0 0;font-size:11px;color:#444}
+  body{font-size:10.5px;line-height:1.42;background:#fff;color:#111}
+  main{max-width:none;padding:0}
+  section{margin:0 0 12px}
+  h2{font-size:13px;margin:0 0 6px;page-break-after:avoid;break-after:avoid}
+  h2 .n{width:19px;height:19px;font-size:10px;border-radius:5px}
+  h3{font-size:11.5px;margin:8px 0 4px;page-break-after:avoid}
+  .card,.callout,.say,details.fc,.five li{box-shadow:none;border-radius:6px;padding:7px 9px;margin:0 0 6px;break-inside:avoid;page-break-inside:avoid}
+  .five li{padding-left:31px}
+  .five li::before{left:8px;top:8px;width:17px;height:17px;font-size:10px;border-radius:4px}
+  details.fc>summary{padding:0 0 4px 0;font-size:11px}
+  details.fc>summary::after{display:none}
+  details.fc .ans{padding:4px 0 0;font-size:10.3px}
+  .say{font-size:10.5px}
+  table{font-size:9.8px}
+  th,td{padding:4px 6px}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  .tbl-wrap{overflow:visible;border-radius:5px}
+  .chk{padding:3px 0;font-size:10.2px}
+  .chk input{width:11px;height:11px;margin-top:2px}
+  .chip{font-size:9.5px;padding:1px 5px}
+  .b{font-size:9.2px;padding:0 5px}
+  .status-sel{display:none}
+  .page-break{page-break-before:always;break-before:page}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Ôn phỏng vấn MTC Group — Full-stack (Maximum &amp; CRM)<small>Thứ Sáu 27/11/2026 (14h–17h, Online) · Anh Trần Thế Cường (Trưởng phòng Vận hành) · Đã kiểm định --ultra</small></div>
+    <button class="btn no-print" id="toggleAll" type="button">Mở hết đáp án</button>
+    <button class="btn no-print" id="themeBtn" type="button">Dark/Light</button>
+    <button class="btn primary no-print" onclick="window.print()" type="button">In / Lưu PDF</button>
+  </div>
+  <nav class="toc">
+    <a href="#zalo">Zalo chốt giờ</a>
+    <a href="#onepage">Tờ 1 trang</a>
+    <a href="#claims">13 Claim CV</a>
+    <a href="#hm">Gói Anh Cường</a>
+    <a href="#tech">Kỹ thuật Maximum &amp; CRM</a>
+    <a href="#gaps">10 Câu Vá Gap</a>
+    <a href="#ask">Câu hỏi ngược</a>
+    <a href="#plan">Lộ trình 48h</a>
+  </nav>
+</header>
+
+<main>
+<div class="print-header">
+  <h1>TÀI LIỆU ÔN PHỎNG VẤN MTC GROUP — Lập trình viên Full-stack (Maximum &amp; CRM)</h1>
+  <p>Ứng viên: Ngô Quốc Đạt | Hẹn PV: Chiều Thứ Sáu 27/11/2026 (14h–17h, Online) | Người phỏng vấn: Anh Trần Thế Cường (Trưởng phòng Vận hành) | Đã kiểm định độc lập (--ultra) · 25/11/2026</p>
+</div>
+
+<section id="zalo">
+  <h2><span class="n">0</span>Hành động ngay (25/11) — Nhắn Zalo chốt giờ</h2>
+  <div class="callout info">
+    <strong>Zalo anh Trần Thế Cường:</strong> <code>0868416097</code> (<code>zalo.me/0868416097</code>) · Khung 14h–17h chiều Thứ Sáu 27/11 · Gợi ý chọn <strong>14h30</strong>.
+  </div>
+  <div class="say">
+    <p id="zaloMsg">Chào anh Cường, em là Ngô Quốc Đạt, được mời phỏng vấn vị trí Lập trình viên Full-stack – Maximum &amp; CRM qua email ngodat200319@gmail.com. Em xác nhận tham gia phỏng vấn online chiều thứ Sáu (27/11), giờ em tiện nhất: 14h30 (trong khung 14h–17h).</p>
+    <button class="btn no-print" type="button" onclick="copyText('zaloMsg', this)">Copy tin mẫu Zalo</button>
+  </div>
+  <p class="muted" style="font-size:13.5px;margin:4px 0 0"><strong>Sau khi anh Cường báo giờ &amp; gửi link họp, hỏi nhẹ 1 câu:</strong> <em>"Dạ em cảm ơn anh ạ. Cho em hỏi nhẹ buổi trao đổi dự kiến khoảng bao lâu và có phần chia sẻ màn hình hay trao đổi kỹ thuật trực tiếp không để em chuẩn bị sẵn môi trường ạ?"</em></p>
+</section>
+
+<section id="onepage">
+  <h2><span class="n">1</span>Tờ 1 trang (đọc lại sáng Thứ Sáu 27/11)</h2>
+  <div class="card">
+    <dl class="kv">
+      <dt>Người phỏng vấn</dt><dd><strong>Anh Trần Thế Cường</strong> — Trưởng phòng Vận hành (cấp quản lý trực tiếp theo JD, <em>primary decision-maker</em>). Có thể có thêm bạn IT nội bộ ngồi cùng <code>[inferred]</code>.</dd>
+      <dt>2 sản phẩm chính</dt><dd><strong>Maximum (50%)</strong>: Affiliate tài chính cho CTV <em>Maxier</em> (<code>React + Vite + NestJS 11 + TypeORM + PG16 + Redis + Socket.IO + Docker Compose</code>). <strong>CRM (15%) + Tích hợp (20%)</strong>: quản lý lead/hồ sơ telesales (<code>Next.js + NestJS microservices + Prisma + PG16 + Redis/BullMQ + Elasticsearch + PM2</code>), SLA lỗi gấp ≤ 2h.</dd>
+      <dt>Vận hành &amp; Lương</dt><dd>Văn phòng Thủ Đức (khu Vinhomes Grand Park — xác nhận lại) · <strong>T2–T7</strong> · <strong>Deploy PROD sau 20:00</strong> · <strong>12–17M gross</strong>, xét tăng sau 2 tháng thử việc · Công ty cấp <strong>Claude Code</strong>.</dd>
+    </dl>
+  </div>
+
+  <ol class="five">
+    <li><strong>Chốt sự thật ở 13 dòng Claim trước 27/11</strong> — đặc biệt 3 điểm nóng anh Cường trích thẳng (<code>BullMQ</code>, <code>GitHub Actions UAT/PROD</code>, <code>che dữ liệu nhạy cảm</code>) + <code>NestJS 11</code>, <code>Drizzle</code>, <code>PG 16</code>, <code>7 tháng / 4 hệ thống</code>. Không bịa, chọn đúng <code>(a/b/c/d)</code>.</li>
+    <li><strong>Mở bằng kết quả vận hành → rồi mới xuống kỹ thuật</strong> (Headline → Effect → Rationale → Operations): không mất lead, không tính sai hoa hồng, không lộ SĐT/CCCD, ít lỗi sau deploy.</li>
+    <li><strong>Cấm lặp 4 lỗi cũ (VOIP24H &amp; Minh Trí):</strong> (1) Gặp từ mơ hồ như "tác vụ" → hỏi lại ngay trong 5 giây; (2) Không nói "lỗi thì xử lý tay" → backfill theo ngày + alert; (3) Không nói "setTimeout 3–5 phút" → cursor pagination + queue; (4) Không "rate limit xuống 50 người" → atomic UPDATE / Redis DECR-Lua + Queue.</li>
+    <li><strong>Dùng Claude Code có 4 chốt chặn:</strong> Tự chốt thiết kế &amp; edge case trước → Soi <code>git diff</code> (N+1, lock, bảo mật, tiền) → Type-check/test trên UAT → <strong>Cấm tuyệt đối dán SĐT/CCCD khách thật hoặc secret vào AI</strong>.</li>
+    <li><strong>Bảo vệ biên giới lương &amp; lịch T2–T7:</strong> T2–T7 cả ngày = +20% giờ công (15M T2–T7 ≈ 12.5M T2–T6, thấp hơn sàn 14M của bạn!). Hỏi rõ lịch T7, tần suất deploy tối (online/OT-bù giờ), lương thử việc (85%/100%) và biên độ tăng sau 2 tháng.</li>
+  </ol>
+
+  <div class="card" style="margin-top:8px">
+    <strong>Từ khóa liếc nhanh (cấm đọc nguyên văn):</strong>
+    <div class="chips">
+      <span class="chip">Maxier · Affiliate tài chính</span>
+      <span class="chip">Idempotency + PROCESSING</span>
+      <span class="chip">BullMQ UnrecoverableError</span>
+      <span class="chip">Push sau DB commit</span>
+      <span class="chip">Snapshot hoa hồng + Clawback</span>
+      <span class="chip">TypeORM synchronize:false</span>
+      <span class="chip">prisma migrate deploy</span>
+      <span class="chip">Rollback Docker image tag cũ</span>
+      <span class="chip">Cấm raw PII trên Redis/ES/Log/AI</span>
+      <span class="chip">WHERE TIMESTAMPTZ +07 (giữ index)</span>
+      <span class="chip">EXPLAIN (không ANALYZE bừa trên PROD)</span>
+      <span class="chip">Socket.IO Sticky Sessions + IDOR guard</span>
+      <span class="chip">ORDER BY id ASC LIMIT 1000</span>
+      <span class="chip">PM2 reload + pm2-logrotate</span>
+    </div>
+  </div>
+</section>
+
+<section id="claims" class="page-break">
+  <h2><span class="n">2</span>Bảng đối chiếu 13 Claim: CV đã nộp (23/11) vs <code>cv.md</code></h2>
+  <div class="callout warn">
+    <strong>Quy tắc tự chốt 4 lựa chọn:</strong> <b>(a)</b> Đúng như CV (trực tiếp làm) · <b>(b)</b> Có làm nhưng phạm vi hẹp/POC (dùng câu thu hẹp) · <b>(c)</b> Chưa làm production, chỉ nắm nguyên lý (thừa nhận thẳng + nối cách áp dụng) · <b>(d)</b> Không chắc (tuyệt đối không tự nhắc).
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28px">#</th>
+          <th style="width:22%">Claim trên CV nộp (23/11)</th>
+          <th style="width:19%">Đối chiếu <code>cv.md</code></th>
+          <th style="width:10%">Rủi ro</th>
+          <th>Câu nói an toàn &amp; Chốt <code>(a/b/c/d)</code></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>BullMQ</strong> <em>(Anh Cường trích thẳng!)</em></td><td>Không có trong <code>cv.md</code></td><td><span class="b bad">Rất cao</span></td><td><select class="status-sel" data-k="c1"><option value="">Chốt...</option><option>a — Đã làm thật</option><option>b — POC / hẹp hơn</option><option>c — Nắm nguyên lý</option><option>d — Không chắc</option></select> Nếu (c): nói thẳng trước đây xử lý nền bằng cron/n8n; BullMQ nắm cơ chế queue/worker/backoff/<code>UnrecoverableError</code> ở mức tìm hiểu và hiểu rõ cách áp dụng cho sync lead CRM.</td></tr>
+        <tr><td>2</td><td><strong>GitHub Actions UAT/PROD</strong> <em>(Anh Cường trích thẳng!)</em></td><td><code>cv.md</code> chỉ ghi <code>GitHub Actions CI</code></td><td><span class="b bad">Rất cao</span></td><td><select class="status-sel" data-k="c2"><option value="">Chốt...</option><option>a — Đã làm thật</option><option>b — Theo luồng PR/UAT</option><option>c — Nắm nguyên lý</option><option>d — Không chắc</option></select> Nói đúng mức đã tự viết workflow YAML hay vận hành theo luồng PR → merge <code>uat</code> → <code>main/prod</code>; chứng minh kỷ luật rollback &amp; smoke test (Câu B.2).</td></tr>
+        <tr><td>3</td><td><strong>Che dữ liệu nhạy cảm (Data Masking)</strong> <em>(Anh Cường trích thẳng!)</em></td><td>Không có trong <code>cv.md</code></td><td><span class="b warn">Cao</span></td><td><select class="status-sel" data-k="c3"><option value="">Chốt...</option><option>a — Đã làm thật</option><option>b — Mới 1 phần/UI</option><option>c — Nắm nguyên lý</option><option>d — Không chắc</option></select> Chốt ở QLHD đã che trường nào, lớp nào; sau đó trình bày chuẩn 4 lớp bảo mật SĐT/CCCD cho Maximum &amp; CRM (Câu B.3).</td></tr>
+        <tr><td>4</td><td><strong><code>NestJS 11</code> / <code>(10/11)</code></strong></td><td><code>cv.md</code> chỉ ghi <code>NestJS</code></td><td><span class="b bad">Rất cao</span></td><td><select class="status-sel" data-k="c4"><option value="">Chốt...</option><option>a — Đã dùng v11</option><option>b — Chủ yếu v10</option><option>c — Nắm khác biệt</option><option>d — Không chắc</option></select> Nếu dùng v10, nói thẳng dự án cũ dùng v10, đã đọc thay đổi chính của v11 (Express v5, routing) để bắt nhịp Maximum.</td></tr>
+        <tr><td>5</td><td><strong><code>Drizzle</code></strong> <em>(nằm cạnh Prisma)</em></td><td>Không có trong <code>cv.md</code> &amp; JD</td><td><span class="b bad">Cao</span></td><td><select class="status-sel" data-k="c5"><option value="">Chốt...</option><option>a — Đã dùng dự án</option><option>b — POC / dự án nhỏ</option><option>c — Mới tìm hiểu</option><option>d — Không chắc</option></select> Rất dễ bị IT soi! Nếu chưa dùng prod: <em>"Production chính em dùng Prisma; Drizzle em mới làm thử ở dự án nhỏ để so sánh cách viết SQL-like."</em></td></tr>
+        <tr><td>6</td><td><strong>7 tháng (04–11/2026) làm 4 dự án + 22 công nghệ ở TTVH</strong></td><td>4 việc có thật nhưng ít stack hơn; thiếu chữ <code>khóa kỳ / đọc log / HDSD</code></td><td><span class="b bad">Cao</span></td><td><select class="status-sel" data-k="c6"><option value="">Chốt...</option><option>a — Đã rõ phạm vi</option><option>b — Cần rà lại team</option></select> Phân rõ quy mô team IT TTVH: dự án nào làm trọn 100% (QLHD), dự án nào phối hợp theo module/giai đoạn (QA/QC, SAP, Thức Coffee).</td></tr>
+        <tr><td>7</td><td><strong><code>PostgreSQL 16</code></strong></td><td><code>cv.md</code> có <code>PostgreSQL</code> + <code>Prisma</code> (không ghi v16)</td><td><span class="b warn">Cao</span></td><td><select class="status-sel" data-k="c7"><option value="">Chốt...</option><option>a — Đúng PG 16</option><option>b — PG 14/15</option><option>d — Không nhớ version</option></select> Tự tin phần schema, Prisma, SQL join/group; không chém tính năng riêng PG 16 nếu thực tế dùng bản cũ hơn.</td></tr>
+        <tr><td>8</td><td><strong>TADALABS: OmniChat <code>REST API &amp; Webhook</code>, <code>Socket.IO</code>, tồn kho realtime</strong></td><td><code>cv.md</code> có OmniChat Socket.IO + POS tồn kho (không ghi Webhook)</td><td><span class="b warn">Cao</span></td><td><select class="status-sel" data-k="c8"><option value="">Chốt...</option><option>a — Làm cả FE+BE</option><option>b — Chủ yếu FE Client</option><option>d — Không chắc</option></select> Nói rõ phần <strong>Socket.IO Client / UI</strong> bạn trực tiếp làm vs phần backend Webhook của team; tránh nhận bừa nếu không viết backend Webhook.</td></tr>
+        <tr><td>9</td><td><strong>TADALABS: API Python ERPNext (hóa đơn, đối soát, lịch sử đơn)</strong></td><td><code>cv.md</code> chỉ ghi tham gia nhóm ERPNext</td><td><span class="b warn">Cao</span></td><td><select class="status-sel" data-k="c9"><option value="">Chốt...</option><option>a — Tự viết đủ 3 API</option><option>b — Viết 1 phần</option><option>d — Không chắc</option></select> Chốt chính xác API Python nào bạn trực tiếp code để không bị vặn vào phần đồng nghiệp làm.</td></tr>
+        <tr><td>10</td><td><strong>Thức Coffee (<code>React 19, Vite, Express, Docker Compose, Nginx</code>), <code>Sentry</code>, <code>Zod</code></strong></td><td>Không gắn vào Thức Coffee trong <code>cv.md</code>; thiếu Vite/Compose/Nginx/Sentry/Zod</td><td><span class="b warn">Cao</span></td><td><select class="status-sel" data-k="c10"><option value="">Chốt...</option><option>a — Tự dựng hết</option><option>b — Dùng cấu hình sẵn</option><option>c — Nắm cơ bản</option><option>d — Không chắc</option></select> Chỉ nhận "tự cấu hình" phần trực tiếp viết; phần chạy/đọc log trên môi trường có sẵn nói đúng mức đó.</td></tr>
+        <tr><td>11</td><td><strong><code>300+ cửa hàng</code> &amp; <code>04/2026–11/2026</code></strong></td><td><code>cv.md</code> ghi <code>200+</code> &amp; <code>Hiện tại</code> (mốc nghỉ 06/11 cần xác nhận)</td><td><span class="b info">Vừa</span></td><td><select class="status-sel" data-k="c11"><option value="">Chốt...</option><option>Chốt 200+ cửa hàng</option><option>Chốt 300+ cửa hàng</option></select> Chọn 1 con số thực tế nhất quán suốt buổi; giữ mốc <code>04/2026–11/2026</code> như CV đã nộp (sau PV đồng bộ lại <code>cv.md</code>).</td></tr>
+        <tr><td>12</td><td><strong><code>n8n (POC) + Webhook Telegram + SQL đối soát</code></strong></td><td><code>cv.md</code> xác minh <code>n8n</code>, <code>iPOS</code>, <code>6 DB trung gian</code>, <code>1–2 giờ/ngày</code></td><td><span class="b info">Một phần</span></td><td><select class="status-sel" data-k="c12"><option value="">Chốt...</option><option>a — Khớp hết</option><option>b — Đối chiếu 6 vs 7 DB</option></select> Đối chiếu lại số 6 hay 7 DB (1 tổng + 6 brand); bỏ câu cũ "còn lỗi thì sửa tay".</td></tr>
+        <tr><td>13</td><td><strong><code>Playwright</code></strong> (CÓ trong <code>cv.md</code>) &amp; thâm niên gần 2 năm vs 2–4 năm</td><td><code>cv.md</code> xác minh <code>Playwright</code>; đi làm từ 03/2025 (~1 năm 8 tháng)</td><td><span class="b ok">Lợi thế</span></td><td>Chuẩn bị 1 câu 20s về việc đã làm với Playwright. Không khai khống năm kinh nghiệm — dẫn chứng bằng ownership end-to-end dự án thật.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="hm" class="page-break">
+  <h2><span class="n">3</span>Gói <code>hiring-manager</code> — Anh Trần Thế Cường</h2>
+
+  <details class="fc" open>
+    <summary>A.1 Giới thiệu bản thân (≤60s) + Lý do nghỉ TTVH + Các bên đang PV <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <div class="say">
+        <p>"Dạ em chào anh Cường. Em là Đạt, Fullstack Developer với gần 2 năm kinh nghiệm làm sản phẩm vận hành thật bằng React/Next.js và Node.js/NestJS với PostgreSQL. Ở TADALABS, em xây phân hệ bán hàng POS và chat đa kênh OmniChat (Socket.IO) gom 5 kênh về một màn hình. Gần đây nhất ở Tập đoàn Thịnh Thế Vinh Hoa, em trực tiếp làm việc với Kế toán, Pháp chế, QA/QC và Vận hành để dựng hệ thống quản lý hơn 100 hợp đồng mặt bằng (Next.js, NestJS, Prisma, PostgreSQL), làm dashboard QA/QC và dựng luồng đối soát doanh thu iPOS–SAP bằng n8n giúp kế toán tiết kiệm 1–2 giờ mỗi ngày. Em rất thích MTC vì đúng hai thứ em muốn gắn bó: sản phẩm có hàng trăm người dùng thật mỗi ngày như Maximum &amp; CRM, và tự làm trọn tính năng từ yêu cầu Vận hành tới lúc lên PROD ổn định ạ."</p>
+      </div>
+      <ul>
+        <li><strong>Lý do nghỉ TTVH</strong> <em>(xác nhận lại trước PV)</em>: "Dạ công ty cũ thu hẹp nhân sự, ngày cuối của em là 06/11 nên em có thể đi làm ngay ạ."</li>
+        <li><strong>Đang PV thêm ở đâu?</strong> "Em có trao đổi với vài bên Fullstack Node/React, nhưng ưu tiên hàng đầu là sản phẩm chạy thật và gắn bó lâu dài ở khu Thủ Đức như MTC."</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>A.2 Dự án tiêu biểu tự làm trọn từ yêu cầu → vận hành (90s–2p) + Câu mở QA/QC 20s <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <ul>
+        <li><strong>Headline &amp; Effect:</strong> Tự thiết kế và phát triển hệ thống quản lý vòng đời <strong>100+ hợp đồng</strong> mặt bằng ở TTVH (ký mới, phụ lục, thanh lý), giúp kế toán xuất bút toán sang SAP B1 đúng kỳ và không trùng lặp.</li>
+        <li><strong>Làm với non-IT:</strong> Ngồi trực tiếp với Pháp chế &amp; Kế toán chốt nghiệp vụ (tách phụ lục thay vì sửa đè để giữ dấu vết đối chiếu; <em>chỉ kể thêm Dry-run / khóa kỳ 403 nếu bạn xác nhận đúng code mình làm</em>).</li>
+        <li><strong>Operations:</strong> Next.js, NestJS, Prisma, PostgreSQL <em>(chỉ kể thêm OpenAPI-Orval / <code>SELECT ... FOR UPDATE</code> nếu xác nhận đúng QLHD)</em>; test với kế toán trên môi trường thử nghiệm rồi bàn giao vận hành.</li>
+        <li><strong>Câu mở QA/QC 20s (chống ngập ngừng):</strong> "Ở hệ thống QA/QC chuỗi cửa hàng, em làm dashboard điểm chất lượng, tính phí QC và xuất bảng lương theo ma trận 3 tầng điểm (tiêu chí thường, lỗi knock-out nhóm, lỗi risk về 0 cả bài) cho 2 mô hình tự quản lý &amp; nhượng quyền."</li>
+        <li><strong>Khi yêu cầu Vận hành mơ hồ:</strong> Hỏi đầu ra cần nhìn thấy &amp; lỗi sợ nhất → vẽ luồng/màn hình mẫu chốt nhanh → chia ticket lên Plane kèm ước lượng rồi mới code.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>A.3 Kế hoạch 2 tháng thử việc (bám sát Mục 5 JD, 40s) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <ul>
+        <li><strong>Headline:</strong> Đi từ <strong>chạy ổn &amp; nắm luồng tiền/lead ở Tháng 1</strong> sang <strong>tự chủ trọn 2 tính năng Maximum &amp; xử lý gấp CRM ≤ 2 giờ ở Tháng 2</strong>.</li>
+        <li><strong>Tuần 1–2 (Đọc source cũ an toàn):</strong> Chạy Maximum ở local/UAT, vẽ sơ đồ luồng dữ liệu chính (DB → API → Queue → UI), đọc quy trình PR/deploy và deploy log gần nhất.</li>
+        <li><strong>Hết Tháng 1:</strong> Xử lý <strong>≥ 5 ticket bug</strong> trên Maximum đúng luồng PR → UAT → PROD sau 20:00 (0 lỗi hồi quy); nắm bản đồ service/log CRM.</li>
+        <li><strong>Tháng 2:</strong> Tự làm trọn <strong>≥ 2 tính năng Maximum</strong> (Plane → UAT → PROD + HDSD ngắn) &amp; đạt SLA phản hồi lỗi gấp CRM <strong>≤ 2 giờ</strong>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>A.4 Dùng Claude Code để build nhanh mà vẫn kiểm soát chất lượng (35s) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <ul>
+        <li><strong>4 chốt chặn:</strong> (1) Tự chốt thiết kế, schema &amp; edge case, chia task nhỏ trước khi prompt; (2) Soi kỹ từng dòng <code>git diff</code> (N+1, lock/transaction, phân quyền, làm tròn tiền); (3) Bắt buộc chạy type-check, lint, test &amp; kiểm tra tay trên UAT; (4) <strong>Tuyệt đối không dán SĐT/CCCD khách thật hay secret/token PROD vào prompt AI.</strong></li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>A.5 Triage 3 việc gấp nổ cùng lúc: Feature Maximum 20h vs Lỗi CRM (SLA 2h) vs Báo cáo Metabase (35s) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <ul>
+        <li><strong>Headline:</strong> Ưu tiên theo <strong>mức độ chặn doanh thu/vận hành</strong> và <strong>báo sớm trade-off trên Slack/Plane</strong> thay vì im lặng rồi trễ cả ba.</li>
+        <li><strong>Bước 1:</strong> Xử lý ngay lỗi CRM không chia lead (đang chặn cả đội telesales) — báo nhận ngay trên Slack giữ SLA.</li>
+        <li><strong>Bước 2 (trong 15 phút đầu):</strong> Nhắn anh Cường &amp; admin tình hình, hỏi độ gấp của báo cáo Metabase (nếu chỉ là 1 query ngắn 15 phút thì làm liền sau khi CRM ổn), đồng thời xin chốt xem tính năng Maximum có dời sang tối hôm sau hay cắt nhỏ scope để không deploy ẩu lúc 20:00.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>A.6 Lịch T2–T7, Deploy PROD sau 20:00 &amp; Mức lương mong muốn (bảo vệ sàn 14M+) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <div class="callout bad">
+        <strong>Cảnh báo quy đổi giờ công:</strong> T2–T7 cả ngày = <strong>+20% giờ công</strong> so với T2–T6 (15M T2–T7 ≈ 12.5M T2–T6, dưới sàn 14M trong <code>_profile.md</code>!). <strong>Không hạ về 13–14M.</strong>
+      </div>
+      <ul>
+        <li><strong>Lịch &amp; deploy tối:</strong> "Em hiểu sản phẩm có hàng trăm CTV &amp; telesales dùng ban ngày nên deploy sau 20:00 rất hợp lý. Với các đợt release có lịch báo trước em sẵn sàng phối hợp và test kỹ trên UAT để giảm tối đa sự cố ngoài giờ; lát anh chia sẻ thêm giúp em lịch T7 và tần suất deploy tối nhé."</li>
+        <li><strong>Neo lương:</strong> T2–T7 sáng/cách tuần → <strong>15–17M gross</strong>; T2–T7 cả ngày + trực deploy tối thường xuyên → <strong>16–17M gross</strong> (mức trên của khung JD), đồng thời hỏi rõ lương thử việc (85% hay 100%) và biên độ tăng cụ thể sau 2 tháng.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section id="tech" class="page-break">
+  <h2><span class="n">4</span>Gói <code>peer-tech</code> — Kỹ thuật thực chiến Maximum &amp; CRM</h2>
+
+  <details class="fc">
+    <summary>B.1 Đồng bộ Lead <code>Maximum ↔ CRM</code>, BullMQ &amp; Nghiệp vụ Affiliate tài chính (40s) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <p><strong>Headline:</strong> Không mất lead, không trùng hồ sơ/hoa hồng (nối từ kinh nghiệm đối soát iPOS–SAP &amp; xuất bút toán không trùng kỳ).</p>
+      <ul>
+        <li><strong>Luồng chuẩn:</strong> Lưu PG16 trạng thái <code>PENDING_SYNC</code> trước → <strong>sau khi DB commit</strong> mới push <code>leadId</code> vào <strong>BullMQ</strong> (<code>jobId</code> cố định) để worker gọi CRM/đối tác bất đồng bộ. Có cron quét bù (claim nguyên tử <code>PENDING_SYNC → SYNCING</code>) chống mất nếu Redis sập.</li>
+        <li><strong>Chống trùng 2 tầng:</strong> (1) Kỹ thuật: <code>idempotency_key</code> + <code>UNIQUE</code> DB + trạng thái <code>PROCESSING</code> (request 2 đến khi request 1 chưa xong trả <code>409</code>/đang xử lý); (2) Nghiệp vụ Affiliate: chuẩn hóa SĐT/CCCD, check cửa sổ dedup 30–90 ngày giữa các Maxier, lưu <code>ref_code/utm/timestamp</code> giải trình hoa hồng.</li>
+        <li><strong>Lỗi đối tác:</strong> <code>5xx</code>/timeout retry exponential backoff (check trạng thái/mã dedup trước khi bắn lại nếu ngân hàng không có idempotency); <code>4xx</code> (sai CCCD) throw <strong><code>UnrecoverableError</code></strong> trong BullMQ để dừng retry ngay + alert Slack/n8n.</li>
+        <li><strong>Hỏi thêm — Bank gửi file Excel đối soát:</strong> Đọc bằng Stream vào bảng staging → đối soát → <strong>snapshot tỷ lệ hoa hồng</strong> lúc tạo lead/giải ngân → khóa kỳ chi trả; hủy hồ sơ sau đó thì ghi <strong>bút toán clawback</strong> ở kỳ kế tiếp, không sửa đè lịch sử. Webhook nhận về verify HMAC bằng <code>crypto.timingSafeEqual</code> (hoặc IP whitelist/API key), trả <code>200 OK</code> nhanh rồi xử lý nền.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>B.2 Deploy <code>UAT → PROD</code> sau 20:00, Migration an toàn &amp; Rollback (40s) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <p><strong>Headline:</strong> Ưu tiên phục hồi dịch vụ trong 1–2 phút khi có sự cố và bảo vệ toàn vẹn DB.</p>
+      <ul>
+        <li><strong>Trước deploy:</strong> PR review → xanh CI trên <code>uat</code> → test UAT → hoàn tất <strong><code>pg_dump</code> TRƯỚC khi chạy migration</strong> (tránh <code>ACCESS SHARE</code> lock đụng <code>ALTER TABLE</code>).</li>
+        <li><strong>Kỷ luật ORM:</strong> Maximum (TypeORM) bắt buộc <strong><code>synchronize: false</code></strong>; CRM (Prisma) chỉ chạy <strong><code>prisma migrate deploy</code></strong> (cấm <code>migrate dev</code>/<code>db push</code>). Migration theo <strong>Expand → Migrate → Contract</strong> + <code>CREATE INDEX CONCURRENTLY</code>.</li>
+        <li><strong>Sau deploy &amp; Rollback:</strong> Smoke test luồng sống còn + soi log 10–15p + ghi deploy log. Nếu lỗi: <strong>rollback ngay về Docker image tag ổn định trước đó</strong> (cấm <code>:latest</code>) / release PM2 cũ trước, rồi mới <code>git revert</code> &amp; debug trên UAT.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>B.3 Che dữ liệu nhạy cảm khách hàng (SĐT, CCCD) — 4 lớp bảo mật (40s) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <ul>
+        <li><strong>1. API &amp; Telesales:</strong> Backend mặc định trả bản che (<code>090***5678</code>, <code>********1234</code>). Endpoint <code>unmask</code> riêng kiểm quyền đúng hồ sơ được giao + quota/ngày + <strong>AuditLog</strong>; gọi điện qua click-to-call ẩn số.</li>
+        <li><strong>2. Cấm raw PII trên Redis/BullMQ &amp; Elasticsearch:</strong> Job BullMQ chỉ truyền <code>leadId</code> (worker tự đọc PG16); ES không index raw SĐT/CCCD mà dùng bản che hoặc <strong>HMAC-SHA256 hash</strong> để search/dedup.</li>
+        <li><strong>3. Quét sạch Log, Sentry &amp; AI:</strong> Redact <code>phone/cccd/token</code> ở NestJS Exception Filter, ORM error log, Sentry; <strong>cấm dán dữ liệu thật vào Claude Code</strong>.</li>
+        <li><strong>4. Export &amp; UAT:</strong> View Metabase mặc định đã che; bản dump về UAT phải anonymize trước; dev không kéo dump PII thô về máy cá nhân.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>B.4 PostgreSQL 16, SQL Metabase &amp; Chuyển đổi Prisma ↔ TypeORM (40s) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <ul>
+        <li><strong>Prisma ↔ TypeORM:</strong> Nền tảng PG + Prisma từ QLHD giúp bắt nhịp TypeORM nhanh (chú ý <code>synchronize: false</code>, <code>QueryRunner</code> transaction, tránh N+1 và bẫy <code>take/skip</code> khi <code>leftJoinAndSelect</code> 1–N).</li>
+        <li><strong>4 bẫy SQL Metabase:</strong> (1) Chống nhân bản khi <code>JOIN</code> 1–N bằng CTE gom nhóm trước; (2) Tiền/hoa hồng dùng <code>NUMERIC</code>; (3) Đổi <code>AT TIME ZONE 'Asia/Ho_Chi_Minh'</code> ở <code>SELECT/GROUP BY</code> để đơn <strong>00:00–06:59 giờ VN</strong> (17:00–23:59 UTC hôm trước) không tụt về ngày hôm trước — còn ở <code>WHERE</code> lọc khoảng nửa mở <code>&gt;= 'YYYY-MM-DD 00:00:00+07' AND &lt; next_day</code> để <strong>giữ B-tree index</strong>; (4) Metabase dùng account <strong>read-only + <code>statement_timeout</code></strong>, <strong>không chạy <code>EXPLAIN ANALYZE</code> bừa trên PROD</strong> (chạy <code>EXPLAIN</code> hoặc test ở UAT/replica).</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>B.5 Socket.IO Realtime (Maximum &amp; OmniChat — 35s) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <ul>
+        <li><strong>Chống IDOR &amp; Auth:</strong> Verify JWT lúc handshake, lấy <code>userId/role</code> từ <code>socket.data.user</code> để join room — <strong>tuyệt đối không tin <code>userId</code> client gửi lên</strong>; disconnect/re-auth khi phiên bị thu hồi.</li>
+        <li><strong>Không mất tin khi rớt 4G:</strong> Lưu DB trước rồi mới <code>emit</code>; reconnect thì gọi API sync/invalidate TanStack Query.</li>
+        <li><strong>Scale nhiều instance:</strong> <code>@socket.io/redis-adapter</code> + <strong>Sticky Sessions</strong> ở Nginx (hoặc ép <code>transports: ['websocket']</code>) tránh lỗi <code>400 Session ID unknown</code>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>B.6 Xử lý lỗi gấp CRM (SLA ≤ 2 giờ) &amp; Debug Production (40s) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <ul>
+        <li><strong>1. Tiếp nhận &amp; chặn thiệt hại (5–10p):</strong> Báo Slack đã nhận, kiểm <strong>deploy/config gần nhất</strong>; lỗi diện rộng thì tạm rollback hoặc pause worker BullMQ trước.</li>
+        <li><strong>2. Soi đúng điểm:</strong> <code>docker compose logs</code> / <code>pm2 status</code> &amp; <code>pm2 logs --err</code>, BullMQ <code>failed</code>, <code>pg_stat_activity</code> (lock/chậm), <code>df -h</code> (full disk).</li>
+        <li><strong>3. Kiểm snapshot cấu hình:</strong> Tra theo correlation ID + kiểm tra tỷ lệ hoa hồng/cấu hình <em>tại thời điểm tạo hồ sơ</em>.</li>
+        <li><strong>4. Vá trên UAT:</strong> Tái hiện ở UAT (không sửa mò trên PROD) → hotfix gọn → deploy → theo dõi log + viết post-mortem &amp; regression test.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fc">
+    <summary>B.7 Quick-Defense: Elasticsearch · PM2/Linux · NestJS Microservices · Backup &amp; Mobile UX (25s/mảng) <code>[inferred from JD]</code></summary>
+    <div class="ans">
+      <ul>
+        <li><strong>Elasticsearch (CRM):</strong> Nói thẳng chưa vận hành prod lớn; nắm kiến trúc PG16 = source of truth → sync qua BullMQ (version/<code>updatedAt</code> chống ghi ngược + job reindex), <code>keyword</code> vs <code>text</code>, <strong>cấm index raw SĐT/CCCD</strong>.</li>
+        <li><strong>PM2 &amp; Linux:</strong> Ưu tiên <code>pm2 reload</code> (cluster zero-downtime + <code>SIGINT</code>) thay <code>restart</code>; cài <code>pm2-logrotate</code> tránh full disk; soi <code>pm2 status/logs --err</code>, <code>df -h</code>, <code>free -m</code>, <code>ss -tulpn</code>.</li>
+        <li><strong>NestJS Microservices &amp; Lifecycle:</strong> <code>@MessagePattern</code> (req-res) vs <code>@EventPattern</code> (async) + Correlation ID; vòng đời <code>Middleware → Guard → Interceptor → Pipe → Controller → ExceptionFilter</code>.</li>
+        <li><strong>Backup DB:</strong> <code>pg_dump -Fc</code> định kỳ lưu off-server (mã hóa PII) + snapshot trước migration + <strong>test restore định kỳ lên UAT</strong>.</li>
+        <li><strong>Mobile UX Maxier:</strong> Form nhiều bước lưu nháp (<code>localStorage</code>), khóa double-tap + idempotency key trên 4G yếu, nén ảnh CCCD ở client, table → card layout.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section id="gaps">
+  <h2><span class="n">5</span>10 câu nền tảng — Vá 100% lỗ hổng <code>question-bank.md</code></h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:26px">#</th><th style="width:24%">Chủ đề</th><th>Đáp án miệng chuẩn (20–30 giây)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Concurrency / Tải lớn</strong> <span class="b bad">09/11</span></td><td>2 req: <code>SELECT ... FOR UPDATE</code> + check lại + <code>UNIQUE</code>. Tải cao: atomic <code>UPDATE ... WHERE stock &gt;= 1</code> (<code>affectedRows=1</code>) hoặc <strong>Redis atomic <code>DECR</code> / Lua script</strong> → đẩy BullMQ. <em>Cấm rate-limit chặn khách hợp lệ.</em></td></tr>
+        <tr><td>2</td><td><strong>File 1 triệu dòng</strong> <span class="b bad">09/11</span></td><td>Cấm <code>readFileSync</code>. Dùng <code>stream.pipeline</code> / <code>for await</code> + <code>createReadStream</code>, gom lô 1.000 dòng bulk insert (tự backpressure, RAM ổn định vài chục MB). Export lớn đẩy BullMQ chạy nền + trả link tải.</td></tr>
+        <tr><td>3</td><td><strong>Batch job / Backfill</strong> <span class="b warn">09/11</span></td><td>Cấm tăng timeout mù quáng. Dùng cursor <strong><code>WHERE id &gt; last_id ORDER BY id ASC LIMIT 1000</code></strong> + checkpoint + tham số <code>fromDate/toDate</code> để backfill + upsert <code>ON CONFLICT</code>.</td></tr>
+        <tr><td>4</td><td><strong>Node.js cho tác vụ gì?</strong> <span class="b warn">09/11</span></td><td><em>Gặp từ mơ hồ: hỏi làm rõ trong 5 giây!</em> <strong>Hợp:</strong> I/O-bound (API, Webhook, Socket.IO, queue worker). <strong>Không hợp:</strong> CPU-bound nặng → tách <code>worker_threads</code> / BullMQ worker riêng.</td></tr>
+        <tr><td>5</td><td><strong>JWT (<code>jsonwebtoken</code>)</strong> <span class="b bad">04/11</span></td><td><code>header.payload.signature</code> (<code>base64url</code>, ai cũng đọc được payload → cấm để PII). <code>jwt.sign</code> tạo, <code>jwt.verify</code> kiểm chữ ký+hạn, <code>jwt.decode</code> chỉ đọc (cấm auth). Lưu cookie <code>httpOnly + Secure + SameSite</code>; refresh rotation ở DB/Redis.</td></tr>
+        <tr><td>6</td><td><strong>Node.js Event Loop</strong> <span class="b bad">04/11</span></td><td>JS đơn luồng non-blocking: network I/O qua OS (<code>epoll/kqueue</code>), file/crypto qua libuv thread pool. Pha <code>timers → poll → check</code>; xen giữa chạy hết microtask: <code>process.nextTick</code> → <code>Promise</code>.</td></tr>
+        <tr><td>7</td><td><strong>API v1 → v2 đổi DB</strong> <span class="b bad">04/11</span></td><td><strong>Expand → Migrate → Contract:</strong> thêm cột mới song song + <code>CREATE INDEX CONCURRENTLY</code> → ghi kép → migrate theo lô → chuyển dần client sang v2 → hết traffic v1 mới xóa cột cũ.</td></tr>
+        <tr><td>8</td><td><strong>Memory Leak</strong> <span class="b bad">04/11</span></td><td>RAM tăng đều không hạ sau GC (cache <code>Map</code> vô hạn, quên gỡ Socket/event listener, quên đóng kết nối DB/Redis, quên <code>clearInterval</code>). <strong>Cấm chụp heap snapshot trên PROD</strong> (stop-the-world/OOM) — soi <code>pm2 monit</code>/<code>docker stats</code>, tái hiện ở UAT chụp 3 snapshot (hoặc <code>--heap-prof</code>).</td></tr>
+        <tr><td>9</td><td><strong>Cancel Request</strong> <span class="b bad">04/11</span></td><td><code>AbortController</code> truyền <code>signal</code> vào <code>fetch/axios</code> (TanStack Query truyền sẵn), gọi <code>abort()</code> ở cleanup <code>useEffect</code>, và bỏ qua <code>AbortError/CanceledError</code> ở <code>catch</code> để không hiện toast lỗi giả.</td></tr>
+        <tr><td>10</td><td><strong><code>React.memo</code> / <code>useCallback</code> / <code>useMemo</code></strong> <span class="b warn">04/11</span></td><td><code>memo</code> chặn re-render con khi props không đổi; <code>useCallback</code> giữ ref hàm; <code>useMemo</code> giữ kết quả tính nặng. Chỉ dùng cho list/form/chart nặng hoặc prop truyền vào con bọc <code>memo</code> — không lạm dụng.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="ask">
+  <h2><span class="n">6</span>Câu hỏi ngược sắc bén &amp; Company Signals</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Dành cho Anh Cường (<code>hiring-manager</code>)</h3>
+      <ol>
+        <li><strong>Nỗi đau ưu tiên Maximum:</strong> Trong 2–3 tháng tới anh ưu tiên giải quyết nhất mảng nào — UI nhập hồ sơ cho Maxier, đồng bộ lead sang CRM/đối tác, hay báo cáo đối soát hoa hồng?</li>
+        <li><strong>Team &amp; bàn giao:</strong> Đội IT nội bộ hiện mấy người giữ Maximum &amp; CRM? Ai review PR và bàn giao luồng CRM tháng đầu?</li>
+        <li><strong>Lịch T7 &amp; Deploy tối:</strong> Lịch T7 là sáng/cách tuần hay cả ngày? Deploy sau 20h trung bình mấy lần/tuần, làm online ở nhà được không, có bù giờ/OT khi sự cố kéo dài không?</li>
+        <li><strong>Thử việc &amp; Tăng lương:</strong> Còn vòng kỹ thuật nào nữa không? Lương thử việc 85% hay 100%, và khi đạt 3 chỉ số mục 5 sau 2 tháng khung xét tăng khoảng thế nào?</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Dành cho Đội IT nội bộ (<code>peer-tech</code>)</h3>
+      <ol>
+        <li><strong>Release &amp; Migration:</strong> Trên Maximum (TypeORM) và CRM (microservices + Prisma), quy trình review PR, chạy migration DB và rollback hiện tại team làm thế nào?</li>
+        <li><strong>Tải sự cố SLA 2h:</strong> Trung bình mỗi tuần có khoảng bao nhiêu ca lỗi gấp CRM, hay rơi vào webhook/đối tác hay giao diện/báo cáo?</li>
+        <li><strong>Nợ kỹ thuật:</strong> Phần nợ kỹ thuật hoặc bài toán nào anh em muốn ưu tiên cải thiện nhất trong quý tới?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <h2><span class="n">7</span>Lộ trình 48 giờ (25/11 → 27/11)</h2>
+  <div class="card">
+    <label class="chk"><input type="checkbox" data-k="t1"><span><strong>[Ngay 25/11 — 10p]</strong> Nhắn Zalo anh Cường chốt giờ (gợi ý 14h30 Thứ Sáu 27/11).</span></label>
+    <label class="chk"><input type="checkbox" data-k="t2"><span><strong>[25/11 — 40p]</strong> Mở bản CV 23/11 song song Bảng 13 Claim ở Mục 2 và chốt dứt điểm <code>(a/b/c/d)</code> cho từng dòng.</span></label>
+    <label class="chk"><input type="checkbox" data-k="t3"><span><strong>[25/11 — 20p]</strong> Dạo nhanh <code>maximum.vn</code> xem giao diện, chiến dịch vay/thẻ/bảo hiểm và cách gọi <em>Maxier</em>.</span></label>
+    <label class="chk"><input type="checkbox" data-k="t4"><span><strong>[Sáng 26/11 — 60p]</strong> Ôn kỹ B.1–B.7 (Sync/Affiliate, Deploy/Rollback, PII 4 lớp, PG16/Metabase, Socket.IO, SLA 2h, ES/PM2/Backup/Mobile) &amp; Bảng 10 câu vá gap.</span></label>
+    <label class="chk"><input type="checkbox" data-k="t5"><span><strong>[Chiều 26/11 — 45p]</strong> Bấm giờ nói thành tiếng &amp; ghi âm nghe lại: Giới thiệu ≤60s, QLHD ≤2p, QA/QC 20s, Kế hoạch 2 tháng 40s, Claude Code 35s, Triage 35s.</span></label>
+    <label class="chk"><input type="checkbox" data-k="t6"><span><strong>[Tối 26/11 — 40p]</strong> Chạy 1 buổi mock (<code>/career-ops interview/practice</code>) vặn 3 claim nóng &amp; câu mơ hồ (luyện hỏi lại trong 5s). <strong>Ngủ trước 23:00.</strong></span></label>
+    <label class="chk"><input type="checkbox" data-k="t7"><span><strong>[Sáng 27/11 — 30p]</strong> Đọc lại duy nhất Tờ 1 trang, bảng Claim đã chốt &amp; 4 câu hỏi ngược. Không học nhồi sau 11:30.</span></label>
+    <label class="chk"><input type="checkbox" data-k="t8"><span><strong>[Trước giờ PV 30p]</strong> Thử cam/mic/ánh sáng/4G dự phòng, đặt tên <em>Ngô Quốc Đạt</em>, mở sẵn CV 23/11 ở cửa sổ phụ (chỉ tra), đóng hết source code công ty cũ.</span></label>
+  </div>
+</section>
+</main>
+
+<script>
+const storeKey = 'mtc-prep-v1';
+const state = JSON.parse(localStorage.getItem(storeKey) || '{}');
+const save = () => localStorage.setItem(storeKey, JSON.stringify(state));
+
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(el => {
+  if (state[el.dataset.k]) el.checked = true;
+  el.addEventListener('change', () => { state[el.dataset.k] = el.checked; save(); });
+});
+document.querySelectorAll('select[data-k]').forEach(el => {
+  if (state[el.dataset.k]) el.value = state[el.dataset.k];
+  el.addEventListener('change', () => { state[el.dataset.k] = el.value; save(); });
+});
+
+const toggleBtn = document.getElementById('toggleAll');
+let allOpen = false;
+toggleBtn.addEventListener('click', () => {
+  allOpen = !allOpen;
+  document.querySelectorAll('details.fc').forEach(d => d.open = allOpen);
+  toggleBtn.textContent = allOpen ? 'Thu gọn đáp án' : 'Mở hết đáp án';
+});
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+});
+
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('details.fc').forEach(d => d.open = true);
+});
+
+function copyText(id, btn) {
+  const txt = document.getElementById(id).textContent.trim();
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'Đã copy!';
+    setTimeout(() => btn.textContent = old, 1500);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "lang": "vi",
+  "page_format": "a4",
+  "country": "VN",
+  "candidate": {
+    "name": "Ngô Quốc Đạt",
+    "title": "Fullstack Web Developer (React / Next.js / NestJS / PostgreSQL)",
+    "phone": "(+84) 377 574 337",
+    "email": "ngodat200319@gmail.com",
+    "linkedin": {
+      "url": "https://linkedin.com/in/dat-ngo-028b3427b",
+      "display": "linkedin.com/in/dat-ngo-028b3427b"
+    },
+    "github": {
+      "url": "https://github.com/NgoDat2003",
+      "display": "github.com/NgoDat2003"
+    },
+    "portfolio": {
+      "url": "https://ngodat-portfolio.vercel.app",
+      "display": "ngodat-portfolio.vercel.app"
+    },
+    "location": "TP. Hồ Chí Minh"
+  },
+  "sections": {
+    "summary": "Professional Summary",
+    "competencies": "Core Competencies",
+    "experience": "Work Experience",
+    "projects": "Projects",
+    "education": "Education",
+    "skills": "Skills"
+  },
+  "summary": "Lập trình viên **Fullstack Web** với **gần 2 năm kinh nghiệm thực chiến** trực tiếp thiết kế, phát triển và đưa nhiều sản phẩm vận hành thực tế lên production cho chuỗi bán lẻ **300+ cửa hàng** (Cổng điều hành nội bộ, Nền tảng tài chính hợp đồng **100+ hợp đồng**, **Inno POS Enterprise**, **OmniChat** đa kênh và CMS). Thành thạo **TypeScript/JavaScript**, **React (18/19) + Vite**, **Next.js (15/16 App Router)**, **NestJS (10/11) + Express 5**, **PostgreSQL 16 (Prisma ORM 5/7, Drizzle ORM)**, **Redis**, **BullMQ**, **Socket.IO Client** và **Docker Compose**. Ứng dụng thành thạo công cụ **AI lập trình (Claude, Gemini, OMP harness)** kết hợp kiểm soát chất lượng chặt bằng **GitHub Actions CI/CD (UAT / PROD)**, tích hợp **REST API / Webhook**, tự truy vết lỗi qua log & **Sentry**, và bảo mật **che dữ liệu nhạy cảm (data masking)**. Portfolio: ngodat-portfolio.vercel.app | Live Demo: qaqc-fe.vercel.app",
+  "competencies": [
+    "React 19, Vite & Next.js (15/16)",
+    "NestJS (10/11), Node.js & TypeScript",
+    "PostgreSQL 16, SQL & Prisma ORM",
+    "Redis, BullMQ & Socket.IO Client",
+    "REST API, Webhook & n8n (Sandbox POC)",
+    "GitHub Actions CI/CD (UAT / PROD)",
+    "AI Coding (Claude, Gemini, OMP harness)",
+    "Bảo mật & Data Masking (RBAC / AuditLog)"
+  ],
+  "experience": [
+    {
+      "company": "Tập đoàn Thịnh Thế Vinh Hoa",
+      "role": "Fullstack Web Developer",
+      "location": "TP. Hồ Chí Minh",
+      "context": "Chuỗi F&B đa thương hiệu vận hành 300+ cửa hàng trên toàn quốc (MayCha, Tam Hảo, Thức Coffee, Trà Hú, Gà Giòn Sốt).",
+      "dates": "04/2026 - 11/2026",
+      "bullets": [
+        "**Hệ Thống Quản Lý Hợp Đồng Tài Chính — QLHD (Turborepo, Next.js 15, NestJS 10, Prisma 7, PostgreSQL 16, Orval, Docker, MinIO):** Thiết kế và bàn giao độc lập end-to-end (**173+ commits**, quy trình **GitHub PR & release main / uat / prod**) số hóa **100+ hợp đồng** thay thế Excel: kiến trúc **Contract-First (OpenAPI/Orval)**, phụ lục bậc giá nhiều chặng có mô phỏng chi phí (**Dry-run**), **Dual-FK PaymentAnchor**, **Period-locking**, khóa bi quan **SELECT ... ORDER BY id FOR UPDATE** chống trùng kỳ và tất toán cọc 4 chế độ; triển khai **che dữ liệu nhạy cảm (data masking)**, **AuditLog** diff từng cột, bảo mật **Argon2id**, cảnh báo hạn tự động bằng **Cron Jobs (@nestjs/schedule)**, import streaming Excel có diff preview và tra cứu địa chính VN 2025.",
+        "**Cổng Thông Tin Nội Bộ & Giám Sát Vận Hành (Turborepo, Next.js 15, NestJS 10, Prisma 7, PostgreSQL, SQL Server, Entra ID SSO):** Xây dựng chính cổng điều hành cho chuỗi **300+ cửa hàng** tích hợp **Microsoft Entra ID (MSAL + JWKS)**, dual HttpOnly cookies với **PostgreSQL CAS Refresh Token Rotation** (chống race đa tab, chống replay), phân quyền **RBAC/PBAC** (OriginCheckGuard) và phân hệ IT Ticketing đính kèm **MinIO**; phát triển **Dashboard giám sát luồng chứng từ** kết nối qua dịch vụ tích hợp ERP nội bộ, **Query Studio 25 câu SQL** phục vụ đối soát/báo cáo (version/validate/rollback/audit), mã hóa credential **AES-256-GCM**, xuất **ExcelJS streaming** (tiết kiệm ~1–2 giờ/ngày rà soát thủ công) và triển khai **n8n (Sandbox POC)** gửi cảnh báo lỗi đồng bộ qua **Webhook Telegram**.",
+        "**Website Thương Hiệu & Admin CMS Thức Coffee (React 19, Vite 8, Tailwind CSS v4, Express 5, Drizzle ORM, PostgreSQL 16, MinIO, Nginx, Docker):** Thay thế nền tảng cũ bằng hệ thống fullstack tự chủ đóng gói **Docker + Nginx** (/healthz, reverse-proxy /media, cache assets); giao diện responsive & Admin CMS **Tiptap 3**, chuyển đổi toàn vẹn **267 bài viết, 42 sản phẩm, 7 cửa hàng, 10 danh mục, 498 hình ảnh**, kiểm thử **Vitest** & **Playwright**.",
+        "**Phát Triển Tính Năng & Xử Lý Sự Cố Ứng Dụng QA/QC Nội Bộ (NestJS 11, Next.js 16, Ant Design 6, MongoDB, Docker):** Xây dựng bộ lọc đa thương hiệu (API + UI), API điền điểm hàng loạt, xuất Excel bảng lương 3P và **trực tiếp đọc log container xử lý lỗi HTTP 500 trên Docker** do thiếu file template."
+      ]
+    },
+    {
+      "company": "TADALABS",
+      "role": "Fullstack Web Developer",
+      "location": "TP. Hồ Chí Minh",
+      "context": "Giải pháp phần mềm bán lẻ đa kênh (InnoERP / Inno POS Enterprise / OmniChat).",
+      "dates": "03/2025 - 03/2026",
+      "bullets": [
+        "**Hệ Sinh Thái Máy Bán Hàng Inno POS Enterprise (React 19, TypeScript, Vite 7, Zustand + Immer, TanStack Query/Router/Table, Tailwind v4, Socket.IO Client, Sentry):** Đóng góp cốt lõi (**252+ commits**) xây dựng SPA bán hàng thương mại gồm Bán hàng, Đổi trả/Hoàn tiền phân bổ theo phương thức gốc, Phiếu sửa chữa và Giao nhanh; tổ chức **Zustand Slice Pattern + Immer** quản lý nhiều tab giỏ hàng song song và **engine khuyến mãi 3 tầng**; thanh toán tách hóa đơn đa phương thức (Tiền mặt, Thẻ POS, Chuyển khoản/e-Invoice, **VietQR**), tối ưu danh mục & tồn kho với **TanStack Query caching + @yornaath/batshit batching**, đồng bộ tồn kho realtime qua **Socket.IO Client**, chuẩn hóa form **React Hook Form + Zod** và truy vết lỗi production bằng **Sentry**.",
+        "**Hệ Thống OmniChat Đa Kênh & Tích Hợp API/Webhook Đối Tác (React 19, TypeScript, Zustand, TanStack Query, Socket.IO Client, Cypress):** Phát triển giao diện hộp thư chăm sóc khách hàng đa kênh (Website, **Zalo OA**, Facebook, Instagram, **Shopee**, Lazada, TikTok Shop) tích hợp **REST API & Webhook** đồng bộ tin nhắn/sự kiện: bộ lọc khách không tương tác 14/30/60 ngày, khóa phiên hết hạn, khung lịch sử đơn hàng realtime, tải đa tệp, nâng cấp widget nhúng inno-chatbox và viết kiểm thử **Cypress E2E**.",
+        "**Phát Triển API Backend Python / Frappe ERPNext (Python, Frappe Framework, ERPNext, MariaDB):** Xây dựng và tối ưu whitelisted **Python API** cho POS & OmniChat: tìm kiếm hóa đơn đa điều kiện (search_pos_invoices), đối soát doanh thu theo phương thức thanh toán (get_pos_invoice_total_payment), tồn kho chi nhánh và lịch sử đơn hàng realtime (get_order_history)."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "OmniPOS & FinLedger Concurrency Lab",
+      "badge": "Hands-on Concurrency Lab",
+      "tech": "NestJS 11, Prisma 7, PostgreSQL 16, Next.js 16, Orval",
+      "description": "Triển khai bài toán giao dịch tài chính đồng thời cấp database: khóa bi quan theo thứ tự ID (SELECT ... ORDER BY id ASC FOR UPDATE) chống deadlock (40P01) và lost update cho ví/sổ cái kép, phân bổ voucher bằng FOR UPDATE SKIP LOCKED kết hợp unique constraint (23505), kiểm chứng dưới tải 30 luồng song song đạt **0 deadlock / 0 sai lệch sổ cái**."
+    },
+    {
+      "name": "QualityOps — Multi-Role Store QA/QC Platform",
+      "url": "https://qaqc-fe.vercel.app",
+      "badge": "Live Demo",
+      "tech": "Next.js 16, React 19, TypeScript, Prisma 5, PostgreSQL, Vitest, MSW, Playwright, Docker",
+      "description": "Tự thiết kế và xây dựng độc lập hệ thống kiểm định phân quyền 6 vai trò (jose JWT HttpOnly), engine chấm điểm trọng số CHEP + quy tắc CCP/RISK, 6 tài liệu kiến trúc (ADR), reverse proxy /api & /uploads, kiểm thử **Vitest + MSW** và **Playwright E2E** 5 bước đa vai trò kèm quay video tự động."
+    },
+    {
+      "name": "QA Automation & Security Testing Tenant — QLHD",
+      "badge": "Testing & Backup Audit",
+      "tech": "Python 3.11, Behave BDD, Playwright, Pytest, Schemathesis, Semgrep SAST, Docker",
+      "description": "Xây dựng phân hệ kiểm thử tự động đa tầng cho hệ thống tài chính QLHD: TargetGuard chống chạy nhầm môi trường, read-only PostgreSQL DbClient có SQL lexer chặn ghi/DDL, bộ **concurrency race harness (threading.Barrier)** tái hiện **6 lỗi nghiệp vụ/đồng thời thực tế**, **3 custom Semgrep AST rules** cho NestJS/Prisma, **Schemathesis** contract fuzzing và pipeline xác minh backup **pg_dump / pg_restore -l**."
+    }
+  ],
+  "education": [
+    {
+      "title": "Kỹ sư Kỹ thuật Phần mềm",
+      "org": "Đại học Công nghiệp TP.HCM (IUH)",
+      "location": "TP. Hồ Chí Minh",
+      "year": "2021 - 2025",
+      "description": "GPA: 3.53 / 4.00 (Tốt nghiệp loại Giỏi). Đồ án tốt nghiệp: Frontend Lead hệ thống Quản lý Sinh viên tín chỉ (React 18, Redux Toolkit, Ant Design, SignalR real-time chat)."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Ngôn ngữ",
+      "items": "TypeScript, JavaScript (ES6+), SQL, Python 3.11, HTML5/CSS3"
+    },
+    {
+      "category": "Frontend",
+      "items": "React.js (18/19), Vite, Next.js (15/16 App Router), TanStack Query/Router/Table, Zustand (Slice Pattern + Immer), Redux Toolkit, React Hook Form, Zod, Tailwind CSS v4, shadcn/ui, Radix UI, Ant Design, Recharts, Tiptap, Socket.IO Client, Orval (OpenAPI Codegen), Sentry"
+    },
+    {
+      "category": "Backend & Tích hợp",
+      "items": "NestJS (10/11), Node.js, Express 5, RESTful APIs, Webhook Integration, OpenAPI/Swagger, Microsoft Entra ID (SSO / JWKS), JWT (HttpOnly CAS Refresh Token Rotation), Argon2id, AES-256-GCM, Data Masking, RBAC/PBAC, ExcelJS Streaming, Cron Jobs, n8n (Sandbox POC), Python (Frappe/ERPNext, FastAPI)"
+    },
+    {
+      "category": "Cơ sở dữ liệu & Hàng đợi",
+      "items": "PostgreSQL 16 (SQL nâng cao, SELECT FOR UPDATE, SKIP LOCKED), Prisma ORM (5/7), Drizzle ORM, Redis, BullMQ, SQL Server, MariaDB / MySQL, MongoDB (Mongoose), MinIO (S3-compatible)"
+    },
+    {
+      "category": "DevOps, Kiểm thử & Công cụ AI",
+      "items": "Git/GitHub, GitHub Actions CI/CD (UAT / PROD), Docker & Docker Compose, Nginx, Turborepo, pnpm, Công cụ AI lập trình (Claude, Gemini, OMP harness), Playwright E2E, Cypress E2E, Vitest, Jest, Supertest, MSW, Behave BDD, Schemathesis, Semgrep SAST"
+    },
+    {
+      "category": "Ngoại ngữ",
+      "items": "Tiếng Anh — Đọc hiểu tài liệu chuyên ngành & giao tiếp kỹ thuật tốt"
+    }
+  ]
+}

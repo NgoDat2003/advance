@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brainstorm --ultra: Thời điểm học 200Lab DevOps vs Khóa 1, 3, 4</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #edf1f6;
+  --fg: #181c24;
+  --muted: #596273;
+  --line: #d6dce6;
+  --accent: #1d5ca8;
+  --accent-soft: #e6effb;
+  --ok: #187547;
+  --ok-soft: #e2f3ea;
+  --warn: #945608;
+  --warn-soft: #fdf1dc;
+  --danger: #a8322a;
+  --danger-soft: #fae5e3;
+  --violet: #623ba8;
+  --violet-soft: #eee7fa;
+  --teal: #0b6d78;
+  --teal-soft: #e0f1f3;
+  --shadow: 0 2px 10px rgba(24, 28, 36, 0.05);
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101319;
+    --surface: #181c24;
+    --surface-2: #212631;
+    --fg: #e8ecf3;
+    --muted: #9da6b8;
+    --line: #303746;
+    --accent: #82b2f5;
+    --accent-soft: #1c2a40;
+    --ok: #59cc92;
+    --ok-soft: #152b20;
+    --warn: #ebb059;
+    --warn-soft: #312512;
+    --danger: #f2887d;
+    --danger-soft: #361b1a;
+    --violet: #c1a0f7;
+    --violet-soft: #281e3d;
+    --teal: #51d0d9;
+    --teal-soft: #133136;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101319;
+  --surface: #181c24;
+  --surface-2: #212631;
+  --fg: #e8ecf3;
+  --muted: #9da6b8;
+  --line: #303746;
+  --accent: #82b2f5;
+  --accent-soft: #1c2a40;
+  --ok: #59cc92;
+  --ok-soft: #152b20;
+  --warn: #ebb059;
+  --warn-soft: #312512;
+  --danger: #f2887d;
+  --danger-soft: #361b1a;
+  --violet: #c1a0f7;
+  --violet-soft: #281e3d;
+  --teal: #51d0d9;
+  --teal-soft: #133136;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 15px/1.65 var(--font);
+  padding: 0 16px 72px;
+}
+main { max-width: 1060px; margin: 0 auto; padding-top: 24px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+h1 { font-size: clamp(1.65rem, 3.8vw, 2.35rem); line-height: 1.18; margin: 8px 0 10px; letter-spacing: -0.015em; }
+h2 {
+  font-size: 1.28rem;
+  margin: 40px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+h3 { font-size: 1.02rem; margin: 18px 0 8px; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 20px; }
+li { margin: 5px 0; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.meta-line {
+  font: 600 0.76rem/1.4 var(--mono);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn {
+  font: 600 0.78rem var(--mono);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.nav-pills a {
+  font: 600 0.78rem var(--font);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+}
+.nav-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.disclosure {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+.kpi .label { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.kpi .val { font: 700 1.2rem/1.3 var(--mono); margin: 4px 0 2px; }
+.kpi .sub { font-size: 0.8rem; color: var(--muted); }
+.kpi.ok { border-top: 3px solid var(--ok); }
+.kpi.accent { border-top: 3px solid var(--accent); }
+.kpi.warn { border-top: 3px solid var(--warn); }
+.kpi.danger { border-top: 3px solid var(--danger); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 12px 0;
+  box-shadow: var(--shadow);
+}
+.card.ok-tint { border-left: 4px solid var(--ok); }
+.card.warn-tint { border-left: 4px solid var(--warn); }
+.card.danger-tint { border-left: 4px solid var(--danger); }
+.card.accent-tint { border-left: 4px solid var(--accent); }
+.card.violet-tint { border-left: 4px solid var(--violet); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+
+.tag {
+  display: inline-block;
+  font: 600 0.72rem/1.35 var(--mono);
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.t-ok { background: var(--ok-soft); color: var(--ok); }
+.t-accent { background: var(--accent-soft); color: var(--accent); }
+.t-warn { background: var(--warn-soft); color: var(--warn); }
+.t-danger { background: var(--danger-soft); color: var(--danger); }
+.t-violet { background: var(--violet-soft); color: var(--violet); }
+.t-teal { background: var(--teal-soft); color: var(--teal); }
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  margin: 12px 0;
+  box-shadow: var(--shadow);
+}
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+tr:last-child td { border-bottom: none; }
+tr.highlight-row td { background: color-mix(in srgb, var(--ok-soft) 55%, var(--surface)); }
+td.mono { font-family: var(--mono); font-size: 0.83rem; }
+
+.svg-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 14px 0;
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+.svg-box svg { display: block; width: 100%; height: auto; min-width: 720px; }
+svg text { font-family: var(--font); fill: var(--fg); }
+svg .mono-svg { font-family: var(--mono); }
+svg .muted-svg { fill: var(--muted); }
+
+/* Interactive Simulator */
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.sim-field { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.sim-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button {
+  flex: 1 1 auto;
+  font: 600 0.78rem var(--font);
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+.sim-result {
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+.sim-result h3 { margin: 0 0 6px; color: var(--accent); }
+
+/* Interactive Gate Checklist */
+.gate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.progress-pill {
+  font: 700 0.76rem var(--mono);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--fg);
+}
+.chk-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+.chk-item:last-child { border-bottom: none; }
+.chk-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  accent-color: var(--ok);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.chk-item.done { opacity: 0.58; text-decoration: line-through; }
+
+.receipt {
+  margin-top: 28px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px dashed var(--line);
+  background: var(--surface-2);
+  font: 600 0.84rem/1.5 var(--mono);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.related-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.related-links a {
+  font: 600 0.78rem var(--mono);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="topbar">
+  <div class="meta-line">AK:BRAINSTORM · --ULTRA · --HTML · 22/11/2026 · WINNER: CANDIDATE B (2/5)</div>
+  <div class="top-actions">
+    <button class="btn" id="resetChecksBtn" type="button">Reset Checklist</button>
+    <button class="btn" id="themeBtn" type="button">Sáng / Tối</button>
+  </div>
+</div>
+
+<section class="hero">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <span class="tag t-ok">CHỐT KHÓA: 200LAB DEVOPS</span>
+    <span class="tag t-danger">BỎ DOKPLOY &amp; CODESTAR K8S</span>
+    <span class="tag t-accent">PA3: SPLIT-TRACK (TIME-BOX ≤ 2 TUẦN)</span>
+    <span class="tag t-violet">VERIFIED 94/100</span>
+  </div>
+  <h1>Khi nào học 200Lab DevOps khi đang ở Bài 12–13 Khóa 1?</h1>
+  <p style="color:var(--muted);margin:0;">
+    Báo cáo thẩm định <strong>--ultra (best-of-5)</strong> giải đáp nguồn gốc file Dokploy, chốt lộ trình chuyển tiếp từ đuôi <strong>Khóa 1</strong> sang <strong>200Lab</strong> và <strong>Khóa 3–4</strong> cho Ngô Quốc Đạt (~1.5 YOE, mục tiêu Mid Backend 12–38M VNĐ).
+  </p>
+  <div class="disclosure">
+    <strong>Ghi chú minh bạch chế độ <code>--ultra</code>:</strong> Lượt chạy này là <em>same-tier best-of-5</em> (5 ứng viên đọc-chỉ độc lập chạy song song + chấm điểm ẩn danh theo rubric 5 tiêu chí trên cùng tầng model), không phải xác minh bất đối xứng (asymmetric verification). Kết quả bên dưới xuất nguyên trạng bản thắng duy nhất (<strong>Candidate B / 2 of 5</strong>), không trộn nội dung các ứng viên khác.
+  </div>
+  <div class="related-links">
+    <a href="scout-261122-devops-backend-200lab-ultra.html">↗ Báo cáo Scout 200Lab</a>
+    <a href="scout-261122-devops-k8s-cao-van-thanh-ultra.html">↗ Báo cáo Scout Cao Văn Thành</a>
+    <a href="scout-261122-devops-comparison-decision-ultra.html">↗ Báo cáo So sánh 2 Khóa</a>
+  </div>
+</section>
+
+<nav class="nav-pills" aria-label="Mục lục nhanh">
+  <a href="#sec-dokploy">1. Nguồn gốc Dokploy</a>
+  <a href="#sec-contract">2. Brainstorm Contract</a>
+  <a href="#sec-flow">Sơ đồ luồng chuyển tiếp</a>
+  <a href="#sec-tradeoffs">3. So sánh PA1–PA3</a>
+  <a href="#sec-better">4. Better Approaches</a>
+  <a href="#sec-roadmap">5. Lộ trình 4 chặng</a>
+  <a href="#sec-sim">Mô phỏng đổi hướng (5 ẩn số)</a>
+  <a href="#sec-appendix">Phụ lục xếp hạng A–E</a>
+</nav>
+
+<div class="kpi-grid">
+  <div class="kpi ok">
+    <div class="label">Hướng khuyến nghị (≥4w PV)</div>
+    <div class="val">PA3 Split-Track</div>
+    <div class="sub">K1 đuôi → Block 1 → K3+K4 → Block 2</div>
+  </div>
+  <div class="kpi accent">
+    <div class="label">Luật đảo gấp (2–3w PV)</div>
+    <div class="val">→ PA2 (0đ chi phí)</div>
+    <div class="sub">K1 đuôi → K3+K4 trước + 1 cuối tuần vá deploy</div>
+  </div>
+  <div class="kpi warn">
+    <div class="label">Áp lực RAM Chặng 0–2</div>
+    <div class="val">0.5 – 1.0 GB</div>
+    <div class="sub">Né OOM Minikube+EFK (4–8+ GB) ở máy cty 0.7 GB free</div>
+  </div>
+  <div class="kpi danger">
+    <div class="label">Tỷ lệ K8s / EKS / Jenkins</div>
+    <div class="val">1.4% / 0% / 0%</div>
+    <div class="sub">Trong 215 JD IT VN (10/2026) — K8s chỉ ở Lead 7+ YOE</div>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<h2 id="sec-dokploy">1. Giải đáp nhanh: File <code>BAO_CAO_LO_TRINH_DEVOPS_DOKPLOY.md</code> ở đâu ra?</h2>
+<div class="card danger-tint">
+  <ul>
+    <li><strong>Nguồn gốc (đã xác minh qua git):</strong> File này là <strong>tàn dư cũ từ tháng 07/2026</strong>, không phải đề xuất mới sinh ra khi so sánh 2 khóa DevOps.</li>
+    <li>Cụ thể: chính tài khoản <code>NgoDat2003</code> tạo nó ở <strong>commit đầu tiên <code>14d8df6</code> ngày <code>2026-07-18 15:01 +0700</code></strong> (<code>"Initial DevOps learning project"</code>), đi kèm file gốc <a href="../../package.json">package.json</a> (<code>#L1-L12</code>, <code>"name": "devops"</code>). Đến tháng 09–10/2026, bạn tái sử dụng repo này để học <code>advance-be</code> nên file cũ vẫn nằm ở root.</li>
+    <li><strong>Chốt xử lý:</strong> <strong>Bỏ hoàn toàn lộ trình Dokploy</strong> khỏi đường học chính. Mọi phân tích dưới đây <strong>khóa cứng khóa 200Lab (<code>DevOps for Backend Developer</code>)</strong> đúng ý bạn (loại luôn khóa Cao Văn Thành / CodeStar K8s và không ép dùng Dokploy).</li>
+  </ul>
+</div>
+
+<!-- SECTION 2 -->
+<h2 id="sec-contract">2. Brainstorm Contract</h2>
+<div class="grid-2">
+  <div class="card accent-tint">
+    <h3 style="margin-top:0;">Outcome</h3>
+    <p>Xác định đúng điểm chuyển pha giữa <strong>đuôi Khóa 1 (Advanced Backend)</strong>, <strong>Khóa 200Lab (đã khóa)</strong> và <strong>Khóa 3–4 (System Design + Kafka)</strong> để đạt 2 đích cùng lúc:</p>
+    <ol>
+      <li>Khắc phục các lỗi vừa rớt phỏng vấn Mid-level (<code>NestJS DI</code>, <code>JwtStrategy</code>, <code>BullMQ</code>).</li>
+      <li>Gỡ deal-breaker CV số 1 (<em>"không deploy thật"</em>) trên <code>omnipos-finledger-hub</code>.</li>
+    </ol>
+  </div>
+  <div class="card warn-tint">
+    <h3 style="margin-top:0;">Non-goals</h3>
+    <ul>
+      <li>Không chạy lộ trình Dokploy hay khóa K8s khác.</li>
+      <li>Không học Kubernetes nâng cao, EFK (<code>B15–B16</code>), AWS EKS (<code>B17–B18</code>), Helm/ArgoCD/Terraform trước khi hoàn thành Khóa 3–4.</li>
+      <li>Không cài/học Jenkins + Blue Ocean nếu video <code>B5–B6</code> là Jenkins cũ (<code>0/215</code> JD).</li>
+      <li>Không quay lại ôm các phần đã deferred: Khóa 1 (<code>L11 Regex</code>, phần thừa của <code>L13</code> ngoài SOLID/DIP dòng <code>140–147</code>), Khóa 4 (<code>CCDAK</code>, <code>Serialization</code>, <code>Fraud</code>).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Constraints (Ràng buộc đã xác minh trên disk)</h3>
+  <ul>
+    <li><strong>Khóa học DevOps:</strong> Cố định <strong>200Lab</strong> (18–20 buổi, ~27–41h, local Docker + Minikube, <code>$0</code> cloud).</li>
+    <li><strong>Thực tế 200Lab (từ 3 file ZIP):</strong>
+      <ul>
+        <li><code>B5–B6</code> (CI/CD) và <code>B17–B18</code> (AWS EKS) có <strong>0 slide PDF</strong>; <code>B5–B6</code> đang vênh giáo trình giữa Excel (<strong>Jenkins + Blue Ocean</strong>) và Cheatsheet mới (<strong>GitHub Actions</strong>).</li>
+        <li>200Lab <strong>không dạy</strong> HTTPS/TLS trên VPS và <strong>không dạy</strong> backup/restore DB — trong khi <a href="../../omnipos-finledger-hub/apps/api/src/config/env.schema.ts">env.schema.ts</a> (<code>#L71-L75</code>) ép <code>AUTH_COOKIE_SECURE=true</code> ở <code>NODE_ENV=production</code> (không có HTTPS sẽ refuse to boot).</li>
+      </ul>
+    </li>
+    <li><strong>Phần cứng:</strong> Máy công ty <code>15.8 GB</code> RAM / chỉ còn <strong><code>0.7 GB</code> free</strong> (<a href="../../docs/omnipos-finledger-hub/architecture-evolution.md">architecture-evolution.md</a><code>:239-266</code>); RAM máy nhà chưa xác minh.</li>
+    <li><strong>Thị trường mục tiêu (215 JD IT VN, 10/2026 — <a href="../../evidence_packet_recruitment_research.md">evidence_packet_recruitment_research.md</a><code>:31-289</code>):</strong> Bậc Junior→Mid (1–4 YOE, 12–38M VNĐ) cần lõi Backend/TS/NestJS/PG/Redis/Queue + Docker (<code>10/215</code> + baseline) + CI/CD (<code>7/215</code>, <strong><code>0</code> Jenkins</strong>, <code>1</code> GitHub Actions); <strong>Kubernetes chỉ <code>3/215</code> (<code>1.4%</code>, tầng Lead 7+ YOE / Bank)</strong> và <strong>EKS <code>0/215</code></strong>.</li>
+    <li><strong>Ràng buộc học thuật:</strong> Không được cắt ngang chuỗi bài tập nối tiếp <strong><code>K3-02 → 03 → 04 → 05 → 06 → 07</code></strong> (<code>scout-261112:168</code>); không bỏ dở đuôi Khóa 1 (<code>L15 OS</code>, <code>L16 Integration</code>, và kiểm tra chắc đã xong <code>L14</code>).</li>
+  </ul>
+</div>
+
+<div class="card ok-tint">
+  <div class="gate-head">
+    <h3 style="margin:0;">Acceptance Criteria — Cổng kiểm chứng đo được (tích chọn, trình duyệt tự nhớ)</h3>
+    <span class="progress-pill" id="overallProgress">0 / 12 tiêu chí</span>
+  </div>
+  <div class="grid-2" style="margin-top:10px;">
+    <div class="card" style="margin:0;">
+      <div class="gate-head"><strong>Gate 0 — Đóng đuôi Khóa 1 (~3.5 buổi)</strong><span class="tag t-accent">Pha 0</span></div>
+      <ul class="chk-list">
+        <li class="chk-item"><input type="checkbox" data-chk="g0-1"><span>Xong <code>L15 OS</code>: giải thích trôi chảy process/thread, virtual memory/OOMKill, I/O multiplexing + xong HW Slide 47 sửa <code>$IMAGE_TAG</code> trong <code>deployment.yaml</code> &amp; <code>./container.sh</code>.</span></li>
+        <li class="chk-item"><input type="checkbox" data-chk="g0-2"><span>Xong <code>L16 Integration</code>: chạy test xác thực chữ ký HMAC + xử lý retry IPN có idempotency key không ghi trùng.</span></li>
+        <li class="chk-item"><input type="checkbox" data-chk="g0-3"><span>Xác nhận vững <code>L14</code> (Concurrency/Locking) + đọc <code>L13</code> dòng <code>140–147</code> (SOLID/DIP) + giải thích miệng không nhìn tài liệu 3 lỗi từng rớt PV (<strong>DI vs DIP</strong>, <strong><code>JwtStrategy</code></strong>, <strong>BullMQ</strong>).</span></li>
+      </ul>
+    </div>
+    <div class="card" style="margin:0;">
+      <div class="gate-head"><strong>Gate 1 — 200Lab Block 1 trên <code>omnipos</code> (6–8b, ≤2 tuần)</strong><span class="tag t-ok">Pha 1</span></div>
+      <ul class="chk-list">
+        <li class="chk-item"><input type="checkbox" data-chk="g1-1"><span>Vá bug <a href="../../omnipos-finledger-hub/apps/web/Dockerfile">apps/web/Dockerfile</a> (<code>#L12-L39</code>: <code>node:20-alpine</code> → <code>node:22-alpine</code> khớp <code>pnpm@11.2.2</code>), chạy <code>docker build</code> pass cả <code>apps/api</code> và <code>apps/web</code>.</span></li>
+        <li class="chk-item"><input type="checkbox" data-chk="g1-2"><span>Mở rộng <a href="../../omnipos-finledger-hub/docker-compose.yaml">docker-compose.yaml</a> (<code>#L1-L13</code>, hiện chỉ có Postgres <code>384m</code>) thành full stack <code>web + api + postgres (+ redis)</code> kèm <code>healthcheck</code>, <code>docker compose up -d</code> lên <code>healthy</code> không OOM.</span></li>
+        <li class="chk-item"><input type="checkbox" data-chk="g1-3"><span>Có <code>.github/workflows/ci.yml</code> trên GitHub Actions chạy xanh tự động <code>lint + typecheck + test + docker build</code>.</span></li>
+        <li class="chk-item"><input type="checkbox" data-chk="g1-4"><span>Có endpoint <code>/metrics</code> (<code>prom-client</code>) + <code>prometheus</code> + <code>grafana</code> + <code>postgres_exporter</code> chạy cùng Compose, hiển thị biểu đồ HTTP latency/RPS và PG connections.</span></li>
+        <li class="chk-item"><input type="checkbox" data-chk="g1-5"><span>Cầu nối ~2h ngoài 200Lab: deploy chạy thật có <strong>HTTPS</strong> vượt gate <code>AUTH_COOKIE_SECURE=true</code> (<code>env.schema.ts:71-75</code>) + diễn tập 1 vòng <code>pg_dump</code> → restore nguyên vẹn dữ liệu.</span></li>
+      </ul>
+    </div>
+    <div class="card" style="margin:0;">
+      <div class="gate-head"><strong>Gate 2 — Chốt Khóa 3 + Khóa 4 tinh gọn (~13 buổi)</strong><span class="tag t-violet">Pha 2</span></div>
+      <ul class="chk-list">
+        <li class="chk-item"><input type="checkbox" data-chk="g2-1"><span>Xong trọn chuỗi <code>K3-02 → K3-07</code>, điền kín và test pass <strong>8 ô trống đang mở trong <code>token-bucket.lua</code></strong> (<code>K3-04</code>), quan sát được HTTP <code>429</code> trên Grafana của Gate 1.</span></li>
+        <li class="chk-item"><input type="checkbox" data-chk="g2-2"><span>Đọc ≤2h <code>K8S CHEAT SHEET.pdf</code> / <code>lession_12.pdf</code> (Service/Deployment) để hiểu rõ bẫy K8s L4 Service với HTTP/2-gRPC (<code>K3-05</code>) và kiến trúc Microservices (<code>K3-06</code>, <code>06. Microservices.md:47-63</code>).</span></li>
+        <li class="chk-item"><input type="checkbox" data-chk="g2-3"><span>Xong <code>K4</code> (<code>Why Kafka</code> tr. 6–7 đối chiếu DB/Redis Queue/BullMQ vs Kafka; Transactional Outbox §6; EOS §7) + pass tự vấn 7–8 lỗ hổng phỏng vấn (<code>Event loop, memory leak, AbortController, API versioning v1→v2, SQL/TS basics</code>).</span></li>
+      </ul>
+    </div>
+    <div class="card" style="margin:0;">
+      <div class="gate-head"><strong>Gate 3 — Mở khóa 200Lab Block 2 (sau Gate 2 / Offer)</strong><span class="tag t-warn">Pha 3</span></div>
+      <ul class="chk-list">
+        <li class="chk-item"><input type="checkbox" data-chk="g3-1"><span>Xác nhận máy có <code>≥ 6 GB RAM</code> trống thực tế (ưu tiên <code>k3d</code>/<code>kind</code> thay Minikube, bỏ legacy RC ở <code>lession_16.pdf</code>, lưu ý erratum Headless DNS ở <code>lession_12.pdf</code> p13); chỉ học <code>B17–B18</code> AWS EKS khi có nhu cầu JD cụ thể.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- INLINE IMPLEMENTATION WORKFLOW DIAGRAM -->
+<h2 id="sec-flow">Sơ đồ luồng chuyển tiếp &amp; Hệ thống cổng kiểm soát (PA3 + Cửa thoát hiểm PA2)</h2>
+<div class="svg-box">
+  <svg viewBox="0 0 980 390" role="img" aria-labelledby="flowTitle flowDesc">
+    <title id="flowTitle">Lộ trình chuyển tiếp 4 chặng PA3 từ Bài 12–13 Khóa 1 và nhánh đảo khẩn PA2</title>
+    <desc id="flowDesc">Chặng 0 đóng đuôi Khóa 1 (L14/L15/L16), sau đó rẽ sang Chặng 1 (200Lab Block 1 tối đa 2 tuần + cầu nối 2h HTTPS/pg_dump, có cửa thoát hiểm sau B4 hoặc rẽ thẳng PA2 nếu phỏng vấn trong 2–3 tuần), sang Chặng 2 (Khóa 3 và Khóa 4 đo trực tiếp trên Grafana của Chặng 1), cuối cùng là Chặng 3 (200Lab Block 2 K8s/EFK chỉ mở sau Offer và khi RAM trống từ 6 GB). Chạy song song bên dưới là làn 20–30 phút/ngày ôn 7–8 lỗ hổng phỏng vấn.</desc>
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#596273" />
+      </marker>
+      <marker id="arrOk" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#187547" />
+      </marker>
+      <marker id="arrWarn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#945608" />
+      </marker>
+    </defs>
+
+    <!-- Stage 0 -->
+    <rect x="16" y="34" width="200" height="156" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+    <text x="28" y="56" font-size="11" font-weight="700" class="mono-svg" fill="var(--accent)">CHẶNG 0 · ~3.5 BUỔI</text>
+    <text x="28" y="76" font-size="14" font-weight="700">Đóng đuôi Khóa 1</text>
+    <text x="28" y="98" font-size="11.5">• Chốt L14 (Locking/Tx)</text>
+    <text x="28" y="116" font-size="11.5">• L15 OS + Slide 47 HW</text>
+    <text x="28" y="134" font-size="11.5">• L16 HMAC / IPN Idemp.</text>
+    <text x="28" y="152" font-size="11.5">• L13:140–147 SOLID/DIP</text>
+    <text x="28" y="176" font-size="10.5" class="mono-svg muted-svg">GATE 0 · RAM &lt; 0.5 GB</text>
+
+    <!-- Arrow 0 -> 1 -->
+    <line x1="216" y1="112" x2="256" y2="112" stroke="#187547" stroke-width="2.2" marker-end="url(#arrOk)"/>
+    <text x="236" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ok)">≥4w PV</text>
+
+    <!-- Stage 1 -->
+    <rect x="260" y="34" width="224" height="156" rx="12" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+    <text x="272" y="56" font-size="11" font-weight="700" class="mono-svg" fill="var(--ok)">CHẶNG 1 · 6–8B (≤2 TUẦN)</text>
+    <text x="272" y="76" font-size="14" font-weight="700">200Lab Block 1 → OmniPOS</text>
+    <text x="272" y="98" font-size="11.5">• B1–B4: Fix web Dockerfile + Compose</text>
+    <text x="272" y="116" font-size="11.5">• B5–B6: GHA CI (bỏ nếu là Jenkins)</text>
+    <text x="272" y="134" font-size="11.5">• B13–14: /metrics + PG exporter</text>
+    <text x="272" y="152" font-size="11.5">• Cầu nối 2h: HTTPS TLS + pg_dump</text>
+    <text x="272" y="176" font-size="10.5" class="mono-svg" fill="var(--ok)">GATE 1 · RAM 0.5–1 GB · $0</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="484" y1="112" x2="524" y2="112" stroke="#187547" stroke-width="2.2" marker-end="url(#arrOk)"/>
+    <text x="504" y="102" text-anchor="middle" font-size="9.5" class="mono-svg muted-svg">Dừng B14</text>
+
+    <!-- Stage 2 -->
+    <rect x="528" y="34" width="214" height="156" rx="12" fill="var(--violet-soft)" stroke="var(--violet)" stroke-width="1.8"/>
+    <text x="540" y="56" font-size="11" font-weight="700" class="mono-svg" fill="var(--violet)">CHẶNG 2 · ~13 BUỔI</text>
+    <text x="540" y="76" font-size="14" font-weight="700">Khóa 3 + Khóa 4 (Core)</text>
+    <text x="540" y="98" font-size="11.5">• K3-02→07 liền mạch (không ngắt)</text>
+    <text x="540" y="116" font-size="11.5">• 8 ô trống token-bucket.lua</text>
+    <text x="540" y="134" font-size="11.5">• K8s L4 trap (đọc ≤2h cheatsheet)</text>
+    <text x="540" y="152" font-size="11.5">• K4: Queue/BullMQ, Outbox, EOS</text>
+    <text x="540" y="176" font-size="10.5" class="mono-svg" fill="var(--violet)">GATE 2 · Đo 429 trên Grafana</text>
+
+    <!-- Feedback arc Grafana -> K3 -->
+    <path d="M 390 34 Q 510 4 620 34" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+    <text x="505" y="15" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--teal)">Compose + Grafana của Gate 1 làm bệ đo trực quan cho K3/K4</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="742" y1="112" x2="778" y2="112" stroke="#945608" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrWarn)"/>
+
+    <!-- Stage 3 -->
+    <rect x="782" y="34" width="182" height="156" rx="12" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="6 3"/>
+    <text x="794" y="56" font-size="11" font-weight="700" class="mono-svg" fill="var(--warn)">CHẶNG 3 · SAU OFFER</text>
+    <text x="794" y="76" font-size="14" font-weight="700">200Lab Block 2</text>
+    <text x="794" y="98" font-size="11.5">• B7–B12 K8s (k3d/kind)</text>
+    <text x="794" y="116" font-size="11.5">• Bỏ RC cũ + lỗi DNS p13</text>
+    <text x="794" y="134" font-size="11.5">• B15–16 EFK (nếu dư RAM)</text>
+    <text x="794" y="152" font-size="11.5">• B17–18 EKS (chỉ khi cần)</text>
+    <text x="794" y="176" font-size="10.5" class="mono-svg" fill="var(--warn)">GATE 3 · ≥ 6 GB RAM trống</text>
+
+    <!-- Emergency PA2 Bypass / B4 Bailout -->
+    <path d="M 116 190 L 116 244 L 635 244 L 635 193" fill="none" stroke="var(--danger)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+    <rect x="200" y="226" width="350" height="34" rx="8" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1.2"/>
+    <text x="375" y="247" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">Cửa đảo nhanh → PA2 (nếu PV trong 2–3w hoặc dừng sau B4)</text>
+
+    <!-- Parallel daily lane -->
+    <rect x="16" y="286" width="948" height="84" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="32" y="310" font-size="12" font-weight="700" fill="var(--accent)">LÀN SONG SONG BẮT BUỘC (20–30 phút/ngày suốt Chặng 0 → Chặng 2 · không nằm trong slide khóa nào)</text>
+    <text x="32" y="333" font-size="12">• 3 điểm vừa rớt phỏng vấn Mid: <tspan font-weight="700">NestJS DI vs DIP</tspan> · <tspan font-weight="700">JwtStrategy</tspan> · <tspan font-weight="700">BullMQ</tspan></text>
+    <text x="32" y="355" font-size="12">• 5 khoảng trống cơ bản ngoài slide: Event loop · Memory leak · AbortController · API versioning v1→v2 · SQL/TS cơ bản</text>
+  </svg>
+</div>
+
+<!-- SECTION 3 -->
+<h2 id="sec-tradeoffs">3. So sánh các phương án (<code>Trade-offs</code>)</h2>
+<div class="card violet-tint">
+  <h3 style="margin-top:0;">Thách thức 2 giả định ngầm trong câu hỏi của bạn</h3>
+  <ol>
+    <li><strong>Giả định nhị phân:</strong> Coi 200Lab là 1 khối liền 18–20 buổi buộc phải học hết hoặc bỏ hẳn sang sau K4 — thực tế 200Lab tách tự nhiên thành <strong>Block 1 nhẹ, trúng 100% JD Mid</strong> (<code>B1–B6</code>, <code>B13–B14</code>, RAM <code>0.5–1 GB</code>) và <strong>Block 2 nặng, chỉ trúng <code>1.4%</code> JD Lead/Bank</strong> (<code>B7–B12</code> K8s, <code>B15–B16</code> EFK, <code>B17–B18</code> EKS, RAM <code>4–8+ GB</code>).</li>
+    <li><strong>Giả định rời Khóa 1 sớm ở Bài 12–13:</strong> Bỏ ngang trước <code>L15 OS</code> (nền trực tiếp của Docker/OOM + HW container Slide 47) và <code>L16 Integration</code> (HMAC/IPN/Idempotency) làm mất 3.5 buổi ROI cao nhất của Khóa 1.</li>
+  </ol>
+</div>
+
+<!-- QUADRANT DIAGRAM -->
+<div class="svg-box">
+  <svg viewBox="0 0 860 320" role="img" aria-labelledby="quadTitle quadDesc">
+    <title id="quadTitle">Ma trận Quadrant: Độ khớp JD Mid &amp; Gỡ Deal-Breaker CV vs Rủi ro RAM &amp; Trễ K3/K4</title>
+    <desc id="quadDesc">Biểu đồ 4 góc so sánh PA1 (Full 200Lab ngay), PA2 (K3+K4 trước), PA3 (Split-Track Block 1 trước) và 200Lab Block 2 riêng lẻ theo trục ngang là Rủi ro RAM và độ trễ lõi Backend, trục dọc là ROI tuyển dụng Mid và tốc độ gỡ lỗi CV không deploy thật.</desc>
+    <!-- Axes frame -->
+    <rect x="70" y="24" width="760" height="250" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+    <!-- Quadrant dividers -->
+    <line x1="450" y1="24" x2="450" y2="274" stroke="var(--line)" stroke-dasharray="5 4"/>
+    <line x1="70" y1="149" x2="830" y2="149" stroke="var(--line)" stroke-dasharray="5 4"/>
+    <!-- Quadrant tints -->
+    <rect x="70" y="24" width="380" height="125" fill="var(--ok-soft)" opacity="0.45"/>
+    <rect x="450" y="149" width="380" height="125" fill="var(--danger-soft)" opacity="0.45"/>
+    <!-- Quadrant labels -->
+    <text x="86" y="46" font-size="11" font-weight="700" fill="var(--ok)">VÙNG TỐI ƯU · ROI Mid cao · RAM nhẹ</text>
+    <text x="466" y="46" font-size="11" font-weight="700" class="muted-svg">ROI cao nhưng trễ / nặng tài nguyên</text>
+    <text x="86" y="262" font-size="11" font-weight="700" class="muted-svg">Nhẹ RAM nhưng còn hở deal-breaker CV</text>
+    <text x="466" y="262" font-size="11" font-weight="700" fill="var(--danger)">VÙNG TRÁNH · Trễ K3/K4 + OOM RAM</text>
+
+    <!-- Axis titles -->
+    <text x="450" y="302" text-anchor="middle" font-size="12" font-weight="700">← Nhẹ RAM &amp; Ít trễ Backend ··· Rủi ro RAM / Trễ K3–K4 tăng dần →</text>
+    <text x="26" y="150" text-anchor="middle" font-size="12" font-weight="700" transform="rotate(-90 26 150)">ROI Mid + Tốc độ gỡ CV ↑</text>
+
+    <!-- Points -->
+    <!-- PA3 -->
+    <circle cx="235" cy="78" r="14" fill="var(--ok)" opacity="0.22"/>
+    <circle cx="235" cy="78" r="7" fill="var(--ok)"/>
+    <text x="252" y="75" font-size="13" font-weight="700" fill="var(--ok)">PA3: Split-Track 200Lab (Đề xuất)</text>
+    <text x="252" y="92" font-size="11" class="muted-svg">23b · 0.5–1 GB RAM · gỡ CV tuần 2 + xong lõi tuần 4.5</text>
+
+    <!-- PA2 -->
+    <circle cx="155" cy="134" r="11" fill="var(--accent)" opacity="0.22"/>
+    <circle cx="155" cy="134" r="6" fill="var(--accent)"/>
+    <text x="172" y="131" font-size="12.5" font-weight="700" fill="var(--accent)">PA2: K3+K4 trước (Simplest / Dự phòng PV gấp)</text>
+    <text x="172" y="146" font-size="10.5" class="muted-svg">16.5b · 0 context-switch · trễ link deploy thật</text>
+
+    <!-- PA1 -->
+    <circle cx="670" cy="204" r="13" fill="var(--danger)" opacity="0.22"/>
+    <circle cx="670" cy="204" r="7" fill="var(--danger)"/>
+    <text x="652" y="196" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--danger)">PA1: Full 200Lab ngay sau K1</text>
+    <text x="652" y="212" text-anchor="end" font-size="10.5" class="muted-svg">~35b · 4–8+ GB RAM · 55% vào K8s (1.4% JD)</text>
+
+    <!-- Block 2 Post-offer -->
+    <circle cx="725" cy="242" r="6" fill="var(--warn)"/>
+    <text x="710" y="246" text-anchor="end" font-size="11" font-weight="600" fill="var(--warn)">200Lab Block 2 (K8s/EFK/EKS → Post-Offer)</text>
+  </svg>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Chiều so sánh</th>
+        <th style="width:27%;">PA1: Full 200Lab sau K1<br><span style="font-weight:400;text-transform:none;">(K1 đuôi → Full 200Lab → K3+K4)</span></th>
+        <th style="width:27%;">PA2: K3+K4 trước, DevOps sau<br><span style="font-weight:400;text-transform:none;">(K1 đuôi → K3+K4 → 200Lab)</span></th>
+        <th style="width:28%;">PA3: Tách đôi 200Lab (Đề xuất)<br><span style="font-weight:400;text-transform:none;">(K1 đuôi → Block 1 → K3+K4 → Block 2)</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Phạm vi trước khi xong K3+K4</strong></td>
+        <td><code>L15–16</code> (3.5b) + Full 200Lab (18–20b) + K3/K4 (13b) = <strong>~35 buổi</strong></td>
+        <td><code>L15–16</code> (3.5b) + K3/K4 (13b) = <strong>~16.5 buổi</strong> (DevOps đẩy sang sau)</td>
+        <td><code>L15–16</code> (3.5b) + Block 1 (6–8b) + K3/K4 (13b) = <strong>~23 buổi</strong> (Block 2 đẩy sau K4/Offer)</td>
+      </tr>
+      <tr>
+        <td><strong>Thời gian sẵn sàng PV Mid (5b/tuần)</strong></td>
+        <td><strong>6–7 tuần</strong> (chậm nhất; bị K8s/EFK chặn 3–4 tuần)</td>
+        <td><strong>3–3.5 tuần</strong> cho lõi Backend/SD, nhưng CV vẫn hở <em>"không deploy thật"</em></td>
+        <td><strong>~2 tuần</strong> gỡ xong deal-breaker CV + <strong>~4.5 tuần</strong> xong toàn diện cả Deploy lẫn K3+K4</td>
+      </tr>
+      <tr>
+        <td><strong>Áp lực RAM &amp; Chi phí</strong></td>
+        <td><span class="tag t-danger">Rất cao (4–8+ GB)</span> Minikube+EFK dễ sập máy; EKS mất phí</td>
+        <td><span class="tag t-ok">Thấp (&lt;1 GB)</span>, <code>$0</code> cloud</td>
+        <td><span class="tag t-ok">Thấp (0.5–1 GB)</span> toàn chặng chính, <code>$0</code> cloud</td>
+      </tr>
+      <tr>
+        <td><strong>Độ khớp 215 JD Mid VN</strong></td>
+        <td><strong>Thấp ở chặng đầu:</strong> tốn &gt;55% thời lượng cho K8s (<code>1.4%</code> JD) &amp; EKS (<code>0%</code>)</td>
+        <td><strong>Cao cho vòng kỹ thuật</strong>, nhưng <strong>yếu vòng lọc CV/demo thực tế</strong></td>
+        <td><strong>Cao nhất:</strong> học đúng thứ JD Mid đòi (Docker, CI/CD, Metrics, SD, Kafka) đúng thứ tự phụ thuộc</td>
+      </tr>
+      <tr>
+        <td><strong>Độ phức tạp &amp; chuyển ngữ cảnh</strong></td>
+        <td>Cao (nhảy hẳn sang infra 1 tháng rồi quay lại kiến trúc Backend)</td>
+        <td><strong>Thấp nhất</strong> — <em>Simplest viable option về độ liền mạch học tập</em></td>
+        <td>Trung bình — 1 lần chuyển nhẹ ở biên tự nhiên (<code>L15 OS</code> → <code>Docker</code>), có time-box chặn phình scope</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="grid-3">
+  <div class="card danger-tint">
+    <h3 style="margin-top:0;">PA1 — Full 200Lab ngay sau Khóa 1</h3>
+    <p><strong>Giả định sống còn (#1):</strong> Bạn không cần phỏng vấn trong 2 tháng tới, máy nhà có <code>≥16 GB</code> RAM dư cho Minikube + EFK, và thị trường Mid coi trọng K8s/EFK hơn System Design/Queue.</p>
+    <p><strong>Điều kiện gãy đầu tiên (worst-case):</strong> Kẹt OOM/cài đặt ngay tại <code>B7–B12</code> (Minikube) hoặc <code>B15–B16</code> (EFK) hoặc sa lầy <code>B5–B6</code> Jenkins không slide → đốt 2–3 tuần không ra năng lực PV; đi PV sớm sẽ <strong>rớt lại đúng chỗ cũ</strong> (<code>DI</code>, <code>JWT</code>, <code>BullMQ</code>, <code>Outbox</code>) vì K8s chỉ có <code>3/215</code> JD.</p>
+    <p><strong>Hệ quả bậc 2:</strong> Đứt mạch tư duy concurrency/architecture sau Khóa 1; đưa K8s vào CV ở 1.5 YOE dễ bị interviewer hỏi sâu production cluster vượt tầm kiểm soát.</p>
+  </div>
+  <div class="card accent-tint">
+    <h3 style="margin-top:0;">PA2 — K3+K4 trước <em>(Simplest Viable)</em></h3>
+    <p><strong>Giả định sống còn (#1):</strong> Bạn <strong>chưa nộp CV / chưa cần demo dự án live trong 3.5–4 tuần tới</strong>, và kinh nghiệm hiện tại tại Thịnh Thế Vinh Hoa đã đủ vượt vòng lọc CV mà không cần URL sản phẩm chạy thật.</p>
+    <p><strong>Điều kiện gãy đầu tiên (worst-case):</strong> Gãy ở <strong>vòng lọc CV / review project</strong> nếu rải đơn trong tháng này: <code>omnipos-finledger-hub</code> vẫn lỗi <code>apps/web/Dockerfile:12-39</code>, không <code>.github/</code>, không <code>/metrics</code>, không bản deploy HTTPS → dính trực diện deal-breaker số 1 (<code>L289</code>). Lab K3/K4 chạy rời rạc khó quan sát metric thực.</p>
+    <p><strong>Hệ quả bậc 2:</strong> Học <code>K3-05</code> / <code>K3-06</code> hơi lý thuyết do chưa tự đóng gói multi-container; sau K4 vẫn phải tách 200Lab thành Block 1 và Block 2.</p>
+  </div>
+  <div class="card ok-tint">
+    <h3 style="margin-top:0;">PA3 — Split-Track 200Lab <em>(Đề xuất chính)</em></h3>
+    <p><strong>Giả định sống còn (#1):</strong> Bạn giữ kỷ luật <strong>dừng cứng sau Block 1 (tối đa 2 tuần)</strong> không lan sang K8s/Jenkins, và chạy song song 20–30 phút/ngày vá 7–8 lỗ hổng phỏng vấn.</p>
+    <p><strong>Điều kiện gãy đầu tiên (worst-case):</strong> <strong>Trượt mốc time-box ở Block 1</strong> — ví dụ video <code>B5–B6</code> là Jenkins cũ mà vẫn cố dựng Jenkins, hoặc kẹt debug HTTPS/port trên máy công ty (<code>0.7 GB</code> RAM free) kéo dài &gt;2 tuần → đẩy lùi K3+K4 và nguội kiến thức Khóa 1.</p>
+    <p><strong>Hệ quả bậc 2:</strong> Đóng xong Block 1 tạo ngay bệ phóng Compose + Prometheus/Grafana để <strong>đo trực quan</strong> bài lab <code>K3</code> (<code>token-bucket.lua</code>, HTTP/2-gRPC) và <code>K4</code> (Kafka/Outbox), đồng thời gỡ sớm deal-breaker CV; chỉ cần tự bổ sung ~2h HTTPS TLS + <code>pg_dump</code> backup.</p>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<h2 id="sec-better">4. Better Approaches</h2>
+<div class="card ok-tint">
+  <p style="margin-top:0;">Inspection phát hiện <strong>PA3 (Tách đôi 200Lab: Đóng đuôi K1 → Block 1 có time-box → K3+K4 → Block 2 sau K4/Offer)</strong> vượt trội rõ rệt so với cả 2 phương án nhị phân mà câu hỏi ngầm đặt ra (<em>chuyển hết sang 200Lab ngay</em> hoặc <em>để toàn bộ 200Lab sau K4</em>):</p>
+  <ul>
+    <li><strong>Concrete evidence:</strong>
+      <ol>
+        <li><strong>Nhu cầu tuyển dụng (<code>evidence_packet_recruitment_research.md:31-289</code>):</strong> Trong 215 JD VN (10/2026), Docker + CI/CD là tiêu chuẩn nền Mid-level và <em>"không deploy thật"</em> là deal-breaker CV số 1; ngược lại K8s chỉ chiếm <code>3/215 (1.4%)</code> ở tầng Lead/Bank, EKS <code>0/215</code>, Jenkins <code>0/215</code>.</li>
+        <li><strong>Thực tế hạ tầng &amp; repo:</strong> Máy công ty chỉ còn <code>0.7 GB</code> RAM free (<code>architecture-evolution.md:239-266</code>) nên Block 2 (Minikube+EFK, <code>4–8+ GB</code>) không khả thi lúc này; trong khi <code>omnipos-finledger-hub</code> chỉ còn cách bản deploy thật vài mảnh rất nhỏ (<code>apps/web/Dockerfile:12,39</code>, <code>docker-compose.yaml</code>, <code>.github/</code>, <code>/metrics</code>, TLS cho <code>env.schema.ts:71-75</code>) — khớp chính xác với <strong>Block 1 của 200Lab</strong> (<code>B1–B4</code>, <code>B5–B6</code>, <code>B13–B14</code>).</li>
+        <li><strong>Liên kết kiến thức:</strong> <code>L15 OS</code> (Slide 47 container HW) bắc cầu tự nhiên sang Docker (<code>B1–B4</code>); còn <code>K3-05</code>/<code>K3-06</code> chỉ cần đọc lướt ~1–2h khái niệm Service/Deployment trong <code>K8S CHEAT SHEET.pdf</code> chứ không cần học trước 10 buổi Minikube/RBAC/EFK.</li>
+        <li><strong>Lỗ hổng phỏng vấn thực tế (<code>brainstorm-261112:194,204</code>; <code>scout-261112:73,126-137</code>):</strong> Rớt 2 buổi PV gần nhất vì <code>NestJS DI</code>, <code>JwtStrategy</code>, <code>BullMQ</code> → không được để Block 2 K8s trì hoãn K3+K4 thêm 3–4 tuần.</li>
+      </ol>
+    </li>
+    <li><strong>Operational delta (chênh lệch vận hành):</strong>
+      <ul>
+        <li>So với <strong>PA1 (Full 200Lab trước):</strong> Rút ngắn đường tới K3+K4 được <strong>10–12 buổi (~3–4 tuần)</strong>, giảm tải RAM từ <code>4–8+ GB</code> xuống <code>~0.5–1 GB</code>, né 100% rủi ro OOM và học thừa Jenkins/EKS.</li>
+        <li>So với <strong>PA2 (K3+K4 hết rồi mới đụng 200Lab):</strong> Chỉ chi trước <strong>6–8 buổi (~1.5 tuần)</strong> nhưng đổi lại có ngay dự án live HTTPS + CI/CD + Grafana dashboard để gắn CV sớm và dùng làm bàn thí nghiệm đo trực tiếp cho bài tập K3/K4.</li>
+      </ul>
+    </li>
+    <li><strong>Cost of switching (chi phí đổi hướng / hoàn tác):</strong> <strong>Gần như bằng 0.</strong> Block 1 được chia thành 3 khối độc lập (<code>B1–B4</code> Docker/Compose → <code>B5–B6</code> CI → <code>B13–B14</code> Metrics) dưới time-box cứng 2 tuần. Nếu mở video thấy <code>B5–B6</code> dạy Jenkins cũ hoặc bạn đột ngột có lịch phỏng vấn trong 2 tuần tới, chỉ cần dừng ngay sau <code>B4</code> (~3–4 buổi) rồi nhảy thẳng sang <code>K3</code> (chuyển về PA2) mà không phí bất kỳ giờ học nào đã bỏ ra.</li>
+  </ul>
+</div>
+
+<!-- SECTION 5 -->
+<h2 id="sec-roadmap">5. Hướng đề xuất &amp; Lộ trình chuyển tiếp cụ thể từ Bài 12–13 Khóa 1</h2>
+<p><strong>Quyết định khuyến nghị:</strong> Chọn <strong>PA3 (Split-Track 200Lab)</strong> nếu mục tiêu rải CV/phỏng vấn là <strong>≥ 4 tuần nữa</strong> <em>(nếu dự định PV trong 2–3 tuần tới → đảo sang <strong>PA2</strong>)</em>. Luôn duy trì <strong>20–30 phút/ngày</strong> ôn chéo 7–8 lỗ hổng phỏng vấn (<code>DI vs DIP</code>, <code>JwtStrategy</code>, <code>BullMQ</code>, <code>Event loop</code>, <code>memory leak</code>, <code>AbortController</code>, <code>API versioning v1→v2</code>, <code>SQL/TS</code>) suốt các chặng vì không có trong slide khóa nào.</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">Chặng</th>
+        <th style="width:28%;">Nội dung cụ thể</th>
+        <th style="width:13%;">Thời lượng</th>
+        <th style="width:23%;">Đầu ra kiểm chứng</th>
+        <th style="width:20%;">Lưu ý cắt gọn (KISS)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>0. Đóng đuôi Khóa 1</strong></td>
+        <td>Xác nhận chắc <code>L14</code> (Locking/Tx) → <code>L15 OS</code> (1.5b) → <code>L16 Integration</code> (2b) + đọc <code>L13</code> L140–147 (SOLID/DIP)</td>
+        <td class="mono"><strong>~3.5 buổi</strong><br>(~1 tuần)</td>
+        <td>Chạy xong HW Slide 47 (<code>deployment.yaml</code> &amp; <code>./container.sh</code>); demo HMAC + IPN idempotent; trả lời trôi chảy DI/JWT/BullMQ</td>
+        <td>Bỏ qua <code>L11 Regex</code> và phần còn lại của <code>L13</code></td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>1. 200Lab Block 1</strong><br><span class="tag t-ok">Time-box ≤ 2 tuần</span></td>
+        <td><code>B1–B2</code> (<code>lession_2.pdf</code>) + <code>B3</code> Multi-stage (<code>lession_3.pdf</code> + 25p Cheatsheet) + <code>B4</code> Registry/Compose (<code>lession_7.pdf</code>) → <code>B5–B6</code> CI/CD → <code>B13–B14</code> Prom+Grafana (<code>lession_22.pdf</code> p1–24) → <strong>Cầu nối 2h</strong> HTTPS + <code>pg_dump</code></td>
+        <td class="mono"><strong>6–8 buổi</strong><br>(~1.5 tuần)</td>
+        <td>Vá <code>apps/web/Dockerfile:12,39</code>; Compose full stack + healthcheck; <code>.github/workflows/ci.yml</code> xanh; <code>/metrics</code> + <code>postgres_exporter</code> lên Grafana; URL HTTPS vượt <code>AUTH_COOKIE_SECURE=true</code></td>
+        <td><strong>Kiểm tra video <code>B5–B6</code> trước khi xem:</strong> nếu là Jenkins → bỏ lab Jenkins, viết thẳng GitHub Actions. Đổi <code>mysqld_exporter</code> → <code>postgres_exporter</code></td>
+      </tr>
+      <tr>
+        <td><strong>2. Khóa 3 + Khóa 4</strong><br><span class="tag t-violet">Tinh gọn</span></td>
+        <td><code>K3-01 → K3-09</code> (~7.5–8b, giữ liền chuỗi HW <code>K3-02→07</code>) → <code>K4</code> (~5.5b: <code>Why Kafka</code> tr. 6–7, Core, Group/Producer, Outbox §6, EOS §7)</td>
+        <td class="mono"><strong>~13 buổi</strong><br>(~2.5–3 tuần)</td>
+        <td>Hoàn tất 8 ô trống <code>token-bucket.lua</code> (<code>K3-04</code>) đo <code>429</code> trên Grafana; giải thích bẫy K8s L4 (<code>K3-05</code>); nắm chắc BullMQ vs Kafka &amp; Outbox (<code>K4</code>)</td>
+        <td>Chỉ đọc ≤2h <code>K8S CHEAT SHEET.pdf</code> (Service/Deployment) phục vụ <code>K3-05/06</code>; defer <code>CCDAK/Serialization/Fraud</code></td>
+      </tr>
+      <tr>
+        <td><strong>3. 200Lab Block 2</strong><br><span class="tag t-warn">Sau K4 / Offer</span></td>
+        <td><code>B7–B12</code> K8s (<code>lession_12/16/18/18_1/20.pdf</code> + 29p Cheatsheet) → <code>B15–B16</code> EFK (nếu đủ RAM) → <code>B17–B18</code> AWS EKS (tùy chọn)</td>
+        <td class="mono"><strong>10–12 buổi</strong><br>(sau khi xong lõi)</td>
+        <td>Chạy được Deployment/Service/Ingress/ConfigMap/Secret/StatefulSet cho <code>omnipos-finledger-hub</code> trên cluster local</td>
+        <td>Dùng <code>k3d</code>/<code>kind</code> thay Minikube nếu RAM hẹp; bỏ legacy ReplicationController (<code>lession_16.pdf</code>); lưu ý lỗi in Headless DNS ở <code>lession_12.pdf</code> p13</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 6 + INTERACTIVE SIMULATOR -->
+<h2 id="sec-sim">6. Câu hỏi còn mở &amp; Bộ chọn nhanh điều kiện đổi hướng (5 ẩn số)</h2>
+<p style="color:var(--muted);">Tách bạch: các sự thật về commit Dokploy, 215 JD, lỗi phỏng vấn cũ, cấu trúc repo và lỗ hổng 200Lab ở trên đều đã được xác minh trên disk. Chọn trạng thái thực tế của 5 ẩn số dưới đây để xem nhánh thực thi tương ứng:</p>
+
+<div class="card">
+  <div class="sim-grid" id="simControls">
+    <div class="sim-field">
+      <label>1. Mốc rải CV / PV tiếp theo?</label>
+      <div class="seg" data-key="timeline">
+        <button type="button" data-val="4w+" aria-pressed="true">≥ 4–6 tuần</button>
+        <button type="button" data-val="2-3w" aria-pressed="false">2–3 tuần tới</button>
+      </div>
+    </div>
+    <div class="sim-field">
+      <label>2. Video thực tế 200Lab B5–B6?</label>
+      <div class="seg" data-key="cicd">
+        <button type="button" data-val="gha" aria-pressed="true">GitHub Actions</button>
+        <button type="button" data-val="jenkins" aria-pressed="false">Jenkins cũ</button>
+      </div>
+    </div>
+    <div class="sim-field">
+      <label>3. Bài 14 (Locking/Tx) Khóa 1?</label>
+      <div class="seg" data-key="l14">
+        <button type="button" data-val="done" aria-pressed="true">Đã tự làm xong</button>
+        <button type="button" data-val="todo" aria-pressed="false">Chưa thực hành</button>
+      </div>
+    </div>
+    <div class="sim-field">
+      <label>4. RAM trống máy học ở nhà?</label>
+      <div class="seg" data-key="ram">
+        <button type="button" data-val="high" aria-pressed="true">≥ 8 GB trống</button>
+        <button type="button" data-val="low" aria-pressed="false">&lt; 6 GB / máy cty</button>
+      </div>
+    </div>
+    <div class="sim-field">
+      <label>5. Đích deploy thật HTTPS?</label>
+      <div class="seg" data-key="deploy">
+        <button type="button" data-val="paas" aria-pressed="true">PaaS Free / CF Tunnel ($0)</button>
+        <button type="button" data-val="vps" aria-pressed="false">VPS $4–6 + Caddy/Nginx</button>
+      </div>
+    </div>
+  </div>
+  <div class="sim-result" id="simOutput" aria-live="polite"></div>
+</div>
+
+<!-- RANKING APPENDIX -->
+<h2 id="sec-appendix">Phụ lục xếp hạng thẩm định độc lập (<code>--ultra</code> Best-of-5)</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:9%;">Hạng</th>
+        <th style="width:15%;">Ứng viên</th>
+        <th style="width:10%;">Tổng (/100)</th>
+        <th style="width:24%;">Hướng mặc định</th>
+        <th style="width:42%;">Nhận xét thẩm định từ <code>kongming</code> (spot-check trực tiếp disk)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-row">
+        <td class="mono"><strong>#1 ★</strong></td>
+        <td><strong>Candidate B</strong><br><span class="tag t-ok">Slot 2/5 · Chọn</span></td>
+        <td class="mono"><strong>94</strong><br><span style="font-size:.75rem;color:var(--muted);">18·19·19·19·19</span></td>
+        <td>K1 đuôi → 200Lab Block 1 (time-box ≤2w) → K3+K4 → Block 2</td>
+        <td><strong>4/4 link <code>file:///</code> chính xác tuyệt đối</strong>; cổng nghiệm thu sắc nhất (bao phủ đủ 7–8 lỗ hổng PV, có cửa thoát hiểm <code>B4</code>, xử lý Compose profile cho máy 0.7 GB RAM); <strong>luật đảo hướng hợp lý nhất</strong> (nếu PV gấp 2–3 tuần → đảo sang PA2 học K3+K4 trước).</td>
+      </tr>
+      <tr>
+        <td class="mono">#2</td>
+        <td>Candidate C<br><span class="muted" style="font-size:.78rem;">Slot 5/5</span></td>
+        <td class="mono"><strong>89</strong><br><span style="font-size:.75rem;color:var(--muted);">18·17·17·18·19</span></td>
+        <td>K1 đuôi → K3+K4 → 200Lab Block 1 → Block 2</td>
+        <td>Mạch Backend K1→K3→K4 liền mạch rất mạnh, 0 lỗi sự thật; nhưng không có link <code>file:///</code>, Gate 3 chưa tách profile RAM cho máy 0.7 GB, 5/8 lỗ hổng PV nằm ngoài Acceptance Criteria, và luật đảo ≤3 tuần đẩy sang học full Block 1 trước hơi ngược lịch sử rớt PV kỹ thuật.</td>
+      </tr>
+      <tr>
+        <td class="mono">#3 (tie)</td>
+        <td>Candidate A<br><span class="muted" style="font-size:.78rem;">Slot 4/5</span></td>
+        <td class="mono"><strong>78</strong><br><span style="font-size:.75rem;color:var(--muted);">17·13·17·17·14</span></td>
+        <td>K1 đuôi → K3+K4 → 200Lab Block 1 → Block 2</td>
+        <td>Tư duy chiến lược tốt nhưng bị trừ nặng vì <strong>2 link <code>file:///</code> hỏng/sai đường dẫn</strong> (<code>docs/architecture-evolution.md</code> &amp; <code>Tài Liệu/system_design_highly_concurrent_systems/...</code>) và thiếu <code>second-order effects</code> + <code>Simplest Viable Option</code>.</td>
+      </tr>
+      <tr>
+        <td class="mono">#3 (tie)</td>
+        <td>Candidate D<br><span class="muted" style="font-size:.78rem;">Slot 1/5</span></td>
+        <td class="mono"><strong>78</strong><br><span style="font-size:.75rem;color:var(--muted);">15·15·14·18·16</span></td>
+        <td>K1 đuôi → 200Lab Block 1 → K3+K4 → Block 2</td>
+        <td>Bỏ sót deploy HTTPS thật (<code>AUTH_COOKIE_SECURE=true</code>) &amp; <code>pg_dump</code> khỏi Acceptance Criteria dù cam kết gỡ <em>"không deploy thật"</em> ở Outcome; gắn nhãn nhầm PA-C là <code>Simplest Viable Option</code>.</td>
+      </tr>
+      <tr>
+        <td class="mono">#5</td>
+        <td>Candidate E<br><span class="muted" style="font-size:.78rem;">Slot 3/5</span></td>
+        <td class="mono"><strong>75</strong><br><span style="font-size:.75rem;color:var(--muted);">14·14·13·18·16</span></td>
+        <td>K1 đuôi → 200Lab Block 1 → K3+K4 → Block 2</td>
+        <td>Mâu thuẫn nội tại: chọn Block 1 trước để gỡ <em>"không deploy thật"</em> nhưng đẩy deploy HTTPS thật sang Nhịp 3 (tùy chọn) và bỏ 5/8 lỗ hổng PV khỏi cổng nghiệm thu.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <strong>Ghi chú độ tin cậy (<code>margin: low</code>, <code>unanimous: no</code>):</strong>
+  Hai ứng viên dẫn đầu (<strong>B: 94</strong> vs <strong>C: 89</strong>) cùng chốt đúng cấu trúc cốt lõi (<em>bỏ Dokploy, khóa 200Lab, tách Block 1 nhẹ RAM khỏi Block 2 K8s/EFK, đóng đuôi K1 L15–L16 trước</em>). Biên độ chênh lệch hẹp (<code>5%</code> trên thang 100; <code>5/60 = 8.33%</code> trên 3 tiêu chí quyết định C2–C4) vì cả hai thứ tự <strong>Block 1 trước (B)</strong> và <strong>K3+K4 trước (C)</strong> đều khả thi tùy mốc phỏng vấn — Candidate B thắng nhờ độ chuẩn xác tuyệt đối về đường dẫn/chứng cứ trên đĩa, cổng nghiệm thu kiểm chứng trọn vẹn, và luật đảo nhánh sang PA2 (<code>K3+K4 trước</code>) an toàn hơn nếu Đạt cần đi phỏng vấn trong 2–3 tuần tới. <strong>Việc đầu tiên nên làm trước khi vào Chặng 1:</strong> mở kiểm tra video <code>B5–B6</code> (GitHub Actions hay Jenkins) và đo RAM trống máy ở nhà.
+</div>
+
+<div class="receipt">
+  <span>ultra: picked=2/5 margin=low unanimous=no rejected_all=no</span>
+  <span style="font-weight:400;color:var(--muted);">Self-contained offline brief · D:/study/advance-be/plans/reports/brainstorm-261122-devops-200lab-timing-ultra.html</span>
+</div>
+
+</main>
+<script>
+(function () {
+  // 1. Theme toggle
+  var root = document.documentElement;
+  var savedTheme = localStorage.getItem('ak-brainstorm-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('ak-brainstorm-theme', next);
+  });
+
+  // 2. Persistent Gate Checklist
+  var STORE_KEY = 'ak-brainstorm-261122-200lab-checks-v1';
+  var checks = Array.prototype.slice.call(document.querySelectorAll('input[data-chk]'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { saved = {}; }
+
+  function updateProgress() {
+    var done = 0;
+    checks.forEach(function (el) {
+      var li = el.closest('.chk-item');
+      if (el.checked) {
+        done++;
+        if (li) li.classList.add('done');
+      } else if (li) {
+        li.classList.remove('done');
+      }
+    });
+    document.getElementById('overallProgress').textContent = done + ' / ' + checks.length + ' tiêu chí';
+  }
+
+  checks.forEach(function (el) {
+    var k = el.getAttribute('data-chk');
+    if (saved[k]) el.checked = true;
+    el.addEventListener('change', function () {
+      saved[k] = el.checked;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) {}
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  document.getElementById('resetChecksBtn').addEventListener('click', function () {
+    saved = {};
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    checks.forEach(function (el) { el.checked = false; });
+    updateProgress();
+  });
+
+  // 3. Decision-flip interactive simulator (maps directly to the 5 unresolved questions of Candidate B)
+  var state = { timeline: '4w+', cicd: 'gha', l14: 'done', ram: 'high', deploy: 'paas' };
+  var simOut = document.getElementById('simOutput');
+
+  function renderSim() {
+    var isUrgent = state.timeline === '2-3w';
+    var trackTitle = isUrgent
+      ? 'ĐẢO SANG PA2 (Lõi Backend trước — bảo vệ phỏng vấn 2–3 tuần tới)'
+      : 'GIỮ PA3 (Split-Track 200Lab — Đóng đuôi K1 → Block 1 ≤2 tuần → K3+K4 → Block 2)';
+
+    var lines = [];
+    if (state.l14 === 'todo') {
+      lines.push('<strong>Chặng 0 (Cộng thêm L14):</strong> Bắt buộc chốt tự code <code>L14 Concurrency/Locking</code> trước khi qua <code>L15 OS</code> &amp; <code>L16 Integration</code> (tổng Chặng 0 ≈ 5 buổi).');
+    } else {
+      lines.push('<strong>Chặng 0 (~3.5 buổi):</strong> Chạy thẳng <code>L15 OS</code> (Slide 47 HW) + <code>L16 Integration</code> + đọc <code>L13:140–147</code> SOLID/DIP.');
+    }
+
+    if (isUrgent) {
+      lines.push('<strong>Thứ tự ưu tiên gấp:</strong> Bỏ Chặng 1 đầy đủ — chỉ dành <strong>1 cuối tuần</strong> vá nhanh <code>apps/web/Dockerfile:12,39</code> + deploy tối thiểu, rồi dồn toàn lực vào <strong>K3+K4 + 7–8 lỗ hổng phỏng vấn</strong> (DI, JwtStrategy, BullMQ).');
+    } else {
+      var ciNote = state.cicd === 'jenkins'
+        ? '<strong>Cắt Jenkins:</strong> Bỏ thực hành video B5–B6 (<code>0/215</code> JD), tiết kiệm 1.5–2 buổi để tự viết thẳng <code>.github/workflows/ci.yml</code>.'
+        : '<strong>Học thẳng B5–B6:</strong> Áp trực tiếp bài GitHub Actions vào <code>omnipos-finledger-hub</code>.';
+      lines.push('<strong>Chặng 1 (Time-box cứng ≤ 2 tuần):</strong> ' + ciNote);
+    }
+
+    if (state.ram === 'low') {
+      lines.push('<strong>Chống OOM RAM (&lt;6 GB / máy công ty 0.7 GB):</strong> Chặng 1 bật service theo <strong>Docker Compose profile</strong> từng cụm; Chặng 3 (Post-offer) <strong>bỏ hẳn B15–16 EFK</strong> và thay Minikube bằng <code>k3d</code>/<code>kind</code>.');
+    } else {
+      lines.push('<strong>Tài nguyên RAM (≥8 GB trống):</strong> Chặng 1 chạy trọn stack <code>web + api + pg + prom + grafana</code>; Chặng 3 mở được K8s local (vẫn ưu tiên <code>k3d</code>/<code>kind</code> nhẹ hơn Minikube).');
+    }
+
+    if (state.deploy === 'paas') {
+      lines.push('<strong>Cầu nối HTTPS 2h ($0):</strong> Dùng PaaS free-tier (Render/Fly.io) hoặc Cloudflare Tunnel để có sẵn TLS thỏa <code>AUTH_COOKIE_SECURE=true</code> (<code>env.schema.ts:71-75</code>) + diễn tập 1 lượt <code>pg_dump</code>/restore.');
+    } else {
+      lines.push('<strong>Cầu nối HTTPS VPS ($4–6/tháng):</strong> Bổ sung reverse proxy Caddy hoặc Nginx + Let\'s Encrypt TLS để thỏa <code>AUTH_COOKIE_SECURE=true</code> + script diễn tập <code>pg_dump</code>/restore (200Lab không dạy phần này).');
+    }
+
+    simOut.innerHTML = '<h3>' + trackTitle + '</h3><ul><li>' + lines.join('</li><li>') + '</li></ul>';
+  }
+
+  document.getElementById('simControls').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('button[data-val]');
+    if (!btn) return;
+    var seg = btn.closest('.seg');
+    var key = seg.getAttribute('data-key');
+    state[key] = btn.getAttribute('data-val');
+    Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    renderSim();
+  });
+  renderSim();
+})();
+</script>
+</body>
+</html>

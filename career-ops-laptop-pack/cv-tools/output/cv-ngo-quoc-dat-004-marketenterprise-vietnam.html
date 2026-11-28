@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<!-- career-ops-template
+name: Jake
+version: 1.0.0
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Ngô Quốc Đạt — CV</title>
+<style>
+  /* ── Jake ─────────────────────────────────────────────────────────────────
+     An HTML port of "Jake's Resume", the most widely used LaTeX resume template
+     among software engineers. Faithful to the original's design decisions:
+
+       - centred name with a plain contact line beneath it
+       - small-caps section headings, each followed by a full-width rule
+       - a TWO-ROW job header: company + dates on row one (left/right), role +
+         location on row two (left/right)
+       - small bullets, tight vertical rhythm, no colour and no graphics
+
+     Deliberately monochrome. The original's credibility comes from looking
+     conventional, so nothing decorative is added here.
+
+     ATS discipline is identical to templates/cv-template.html and is NOT
+     negotiable: a static system font stack (never the bundled variable woff2
+     fonts, whose glyph advances make PDF extractors inject spaces inside words)
+     and ligatures disabled (headless Chromium otherwise emits U+FB01/FB02 and a
+     literal keyword search for "verification" misses "veriﬁcation"). */
+
+  :root {
+    --accent-color: #000000;
+    /* The original compiles in a Computer Modern / Times-class serif. */
+    --font-family: "Liberation Serif", 'Times New Roman', Georgia, 'DejaVu Serif', serif;
+    --font-size: 10.5px;
+    /* Must match generate-pdf.mjs's PDF_PAGE_MARGIN — the real @page margin is
+       appended later by injectPrintPageCss reading this same variable. */
+    --page-margin: 0.5in;
+    /* #3242: unchanged default — see templates/cv-template.html. */
+    --job-break-inside: auto;
+    /* Whether a Projects entry may split across a page break. Unchanged
+       default — a project may still split, keeping the CV compact. Override via
+       config/profile.yml `style.project_break_inside: avoid` for "a project is
+       one unit, never split", which removes the one-word widow a description
+       can leave above its tech line, at the cost of a bottom gap. */
+    --project-break-inside: auto;
+  }
+  @page { margin: var(--page-margin); }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+  }
+
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    line-height: 1.42;
+    color: #000000;
+    background: #ffffff;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+  }
+
+  .page {
+    max-width: 210mm;
+    margin: 0 auto;
+    background: #ffffff;
+  }
+
+  /* === PHOTO (opt-in, #264) ===
+     The original has no photo. Kept minimal for parity with the other
+     templates; leave candidate.photo empty to omit it entirely. */
+  .cv-photo {
+    float: right;
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    margin: 0 0 6px 12px;
+  }
+  .cv-photo.rounded { border-radius: 3px; }
+  .cv-photo.circle  { border-radius: 50%; }
+  .cv-photo.square  { border-radius: 0; }
+
+  /* === HEADER === */
+  .header {
+    text-align: center;
+    margin-bottom: 9px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+
+  .header-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent-color, #333);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .contact-row {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .contact-row a {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  /* Generated on the item BEFORE it, so a wrap cannot start a line with the
+     separator. See cv-template.html for the full rationale. */
+  .contact-row > *:not(:last-child)::after {
+    /* Replaces the markup whitespace that sat before the old separator element;
+       without it every item after the first shifts left.
+       NO-BREAK space (U+00A0), not a plain one: a plain space here is a break
+       opportunity and Chromium takes it, leaving the bar alone at the start of
+       the next line -- the artifact this rule exists to prevent. Measured: with
+       a plain space, tests/cv-visual/contact-row-wrap.spec.mjs fails on
+       compact, executive, jake and modern in LTR. */
+    content: "\00a0|";
+    margin-inline: 4px;
+  }
+
+  /* === SECTIONS ===
+     Uppercase + a rule directly beneath, matching \titlerule in the original.
+     Synthetic small caps split words into differently sized PDF text runs. */
+  .section { margin-bottom: 8px; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 0.8px solid #000000;
+    padding-bottom: 1px;
+    margin-bottom: 4px;
+  }
+
+  .summary-text { margin-top: 2px; }
+
+  /* === COMPETENCIES ===
+     The original has no tag/pill concept — competencies render as a plain
+     comma-free inline run so they stay one text flow for extraction. */
+  .competencies-grid { line-height: 1.5; }
+
+  .competency-tag {
+    display: inline;
+    white-space: nowrap;
+  }
+  .competency-tag::after { content: "  \2022  "; }
+  .competency-tag:last-child::after { content: ""; }
+
+  /* === WORK EXPERIENCE ===
+     Two-row header. Row 1: company (left) / dates (right). Row 2: role (left) /
+     location (right). The builder emits .job-role and .job-location as separate
+     block divs, so the role is floated left and the location's shortened line
+     box is right-aligned beside it — this reproduces the original's tabular
+     look without needing a wrapper element. */
+  .job { margin-bottom: 7px; }
+  .job:last-child { margin-bottom: 0; }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .job-company {
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .job-period {
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .job-role {
+    float: left;
+    font-size: 10.5px;
+    font-style: italic;
+  }
+
+  .job-location {
+    font-size: 10.5px;
+    font-style: italic;
+    text-align: right;
+  }
+
+  /* Cleared onto its own line under the floated role; floated full-width so
+     the location after it in the DOM still sits beside the role. */
+  .job-context {
+    clear: both;
+    float: left;
+    width: 100%;
+    font-style: italic;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #444;
+    margin-top: 3px;
+  }
+
+  .job ul {
+    clear: both;   /* required: ends the .job-role float before the bullets */
+    margin-top: 2px;
+    padding-left: 15px;
+  }
+
+  .job li {
+    margin-bottom: 1.5px;
+    padding-left: 1px;
+  }
+
+  /* === PROJECTS === */
+  .project { margin-bottom: 5px; }
+
+  .project-title {
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .project-badge {
+    font-size: 10px;
+    font-style: italic;
+    font-weight: 400;
+    margin-left: 5px;
+  }
+
+  .project-desc { margin-top: 1px; }
+
+  .project-tech {
+    font-size: 10px;
+    font-style: italic;
+    margin-top: 1px;
+  }
+
+  /* === EDUCATION === */
+  .edu-item { margin-bottom: 4px; }
+
+  .edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .edu-title { font-weight: 700; }
+
+  .edu-org { font-weight: 400; font-style: italic; }
+
+  .edu-year { white-space: nowrap; }
+
+  .edu-location { font-size: 10.5px; font-style: italic; }
+
+  .edu-desc { margin-top: 1px; }
+
+  /* === CERTIFICATIONS === */
+  .cert-table,
+  .award-table { display: block; }
+
+  .cert-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 1.5px;
+  }
+
+  .cert-title { font-weight: 700; }
+  .cert-org { flex: 1; font-style: italic; }
+  .cert-year { white-space: nowrap; }
+
+  /* === SKILLS === */
+  .skills-grid { display: block; }
+
+  .skill-item { margin-bottom: 1.5px; }
+
+  .skill-category { font-weight: 700; }
+
+  /* === GDPR / RODO CONSENT (footer) === */
+  /* Opt-in footer slot filled from payload.consent. Empty by default — the
+     :empty rule hides the div (and its border-top) when no consent text is
+     set, so existing CVs render byte-identical to a pre-consent layout.
+     Mirrors the  opt-in slot pattern (#264). */
+  .cv-consent {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+    font-size: 8.5px;
+    line-height: 1.4;
+    color: #777;
+    text-align: left;
+  }
+  .cv-consent:empty { display: none; }
+
+  /* === PAGE BREAK CONTROL === */
+  .header,
+  .edu-item,
+  .cert-item,
+  .competency-tag,
+  .skill-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* #3242: opt-in — see the --job-break-inside default above. */
+  .job {
+    page-break-inside: var(--job-break-inside, auto);
+    break-inside: var(--job-break-inside, auto);
+  }
+
+  /* Opt-in — see the --project-break-inside default above. */
+  .project {
+    page-break-inside: var(--project-break-inside, auto);
+    break-inside: var(--project-break-inside, auto);
+  }
+
+  .section-title,
+  .job-company,
+  .job-role,
+  .job-location,
+  .job-context,
+  .edu-location,
+  .project-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Keep a project's tech line attached to the description above it, so a bare
+     "Python | github.com/..." line is never stranded atop the next page. */
+  .project-tech {
+    break-before: avoid;
+    page-break-before: avoid;
+  }
+
+  /* === RTL (Arabic) support === */
+  html[lang="ar"] body {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+  html[lang="ar"] .job-role { float: right; }
+  html[lang="ar"] .job-location { text-align: left; }
+  html[lang="ar"] .job ul { padding-right: 15px; padding-left: 0; }
+  html[lang="ar"] .cv-photo { float: left; margin: 0 12px 6px 0; }
+  html[lang="ar"] .cert-year { text-align: left; }
+
+  /* === CJK fallback === */
+  html[lang="ja"] body {
+    font-family: "Liberation Serif", 'Times New Roman', 'Hiragino Mincho ProN',
+      'Yu Mincho', 'Noto Serif CJK JP', 'MS PMincho', serif;
+  }
+  html[lang="zh-CN"] body,
+  html[lang="zh"] body {
+    font-family: "Liberation Serif", 'Times New Roman', 'Songti SC',
+      'SimSun', 'Noto Serif CJK SC', serif;
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Ngô Quốc Đạt</h1>
+    <div class="header-title">Fullstack Engineer (ReactJS / Next.js, Node.js / NestJS, PostgreSQL / MongoDB)</div>
+    <div class="contact-row">
+      <a href="tel:(+84)377574337">(+84) 377 574 337</a>
+      <a href="mailto:ngodat200319@gmail.com">ngodat200319@gmail.com</a>
+      <a href="https://linkedin.com/in/dat-ngo-028b3427b">linkedin.com/in/dat-ngo-028b3427b</a>
+      <a href="https://github.com/NgoDat2003">github.com/NgoDat2003</a>
+      <a href="https://ngodat-portfolio.vercel.app">ngodat-portfolio.vercel.app</a>
+      <span>TP. Hồ Chí Minh</span>
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL SUMMARY -->
+  <div class="section">
+    <div class="section-title">Professional Summary</div>
+    <div class="summary-text">Fullstack Engineer / Developer gần 2 năm kinh nghiệm phát triển Web App và hệ thống vận hành với **ReactJS / Next.js**, **TypeScript** và **Node.js (NodeJS, NestJS, Express.js)**, **Python**: thiết kế RESTful API, tối ưu cơ sở dữ liệu SQL (**PostgreSQL, MySQL**) và NoSQL (**MongoDB, Redis**) cho chuỗi **200+ cửa hàng**. Có kinh nghiệm trực tiếp trao đổi với các phòng ban trong tập đoàn để tìm hiểu vấn đề, đề xuất giải pháp thiết kế hệ thống (System Design) cho Users, kiểm thử chất lượng sản phẩm (**Playwright**, **Docker**, **GitHub Actions CI**) và thành thạo ứng dụng công cụ AI (**Claude Code, Cursor, Gemini, Oh My Pi**) để research, refactor, debug và nâng cao hiệu quả phát triển phần mềm (Portfolio: ngodat-portfolio.vercel.app).</div>
+  </div>
+
+  <!-- CORE COMPETENCIES -->
+  <div class="section">
+    <div class="section-title">Core Competencies</div>
+    <div class="competencies-grid">
+      <span class="competency-tag">ReactJS / Next.js &amp; TypeScript</span>
+      <span class="competency-tag">Node.js (NestJS, Express) &amp; Python</span>
+      <span class="competency-tag">PostgreSQL, MySQL &amp; MongoDB</span>
+      <span class="competency-tag">Phân tích vấn đề &amp; Đề xuất giải pháp</span>
+      <span class="competency-tag">AI-Assisted Dev (Claude Code, Cursor, Gemini)</span>
+      <span class="competency-tag">Docker, GitHub Actions CI &amp; Playwright</span>
+    </div>
+  </div>
+
+  <!-- WORK EXPERIENCE -->
+  <div class="section">
+    <div class="section-title">Work Experience</div>
+    <div class="job">
+  <div class="job-header">
+    <span class="job-company">Tập đoàn Thịnh Thế Vinh Hoa</span>
+    <span class="job-period">04/2026 - Hiện tại</span>
+  </div>
+  <div class="job-role">Fullstack Web Developer</div>
+  <div class="job-context">Tập đoàn F&amp;B vận hành chuỗi 200+ cửa hàng (MayCha, Tam Hảo, Thức Coffee, Trà Hú, Gà Giòn Sốt)</div>
+  <div class="job-location">TP. Hồ Chí Minh</div>
+  <ul>
+    <li>Thiết kế và phát triển toàn bộ hệ thống quản lý vòng đời **100+ hợp đồng** thuê mặt bằng (**Next.js**, REST API **NestJS**, **PostgreSQL**), từ ký mới, phụ lục đến thanh lý, quản lý cơ sở dữ liệu tối ưu giúp kế toán xuất bút toán sang SAP B1 đúng kỳ và không trùng lặp.</li>
+    <li>Trực tiếp thu thập yêu cầu và trao đổi với các phòng ban trong tập đoàn (Pháp chế, Kế toán, QA/QC, Vận hành) để tìm hiểu vấn đề thực tế của Users, phân tích nghiệp vụ, research và đề xuất giải pháp thiết kế hệ thống phù hợp.</li>
+    <li>Xây dựng giao diện trực quan cho Dashboard theo dõi điểm chất lượng, tính phí QC và xuất bảng lương cho hệ thống kiểm toán chất lượng (QA/QC) của **200+ cửa hàng**; phát triển website thương hiệu và trang quản trị nội dung Thức Coffee thay thế hệ thống cũ.</li>
+    <li>Triển khai công cụ giám sát dữ liệu SAP B1: tự động đối soát doanh thu hằng ngày từ iPOS qua 6 DB trung gian bằng **n8n** và phát hiện chứng từ bị kẹt trong quy trình mua bán, giúp kế toán tiết kiệm **1-2 giờ/ngày**.</li>
+    <li>**Công nghệ &amp; Quy trình:** TypeScript, Next.js, NestJS, PostgreSQL, Prisma, MongoDB, SQL Server, Redis, n8n, SAP B1, Microsoft SSO (OAuth2/OIDC), JWT, Docker, GitHub Actions CI, Playwright.</li>
+  </ul>
+</div>
+  <div class="job">
+  <div class="job-header">
+    <span class="job-company">TADALABS</span>
+    <span class="job-period">03/2025 - 03/2026</span>
+  </div>
+  <div class="job-role">Fullstack Web Developer</div>
+  <div class="job-context">Công ty phần mềm ERP/POS cho chuỗi bán lẻ</div>
+  <div class="job-location">TP. Hồ Chí Minh</div>
+  <ul>
+    <li>Phát triển hệ thống chat đa kênh (**OmniChat**, **Socket.IO**) giúp nhân viên chăm sóc khách hàng trả lời tin nhắn từ Shopee, Lazada, TikTok Shop, Facebook, Zalo OA trên cùng một màn hình trực quan.</li>
+    <li>Trực tiếp xây dựng phân hệ bán hàng tại quầy (POS) bằng **ReactJS**, **TypeScript**, Zustand, TanStack Query, giúp thu ngân xử lý nhiều hóa đơn cùng lúc và tra cứu tồn kho của các chi nhánh khác.</li>
+    <li>Phụ trách chức năng khuyến mãi 3 tầng (theo món, theo hóa đơn, coupon), thanh toán nhiều đợt qua VietQR, hoàn tiền khi đổi trả hàng và tham gia nhóm phát triển hệ thống ERP trên nền tảng **Python (ERPNext)**, **MySQL**.</li>
+  </ul>
+</div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <div class="section-title">Education</div>
+    <div class="edu-item">
+  <div class="edu-header">
+    <div class="edu-title">Kỹ sư Kỹ thuật Phần mềm <span class="edu-org">Đại học Công nghiệp TP. Hồ Chí Minh (IUH)</span></div>
+    <div class="edu-year">2021 - 2025</div>
+  </div>
+  <div class="edu-location">TP. Hồ Chí Minh</div>
+  <div class="edu-desc">Tốt nghiệp loại Giỏi, GPA **3.53 / 4.00**</div>
+</div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section">
+    <div class="section-title">Skills</div>
+    <div class="skills-grid">
+<div class="skill-item"><span class="skill-category">Frontend: </span>ReactJS (React 19), Next.js, TypeScript, JavaScript, HTML5/CSS3 (HTML/CSS), Zustand, TanStack Query, React Hook Form, Tailwind CSS</div>
+<div class="skill-item"><span class="skill-category">Backend: </span>Node.js, NestJS, Express.js, Python (ERPNext), RESTful API, OpenAPI (Orval), Socket.IO, JWT</div>
+<div class="skill-item"><span class="skill-category">Cơ sở dữ liệu: </span>SQL: PostgreSQL, MySQL, SQL Server, Prisma | NoSQL: MongoDB, Redis</div>
+<div class="skill-item"><span class="skill-category">Công cụ &amp; Kiểm thử: </span>Git, GitHub Actions CI, Docker, Playwright, n8n, SAP B1</div>
+<div class="skill-item"><span class="skill-category">Công cụ AI: </span>Claude Code, Cursor, Gemini, Oh My Pi (OMP)</div>
+<div class="skill-item"><span class="skill-category">Ngoại ngữ &amp; Kỹ năng mềm: </span>Tiếng Anh (TOEIC 475) | Research và giải quyết vấn đề, phân tích nghiệp vụ, lấy yêu cầu người dùng, làm việc nhóm và độc lập</div>
+  </div>
+  </div>
+
+  <!-- END -->
+
+  <!-- GDPR / RODO consent -->
+  <div class="cv-consent"></div>
+
+</div>
+</body>
+</html>

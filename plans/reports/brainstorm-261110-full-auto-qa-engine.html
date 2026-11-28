@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy trình Full-Auto QA/QC & Reverse-BA 7 Chặng (Sau nâng cấp qa-automation)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f5f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef2f6;
+  --fg: #17202a;
+  --muted: #52606d;
+  --line: #d5dde5;
+  --accent: #0b6e79;
+  --accent-soft: #dff0f1;
+  --ok: #1f7a3f;
+  --ok-soft: #e1f3e7;
+  --part: #9a6200;
+  --part-soft: #fbefd8;
+  --no: #a3332b;
+  --no-soft: #f8e3e1;
+  --tc: #5a3fa8;
+  --tc-soft: #ece6fa;
+  --f-display: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+:root[data-theme="dark"] {
+  --bg: #0f1418;
+  --surface: #161d23;
+  --surface-2: #1e2730;
+  --fg: #e4eaef;
+  --muted: #97a5b2;
+  --line: #2a343d;
+  --accent: #4cc3cf;
+  --accent-soft: #163338;
+  --ok: #5fd08a;
+  --ok-soft: #163222;
+  --part: #f0b44c;
+  --part-soft: #3a2c12;
+  --no: #f08277;
+  --no-soft: #3b1d1a;
+  --tc: #b59cff;
+  --tc-soft: #2a2342;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15.5px/1.68 var(--f-body);
+  margin: 0;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.topbar-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font: 600 13px var(--f-body);
+  padding: 6px 11px;
+  border-radius: 6px;
+}
+.topbar-nav a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.theme-btn {
+  background: var(--surface-2);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font: 600 13px var(--f-body);
+  cursor: pointer;
+}
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 36px 20px 88px;
+  display: grid;
+  gap: 52px;
+}
+h1, h2, h3, h4 {
+  font-family: var(--f-display);
+  line-height: 1.3;
+  margin: 0;
+}
+h1 { font-size: clamp(26px, 3.6vw, 36px); font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: 23px; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; max-width: 76ch; }
+code, .mono { font-family: var(--f-mono); font-size: .88em; }
+code {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  word-break: break-word;
+}
+a { color: var(--accent); }
+section { display: grid; gap: 18px; scroll-margin-top: 68px; }
+.eyebrow {
+  font: 700 12px var(--f-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lead { font-size: 16.5px; color: var(--muted); max-width: 82ch; }
+.stack { display: grid; gap: 10px; }
+ul, ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 600 12px var(--f-mono);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  display: inline-block;
+}
+.c-ok { background: var(--ok-soft); color: var(--ok); }
+.c-part { background: var(--part-soft); color: var(--part); }
+.c-no { background: var(--no-soft); color: var(--no); }
+.c-tc { background: var(--tc-soft); color: var(--tc); }
+.c-acc { background: var(--accent-soft); color: var(--accent); }
+
+/* 4-card summary */
+.tldr {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+.tldr-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.tldr-card.ok { border-top-color: var(--ok); }
+.tldr-card.warn { border-top-color: var(--part); }
+.tldr-card.tc { border-top-color: var(--tc); }
+.tldr-card h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-family: var(--f-mono); }
+
+/* Big Readable Visual Flow Board (replaces tiny SVG) */
+.flow-board {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  display: grid;
+  gap: 20px;
+}
+.flow-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.flow-stage-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.flow-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 28px 1fr 28px 1fr;
+  gap: 10px;
+  align-items: stretch;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+}
+@media (max-width: 960px) {
+  .flow-row {
+    grid-template-columns: 1fr;
+  }
+  .flow-arrow {
+    transform: rotate(90deg);
+  }
+}
+.flow-stage-badge {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.flow-stage-badge .st-num {
+  font: 700 12px var(--f-mono);
+  color: var(--accent);
+}
+.flow-stage-badge .st-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+.flow-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.flow-box.human { border-top: 3px solid var(--part); }
+.flow-box.ai { border-top: 3px solid var(--tc); }
+.flow-box.engine { border-top: 3px solid var(--accent); }
+.flow-box.out { border-top: 3px solid var(--ok); }
+.flow-box .who {
+  font: 700 11px var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.flow-box.human .who { color: var(--part); }
+.flow-box.ai .who { color: var(--tc); }
+.flow-box.engine .who { color: var(--accent); }
+.flow-box.out .who { color: var(--ok); }
+.flow-box b { font-size: 14.5px; line-height: 1.35; }
+.flow-box p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 18px var(--f-mono);
+  color: var(--accent);
+}
+
+/* Tables */
+.tbl {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  font: 700 11.5px var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr.highlight td { background: color-mix(in srgb, var(--ok-soft) 35%, var(--surface)); }
+
+/* Accordions */
+.steps { display: grid; gap: 12px; }
+details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+summary {
+  cursor: pointer;
+  padding: 16px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary .n {
+  font: 700 12px var(--f-mono);
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 6px;
+  min-width: 84px;
+  text-align: center;
+}
+summary h3 { flex: 1; min-width: 240px; font-size: 17px; }
+details[open] summary {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  border-radius: 10px 10px 0 0;
+}
+.body { padding: 20px; display: grid; gap: 16px; }
+.kv { display: grid; grid-template-columns: 170px 1fr; gap: 10px 18px; margin: 0; }
+.kv dt { font: 700 12px var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
+.kv dd { margin: 0; min-width: 0; }
+@media (max-width: 640px) { .kv { grid-template-columns: 1fr; } }
+
+/* Mockup Box */
+.mockup {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.mockup-bar {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 12px var(--f-mono);
+  color: var(--muted);
+}
+.mockup-body { padding: 18px; display: grid; gap: 12px; }
+.opt-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.opt-row.rec { border: 2px solid var(--ok); background: color-mix(in srgb, var(--ok-soft) 35%, var(--surface)); }
+
+.dom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+.dom-state {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+.dom-state b { display: block; font-family: var(--f-mono); font-size: 12.5px; color: var(--accent); margin-bottom: 4px; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.card.rec { border: 2px solid var(--ok); }
+.card header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 13.5px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Điều hướng báo cáo">
+  <div class="topbar-nav">
+    <a href="#contract">1. Tóm tắt</a>
+    <a href="#wish-check">2. Đối chiếu 5 Mong muốn</a>
+    <a href="#workflow-map">3. Sơ đồ 7 Chặng (Chữ to dễ đọc)</a>
+    <a href="#stages-detail">4. Chi tiết từng Chặng</a>
+    <a href="#ten-steps">5. Ma trận 10 Bước Senior</a>
+    <a href="#next-step">6. Chốt Dự án Pilot</a>
+  </div>
+  <button type="button" class="theme-btn" id="pageThemeBtn">🌙 Đổi nền Sáng / Tối</button>
+</nav>
+
+<main class="wrap">
+
+  <!-- HERO HEADER -->
+  <header class="stack" id="contract">
+    <span class="eyebrow">Brainstorm Brief · 10/11/2026 · Full-Cycle Autonomous QA/QC &amp; Reverse-BA Engine</span>
+    <h1>Sau khi nâng cấp, <code>qa-automation</code> sẽ làm được những gì? (Mô tả "Full All" từ A đến Z)</h1>
+    <p class="lead">
+      Tài liệu này mô tả trọn vẹn năng lực thực tế của hệ thống sau khi kết hợp bộ khung thực thi BDD/Playwright/API/Allure của <code>D:\study\qa-automation</code> với các mảnh ghép từ phiên trước (<code>/audit-code</code>, <code>/reverse-tc</code>, <code>Schemathesis</code>, <code>DbClient</code>, <code>ConcurrencyRunner</code>) — đối chiếu thẳng với <b>5 mong muốn của Đạt</b> và <b>10 bước QA/QC Senior</b>.
+    </p>
+    <div class="badges">
+      <span class="chip c-ok">Khớp 5/5 Mong muốn của Đạt</span>
+      <span class="chip c-ok">Phủ 10/10 Bước QA/QC Senior</span>
+      <span class="chip c-acc">100% Out-of-Repo (Không làm bẩn qlhd)</span>
+      <span class="chip c-tc">0 Tốn Token LLM lúc chạy Regression</span>
+      <span class="chip c-part">Đạt chỉ tốn 30 giây tích chọn Option A/B/C</span>
+    </div>
+  </header>
+
+  <!-- SECTION 1: 4 CONTRACT CARDS -->
+  <section aria-label="Tóm tắt 4 trụ cột">
+    <div class="tldr">
+      <div class="tldr-card ok">
+        <h3>Outcome (Đích đến)</h3>
+        <b>1 Đường Ống QA/QC &amp; BA Khép Kín Duy Nhất</b>
+        <p>Đưa đường dẫn code + URL + tài khoản &rarr; tự quét hàng trăm bug logic &rarr; tự dịch ngược code thành tài liệu BA &rarr; hỏi trắc nghiệm Option A/B/C &rarr; tự mở trình duyệt cào DOM 8 trạng thái &rarr; tự viết &amp; chạy test Web/API/Race/SQL &rarr; xuất Allure Report + Email.</p>
+      </div>
+      <div class="tldr-card warn">
+        <h3>Constraints (Ràng buộc cứng)</h3>
+        <b>Cô lập Repo &amp; Không Đụng Port K-01</b>
+        <ul>
+          <li>Không ghi bất kỳ file lạ nào vào <code>quan-ly-hop-dong</code> (đúng luật <code>CLAUDE.md</code>).</li>
+          <li>Không chiếm cổng cấm <code>[3000, 3001, 5433, 6379]</code> trên Hub.</li>
+          <li>Lúc chạy regression (<code>runner.py</code>) tốn <b>0 token AI</b>.</li>
+        </ul>
+      </div>
+      <div class="tldr-card">
+        <h3>Non-Goals (Không làm)</h3>
+        <b>Giữ Ranh Giới An Toàn</b>
+        <ul>
+          <li>Không tự động sửa code production của dự án đích khi chưa có lệnh duyệt của Đạt.</li>
+          <li>Không bắt buộc phải bật server/DB nặng nề của <code>TrueCourse</code> mỗi ngày.</li>
+        </ul>
+      </div>
+      <div class="tldr-card tc">
+        <h3>Better Approach (Tại sao cách này tốt nhất)</h3>
+        <b>Lấy <code>qa-automation</code> làm Trục Xương Sống</b>
+        <p>Thay vì ghép rời rạc 5 tool ngoài không khớp đầu ra với nhau, lấy <code>qa-automation</code> làm trung tâm (đã có sẵn <code>/gen-tc</code>, <code>/review-tc</code>, <code>/implement-feature</code>, <code>runner.py</code>, Allure/Email) rồi lắp thêm <code>/audit-code</code> + <code>/reverse-tc</code> ở đầu và <code>DbClient</code> + <code>Concurrency</code> ở cuối.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 5 WISHES CHECKLIST -->
+  <section id="wish-check">
+    <div class="stack">
+      <span class="eyebrow">Phần 2 · Đối Chiếu Thẳng Thắn với Kỳ Vọng Của Đạt</span>
+      <h2>5 Mong Muốn Của Đạt ở Session Trước vs. Năng Lực Thực Tế Sau Nâng Cấp</h2>
+      <p class="lead">
+        Tách bạch rõ ràng: khâu nào máy tự chạy <b>100% Full Auto</b> và khâu nào cần <b>Đạt/BA bấm chọn trong 30 giây</b>:
+      </p>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%">5 Mong muốn của Đạt</th>
+            <th style="width:48%">Hệ thống sau nâng cấp làm như thế nào?</th>
+            <th style="width:24%">Mức độ Tự động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><b>1. "Quét toàn bộ source code ra hàng trăm lỗi: code chết, thiếu validate, race condition, rule có ở API này mà thiếu ở API kia"</b></td>
+            <td>Chạy lệnh <code>/audit-code</code>: Kết hợp <b>Semgrep</b> (SAST/Dead code) + <b>audit-logic</b> (đọc từng dòng Controller &rarr; Service &rarr; Prisma) + <b>Schemathesis</b> (bắn hàng nghìn request biên vào Swagger <code>openapi.json</code>). Lôi ra toàn bộ API thiếu <code>@RequirePermissions()</code>, thiếu khóa <code>FOR UPDATE</code>, lệch rule giữa 2 API, hoặc nổ lỗi <code>500</code>.</td>
+            <td><span class="chip c-ok">🤖 100% Full Auto</span><br>Đạt chỉ gõ 1 lệnh, ngồi nhận bảng báo cáo có sẵn <code>file:dòng</code>.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>2. "Dựng ngược code thành tài liệu BA gồm Actors, Use Cases, Business Rules, GIVEN/WHEN/THEN có trích dẫn file:dòng"</b></td>
+            <td>Chạy lệnh <code>/reverse-tc</code>: Đọc thẳng code NestJS + Next.js + <code>schema.prisma</code> (và đối chiếu với SRS cũ nếu có) &rarr; tự dịch sang ngôn ngữ nghiệp vụ BA tiếng Việt: xuất <code>UC-XXX.md</code>, bảng <code>BR-XXX</code>, sơ đồ thực thể <code>entity_model.md</code> kèm trích dẫn <code>file:dòng</code>.</td>
+            <td><span class="chip c-ok">🤖 100% Full Auto</span><br>Không cần có tài liệu trước; tự suy từ code ra tài liệu BA.</td>
+          </tr>
+          <tr>
+            <td><b>3. "Gom các chỗ mơ hồ thành bảng Option A/B/C để BA chọn. Chọn 'code đang sai' thì chỗ đó tự thành bug"</b></td>
+            <td>Cuối bước <code>/reverse-tc</code>, mọi chỗ code mập mờ (<code>[GAP]</code>) hoặc code lệch SRS được trình bày thành <b>Bảng Trắc Nghiệm Option A / B / C</b> (có khuyên dùng ⭐).<br>&bull; Chọn <b>Option A (Đúng ý đồ)</b> &rarr; Tự khóa vào BA Spec.<br>&bull; Chọn <b>Option B (Code đang sai)</b> &rarr; Tự đẩy vào <code>BUG-BACKLOG.md</code>!</td>
+            <td><span class="chip c-part">👤 Đạt/BA chọn (~30s)</span><br>AI bày sẵn mâm A/B/C; Đạt chỉ gõ <code>1B, 2A, 3B</code> để phán quyết.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>4. "Chạy tách biệt khỏi repo dự án (zero-import), không làm bẩn repo công ty"</b></td>
+            <td>Toàn bộ code, cấu hình, dữ liệu test, Page Object và báo cáo nằm trong <code>D:\study\qa-automation</code>. Dự án <code>quan-ly-hop-dong</code> hay <code>omnipos-finledger-hub</code> chỉ được đọc ở chế độ Read-Only và nhận request HTTP/Browser từ ngoài vào.</td>
+            <td><span class="chip c-ok">🤖 100% Full Auto</span><br>Không chạm 1 dòng vào <code>git status</code> của repo dự án.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>5. "Đưa link web và tài khoản để AI tự mở trình duyệt, tự viết và chạy test trên app thật"</b></td>
+            <td>Chuỗi <code>/gen-tc</code> &rarr; <code>/review-tc</code> &rarr; <code>/implement-feature</code> &rarr; <code>runner.py</code>:<br>1. Tự login qua API cho từng Role lưu vào <code>storage_state</code>.<br>2. <b>Tự mở trình duyệt Playwright thật</b>, vào trang Next.js cào DOM ở <b>8 trạng thái UI</b>.<br>3. Tự sinh Page Object + Steps + SQL check, tự chạy test, quay Video + Trace + gửi Allure/Email.</td>
+            <td><span class="chip c-ok">🤖 95% Full Auto</span><br>AI tự mở web cào selector thật, tự viết code, tự chạy đến khi xanh.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: READABLE 7-STAGE PIPELINE BOARD (REPLACES TINY SVG) -->
+  <section id="workflow-map">
+    <div class="stack">
+      <span class="eyebrow">Phần 3 · Sơ Đồ Luồng 7 Chặng (Thiết kế Dạng Bảng Rõ Chữ, Dễ Đọc)</span>
+      <h2>Toàn cảnh 7 Chặng từ lúc Ném Code vào đến lúc Ra Báo Cáo</h2>
+      <p class="lead">
+        Mỗi dòng là 1 chặng theo thứ tự từ trên xuống dưới, chia rõ 3 cột: <b>(1) Lệnh / Sự kiện kích hoạt</b> &rarr; <b>(2) AI / Máy tự làm gì bên dưới</b> &rarr; <b>(3) Đầu ra thực tế cầm trên tay</b>:
+      </p>
+    </div>
+
+    <div class="flow-board">
+      <div class="flow-legend">
+        <span><span class="chip c-part">👤 Đạt / BA</span> Chỉ chạm ở Chặng 1 (đưa URL/Account) và Chặng 3 (gõ chọn Option A/B/C)</span>
+        <span><span class="chip c-tc">🤖 Claude Code Skill</span> Chạy lúc phân tích &amp; sinh code</span>
+        <span><span class="chip c-acc">⚡ Runtime Engine (0 Token)</span> Chạy Playwright, API, Concurrency, SQL</span>
+        <span><span class="chip c-ok">📦 Đầu ra (Deliverables)</span> File Spec, Bug, Code Test, Báo cáo</span>
+      </div>
+
+      <div class="flow-stage-grid">
+        <!-- ROW 1 -->
+        <div class="flow-row">
+          <div class="flow-stage-badge">
+            <span class="st-num">CHẶNG 1</span>
+            <span class="st-title">Cắm Dự Án &amp; Đa Role Auth</span>
+          </div>
+          <div class="flow-box human">
+            <span class="who">👤 Đạt đưa vào (1 lần đầu)</span>
+            <b>Folder Code + URL + Accounts</b>
+            <p>Trỏ tới <code>qlhd</code> hoặc <code>omnipos</code>, khai báo URL Web/API và tài khoản các Role (Admin, Kế toán, Pháp chế).</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box ai">
+            <span class="who">🤖 Skill: /setup-project</span>
+            <b>Tự Login API &amp; Hút OpenAPI</b>
+            <p>Gọi <code>POST /auth/login</code> lấy Cookie/JWT lưu vào <code>storage_state</code>; đọc <code>openapi.json</code> sinh Pydantic models.</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box out">
+            <span class="who">📦 Đầu ra Chặng 1</span>
+            <b>Config 3 Lớp + Phiên Login Sẵn</b>
+            <p><code>config/env/{project}/</code>, <code>users.json</code>, <code>storage_state_*.json</code>, <code>api/models/*.py</code>.</p>
+          </div>
+        </div>
+
+        <!-- ROW 2 -->
+        <div class="flow-row">
+          <div class="flow-stage-badge">
+            <span class="st-num">CHẶNG 2</span>
+            <span class="st-title">Quét Code Tĩnh &amp; Fuzzing API</span>
+          </div>
+          <div class="flow-box ai">
+            <span class="who">🤖 Skill mới: /audit-code</span>
+            <b>Semgrep + audit-logic</b>
+            <p>Đọc từng dòng Controller &rarr; Service &rarr; Prisma tìm code chết, thiếu <code>@RequirePermissions</code>, thiếu <code>FOR UPDATE</code>, lệch rule.</p>
+          </div>
+          <div class="flow-arrow">+</div>
+          <div class="flow-box engine">
+            <span class="who">⚡ CLI: Schemathesis Fuzzing</span>
+            <b>Nã Hàng Nghìn Request Biên</b>
+            <p>Tự động bắn dữ liệu biên/dị dạng vào toàn bộ API trong Swagger để bắt lỗi <code>500</code> và sai schema.</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box out">
+            <span class="who">📦 Đầu ra Chặng 2</span>
+            <b>Báo Cáo Hàng Trăm Lỗi Code/API</b>
+            <p>File <code>AUDIT-REPORT.md</code> chia mức <code>CRITICAL / HIGH / MEDIUM</code> kèm đúng <code>file:dòng</code>.</p>
+          </div>
+        </div>
+
+        <!-- ROW 3 -->
+        <div class="flow-row">
+          <div class="flow-stage-badge">
+            <span class="st-num">CHẶNG 3</span>
+            <span class="st-title">Dịch Ngược BA &amp; Hỏi Option A/B/C</span>
+          </div>
+          <div class="flow-box ai">
+            <span class="who">🤖 Skill mới: /reverse-tc</span>
+            <b>Dịch Code &rarr; BA + Gom [GAP]</b>
+            <p>Đọc code sinh nháp <code>UC-XXX.md</code>, <code>BR-XXX</code>; gom mọi chỗ code mập mờ thành bảng trắc nghiệm <b>Option A / B / C</b>.</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box human">
+            <span class="who">👤 Đạt / BA chọn (~30 giây)</span>
+            <b>Gõ Chọn Đáp Án (VD: 1B, 2A)</b>
+            <p>Chọn <b>"Đúng ý đồ"</b> &rarr; khóa vào Spec.<br>Chọn <b>"Code đang sai"</b> &rarr; biến thành Bug!</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box out">
+            <span class="who">📦 Đầu ra Chặng 3 (2 Sản phẩm)</span>
+            <b>1. Locked BA Spec + 2. Bug Backlog</b>
+            <p>Bộ tài liệu BA chuẩn (<code>UC-XXX.md</code>, <code>R-E-A</code>) VÀ danh sách <code>BUG-BACKLOG.md</code> giao dev sửa.</p>
+          </div>
+        </div>
+
+        <!-- ROW 4 -->
+        <div class="flow-row">
+          <div class="flow-stage-badge">
+            <span class="st-num">CHẶNG 4 &amp; 5</span>
+            <span class="st-title">Ma Trận ISTQB &amp; Cổng 36 Tiêu Chí</span>
+          </div>
+          <div class="flow-box ai">
+            <span class="who">🤖 Skill: /gen-tc (5 Stages)</span>
+            <b>Pairwise + BVA 3 Điểm + Negative</b>
+            <p>Tính ma trận theo công thức <code>acBullets*2 + 2</code>, phủ đủ Happy Path, Biên, Âm, Phân quyền, Race Condition, OWASP.</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box ai">
+            <span class="who">🤖 Skill: /review-tc (QA Gate)</span>
+            <b>Chấm Điểm 36 Tiêu Chí Rubric</b>
+            <p>Kiểm tra độ phủ 100% BR, chống trùng mã <code>TC-ID</code>, ép tái sử dụng step trong <code>steps-catalog.md</code>, chạy dry-run.</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box out">
+            <span class="who">📦 Đầu ra Chặng 4 &amp; 5</span>
+            <b>File .feature Tiếng Việt + RTM</b>
+            <p>Kịch bản Gherkin tiếng Việt dễ đọc + Ma trận truy vết <code>&lt;UC-ID&gt;-trace.md</code> đạt chuẩn 36/36.</p>
+          </div>
+        </div>
+
+        <!-- ROW 5 -->
+        <div class="flow-row">
+          <div class="flow-stage-badge">
+            <span class="st-num">CHẶNG 6</span>
+            <span class="st-title">Mở Web Thật Cào DOM 8 Trạng Thái</span>
+          </div>
+          <div class="flow-box engine">
+            <span class="who">⚡ Playwright Crawler (_tmp_discover)</span>
+            <b>Tự Bấm &amp; Cào 8 Trạng Thái UI</b>
+            <p>Mở trang Next.js thật, cào selector thật của List, Form, Radix Select/Dialog, Lỗi Zod, Toast Sonner, Modal Xóa.</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box ai">
+            <span class="who">🤖 Skill: /implement-feature</span>
+            <b>Sinh Code 3 Lớp + Tự Học</b>
+            <p>Viết <code>_const.py</code>, <code>_page.py</code>, <code>_steps.py</code> + LIFO Teardown; chạy thử đến khi xanh; tự học qua <code>update_skill.py</code>.</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box out">
+            <span class="who">📦 Đầu ra Chặng 6</span>
+            <b>Bộ Code Test Chạy Xanh 100%</b>
+            <p>Page Objects + Step Definitions sạch sẽ, không chứa bất kỳ selector bịa đặt nào.</p>
+          </div>
+        </div>
+
+        <!-- ROW 6 -->
+        <div class="flow-row">
+          <div class="flow-stage-badge">
+            <span class="st-num">CHẶNG 7</span>
+            <span class="st-title">Chạy Đa Luồng, Race &amp; Báo Cáo</span>
+          </div>
+          <div class="flow-box engine">
+            <span class="who">⚡ runner.py (0 Tốn Token LLM)</span>
+            <b>Đa Luồng Web + API + Mobile</b>
+            <p>Chia worker chạy song song cực nhanh, tự retry kịch bản <code>@flaky</code>, quay Video <code>.mp4</code> &amp; lưu Trace <code>.zip</code>.</p>
+          </div>
+          <div class="flow-arrow">+</div>
+          <div class="flow-box engine">
+            <span class="who">⚡ Concurrency + DbClient</span>
+            <b>Bắn 30 Luồng &amp; Đối Soát SQL</b>
+            <p>Bắn 30 request đồng thời test khóa <code>FOR UPDATE</code> và chạy <code>m1-reconcile.sql</code> kiểm chứng sổ cái <code>I-01..I-15</code>.</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box out">
+            <span class="who">📦 Đầu ra Cuối Cùng</span>
+            <b>Allure HTML + Phân Loại Lỗi + Email</b>
+            <p>Tách rõ <code>Product Bug</code> vs <code>Automation Bug</code>, xuất Allure Report kèm Video/Ảnh và gửi Email HTML cho PM.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: FULL ALL 7 STAGES WALKTHROUGH -->
+  <section id="stages-detail">
+    <div class="stack">
+      <span class="eyebrow">Phần 4 · Giải Phẫu Chi Tiết Từng Chặng</span>
+      <h2>Mô Tả "Full All" 7 Chặng Hoạt Động Thực Tế</h2>
+      <p class="lead">
+        Bấm vào từng chặng để xem chi tiết đầu vào, cơ chế xử lý và đầu ra:
+      </p>
+    </div>
+
+    <div class="steps">
+      <!-- STAGE 1 -->
+      <details open>
+        <summary>
+          <span class="n">CHẶNG 1</span>
+          <h3>Cắm Dự Án, Tự Đăng Nhập Đa Role &amp; Hút Schema OpenAPI (<code>/setup-project</code>)</h3>
+          <span class="chip c-ok">Chạy 1 lần đầu</span>
+        </summary>
+        <div class="body">
+          <dl class="kv">
+            <dt>Đạt đưa vào</dt>
+            <dd>Đường dẫn thư mục code (VD: <code>D:\study\job\quan-ly-hop-dong</code> hoặc <code>D:\study\omnipos-finledger-hub</code>) + URL Web/API + Danh sách tài khoản test theo Role (<code>ADMIN</code>, <code>ACCOUNTANT</code>, <code>LEGAL</code>, <code>CASHIER</code>).</dd>
+            <dt>Máy tự làm gì</dt>
+            <dd>
+              <ul>
+                <li>Tạo cấu hình 3 lớp YAML tại <code>config/env/{qlhd,omnipos}/</code> và fixture <code>data/{qlhd,omnipos}/qa/users.json</code>.</li>
+                <li>Gọi thẳng API <code>POST /auth/login</code> cho từng Role, trích xuất <b>HTTP-only Cookie + Bearer JWT</b> và lưu ra file <code>storage_state_{role}.json</code> để mọi bài test trình duyệt sau này nhảy thẳng vào trang trong mà không cần gõ lại màn hình Login.</li>
+                <li>Đọc file <code>openapi.json</code> của NestJS và tự động biên dịch ra toàn bộ class <b>Pydantic v2 Response Models</b> trong <code>api/models/</code>.</li>
+              </ul>
+            </dd>
+            <dt>Đầu ra cầm tay</dt>
+            <dd>Môi trường sẵn sàng 100% (xác nhận xanh qua <code>python scripts/doctor.py</code>), có sẵn bộ phiên đăng nhập đa quyền và bộ kiểm tra kiểu dữ liệu API tự động.</dd>
+          </dl>
+        </div>
+      </details>
+
+      <!-- STAGE 2 -->
+      <details open>
+        <summary>
+          <span class="n">CHẶNG 2</span>
+          <h3>Quét Toàn Bộ Source Code &amp; Fuzzing API Ra Hàng Trăm Lỗi (<code>/audit-code</code>)</h3>
+          <span class="chip c-ok">100% Full Auto</span>
+        </summary>
+        <div class="body">
+          <dl class="kv">
+            <dt>Đạt đưa vào</dt>
+            <dd>Gõ lệnh <code>/audit-code qlhd</code> (hoặc chỉ định 1 module như <code>payment-schedules</code>, <code>lease-contracts</code>, <code>orders</code>).</dd>
+            <dt>Máy tự làm gì</dt>
+            <dd>
+              <ul>
+                <li><b>Tầng 1 — Quét Tĩnh &amp; Code Chết (<code>Semgrep</code> + AST):</b> Tìm route/hàm mồ côi không nơi nào gọi, thiếu decorator phân quyền <code>@RequirePermissions()</code>, query N+1, lộ thông tin nhạy cảm.</li>
+                <li><b>Tầng 2 — Rà Bug Logic Từng Dòng (<code>audit-logic</code>):</b> Đọc xuyên từ Controller &rarr; Service &rarr; Prisma Schema để bắt lỗi: tính tiền dùng số thực <code>Float</code> gây sai số, trừ tiền/kho không bọc trong <code>$transaction</code> hoặc thiếu khóa bi quan <code>FOR UPDATE</code>, quy tắc validate có ở API tạo mới nhưng quên ở API cập nhật/duyệt.</li>
+                <li><b>Tầng 3 — Bắn Phá Biên API (<code>Schemathesis</code>):</b> Tự động nã hàng nghìn request biên/dị dạng vào các endpoint trong <code>openapi.json</code> để lôi cổ mọi API bị văng <code>500 Internal Server Error</code> hoặc trả sai cấu trúc envelope.</li>
+              </ul>
+            </dd>
+            <dt>Đầu ra cầm tay</dt>
+            <dd>File báo cáo <code>AUDIT-REPORT.md</code> phân loại lỗi theo mức độ <code>CRITICAL / HIGH / MEDIUM</code> kèm đúng <code>file:dòng</code> và payload làm nổ lỗi.</dd>
+          </dl>
+        </div>
+      </details>
+
+      <!-- STAGE 3 -->
+      <details open>
+        <summary>
+          <span class="n">CHẶNG 3</span>
+          <h3>Dịch Ngược Code Ra Tài Liệu BA &amp; Hỏi Trắc Nghiệm Option A/B/C (<code>/reverse-tc</code>)</h3>
+          <span class="chip c-part">Đạt/BA chỉ tốn 30 giây chọn A/B/C</span>
+        </summary>
+        <div class="body">
+          <dl class="kv">
+            <dt>Máy tự làm gì</dt>
+            <dd>
+              <ul>
+                <li>Đọc code NestJS + Next.js + Prisma và dịch sang <b>ngôn ngữ BA thuần Việt</b> (không viết tên hàm kỹ thuật): xuất danh sách <b>Actors</b>, <b>Use Cases (<code>UC-XXX.md</code>)</b>, <b>Business Rules (<code>BR-XXX</code>)</b> và <b>Entity Model (<code>entity_model.md</code>)</b> có gắn trích dẫn <code>file:dòng</code>.</li>
+                <li>Đối chiếu với tài liệu SRS cũ (như <code>SRS_MAYCHA_LEASE_MANAGEMENT_V3.md</code>) để phát hiện chỗ tài liệu nói A mà code làm B.</li>
+                <li>Gom toàn bộ các điểm mập mờ (<code>[GAP]</code>) thành <b>Bảng Trắc Nghiệm Option A / B / C</b>:</li>
+              </ul>
+            </dd>
+          </dl>
+
+          <div class="mockup" aria-label="Ví dụ bảng hỏi trắc nghiệm Option A/B/C cho BA">
+            <div class="mockup-bar">
+              <span>📋 BẢNG HỎI CHỐT NGHIỆP VỤ TỰ ĐỘNG TỪ CODE (VÍ DỤ TRÊN MODULE PAYMENT-SCHEDULES)</span>
+              <span>Trạng thái: Chờ Đạt/BA chọn</span>
+            </div>
+            <div class="mockup-body">
+              <div>
+                <b><code>[OQ-001]</code> Tại <code>payment-schedules.service.ts:142</code>: Khi chỉnh sửa tổng giá trị hợp đồng thuê, code hiện tại xóa toàn bộ kỳ thanh toán cũ (kể cả kỳ đã ở trạng thái <code>PAID</code>) để chia lại từ đầu. Ý đồ nghiệp vụ đúng là gì?</b>
+              </div>
+              <div class="opt-row">
+                <span><b>Option A (Giữ như code hiện tại):</b> Cho phép xóa và sinh lại tất cả các kỳ, không phân biệt <code>PAID</code> hay <code>UNPAID</code>.</span>
+                <span class="chip c-acc">Nếu chọn A &rarr; Ghi vào BA Spec</span>
+              </div>
+              <div class="opt-row rec">
+                <span><b>Option B (Code đang Bug — Khuyên dùng ⭐):</b> Các kỳ đã <code>PAID</code> hoặc đã đẩy SAP (<code>SAP_EXPORTED</code>) phải giữ nguyên bất biến; chỉ phân bổ lại số tiền chênh lệch cho các kỳ <code>UNPAID</code> còn lại.</span>
+                <span class="chip c-no">Nếu chọn B &rarr; Tự tạo Bug Ticket + Sửa BA Spec</span>
+              </div>
+              <div class="opt-row">
+                <span><b>Option C (Chặn cứng):</b> Không cho phép sửa tổng giá trị hợp đồng nếu đã phát sinh ít nhất 1 kỳ <code>PAID</code> (bắt buộc tạo Phụ lục hợp đồng).</span>
+                <span class="chip c-no">Nếu chọn C &rarr; Tự tạo Bug Ticket + Sửa BA Spec</span>
+              </div>
+            </div>
+          </div>
+
+          <dl class="kv">
+            <dt>Đầu ra cầm tay</dt>
+            <dd>
+              <b>(1) Bộ Tài liệu BA chính thức đã khóa (<code>UC-XXX.md</code>, <code>BR-XXX</code>)</b> để nộp cho PM/Khách hàng.<br>
+              <b>(2) Danh sách <code>BUG-BACKLOG.md</code></b> cho tất cả các câu Đạt chọn <i>"Code đang sai"</i>!
+            </dd>
+          </dl>
+        </div>
+      </details>
+
+      <!-- STAGE 4 & 5 -->
+      <details open>
+        <summary>
+          <span class="n">CHẶNG 4 &amp; 5</span>
+          <h3>Thiết Kế Ma Trận Test ISTQB (<code>/gen-tc</code>) &amp; Cổng Kiểm Duyệt 36 Tiêu Chí (<code>/review-tc</code>)</h3>
+          <span class="chip c-ok">Chuẩn ISTQB · Chống sót Case</span>
+        </summary>
+        <div class="body">
+          <dl class="kv">
+            <dt>Chặng 4: <code>/gen-tc</code></dt>
+            <dd>
+              Từ bản BA Spec đã khóa ở Chặng 3, <code>/gen-tc</code> bóc tách cây <code>R &rarr; E &rarr; A</code> và tự tính toán <b>Ma trận Test Case</b> theo công thức <code>totalPlanned == acBullets * 2 + 2</code> (từ 8 đến 18 kịch bản/Use Case), phủ đủ 6 chiều:
+              <ul>
+                <li><b>Happy Path + Tổ hợp Pairwise (<code>HP</code>):</b> Các luồng nghiệp vụ chuẩn.</li>
+                <li><b>Giá trị Biên 3 điểm (<code>BND</code>):</b> Tự tính <code>min - 1</code>, <code>min</code>, <code>max</code>, <code>max + 1</code> cho tiền bạc, ngày tháng, bậc giá.</li>
+                <li><b>Thư viện Kịch bản Âm (<code>VAL</code>):</b> Bỏ trống trường bắt buộc, sai định dạng, trùng mã, sai trạng thái.</li>
+                <li><b>Phân quyền (<code>AUTH</code>):</b> Role không có quyền bấm nút hoặc gọi thẳng API.</li>
+                <li><b>Đồng thời &amp; Sổ cái (<code>RACE</code> / <code>LEDGER</code>):</b> Trùng <code>Idempotency-Key</code>, 30 người bấm cùng lúc.</li>
+                <li><b>Bảo mật (<code>NF</code>):</b> XSS / SQL Injection trên các ô nhập liệu.</li>
+              </ul>
+            </dd>
+            <dt>Chặng 5: <code>/review-tc</code></dt>
+            <dd>
+              Một Agent độc lập mang bảng <b>36 tiêu chí Rubric</b> ra chấm điểm file <code>.feature</code> và <code>.trace.md</code>: kiểm tra độ phủ 100% <code>BR-XXX</code>, kiểm tra không trùng mã <code>@test_case_id.TC-NNNNN</code>, kiểm tra tái sử dụng step trong <code>steps-catalog.md</code> và chạy <code>behave --dry-run</code>.
+            </dd>
+            <dt>Đầu ra cầm tay</dt>
+            <dd>File kịch bản <b>Gherkin tiếng Việt (<code>.feature</code>)</b> mà BA/PM đọc hiểu ngay + <b>Bảng truy vết <code>&lt;UC-ID&gt;-trace.md</code></b> + <b>Chứng nhận Gate Pass 36/36</b>.</dd>
+          </dl>
+        </div>
+      </details>
+
+      <!-- STAGE 6 -->
+      <details open>
+        <summary>
+          <span class="n">CHẶNG 6</span>
+          <h3>Tự Mở Trình Duyệt Cào DOM 8 Trạng Thái &amp; Viết Code Test (<code>/implement-feature</code>)</h3>
+          <span class="chip c-ok">Không bịa Selector · Tự học</span>
+        </summary>
+        <div class="body">
+          <dl class="kv">
+            <dt>Cơ chế cào DOM thật</dt>
+            <dd>Thay vì đoán mò HTML, Phase 7b của <code>/implement-feature</code> tự khởi chạy trình duyệt Playwright (nạp sẵn Cookie từ Chặng 1), mở đúng trang Next.js đang chạy và <b>tự động quét lấy selector thật ở 8 trạng thái giao diện</b>:</dd>
+          </dl>
+
+          <div class="dom-grid" aria-label="8 trạng thái giao diện được Playwright tự động cào">
+            <div class="dom-state"><b>State 1 · List View</b>Bảng danh sách TanStack Table, ô tìm kiếm, bộ lọc, phân trang.</div>
+            <div class="dom-state"><b>State 2 · Create Form Empty</b>Các ô input, label, placeholder khi vừa mở form tạo mới.</div>
+            <div class="dom-state"><b>State 3 · Radix/shadcn Portals</b>Mở sẵn Select, Combobox, Dialog, Popover (<code>role="listbox"</code>, <code>[data-slot]</code>).</div>
+            <div class="dom-state"><b>State 4 · Empty Submit Error</b>Bấm Lưu khi rỗng để cào đúng các câu báo lỗi Zod (<code>[aria-invalid="true"]</code>).</div>
+            <div class="dom-state"><b>State 5 · Filled &amp; Dirty State</b>Trạng thái form sau khi điền đủ dữ liệu hợp lệ, các trường tự tính toán.</div>
+            <div class="dom-state"><b>State 6 · Save Toast &amp; New Row</b>Bắt thông báo Sonner toast (<code>[data-sonner-toast]</code>) và dòng mới trên bảng.</div>
+            <div class="dom-state"><b>State 7 · Duplicate / 409 Error</b>Gửi mã trùng lặp để cào đúng thông báo lỗi nghiệp vụ từ Backend.</div>
+            <div class="dom-state"><b>State 8 · Delete Confirm Modal</b>Hộp thoại xác nhận Xóa/Hủy (<code>role="alertdialog"</code>) và trạng thái sau khi xóa.</div>
+          </div>
+
+          <dl class="kv">
+            <dt>Sinh Code &amp; Tự Học</dt>
+            <dd>
+              <ul>
+                <li>Tự viết code chuẩn kiến trúc 3 lớp: <code>_const.py</code> (locators) + <code>_page.py</code> (Page Object) + <code>_steps.py</code> (Behave steps + LIFO Teardown).</li>
+                <li>Tự chạy <code>behave</code> thật để kiểm chứng kịch bản Pass xanh.</li>
+                <li>Nếu phát hiện quy luật UI mới của dự án, tự gọi <code>update_skill.py</code> để ghi nhớ vào <code>implement-feature.md</code> cho các lần sau!</li>
+              </ul>
+            </dd>
+          </dl>
+        </div>
+      </details>
+
+      <!-- STAGE 7 -->
+      <details open>
+        <summary>
+          <span class="n">CHẶNG 7</span>
+          <h3>Chạy Regression Đa Luồng, Bắn Race Condition, Đối Soát Sổ Cái &amp; Báo Cáo (<code>runner.py</code>)</h3>
+          <span class="chip c-ok">0 Tốn Token LLM · Allure + Video + Email</span>
+        </summary>
+        <div class="body">
+          <dl class="kv">
+            <dt>Chạy Regression</dt>
+            <dd>Gõ <code>python runner.py --workers 4</code> (hoặc tự chạy trên GitHub Actions mỗi khi có PR/hàng đêm). Lúc này <b>không gọi LLM nữa</b> nên tốc độ cực nhanh và tốn 0 đồng.</dd>
+            <dt>Sức mạnh Kiểm thử</dt>
+            <dd>
+              <ul>
+                <li><b>Hybrid Web + API + Mobile:</b> Dùng API tạo nhanh dữ liệu &rarr; mở trình duyệt kiểm tra UI &rarr; gọi API xóa sạch dữ liệu khi xong.</li>
+                <li><b>Bắn Race Condition (<code>ConcurrencyRunner</code>):</b> Dùng <code>ThreadPoolExecutor</code> + <code>Barrier</code> bắn đồng thời 30 luồng cùng tích tắc để kiểm chứng khóa bi quan <code>FOR UPDATE</code>, <code>SKIP LOCKED</code>, và Redis Lua lock.</li>
+                <li><b>Đối soát Sổ cái SQL (<code>DbClient</code>):</b> Tự động chạy <code>m1-reconcile.sql</code> cuối mỗi kịch bản để đảm bảo 100% bất biến kế toán (<code>I-01..I-15</code>: tổng Nợ == tổng Có, không âm quỹ).</li>
+              </ul>
+            </dd>
+            <dt>Đầu ra Báo Cáo</dt>
+            <dd>
+              <ul>
+                <li><b>Tự phân loại nguyên nhân lỗi (<code>FailureClassifier</code>):</b> Tách rõ <code>PRODUCT_BUG</code> (code dự án sai) vs. <code>AUTOMATION_BUG</code> (đổi giao diện) vs. <code>SYSTEM_ISSUE</code> (sập mạng/DB).</li>
+                <li><b>Allure HTML Report:</b> Có sẵn biểu đồ, lịch sử 20 lần chạy, đính kèm <b>Ảnh chụp màn hình</b>, <b>Video <code>.mp4</code></b> và <b>Playwright Trace <code>.zip</code></b>.</li>
+                <li><b>Email HTML Tự động (<code>email_report.py</code>):</b> Gửi bảng tổng kết chuyên nghiệp tới PM/Khách hàng.</li>
+              </ul>
+            </dd>
+          </dl>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 10 STEPS MATRIX BEFORE VS AFTER -->
+  <section id="ten-steps">
+    <div class="stack">
+      <span class="eyebrow">Phần 5 · Đối Chiếu Trên Khung 10 Bước QA/QC Senior</span>
+      <h2>Trước Đây (Chỉ <code>TrueCourse</code>) vs. Sau Khi Nâng Cấp Hệ Thống <code>qa-automation</code></h2>
+      <p class="lead">
+        Ở báo cáo phiên trước, <code>TrueCourse</code> chỉ phủ được 3/10 bước. Sau khi nâng cấp <code>qa-automation</code> theo kiến trúc này, toàn bộ <b>10/10 bước QA/QC Senior</b> đều được lấp đầy:
+      </p>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>10 Bước QA/QC Senior (ISTQB + Brownfield)</th>
+            <th>Khi chỉ dùng <code>TrueCourse</code></th>
+            <th>Sau khi nâng cấp <code>qa-automation</code></th>
+            <th>Thành phần chịu trách nhiệm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><b>01. Test Basis (Dựng ngược Spec từ Code + Hỏi Option A/B/C)</b></td>
+            <td><span class="chip c-part">◐ Một phần</span> (Không đọc <code>.ts</code>, không hỏi A/B/C)</td>
+            <td><span class="chip c-ok">● Đầy đủ 100%</span></td>
+            <td>Skill mới <code>/reverse-tc</code> (đọc NestJS/Next.js/Prisma + bảng hỏi Option A/B/C).</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>02. Kế hoạch Test theo Rủi ro (Risk-Based Plan)</b></td>
+            <td><span class="chip c-no">· Không có</span></td>
+            <td><span class="chip c-ok">● Đầy đủ 100%</span></td>
+            <td>Chấm điểm rủi ro module (Tiền/SAP/Hợp đồng) ngay trong đầu ra của <code>/reverse-tc</code> &amp; <code>/gen-tc</code>.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>03. Thiết kế Test Case (EP, BVA, Pairwise, Negative, RTM)</b></td>
+            <td><span class="chip c-part">◐ Sơ sài</span> (Chỉ gom Claims thành Flows)</td>
+            <td><span class="chip c-ok">● Đỉnh cao (10/10)</span></td>
+            <td>Skill <code>/gen-tc</code> (công thức <code>acBullets*2 + 2</code>, Pairwise, BVA 3 điểm, Negative Library, <code>.trace.md</code>).</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>04. Soát Code Tĩnh &amp; Logic Sâu (SAST + Logic Audit)</b></td>
+            <td><span class="chip c-no">· Không có</span></td>
+            <td><span class="chip c-ok">● Đầy đủ 100%</span></td>
+            <td>Skill mới <code>/audit-code</code> (<code>Semgrep</code> + <code>audit-logic</code> + <code>Schemathesis</code> OpenAPI fuzzing).</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>05. Môi trường, Seed Data &amp; Đa Tài Khoản theo Role</b></td>
+            <td><span class="chip c-part">◐ Nặng nề</span> (Copy cả repo vào <code>.truecourse/</code>)</td>
+            <td><span class="chip c-ok">● Nhẹ &amp; Chuẩn</span></td>
+            <td><code>/setup-project</code> + YAML/JSON 3 lớp + <code>storage_state</code> đa Role + LIFO API/DB Teardown.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>06. Thực thi Đa Tầng (Web + API + Race + SQL + Mobile)</b></td>
+            <td><span class="chip c-ok">● Chỉ Web/API</span></td>
+            <td><span class="chip c-ok">● Toàn diện 5 Mặt trận</span></td>
+            <td><code>PlaywrightDriver</code> + <code>ApiClient</code> (Pydantic) + <code>ConcurrencyRunner</code> + <code>DbClient</code> (SQL) + <code>MobileDriver</code>.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>07. Kiểm tra lại chính Bộ Test (Rubric Gate &amp; Mutation)</b></td>
+            <td><span class="chip c-no">· Không có</span></td>
+            <td><span class="chip c-ok">● Đầy đủ 100%</span></td>
+            <td>Cổng <code>/review-tc</code> (36 tiêu chí Rubric + <code>check_tc_ids.py</code>) + Phase 8b static grep review.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>08. Quản lý Defect &amp; Phân loại Tự động + Bằng chứng</b></td>
+            <td><span class="chip c-part">◐ Tốn Token LLM</span></td>
+            <td><span class="chip c-ok">● Đầy đủ 100%</span></td>
+            <td><code>FailureClassifier</code> (<code>Product Bug</code> vs <code>Automation Bug</code> vs <code>System</code>) + Video + Trace + Ảnh + SQL log.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>09. Regression &amp; Cổng CI/CD (0 tốn Token lúc chạy lại)</b></td>
+            <td><span class="chip c-part">◐ Nặng &amp; Đụng Port</span></td>
+            <td><span class="chip c-ok">● Đầy đủ 100%</span></td>
+            <td><code>runner.py</code> đa tiến trình + tự retry <code>@flaky</code> + <code>.github/workflows/ci.yml</code>.</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>10. Tiêu chí Dừng &amp; Báo cáo Tổng kết cho PM/Khách hàng</b></td>
+            <td><span class="chip c-no">· Không có</span></td>
+            <td><span class="chip c-ok">● Đầy đủ 100%</span></td>
+            <td><b>Allure HTML Report</b> + Ma trận truy vết <code>&lt;UC-ID&gt;-trace.md</code> + <b>SMTP Email HTML Report</b>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: NEXT STEP DECISION -->
+  <section id="next-step">
+    <div class="stack">
+      <span class="eyebrow">Phần 6 · Chốt Lộ Trình Triển Khai Ngay (/ak:plan &rarr; /ak:cook)</span>
+      <h2>Đạt muốn chạy thực chiến (Pilot) trên dự án nào trước?</h2>
+      <p class="lead">
+        Nếu bức tranh <b>Full All 7 Chặng</b> trên đã khớp với những gì Đạt hướng tới, mình sẽ bắt tay vào: <b>(1) Sửa ngay 6 bugs nội tại của <code>qa-automation</code></b>, <b>(2) Viết thêm <code>/audit-code</code> + <code>/reverse-tc</code> + <code>ShadcnBasePage</code> + <code>DbClient</code> + <code>ConcurrencyRunner</code></b>, và <b>(3) Chạy thực chiến từ đầu đến cuối trên 1 dự án mẫu</b>:
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card rec">
+        <header>
+          <h3>Lựa chọn A: Pilot ngay trên <code>omnipos-finledger-hub</code> (Port <code>3100/3101/5434</code>)</h3>
+          <span class="chip c-ok">Khuyên dùng làm Pilot đầu tiên</span>
+        </header>
+        <p>Chạy trọn bộ 7 chặng trên hệ thống Ví &amp; Sổ cái kép của mình:</p>
+        <ul>
+          <li>Kiểm chứng ngay khả năng bắn <b>30 luồng đồng thời</b> chống âm quỹ + đối soát SQL <code>m1-reconcile.sql</code> (<code>I-01..I-06</code>) + test giao diện Next.js 16 shadcn.</li>
+          <li>Không lo bất kỳ rào cản quyền hạn nào, có thể bật server và xem trình duyệt tự cào DOM + xuất Allure Report ngay lập tức.</li>
+        </ul>
+      </div>
+
+      <div class="card rec">
+        <header>
+          <h3>Lựa chọn B: Pilot ngay trên <code>quan-ly-hop-dong</code> (Module <code>lease-contracts</code> / <code>payment-schedules</code>)</h3>
+          <span class="chip c-acc">Ứng dụng ngay vào việc Công ty / Outsource</span>
+        </header>
+        <p>Chạy 100% Out-of-Repo (không sửa 1 dòng nào trong <code>D:\study\job\quan-ly-hop-dong</code>):</p>
+        <ul>
+          <li>Chạy <code>/audit-code</code> và <code>/reverse-tc</code> trên module <code>payment-schedules</code> &amp; <code>lease-contracts</code> để xuất ngay <b>Tài liệu BA + Bảng hỏi Option A/B/C + Danh sách Bug Logic</b>.</li>
+          <li>Sau khi Đạt tích chọn Option A/B/C, tự sinh <code>.feature</code> và mở trình duyệt cào DOM chạy E2E + API test trên <code>localhost:3000</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>File Brainstorm HTML: <code>D:\study\advance-be\plans\reports\brainstorm-261110-full-auto-qa-engine.html</code></span>
+    <span class="mono">/ak:brainstorm --html · Giao diện chữ lớn dễ đọc</span>
+  </footer>
+
+</main>
+
+<script>
+(function() {
+  const btn = document.getElementById('pageThemeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function() {
+    const root = document.documentElement;
+    const current = root.getAttribute('data-theme') || 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+  });
+})();
+</script>
+</body>
+</html>

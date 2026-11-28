@@ -1,0 +1,15 @@
+candidate:
+  full_name: "Ngô Quốc Đạt"
+  title: "Fullstack Developer (ReactJS / Next.js, Node.js / NestJS, REST API, SQL & NoSQL)"
+  email: "ngodat200319@gmail.com"
+  phone: "(+84) 377 574 337"
+  location: "TP. Thủ Đức, TP. Hồ Chí Minh"
+  linkedin: "linkedin.com/in/dat-ngo-028b3427b"
+  portfolio_url: "https://ngodat-portfolio.vercel.app"
+  github: "github.com/NgoDat2003"
+
+cv:
+  template: jake
+
+language:
+  output: vi

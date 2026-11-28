@@ -41,3 +41,15 @@ RESTORE.ps1
 /.worktrees/
 /.teacher/state.local.json
 /.teacher/tmp/
+
+# Standalone local QA & Spec tools cloned externally
+/tools/truecourse/
+
+# Bộ câu hỏi phỏng vấn cá nhân: chỉ chặn sources/ gốc clone, đẩy vi/ và index.html lên GitHub
+/interview-bank/sources/
+
+# Tool QA cục bộ & báo cáo pack lớn không đẩy lên GitHub
+/plans/reports/truecourse-pack/
+
+# Raw PDFs DevOps (~198MB) giữ ở máy chính, không đẩy GitHub làm nghẽn clone laptop
+/Tài Liệu/devops/

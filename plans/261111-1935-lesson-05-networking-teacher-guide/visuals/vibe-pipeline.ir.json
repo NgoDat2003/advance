@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Quy Trình /ak:vibe (--html --ak-render) — Bài 05 Computer Network",
+    "subtitle": "Local Pipeline · 5-Gate Strict TDD · 2 Vòng Code Review Độc Lập",
+    "visual_preset": "blueprint",
+    "theme": "dark",
+    "animation": "trace",
+    "locale": "vi",
+    "views": [
+      {
+        "id": "v1",
+        "title": "Chặng 1: Khảo sát 36 Slides & Khoá Rủi Ro Red-Team",
+        "narrative": "Đọc trọn vẹn 5. Networking.md, kiểm tra độ tương phản 17 ảnh PNG gốc, đối chiếu omnipos-finledger-hub và khóa 5 chốt chặn RT-01..RT-05.",
+        "focus_nodes": ["intake", "scout-slides", "plan-rt"],
+        "highlight_route": ["intake", "scout-slides", "plan-rt"]
+      },
+      {
+        "id": "v2",
+        "title": "Chặng 2: Cook Gói Học Liệu Kép & Kiểm Định TDD 5 Cổng",
+        "narrative": "Xây dựng Sổ tay HTML 6 chặng (4 widgets, 24 câu quiz), Cheat Sheet Markdown và Lab Node 22 + Docker Nginx 1.27 vượt 5/5 cổng kiểm định --strict.",
+        "focus_nodes": ["cook-bundle", "tdd-gates"],
+        "highlight_route": ["cook-bundle", "tdd-gates"]
+      },
+      {
+        "id": "v3",
+        "title": "Chặng 3: Phản Biện 2 Vòng Độc Lập & Xuất Bản HTML (--ak-render)",
+        "narrative": "Subagent code-reviewer bắt 1 Critical + 3 Important + 4 Minor ở Vòng 1 -> vá dứt điểm và đạt APPROVED (0/0/0) ở Vòng 2 trước khi biên dịch ak:diagram ra HTML.",
+        "focus_nodes": ["review-r1", "fix-8", "review-r2", "ak-render-html"],
+        "highlight_route": ["review-r1", "fix-8", "review-r2", "ak-render-html"]
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "lane-ctrl", "label": "Vibe Orchestrator & Render", "role": "orchestrator" },
+    { "id": "lane-cook", "label": "Cook & 5-Gate TDD Engine", "role": "worker" },
+    { "id": "lane-rev", "label": "Independent code-reviewer", "role": "approver" }
+  ],
+  "steps": [
+    {
+      "id": "intake",
+      "kind": "start",
+      "lane": "lane-ctrl",
+      "label": "1. Intake & Flags",
+      "description": "Nhận lệnh /ak:vibe --html --ak-render, chốt Local Pipeline & Lab Gói Kép cùng Đạt."
+    },
+    {
+      "id": "scout-slides",
+      "kind": "action",
+      "lane": "lane-ctrl",
+      "label": "2. Scout 36 Slides & Hub",
+      "description": "Đối chiếu 5. Networking.md, 17 file PNG và cấu hình thực tế omnipos-finledger-hub."
+    },
+    {
+      "id": "plan-rt",
+      "kind": "action",
+      "lane": "lane-ctrl",
+      "label": "3. Plan & Red-Team (RT-01..05)",
+      "description": "Chặn tràn dấu 32-bit (>>> 0), bẫy /api/orders-legacy, nền trắng PNG và khóa 127.0.0.1."
+    },
+    {
+      "id": "cook-bundle",
+      "kind": "subprocess",
+      "lane": "lane-cook",
+      "label": "4. Cook HTML + Summary + Lab",
+      "description": "Tạo lesson_05_networking_teacher_guide.html, summaries/05-networking.md & 9 file Lab."
+    },
+    {
+      "id": "tdd-gates",
+      "kind": "decision",
+      "lane": "lane-cook",
+      "label": "5. Verify 5-Gate TDD",
+      "description": "Starter 1/5 PASS + 4 TODO (exit 0); bản chuẩn Nấc 0 vượt 5/5 PASS (--strict)."
+    },
+    {
+      "id": "review-r1",
+      "kind": "decision",
+      "lane": "lane-rev",
+      "label": "6. Code Review Vòng 1",
+      "description": "Phát hiện 1 Critical (POSIX isMain), 3 Important (Nginx parser, Gateway URL, main.ts), 4 Minor."
+    },
+    {
+      "id": "fix-8",
+      "kind": "action",
+      "lane": "lane-cook",
+      "label": "7. Hardening 8 Điểm",
+      "description": "Vá path.resolve(argv[1]), extractBalancedBlock Nginx, try/catch 400/502, NestExpressApplication."
+    },
+    {
+      "id": "review-r2",
+      "kind": "decision",
+      "lane": "lane-rev",
+      "label": "8. Code Review Vòng 2",
+      "description": "Đóng dấu APPROVED (0 Critical / 0 Important / 0 Minor), bảo toàn 3 khối TODO(Đạt)."
+    },
+    {
+      "id": "ak-render-html",
+      "kind": "terminal-success",
+      "lane": "lane-ctrl",
+      "label": "9. Render HTML Showcase",
+      "description": "Biên dịch JSON IR sang .ak-diagram-root offline, nhúng báo cáo HTML và mở trình duyệt."
+    }
+  ],
+  "transitions": [
+    { "from": "intake", "to": "scout-slides", "kind": "normal" },
+    { "from": "scout-slides", "to": "plan-rt", "kind": "normal" },
+    { "from": "plan-rt", "to": "cook-bundle", "kind": "normal", "label": "Plan OK" },
+    { "from": "cook-bundle", "to": "tdd-gates", "kind": "normal" },
+    { "from": "tdd-gates", "to": "review-r1", "kind": "branch-true", "label": "5/5 Strict" },
+    { "from": "review-r1", "to": "fix-8", "kind": "retry", "label": "1C / 3I / 4M" },
+    { "from": "fix-8", "to": "review-r2", "kind": "normal", "label": "Re-Verify" },
+    { "from": "review-r2", "to": "ak-render-html", "kind": "branch-true", "label": "APPROVED" }
+  ]
+}

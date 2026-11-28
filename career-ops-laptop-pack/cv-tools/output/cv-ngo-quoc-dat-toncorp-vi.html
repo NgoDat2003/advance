@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>CV - Ngô Quốc Đạt - Fullstack Developer</title>
+<style>
+  :root { --page-margin: 33px; }
+  @page { size: A4; margin: 33px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.1px; line-height: 1.4; color: #111; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  .header { text-align: center; padding: 1px 0 7px; border-bottom: 2px solid #000; margin-bottom: 4px; }
+  .header h1 { font-size: 29.37px; font-weight: 900; line-height: 1.1; letter-spacing: 0.5px; }
+  .header .headline { font-size: 14.76px; font-weight: 700; line-height: 1.33; margin: 3px 0 4px; }
+  .contact { font-size: 12.8px; line-height: 1.33; color: #222; }
+  .contact .sep { margin: 0 7px; color: #666; }
+  h2 { font-size: 13.48px; font-weight: 900; line-height: 1.33; text-transform: uppercase; border-bottom: 1px solid #ccc; margin: 7px 0 5px; padding-bottom: 1px; }
+  .summary { font-size: 13.18px; }
+  .job { margin-bottom: 5px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .company { font-size: 14.09px; font-weight: 900; text-transform: uppercase; }
+  .dates { font-size: 13.1px; font-weight: 700; }
+  .role { font-size: 13.48px; font-weight: 700; }
+  .loc { font-size: 12.8px; color: #444; }
+  .desc { font-size: 12.73px; font-style: italic; color: #333; margin: 1px 0; }
+  ul { margin: 0 0 1px 16px; }
+  li { margin-bottom: 1.4px; }
+  .tech { font-size: 12.65px; font-style: italic; line-height: 1.33; color: #333; margin-top: 3px; }
+  .tech b { color: #111; }
+  .skills { margin-top: -2px; }
+  .kv { display: flex; font-size: 13.02px; padding: 1.6px 0; }
+  .kv .k { flex: 0 0 194px; font-weight: 700; }
+  .kv .v { flex: 1; }
+  .edu-title { font-size: 13.48px; }
+  .refs { font-size: 12.13px; line-height: 1.32; }
+  .refs .sep { margin: 0 7px; color: #666; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>NGÔ QUỐC ĐẠT</h1>
+  <div class="headline">Fullstack Developer (Node.js, TypeScript, NestJS / Express, MongoDB, React)</div>
+  <div class="contact">(+84) 377 574 337<span class="sep">|</span>ngodat200319@gmail.com<span class="sep">|</span>TP. Thủ Đức, TP. Hồ Chí Minh</div>
+  <div class="contact"><a href="https://linkedin.com/in/dat-ngo-028b3427b">linkedin.com/in/dat-ngo-028b3427b</a><span class="sep">|</span><a href="https://github.com/NgoDat2003">github.com/NgoDat2003</a><span class="sep">|</span><a href="https://ngodat-portfolio.vercel.app">ngodat-portfolio.vercel.app</a></div>
+</div>
+
+<h2>Tóm tắt chuyên môn (Summary)</h2>
+<p class="summary">Fullstack Developer gần 2 năm kinh nghiệm xây dựng hệ thống web cho chuỗi bán lẻ, F&amp;B (200+ cửa hàng). Thành thạo <b>Node.js, TypeScript, NestJS / Express</b> và <b>React</b>; làm việc với <b>MongoDB, Redis, PostgreSQL</b>. Xây dựng <b>REST API</b> có bảo mật với <b>JWT</b>, OAuth2/OIDC (Microsoft SSO), phân quyền RBAC và cơ chế khóa dữ liệu; tối ưu hiệu năng bằng caching; quản lý mã nguồn với Git, CI/CD.</p>
+
+<h2>Kinh nghiệm làm việc (Experience)</h2>
+<div class="job">
+  <div class="row"><span class="company">Tập đoàn Thịnh Thế Vinh Hoa</span><span class="dates">04/2026 - Hiện tại</span></div>
+  <div class="row"><span class="role">Fullstack Web Developer</span><span class="loc">TP. Hồ Chí Minh</span></div>
+  <div class="desc">Tập đoàn F&amp;B vận hành chuỗi 200+ cửa hàng (MayCha, Tam Hảo, Thức Coffee, Trà Hú, Gà Giòn Sốt).</div>
+  <ul>
+    <li><b>Bảo mật API:</b> xây dựng <b>REST API</b> (OpenAPI/Orval) xác thực bằng Microsoft SSO (OAuth2/OIDC) và <b>JWT</b>, phân quyền <b>RBAC 5 vai trò</b> cho hệ thống QA/QC của <b>200+ cửa hàng</b>.</li>
+    <li>Phát triển hệ thống quản lý <b>100+ hợp đồng</b> thuê mặt bằng (<b>NestJS</b>, Next.js, Prisma, PostgreSQL): mô phỏng chi phí (dry-run) và khóa kỳ (period-locking) để dữ liệu đã đối soát không bị ghi đè, bút toán SAP B1 đúng kỳ, không trùng lặp.</li>
+    <li>Xây dựng website thương hiệu và trang quản trị nội dung (CMS) Thức Coffee (<b>React 19, Express</b>, Drizzle ORM, PostgreSQL), chuyển dữ liệu từ hệ thống cũ sang hạ tầng nội bộ.</li>
+    <li>Tự động đối soát doanh thu hằng ngày từ iPOS qua <b>6 DB trung gian</b> bằng <b>n8n</b>, phát hiện chứng từ kẹt và lỗi đồng bộ; kế toán tiết kiệm <b>1-2 giờ/ngày</b>.</li>
+    <li>Viết kiểm thử <b>Playwright E2E</b> cho luồng audit; phân tích yêu cầu với Pháp chế, Kế toán, QA/QC, Vận hành.</li>
+  </ul>
+  <div class="tech"><b>Công nghệ:</b> TypeScript, NestJS, Express, Next.js, MongoDB, Redis, PostgreSQL, Prisma, JWT, n8n, Docker, GitHub Actions CI</div>
+</div>
+
+<div class="job">
+  <div class="row"><span class="company">TADALABS</span><span class="dates">03/2025 - 03/2026</span></div>
+  <div class="row"><span class="role">Frontend Developer</span><span class="loc">TP. Hồ Chí Minh</span></div>
+  <div class="desc">Công ty phần mềm ERP/POS cho chuỗi bán lẻ (InnoERP trên nền tảng ERPNext).</div>
+  <ul>
+    <li>Xây dựng phân hệ bán hàng tại quầy (POS) với <b>4 module</b> Bán hàng, Kho, Giao hàng, Phiếu sửa chữa (<b>React, TypeScript</b>); state nhiều tab bằng Zustand + Immer.</li>
+    <li><b>Tối ưu hiệu năng:</b> cache <b>hàng nghìn sản phẩm</b> bằng TanStack Query, giảm request API lặp lại.</li>
+    <li>Giao diện chat realtime OmniChat (<b>Socket.IO</b>) gom tin nhắn từ <b>5 kênh</b> (Shopee, Lazada, TikTok Shop, Facebook, Zalo OA); thanh toán nhiều phương thức qua VietQR.</li>
+    <li>Viết <b>API Python</b> trên ERPNext tìm hóa đơn POS, tổng hợp tiền thu theo phương thức, tài khoản ngân hàng, quầy.</li>
+  </ul>
+  <div class="tech"><b>Công nghệ:</b> React, TypeScript, Zustand, TanStack Query, React Hook Form, Zod, Socket.IO, Python (ERPNext), MySQL</div>
+</div>
+
+<h2>Kỹ năng (Skills)</h2>
+<div class="skills">
+  <div class="kv"><span class="k">Backend</span><span class="v">Node.js, TypeScript, NestJS, Express.js, REST API, OpenAPI (Orval), Python</span></div>
+  <div class="kv"><span class="k">Frontend</span><span class="v">React 19, Next.js, JavaScript (ES6+), Zustand, TanStack Query, Tailwind CSS</span></div>
+  <div class="kv"><span class="k">Cơ sở dữ liệu</span><span class="v">MongoDB, Redis, PostgreSQL, MySQL, SQL Server, Prisma, Drizzle ORM</span></div>
+  <div class="kv"><span class="k">Bảo mật API</span><span class="v">JWT, Argon2, RBAC, Microsoft SSO (OAuth2/OIDC)</span></div>
+  <div class="kv"><span class="k">Realtime &amp; tích hợp</span><span class="v">Socket.IO, n8n, VietQR, SAP B1</span></div>
+  <div class="kv"><span class="k">Công cụ</span><span class="v">Git (GitHub), Docker, GitHub Actions CI, Playwright E2E, Claude Code, Cursor</span></div>
+  <div class="kv"><span class="k">Ngoại ngữ &amp; kỹ năng</span><span class="v">Tiếng Anh (TOEIC 475) | Phân tích yêu cầu, làm việc nhóm và độc lập</span></div>
+</div>
+
+<h2>Học vấn (Education)</h2>
+<div class="row"><span class="edu-title"><b>Kỹ sư Kỹ thuật Phần mềm</b> - Đại học Công nghiệp TP. Hồ Chí Minh (IUH)</span><span class="dates">2021 - 2025</span></div>
+<p style="margin-top:1px">Tốt nghiệp loại <b>Giỏi</b>, GPA <b>3.53 / 4.00</b></p>
+
+<h2>Người tham chiếu (References)</h2>
+<p class="refs"><b>Ông Trần Quang Tri</b> - IT Manager, Tập đoàn Thịnh Thế Vinh Hoa - Cấp quản lý trực tiếp</p>
+<p class="refs">LinkedIn: linkedin.com/in/quang-tri-trần-226952182<span class="sep">|</span>SĐT / Email xác nhận: Sẵn sàng cung cấp khi có yêu cầu từ bộ phận Tuyển dụng</p>
+
+</body>
+</html>

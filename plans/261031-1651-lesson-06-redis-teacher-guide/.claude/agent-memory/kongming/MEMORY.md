@@ -1,0 +1,1 @@
+- [Lesson guide lineage and machine traps](project-lesson-guide-lineage.md) — K1/K2/K3 numbering, L07→L06→K2L04 build model, clock drift, C14 name filter, 7.2.3 defaults

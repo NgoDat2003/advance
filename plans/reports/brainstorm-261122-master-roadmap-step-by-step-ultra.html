@@ -1,0 +1,3005 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Roadmap — 4 Khóa Học → Mid-Level Backend Engineer (PA3-Split+ · Ultra #4)</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #f0f3f9;
+    --border: #dfe5f0;
+    --border-strong: #c6d0e3;
+    --text: #151c2c;
+    --text-muted: #52607a;
+    --text-soft: #70809d;
+    --accent: #2563eb;
+    --accent-soft: #e8f0fe;
+    --accent-text: #1d4ed8;
+    --green: #0f766e;
+    --green-soft: #e6f7f5;
+    --green-border: #99dfda;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --amber-border: #f5d07a;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --red-border: #f8b4b4;
+    --purple: #6d28d9;
+    --purple-soft: #f3e8ff;
+    --purple-border: #d8b4fe;
+    --slate-code: #eef2f8;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0c111d;
+    --surface: #131b2c;
+    --surface-2: #1a243a;
+    --border: #27344f;
+    --border-strong: #394b70;
+    --text: #edf2fb;
+    --text-muted: #a6b4cf;
+    --text-soft: #7f91b3;
+    --accent: #60a5fa;
+    --accent-soft: #172847;
+    --accent-text: #93c5fd;
+    --green: #2dd4bf;
+    --green-soft: #0f2d2c;
+    --green-border: #1e5b58;
+    --amber: #fbbf24;
+    --amber-soft: #31240e;
+    --amber-border: #664916;
+    --red: #f87171;
+    --red-soft: #36161b;
+    --red-border: #702832;
+    --purple: #c084fc;
+    --purple-soft: #28193d;
+    --purple-border: #553185;
+    --slate-code: #1d2942;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.58;
+    font-size: 14.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent-text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--slate-code);
+    padding: 0.14em 0.4em;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    word-break: break-word;
+  }
+  pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: var(--slate-code);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+
+  /* Sticky Cockpit Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-compact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 300px;
+    max-width: 480px;
+  }
+  .progress-bar-bg {
+    flex: 1;
+    height: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    transition: width 0.25s ease;
+  }
+  .progress-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--text);
+  }
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+  .btn:hover { background: var(--surface-2); border-color: var(--accent); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.06); background: var(--accent); color: #fff; }
+  .btn-danger { color: var(--red); border-color: var(--red-border); background: var(--red-soft); }
+  .btn-xs { padding: 3px 8px; font-size: 11.5px; border-radius: 6px; }
+
+  /* Main Container */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 22px 18px 64px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 20px;
+  }
+  .flag-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+  .pill-blue { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent-text); }
+  .pill-green { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+  .pill-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+  .pill-red { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+  .pill-purple { background: var(--purple-soft); border-color: var(--purple-border); color: var(--purple); }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(21px, 2.5vw, 28px);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 14.5px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .kpi {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .kpi-label { font-size: 11.5px; color: var(--text-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi-value { font-size: 17px; font-weight: 800; margin-top: 2px; }
+  .kpi-note { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Quick Nav */
+  .toc-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .toc-nav a {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid transparent;
+  }
+  .toc-nav a:hover { border-color: var(--accent); text-decoration: none; color: var(--accent-text); }
+
+  /* Cards & Sections */
+  section.block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  section.block h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 9px;
+  }
+  section.block h3 {
+    margin: 16px 0 8px;
+    font-size: 15.5px;
+  }
+
+  .callout {
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin: 12px 0;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .callout-red { background: var(--red-soft); border-color: var(--red-border); }
+  .callout-amber { background: var(--amber-soft); border-color: var(--amber-border); }
+  .callout-green { background: var(--green-soft); border-color: var(--green-border); }
+  .callout-blue { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .callout-purple { background: var(--purple-soft); border-color: var(--purple-border); }
+  .callout-title { font-weight: 800; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); font-weight: 700; color: var(--text); font-size: 12.5px; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tr.row-highlight td { background: color-mix(in srgb, var(--green-soft) 55%, transparent); }
+
+  /* SVG Containers */
+  .svg-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .svg-card svg { display: block; width: 100%; height: auto; min-width: 720px; }
+  .svg-caption { font-size: 12px; color: var(--text-muted); margin-top: 8px; text-align: center; }
+
+  /* Pre-Flight Box */
+  .preflight-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--red-soft);
+    border: 2px solid var(--red-border);
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+  }
+  .preflight-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cmd-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+  .cmd-row code { background: transparent; border: none; padding: 0; flex: 1; font-size: 12.5px; }
+
+  /* Filter Toolbar */
+  .filter-bar {
+    position: sticky;
+    top: 58px;
+    z-index: 40;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .search-input {
+    flex: 1 1 260px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13.5px;
+  }
+  .phase-badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+  .phase-mini { padding: 3px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); font-weight: 600; }
+
+  /* Phase Divider Banner */
+  .phase-banner {
+    margin: 22px 0 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border-left: 5px solid var(--accent);
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .phase-banner.p2 { border-left-color: var(--amber); }
+  .phase-banner.p3 { border-left-color: var(--green); }
+  .phase-banner.p4 { border-left-color: var(--purple); }
+  .phase-banner.pb { border-left-color: #0284c7; }
+  .phase-banner h3 { margin: 0; font-size: 15.5px; }
+  .phase-banner .sub { font-size: 12.5px; color: var(--text-muted); }
+
+  /* Session Card */
+  .session-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s, opacity 0.15s;
+  }
+  .session-card:hover { border-color: var(--border-strong); }
+  .session-card.done { border-color: var(--green-border); background: color-mix(in srgb, var(--green-soft) 24%, var(--surface)); }
+  .session-card.hidden { display: none; }
+
+  .session-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 11px 15px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .session-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .session-check {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--green);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sid {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+  }
+  .session-card.done .sid { background: var(--green); }
+  .session-title { font-weight: 700; font-size: 14.5px; }
+  .session-tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+  .session-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+  @media (max-width: 980px) {
+    .session-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 660px) {
+    .session-grid { grid-template-columns: 1fr; }
+  }
+  .cell {
+    background: var(--surface);
+    padding: 11px 13px;
+    font-size: 13.2px;
+  }
+  .session-card.done .cell { background: color-mix(in srgb, var(--green-soft) 14%, var(--surface)); }
+  .cell-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-soft);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cell-errata { background: color-mix(in srgb, var(--red-soft) 35%, var(--surface)); }
+  .cell-pass { background: color-mix(in srgb, var(--green-soft) 30%, var(--surface)); }
+  .cell ul { margin: 4px 0 0; padding-left: 17px; }
+  .cell li { margin-bottom: 4px; }
+  .file-list { display: flex; flex-direction: column; gap: 4px; }
+  .file-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .copy-snippet {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--slate-code);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .copy-snippet code { background: transparent; border: none; padding: 0; font-size: 11.5px; flex: 1; }
+
+  /* Two-column layout helper */
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .mini-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .mini-card h4 { margin: 0 0 6px; font-size: 14px; }
+
+  /* Governance Separator */
+  .gov-divider {
+    margin: 34px 0 18px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--purple-soft);
+    border: 2px dashed var(--purple-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .receipt-box {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 99;
+    background: var(--text);
+    color: var(--bg);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Reduced motion & Print */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    .topbar, .filter-bar, .topbar-actions, .btn, .copy-snippet button { display: none !important; }
+    body { background: #fff; color: #000; font-size: 12px; }
+    section.block, .session-card, .hero { box-shadow: none; break-inside: avoid; }
+    .session-card.hidden { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-compact">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Master Roadmap · PA3-Split+ (30 Buổi / 6 Tuần)</span>
+    </div>
+    <div class="progress-wrap" aria-label="Tiến độ hoàn thành lộ trình">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <span class="progress-label" id="progressText">0 / 30 buổi (0%)</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="themeToggle" type="button" title="Chuyển sáng/tối">🌙 Dark</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ In / PDF</button>
+      <button class="btn btn-danger" id="resetBtn" type="button">↺ Reset tiến độ</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="flag-strip">
+      <span class="pill pill-blue">/ak:brainstorm</span>
+      <span class="pill pill-blue">/ak:scout (4/4 full disk)</span>
+      <span class="pill pill-purple">--ultra (Best-of-5 · Picked #4 · 94/100)</span>
+      <span class="pill pill-green">--advice (Checkpoint 1 &amp; 2 · GO)</span>
+      <span class="pill pill-amber">--html (Self-Contained Cockpit)</span>
+    </div>
+    <h1>Lộ Trình Học Từng Bước Toàn Diện 4 Khóa → Offer Mid-Level Backend Engineer</h1>
+    <p class="hero-sub">
+      Kiến trúc khuyến nghị: <strong><code>PA3-Split+</code></strong> (Đuôi Khóa 1 + 4 Cầu nối NestJS/Node/BullMQ → 200Lab Block 1 trên <code>omnipos-finledger-hub</code> → <strong>DỪNG CỨNG trước K8s</strong> → Khóa 3 System Design → Khóa 4 Kafka → Buffer &amp; Full Mock → Block 2 Post-Offer). Tài liệu dưới đây trình bày <strong>nguyên vẹn ứng viên thắng cuộc duy nhất (Candidate A / Original #4 · 94/100)</strong>, đối chiếu 100% file thật trên đĩa ngày <code>2026-11-22</code>; phần Phụ lục Xếp hạng 5/5 &amp; Ghi chú Cố vấn Kongming được tách biệt rõ ở cuối trang.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Tổng thời lượng</div>
+        <div class="kpi-value">28 + 2 Buổi</div>
+        <div class="kpi-note">5 buổi/tuần (90–120p) · 6 Tuần</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Interview-Bank hàng ngày</div>
+        <div class="kpi-value">60 / 60 Câu</div>
+        <div class="kpi-note">20–30p/ngày · <code>nestjs.md</code> &amp; <code>nodejs.md</code> #21–50</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Portfolio Production</div>
+        <div class="kpi-value">7 / 7 Fix</div>
+        <div class="kpi-note"><code>omnipos-finledger-hub</code> CI/HTTPS/Prom/Restore</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Bẫy đã đánh dấu inline</div>
+        <div class="kpi-value">20+ Errata · 13 Ảnh</div>
+        <div class="kpi-note">Ghim trực tiếp vào đúng từng buổi học</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Điểm Verifier (--ultra)</div>
+        <div class="kpi-value">94 / 100 (#1)</div>
+        <div class="kpi-note">Margin +7 · Unanimous 5/5 tiêu chí</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK NAV -->
+  <nav class="toc-nav" aria-label="Điều hướng nhanh">
+    <a href="#sec-outcome">1–4. Outcome &amp; AC</a>
+    <a href="#sec-tradeoffs">5–6. Trade-offs &amp; PA3-Split+</a>
+    <a href="#sec-flow">Sơ đồ 5 Pha</a>
+    <a href="#sec-preflight">⚡ Pre-Flight (5p)</a>
+    <a href="#sec-roadmap">7. Lộ trình 30 Buổi (S1–S30)</a>
+    <a href="#sec-pivot">Luật Đổi Chiều (Pivot)</a>
+    <a href="#sec-watchlist">Bảng Canh Bẫy &amp; Ảnh</a>
+    <a href="#sec-phase5">Pha 5 Post-Offer</a>
+    <a href="#sec-risks">8. Ẩn số &amp; Rủi ro</a>
+    <a href="#sec-governance">Phụ lục --ultra &amp; --advice</a>
+  </nav>
+
+  <!-- SECTIONS 1-4: OUTCOME, CONSTRAINTS, NON-GOALS, AC -->
+  <section class="block" id="sec-outcome">
+    <h2>1–4. Outcome, Ràng Buộc Cứng, Non-Goals &amp; Acceptance Criteria</h2>
+
+    <h3>1. Outcome (Đầu ra đo được sau 28 buổi chính + 2 buổi Buffer/Mock = 6 Tuần)</h3>
+    <ol>
+      <li><strong>Bịt triệt để 6 lỗ hổng từng trượt PV Mid:</strong> NestJS Auth (<code>JwtStrategy</code>/<code>PermissionsGuard</code>), NestJS DI (Custom Providers/Scope/Circular Dep), Node.js Runtime (<code>libuv</code>/V8 Heap/Memory Leak), Async Jobs (<code>BullMQ</code> delayed/repeatable), Production Ops thật trên dự án, và System Design + Kafka thực chiến.</li>
+      <li><strong>Hoàn thiện 1 sản phẩm Production-grade (<code>omnipos-finledger-hub</code>):</strong> xử lý trọn bộ <strong>7 lỗ hổng đã verify trên code</strong> (Dockerfile web/api, full-stack Compose tuân cổng cấm <code>K-01</code>, GitHub Actions CI + Trivy + GHCR, HTTPS Reverse Proxy thỏa <code>AUTH_COOKIE_SECURE=true</code>, Prometheus <code>/metrics</code> + <code>postgres_exporter</code> + Grafana, drill <code>pg_dump</code>/<code>pg_restore</code> + <code>reconcile = 0</code>).</li>
+      <li><strong>Pass toàn bộ bài thực hành lõi &amp; bộ câu hỏi PV:</strong> pass <code>H0–H8</code> của <a href="../../labs/k2-lesson-04-caching/hw-check.sh"><code>labs/k2-lesson-04-caching/hw-check.sh</code></a>, hoàn thành 100% 60 câu Middle+Senior trong <a href="../../interview-bank/vi/nestjs.md"><code>interview-bank/vi/nestjs.md</code></a> (#21–50) &amp; <a href="../../interview-bank/vi/nodejs.md"><code>interview-bank/vi/nodejs.md</code></a> (#21–50), thiết kế trọn vẹn 2 bài System Design kinh điển (<code>URL Shortener</code>, <code>Threads</code>) + 1 bài Kafka capstone (<code>Fraud Detection</code>) + 20 câu lõi <a href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/CCDAK%20Exam_2.md"><code>CCDAK Exam_2.md</code></a>.</li>
+    </ol>
+
+    <div class="two-col">
+      <div>
+        <h3>2. Constraints (Ràng buộc cứng)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Hạng mục</th><th>Ràng buộc bất biến</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Quỹ thời gian</strong></td><td><strong>5 buổi chính/tuần (90–120p/buổi)</strong> + <strong>20–30p/ngày</strong> luyện nói to trên <a href="../../interview-bank/index.html"><code>interview-bank/index.html</code></a>. Không nhồi buổi &gt;120p.</td></tr>
+              <tr><td><strong>Phương pháp học</strong></td><td><strong>Video-first, ask-on-demand</strong> → <strong>Cơ chế trước, lệnh sau</strong> → <strong>1 bước nhỏ mỗi lượt</strong> → bảng trạng thái thay văn xuôi dài. Khối <code>TODO(Đạt)</code> bị gỉ thì vào thẳng <strong>Nấc 2 (khung 70/30)</strong>.</td></tr>
+              <tr><td><strong>Phần cứng</strong></td><td>Home PC <code>DESKTOP-GGTJL2T</code>: <strong>31.84 GB RAM / 16.72 GB FREE (47% load)</strong> — chạy thoải mái Compose, Prom/Grafana, Kafka local. Laptop công ty (<code>15.8 GB / 0.7 GB free</code>) chỉ dùng đọc slide/ôn <code>interview-bank</code>.</td></tr>
+              <tr><td><strong>Tech stack &amp; Cổng cấm</strong></td><td>Node.js / NestJS / TS / PostgreSQL / Prisma / Redis / BullMQ. <strong>Cổng cấm <code>K-01</code> trên Hub:</strong> <code>3000, 3001, 5433, 6379</code>. Giữ nguyên <code>6380</code> (OmniPOS M2), <code>6381</code> (K2L04 Redis), <code>5434</code> (OmniPOS PG).</td></tr>
+              <tr><td><strong>Quyết định đã chốt</strong></td><td>Loại bỏ hoàn toàn <strong>Dokploy</strong> &amp; khóa <strong>CodeStar / Cao Văn Thành K8s</strong>. Chốt khóa <strong>200Lab (<code>Tài Liệu/devops/</code>)</strong>.</td></tr>
+              <tr><td><strong>An toàn Repo (<code>K-04</code>)</strong></td><td>Repo public, cấm commit secret. <strong>Cảnh báo nóng:</strong> <code>Tài Liệu/devops/</code> (32 file, 193.6 MB) <strong>chưa nằm trong <code>.gitignore</code></strong> — bắt buộc ignore trước khi commit/push.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3>3. Non-goals (Cắt / Hoãn dứt khoát sau Offer)</h3>
+        <div class="mini-card">
+          <ul>
+            <li><strong>KHÔNG học K8s sâu / EFK / AWS EKS trước offer</strong> (<code>lession_7-1</code>, <code>10</code>, <code>12</code>, <code>16</code>, <code>18</code>, <code>18_1</code>, <code>20</code>, <code>22</code> p25–31, B17–18 EKS, 16 <code>ebooks/</code>): chỉ đọc lướt <a href="../../Tài%20Liệu/devops/cheatsheets/K8S%20CHEAT%20SHEET.pdf"><code>K8S CHEAT SHEET.pdf</code></a> mục Service (≤30p) ở Buổi S17 để hiểu bẫy gRPC L4.</li>
+            <li><strong>XÓA / BỎ QUA tuyệt đối:</strong> <a href="../../Tài%20Liệu/devops/slides/lession_19.pdf"><code>lession_19.pdf</code></a> (trùng 100% <code>lession_18_1.pdf</code>), <strong>Jenkins</strong> (<code>0/215</code> JD), <code>mysqld_exporter</code> (đổi sang <code>postgres_exporter</code>).</li>
+            <li><strong>KHÔNG đụng phần đã xong / không có / ROI thấp:</strong>
+              <ul>
+                <li><em>Khóa 1:</em> Bài 1..7, 12, 14 (đã xong); Bài 9 (không tồn tại); <code>10. Index 01.md</code> (rỗng 86B); <code>11. Regex.md</code> (tra cứu khi cần); <code>8. Security</code> Tr.41 (OAuth2/OIDC/SAML); <code>13. Clean Code</code> Tr.28–35 &amp; BTVN Tr.38 (300 LOC).</li>
+                <li><em>Khóa 3:</em> Bài 10–14 (không có trên đĩa); <a href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/master-software-architecture.md"><code>master-software-architecture.md</code></a> (400 trang — hoãn sau offer).</li>
+                <li><em>Khóa 4:</em> <code>CCDAK Knowledge Domains.md</code>, <code>CCDAK Exam.md</code> (Roninhub ghi <em>"It's ok to skip"</em>), toàn bộ đề <code>CCDAK Exam_2.md</code> (chỉ trích ~20 câu lõi đã lọc lỗi).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3>4. Acceptance Criteria (Tiêu chí nghiệm thu đo được — PASS khi đạt 100%)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Phạm vi</th><th>Tiêu chí nghiệm thu cụ thể</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pha 1 (S1–S5)</strong></td><td>(1) NestJS Auth app chạy thật: login cấp JWT + <code>PermissionsGuard</code> (<code>Reflector</code>) trả <code>200</code>/<code>403</code> đúng quyền; (2) Giải thích &amp; demo được 3 loại Custom Provider + Scope + sửa Circular Dep; (3) Chỉ đúng <code>epoll</code> vs <code>libuv</code> 4-thread pool &amp; chụp 2 heap snapshot so retainer; (4) VNPay IPN handler vượt test gửi 2 request song song (chỉ cộng/cập nhật đúng 1 lần) + job <code>BullMQ</code> delayed QueryDR &amp; repeatable Cron chạy sạch.</td></tr>
+          <tr><td><strong>Pha 2 (S6–S11)</strong></td><td><code>omnipos-finledger-hub</code> đạt <strong>7/7</strong>: (1) <code>apps/web/Dockerfile</code> build xanh không lỗi <code>node:sqlite</code>; (2) <code>apps/api/Dockerfile</code> nhận request qua <code>HOST=0.0.0.0</code>; (3) <code>docker compose up</code> chạy đủ <code>postgres + migrate + api + web</code> không đụng cổng <code>K-01</code>; (4) Chạy được <code>NODE_ENV=production</code> + <code>AUTH_COOKIE_SECURE=true</code> qua HTTPS Reverse Proxy; (5) <code>.github/workflows/ci.yml</code> xanh hết 6 bước + Trivy + GHCR; (6) Grafana vẽ biểu đồ <code>/metrics</code> (RED + Event Loop Lag + PG connections); (7) <code>pg_dump -Fc</code> → <code>pg_restore</code> sang DB mới + <code>checks/m1/reconcile.sh</code> trả <code>reconcile = 0</code>.</td></tr>
+          <tr><td><strong>Pha 3 (S12–S22)</strong></td><td>(1) Chạy <code>HW_LUA=labs/k2-lesson-04-caching/hw/token-bucket.lua bash labs/k2-lesson-04-caching/hw-check.sh</code> <strong>PASS 9/9 (<code>H0–H8</code>)</strong> + bắt đủ 7 bug trong <a href="../../labs/k2-lesson-04-caching/drill/rate-limit.guard.ai-snippet.ts"><code>drill/rate-limit.guard.ai-snippet.ts</code></a>; (2) Tự tính đúng ước lượng URL Shortener (<code>100 TPS / 10K QPS / 17.6 TB / 2.2 GB</code>); (3) Tự vẽ sơ đồ Liveness 1M IoT trước khi xem Bài 07; (4) Tự trình bày whiteboard 30–40p cho cả <code>URL Shortener</code> &amp; <code>Threads</code> đạt ≥80% rubric Mid.</td></tr>
+          <tr><td><strong>Pha 4 (S23–S28)</strong></td><td>(1) Giải thích không vấp: Zero-Copy (và khi nào mất), <code>murmur2 % N</code>, <code>acks=all + min.insync.replicas=2 + unclean.leader.election=false</code>, Poll vs Heartbeat thread, Cooperative Sticky; (2) Tự phân tích đúng bẫy <code>enable.auto.commit=true</code> Tr.70/72 &amp; viết luồng <code>Outbox + Manual Commit + Idempotent Consumer UNIQUE(request_id)</code>; (3) Hoàn thành case <code>Fraud Detection</code> (100 txns/5p) &amp; đúng ≥17/20 câu lõi <code>CCDAK Exam_2.md</code>.</td></tr>
+          <tr><td><strong>Toàn lộ trình</strong></td><td>Trả lời trôi chảy ≥80% câu #21–50 trong <code>nestjs.md</code> &amp; <code>nodejs.md</code> (mỗi câu 30–60s + trả lời nhánh <em>"Hỏi xoáy tiếp"</em>); hoàn thành 1 buổi Full Mock End-to-End (S29) đạt <strong>≥75/100</strong> (nâng từ mốc 66/100 của Bài 06 Redis).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTIONS 5-6: TRADE-OFFS + BETTER APPROACHES -->
+  <section class="block" id="sec-tradeoffs">
+    <h2>5–6. Trade-offs Kiến Trúc &amp; 4 Tinh Chỉnh Phẫu Thuật (<code>PA3-Split+</code>)</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            <th>Option A: <code>PA3-Split</code> (K1 → 200Lab B1 → K3 → K4 → B2)</th>
+            <th>Option B: <code>PA2-Urgent</code> (K1 → K3 → K4 → Rải CV → B1 → B2)</th>
+            <th>Option C: <code>PA4-Interleaved</code> (3b K3/K4 + 2b 200Lab song song)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Độ phức tạp điều phối</strong></td><td><strong>Thấp</strong> (tuyến tính 1 pha/lần)</td><td><strong>Thấp</strong> (tuyến tính, đổi Pha 2↔3+4)</td><td><strong>Cao</strong> (quản trị 2 mạch song song/tuần)</td></tr>
+          <tr><td><strong>Context-switching cost</strong></td><td><strong>~0%</strong> (giữ 1 mô hình tư duy trọn 1–2 tuần)</td><td><strong>~0%</strong></td><td><strong>15–20%/buổi</strong> (đổi não Distributed SD ↔ Docker/TLS)</td></tr>
+          <tr><td><strong>Sẵn sàng PV SD + Kafka</strong></td><td>Cuối Tuần 6 (~28 buổi)</td><td><strong>Cuối Tuần 4 (~22 buổi)</strong> <em>(nhanh hơn 1.5 tuần)</em></td><td>Cuối Tuần 6 (~28–30 buổi, dễ trễ)</td></tr>
+          <tr><td><strong>Có Dự án Production lên CV</strong></td><td><strong>Đầu Tuần 3 (sau S11)</strong> — CI/HTTPS/Grafana sống thật</td><td>Sau Tuần 6 (rải CV khi OmniPOS chưa deploy chuẩn)</td><td>Chậm &amp; rải rác đến tận Tuần 5–6</td></tr>
+          <tr><td><strong>Mạch nối kiến thức liên khóa</strong></td><td><strong>Rất mạnh cầu OS→Docker &amp; Prom→Kafka Lag</strong>; cách quãng 2 tuần Redis <code>AB06</code>→<code>K3-04</code> (vá bằng 35p ôn S12)</td><td><strong>Rất mạnh cầu Redis/Locking→K3→K4</strong>; làm nguội <code>AB15 OS</code> 3 tuần &amp; học Kafka Lag chay không có Prom</td><td>Mảnh rời rạc; 1 bug infra kẹt là kéo trượt buổi K3</td></tr>
+          <tr><td><strong>Maintainability</strong></td><td><strong>Cao nhất</strong> — mỗi Pha có Pass Gate cứng</td><td><strong>Trung bình</strong> — dễ bỏ luôn DevOps B1 khi bận PV</td><td><strong>Thấp</strong> — dễ nản vì cả 2 nhánh dở dang 4 tuần liền</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SVG 2: Approach Trade-off Quadrant -->
+    <div class="svg-card">
+      <svg viewBox="0 0 860 320" role="img" aria-labelledby="svg2Title svg2Desc">
+        <title id="svg2Title">Biểu đồ Trade-off 4 Kiến trúc Lộ trình: PA3-Split+ vs PA3-Split vs PA2-Urgent vs PA4-Interleaved</title>
+        <desc id="svg2Desc">Biểu đồ 2 trục so sánh Chi phí chuyển ngữ cảnh và Rủi ro gãy tiến độ (trục ngang) so với Mức độ sẵn sàng toàn diện Portfolio + System Design + Kafka (trục dọc). PA3-Split+ nằm ở góc tối ưu trên-phải nhờ 4 tinh chỉnh phẫu thuật và van đổi chiều Pivot Gate tại S5.</desc>
+        <rect x="0" y="0" width="860" height="320" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+        <!-- Quadrant backgrounds -->
+        <rect x="440" y="28" width="388" height="122" fill="var(--green-soft)" opacity="0.55"/>
+        <rect x="82" y="150" width="358" height="122" fill="var(--red-soft)" opacity="0.35"/>
+        <!-- Grid lines -->
+        <line x1="82" y1="150" x2="828" y2="150" stroke="var(--border-strong)" stroke-dasharray="5 5"/>
+        <line x1="440" y1="28" x2="440" y2="272" stroke="var(--border-strong)" stroke-dasharray="5 5"/>
+        <!-- Axes -->
+        <line x1="82" y1="272" x2="828" y2="272" stroke="var(--text-muted)" stroke-width="1.8"/>
+        <line x1="82" y1="28" x2="82" y2="272" stroke="var(--text-muted)" stroke-width="1.8"/>
+        <!-- Axis Labels -->
+        <text x="455" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Khả năng duy trì &amp; Độ thấp Context-Switching (Thấp ← → Cao)</text>
+        <text x="24" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)" transform="rotate(-90 24 150)">Độ phủ PV Mid + Portfolio Production</text>
+        <text x="818" y="45" text-anchor="end" font-size="11" font-weight="700" fill="var(--green)">VÙNG TỐI ƯU (Bền vững + Toàn diện)</text>
+        <text x="94" y="262" text-anchor="start" font-size="11" font-weight="700" fill="var(--red)">Vùng dễ vỡ lịch / kẹt debug</text>
+
+        <!-- PA4-Interleaved -->
+        <circle cx="220" cy="185" r="14" fill="var(--red)" opacity="0.85"/>
+        <text x="220" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">PA4-Interleaved</text>
+        <text x="220" y="232" text-anchor="middle" font-size="11" fill="var(--text-muted)">Switch 15–20% · Trễ cả 2 ray</text>
+
+        <!-- PA2-Urgent -->
+        <circle cx="620" cy="168" r="15" fill="var(--amber)" opacity="0.9"/>
+        <text x="620" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">PA2-Urgent (Fallback ≤3 tuần)</text>
+        <text x="620" y="215" text-anchor="middle" font-size="11" fill="var(--text-muted)">SD+Kafka nhanh nhất · Thiếu Ops lên CV</text>
+
+        <!-- PA3-Split Base -->
+        <circle cx="640" cy="108" r="14" fill="var(--accent)" opacity="0.75"/>
+        <text x="580" y="106" text-anchor="end" font-size="12" font-weight="700" fill="var(--text)">PA3-Split gốc</text>
+        <text x="580" y="121" text-anchor="end" font-size="11" fill="var(--text-muted)">Thiếu 4 cầu Node + HTTPS/Backup</text>
+
+        <!-- Arrow upgrade -->
+        <path d="M 654 102 Q 700 84 734 72" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+        <!-- PA3-Split+ WINNER -->
+        <circle cx="752" cy="68" r="20" fill="var(--green)" stroke="var(--surface)" stroke-width="3"/>
+        <text x="752" y="73" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">★</text>
+        <text x="752" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="var(--green)">PA3-Split+ (CHỌN)</text>
+        <text x="752" y="122" text-anchor="middle" font-size="11" fill="var(--text-muted)">+4 Cầu nối · +S10 HTTPS/Restore · +Pivot Gate S5</text>
+      </svg>
+      <div class="svg-caption">Hình 1 · So sánh Trade-off: <code>PA3-Split</code> là Simplest Viable Option cho đường băng ≥4–6 tuần, nâng cấp thành <code>PA3-Split+</code> để bịt sạch worst-case failure.</div>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>Phản biện CTO Check — Simplest Viable Option</h4>
+        <ul>
+          <li><strong><code>PA3-Split</code>:</strong> #1 Assumption = có ≥5–6 tuần; Worst-case = HR gọi gấp ở tuần 3 khi đang dở 200Lab B1 (0 SD/Kafka). Hiệu ứng bậc 2: có OmniPOS production sớm từ đầu tuần 3 &amp; có nền Prom trước khi học Kafka Lag §3.</li>
+          <li><strong><code>PA2-Urgent</code>:</strong> #1 Assumption = cần PV trong ≤3 tuần; Worst-case = qua whiteboard nhưng rớt vòng đào sâu dự án cá nhân (chưa HTTPS cookie/CI/metrics/backup) và dễ bỏ ngang DevOps B1.</li>
+          <li><strong><code>PA4-Interleaved</code>:</strong> #1 Assumption = chịu được đổi não 2 lần/tuần; Worst-case = 1 bug infra tràn sang buổi K3, phá nhịp học gọn của Đạt.</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>6. Better Approaches — 4 Tinh Chỉnh Phẫu Thuật (<code>PA3-Split+</code>)</h4>
+        <ol>
+          <li><strong>Đập giả định "học hết slide là hết trượt Mid":</strong> cấy <strong>4 Cầu nối NestJS/Node/BullMQ</strong> ngay vào S2, S3, S4, S5 (<strong>0 buổi phát sinh</strong>).</li>
+          <li><strong>Đập giả định "200Lab B1 đủ deploy OmniPOS":</strong> đẩy Linux <code>AB15</code> Tr.35–42,47 sang S6; thay Jenkins bằng GitHub Actions + Trivy + GHCR (S9); dành S10 vá HTTPS Reverse Proxy (<code>AUTH_COOKIE_SECURE=true</code>) + <code>pg_dump</code>/<code>pg_restore</code>/<code>reconcile.sh</code>.</li>
+          <li><strong>Bịt 2 mối nối liên khóa:</strong> tiêm ≤30p đọc lướt <code>K8S CHEAT SHEET.pdf</code> mục Service ở S17 (gRPC L4 trap) + tận dụng S12 (<code>K3-01</code> 0.5 buổi) ôn 3 điểm yếu Redis (66/100) &amp; sửa typo <code>my-solution.mjs:47</code>.</li>
+          <li><strong>Van Đổi Chiều Sạch (Pivot Gate tại S5):</strong> nếu bất ngờ có lịch PV ≤2–3 tuần sau S5 → bẻ lái sạch sang <code>PA2-Urgent</code> (S12→S28), 0 phút thừa.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASTER FLOW SVG -->
+  <section class="block" id="sec-flow">
+    <h2>Sơ Đồ Luồng Thực Thi 5 Pha · 30 Buổi (<code>PA3-Split+</code>)</h2>
+    <div class="svg-card">
+      <svg viewBox="0 0 1120 270" role="img" aria-labelledby="svg1Title svg1Desc">
+        <title id="svg1Title">Sơ đồ luồng học 5 Pha 30 Buổi PA3-Split+ từ Pre-Flight đến Offer và Post-Offer</title>
+        <desc id="svg1Desc">Luồng đi từ Bước 0 Pre-Flight 5 phút (.gitignore) qua Pha 1 (S1-S5 Khóa 1 + 4 Cầu nối) gặp Cổng Pivot Gate sau S5: nhánh chính đi Pha 2 (S6-S11 200Lab Block 1 trên OmniPOS rồi DỪNG CỨNG trước K8s), sang Pha 3 (S12-S22 Khóa 3 System Design + token-bucket.lua H0-H8), sang Pha 4 (S23-S28 Khóa 4 Kafka + Outbox/Manual Commit), chốt ở S29-S30 Full Mock &amp; Rải CV, cuối cùng Pha 5 Post-Offer Block 2 K8s/EKS. Nhánh Pivot PA2-Urgent nối tắt trực tiếp từ S5 sang S12 nếu có lịch phỏng vấn gấp dưới 3 tuần.</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+          </marker>
+          <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="1120" height="270" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+
+        <!-- Pre-flight -->
+        <rect x="14" y="64" width="96" height="92" rx="9" fill="var(--red-soft)" stroke="var(--red-border)" stroke-width="1.8"/>
+        <text x="62" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="var(--red)">PRE-FLIGHT</text>
+        <text x="62" y="106" text-anchor="middle" font-size="10.5" fill="var(--text)">5 phút</text>
+        <text x="62" y="124" text-anchor="middle" font-size="10" fill="var(--text-muted)">.gitignore</text>
+        <text x="62" y="140" text-anchor="middle" font-size="10" fill="var(--text-muted)">193.6MB devops</text>
+        <line x1="110" y1="110" x2="132" y2="110" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <!-- Phase 1 -->
+        <rect x="136" y="48" width="160" height="124" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="216" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-text)">PHA 1 · Tuần 1</text>
+        <text x="216" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">S1–S5 · Đuôi Khóa 1</text>
+        <text x="216" y="107" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• Security + Jwt/Guard</text>
+        <text x="216" y="123" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• Clean Code + NestJS DI</text>
+        <text x="216" y="139" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• OS + libuv/V8 Heap</text>
+        <text x="216" y="155" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• VNPay IPN + BullMQ</text>
+
+        <!-- Pivot Gate Diamond -->
+        <line x1="296" y1="110" x2="318" y2="110" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+        <polygon points="348,80 378,110 348,140 318,110" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+        <text x="348" y="107" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--amber)">PIVOT</text>
+        <text x="348" y="119" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--amber)">S5</text>
+
+        <!-- Phase 2 -->
+        <line x1="378" y1="110" x2="400" y2="110" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+        <rect x="404" y="48" width="165" height="124" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8"/>
+        <text x="486" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="var(--amber)">PHA 2 · Tuần 2–3</text>
+        <text x="486" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">S6–S11 · 200Lab B1</text>
+        <text x="486" y="107" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• 7/7 Fix OmniPOS</text>
+        <text x="486" y="123" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• Compose né K-01</text>
+        <text x="486" y="139" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• GHA+Trivy · HTTPS</text>
+        <text x="486" y="155" text-anchor="middle" font-size="10.5" fill="var(--red)" font-weight="700">⛔ HARD STOP trước K8s</text>
+
+        <!-- Phase 3 -->
+        <line x1="569" y1="110" x2="594" y2="110" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+        <rect x="598" y="48" width="166" height="124" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.8"/>
+        <text x="681" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="var(--green)">PHA 3 · Tuần 3–5</text>
+        <text x="681" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">S12–S22 · System Design</text>
+        <text x="681" y="107" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• S12 Vá Redis 66/100</text>
+        <text x="681" y="123" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• S16 Lua H0–H8 + 7 bug</text>
+        <text x="681" y="139" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• 13 trang Ảnh Slide</text>
+        <text x="681" y="155" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• Mock URL &amp; Threads</text>
+
+        <!-- Phase 4 -->
+        <line x1="764" y1="110" x2="788" y2="110" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+        <rect x="792" y="48" width="146" height="124" rx="10" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="1.8"/>
+        <text x="865" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="var(--purple)">PHA 4 · Tuần 5–6</text>
+        <text x="865" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">S23–S28 · Kafka</text>
+        <text x="865" y="107" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• Zero-Copy / murmur2</text>
+        <text x="865" y="123" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• min.insync=2 + HW</text>
+        <text x="865" y="139" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• Outbox + Manual Commit</text>
+        <text x="865" y="155" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">• Fraud + 20 CCDAK</text>
+
+        <!-- Buffer + Post-offer -->
+        <line x1="938" y1="110" x2="960" y2="110" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+        <rect x="964" y="40" width="142" height="72" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="1035" y="61" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-text)">S29–S30 · Tuần 6</text>
+        <text x="1035" y="78" text-anchor="middle" font-size="10.5" fill="var(--text)">Full Mock ≥75/100</text>
+        <text x="1035" y="95" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Buffer + Rải CV Đợt 1</text>
+
+        <line x1="1035" y1="112" x2="1035" y2="140" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+        <rect x="964" y="144" width="142" height="62" rx="9" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-dasharray="4 3"/>
+        <text x="1035" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text-muted)">PHA 5 · POST-OFFER</text>
+        <text x="1035" y="183" text-anchor="middle" font-size="10" fill="var(--text-soft)">200Lab B2: K8s/Loki/EKS</text>
+        <text x="1035" y="197" text-anchor="middle" font-size="10" fill="var(--text-soft)">(P5.1–P5.6 · Xóa L19)</text>
+
+        <!-- Pivot bypass arrow -->
+        <path d="M 348 140 L 348 225 L 681 225 L 681 176" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrAmber)"/>
+        <rect x="424" y="211" width="186" height="26" rx="13" fill="var(--amber-soft)" stroke="var(--amber)"/>
+        <text x="517" y="228" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--amber)">Pivot PA2-Urgent (nếu PV ≤2–3 tuần)</text>
+
+        <!-- Daily interview-bank bar -->
+        <text x="14" y="256" font-size="11" font-weight="700" fill="var(--green)">🔁 Hằng ngày (20–30p/ngày xuyên suốt S1→S30): luyện nói to interview-bank/index.html — phủ 60/60 câu Middle+Senior (nestjs.md &amp; nodejs.md #21–50)</text>
+      </svg>
+      <div class="svg-caption">Hình 2 · Luồng học tuyến tính 1 pha/lần với Van Đổi Chiều tại S5 và Chốt Chặn Cứng trước K8s sau S11.</div>
+    </div>
+  </section>
+
+  <!-- PRE-FLIGHT BOX -->
+  <section class="preflight-box" id="sec-preflight">
+    <div class="preflight-head">
+      <div>
+        <div class="callout-title" style="color: var(--red); font-size: 15.5px;">⚡ THAO TÁC ĐẦU TIÊN TRƯỚC BUỔI S1 (5 PHÚT — BẮT BUỘC AN TOÀN REPO K-04)</div>
+        <div style="font-size: 13.5px; color: var(--text);">Kiểm tra &amp; thêm <code>Tài Liệu/devops/</code> (32 file, 193.6 MB) vào <code>.gitignore</code> của <code>advance-be</code> để tránh push nhầm khóa học lên repo public.</div>
+      </div>
+      <label style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; background: var(--surface); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--red-border);">
+        <input type="checkbox" class="session-check" id="preflightCheck"> Đã hoàn tất Pre-Flight
+      </label>
+    </div>
+    <div class="cmd-row">
+      <code>git status --short &amp;&amp; grep -n "devops" .gitignore || echo "Tài Liệu/devops/" &gt;&gt; .gitignore</code>
+      <button class="btn btn-xs copy-btn" type="button" data-copy='git status --short && grep -n "devops" .gitignore || echo "Tài Liệu/devops/" >> .gitignore'>📋 Copy</button>
+    </div>
+    <div style="font-size: 12.8px; color: var(--text-muted);">
+      <strong>Nhịp mỗi ngày:</strong> Xem video trước (sáng/tối) → vào buổi học chính <strong>90–120p</strong> (hỏi đúng chỗ vướng, cơ chế trước lệnh sau, <code>TODO(Đạt)</code> dùng Nấc 2 khi cần) → <strong>20–30p/ngày</strong> nói to <a href="../../interview-bank/index.html"><code>interview-bank/index.html</code></a> theo đúng mã câu chỉ định.
+    </div>
+  </section>
+
+  <!-- SECTION 7: INTERACTIVE 30-SESSION ROADMAP -->
+  <section class="block" id="sec-roadmap">
+    <h2>7. Lộ Trình Từng Bước Chi Tiết — 28 Buổi Chính + 2 Buổi Buffer/Mock (<code>PA3-Split+</code>)</h2>
+
+    <!-- Sticky Filter Toolbar -->
+    <div class="filter-bar">
+      <div class="filter-pills" id="filterPills" role="toolbar" aria-label="Lọc buổi học">
+        <button class="filter-btn active" type="button" data-filter="all">Tất cả (30)</button>
+        <button class="filter-btn" type="button" data-filter="p1">Pha 1 · K1+Cầu nối (S1–S5)</button>
+        <button class="filter-btn" type="button" data-filter="p2">Pha 2 · 200Lab B1 (S6–S11)</button>
+        <button class="filter-btn" type="button" data-filter="p3">Pha 3 · System Design (S12–S22)</button>
+        <button class="filter-btn" type="button" data-filter="p4">Pha 4 · Kafka (S23–S28)</button>
+        <button class="filter-btn" type="button" data-filter="pb">Đệm &amp; Mock (S29–S30)</button>
+        <button class="filter-btn" type="button" data-filter="img">🖼️ Có Ảnh Slide</button>
+        <button class="filter-btn" type="button" data-filter="errata">⚠️ Có Errata Đỏ</button>
+        <button class="filter-btn" type="button" data-filter="todo">Chưa xong</button>
+      </div>
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Tìm nhanh theo mã buổi, tên file, errata, công nghệ (vd: JWT, BullMQ, 6381, Outbox, auto.commit, #46)...">
+        <div class="phase-badges" id="phaseStats">
+          <span class="phase-mini" id="stat-p1">P1: 0/5</span>
+          <span class="phase-mini" id="stat-p2">P2: 0/6</span>
+          <span class="phase-mini" id="stat-p3">P3: 0/11</span>
+          <span class="phase-mini" id="stat-p4">P4: 0/6</span>
+          <span class="phase-mini" id="stat-pb">Đệm: 0/2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PHA 1 ==================== -->
+    <div class="phase-banner p1" data-phase-banner="p1">
+      <h3>PHA 1: KHÓA 1 ĐUÔI ADVANCED BACKEND + 4 CẦU NỐI NESTJS/NODE/BULLMQ</h3>
+      <span class="sub">Tuần 1 · 5 Buổi (S1–S5) · Mục tiêu: bịt 4/6 lỗ hổng trượt PV Mid ngay tuần đầu</span>
+    </div>
+
+    <!-- S1 -->
+    <article class="session-card" data-sid="S1" data-phase="p1" data-errata="1" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S1" aria-label="Đánh dấu hoàn thành S1">
+          <span class="sid">S1</span>
+          <span class="session-title">Security Phần 1: Cryptography, HMACSHA512 &amp; Web Attacks</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 105p</span>
+          <span class="pill pill-red">⚠️ Errata Tr.7, Tr.12</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/advanced_backend/8.%20Security.md">8. Security.md (44p)</a>
+            <a class="file-link" href="../../reports/advanced_backend/lesson_08_security_teacher_guide.html">lesson_08_security_teacher_guide.html (Chặng 1–3)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> Tr.4–13 (Encoding, Hash, AES/RSA, <strong>Tr.8 <code>HMACSHA512</code></strong> → nối Bài 16, Digital Sig, Salt), Tr.18–23 (MITM, SQLi, XSS, CSRF).</div>
+          <div><strong>LƯỚT:</strong> Tr.14–16 (Blind Index), Tr.24 (DDoS).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Tr.7:</strong> typo <code>"lower"</code> → đúng là <strong><code>"slower"</code></strong>.</li>
+            <li><strong>Tr.12:</strong> ghi <code>"Bcrypt is legacy"</code> dễ hiểu nhầm — Argon2id mới hơn nhưng <strong>Bcrypt vẫn hợp chuẩn</strong> (chiều sâu PV: cost factor + salt chống rainbow table).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Chạy mini-lab theo Chặng 1–3 teacher guide: demo <code>crypto.createHmac('sha512', ...)</code> + <code>timingSafeEqual</code> và phân biệt SQLi parameterized vs ghép chuỗi.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#40</strong> (bảo mật API, hash password, cookie vs localStorage)</li>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#23</strong> (<code>ValidationPipe</code> chống mass assignment)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Phân biệt trôi chảy Encoding vs Hashing vs Encryption vs HMAC; nêu đúng cơ chế chống SQLi, XSS, CSRF.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S2 -->
+    <article class="session-card" data-sid="S2" data-phase="p1" data-errata="1" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S2" aria-label="Đánh dấu hoàn thành S2">
+          <span class="sid">S2</span>
+          <span class="session-title">Security Phần 2: AuthN/AuthZ, JWT &amp; Cầu nối #1 NestJS Guards</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 115p</span>
+          <span class="pill pill-red">⚠️ ERRATUM NẶNG Tr.31</span>
+          <span class="pill pill-blue">Cầu nối #1</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/advanced_backend/8.%20Security.md">8. Security.md</a>
+            <a class="file-link" href="../../reports/advanced_backend/lesson_08_security_teacher_guide.html">lesson_08_security_teacher_guide.html (Chặng 4–6)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> <strong>Tr.26–35</strong> (AuthN/AuthZ, Session vs JWT, RBAC vs Role+Permission), Tr.43 BTVN.</div>
+          <div><strong>LƯỚT:</strong> Tr.36–39 (SSO subdomain cookies).</div>
+          <div><strong>HOÃN:</strong> Tr.41 (OAuth2/OIDC/SAML).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>ERRATUM NẶNG Tr.31:</strong> ghi nhầm <code>"Recommended: AES"</code> cho chữ ký JWT! <strong>SAI</strong> — JWT signature dùng <strong><code>HMAC-SHA256</code> (<code>HS256</code>)</strong> hoặc <strong><code>RS256</code>/<code>EdDSA</code></strong> (AES là mã hóa đối xứng, dùng cho JWE chứ không ký JWS).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>Cầu nối #1 (BTVN Tr.43 bằng NestJS, Nấc 2):</strong> code <code>JwtStrategy</code> + <code>JwtAuthGuard</code> + <code>@RequirePermissions()</code> + <code>PermissionsGuard</code> (<code>Reflector</code>), hardcode <code>map&lt;username, permissions&gt;</code>, API Login cấp JWT (<code>Username, user_id, scope</code>) + Authorize API test bằng Postman/cURL.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#30, #31, #32, #33</strong> (JWT access/refresh rotation, RBAC <code>Reflector</code>, <code>APP_GUARD</code> + <code>@Public()</code>, <code>@CurrentUser()</code>)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Gọi API: thiếu token → <code>401</code>, đúng token nhưng thiếu permission → <code>403</code>, đủ quyền → <code>200</code>; giải thích rõ vì sao logout JWT phải revoke refresh token / denylist <code>jti</code>.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S3 -->
+    <article class="session-card" data-sid="S3" data-phase="p1" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S3" aria-label="Đánh dấu hoàn thành S3">
+          <span class="sid">S3</span>
+          <span class="session-title">Clean Code, SOLID/DIP &amp; Cầu nối #2 NestJS DI Thực Chiến</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 110p</span>
+          <span class="pill pill-blue">Cầu nối #2</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/advanced_backend/13.%20Clean%20Code.md">13. Clean Code.md (39p)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> Tr.9–10 (Fourable + Code Smell), <strong>Tr.12 (KISS + SOLID/DIP)</strong>, Tr.17–18 (SRP/OCP/CQS), <strong>Tr.26 (Boundary + Adapter)</strong>.</div>
+          <div><strong>HOÃN:</strong> Tr.28–35 (Code Review), Tr.38 BTVN (300 LOC).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Lỗ hổng slide Tr.12:</strong> DIP chỉ có 8 dòng, <strong>không code mẫu</strong> — PV Mid NestJS hay xoáy thẳng vào cách hiện thực DIP bằng DI Container.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>Cầu nối #2 (50p NestJS DI thực chiến, Nấc 2):</strong> refactor 1 port <code>PaymentGateway</code> dùng Custom Providers (<code>provide: SYMBOL</code>, <code>useClass</code>, <code>useFactory</code> async, <code>useExisting</code>); test hiệu ứng lan truyền của <code>Scope.REQUEST</code> so với <code>AsyncLocalStorage</code>; tái hiện &amp; phá vỡ 1 Circular Dependency (bằng module thứ 3 / event thay vì lạm dụng <code>forwardRef</code>).</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#25, #26, #27, #28, #45</strong> (Custom providers, Dynamic module, Scope, Circular dep, DIP/Clean Arch)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Tự viết được <code>provide: TOKEN</code> với <code>useClass</code>/<code>useFactory</code> không nhìn mẫu; giải thích được vì sao <code>Scope.REQUEST</code> làm chậm cả chuỗi inject.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S4 -->
+    <article class="session-card" data-sid="S4" data-phase="p1" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S4" aria-label="Đánh dấu hoàn thành S4">
+          <span class="sid">S4</span>
+          <span class="session-title">Operating System Core, Sequential I/O, epoll &amp; Cầu nối #3 libuv/V8</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 115p</span>
+          <span class="pill pill-blue">Cầu nối #3</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/advanced_backend/15.%20Operating%20System.md">15. Operating System.md (49p)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> Tr.5–8 (Kernel/User, Syscall), Tr.11–15 (Process/Thread, PCB, Context Switch, 1-core tuần tự nhanh hơn time-slicing), Tr.18–21 (Virtual Memory, MMU, Page Table, Swap), Tr.24–29 (4 Bottlenecks, DMA, Blocking/Non-blocking/Async I/O), <strong>Tr.32 (Sequential Disk nhanh hơn Random 3–4× → nối Kafka/LSM/WAL)</strong>, <strong>Tr.34 (FD 1024)</strong> &amp; <strong>Tr.44–45 (C10K &amp; <code>epoll</code> RB-Tree + Ready List)</strong>.</div>
+          <div><strong>ĐẨY SANG S6:</strong> Tr.35–42 (Linux/Bash) &amp; BTVN Tr.47.</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Lỗ hổng slide:</strong> không nhắc <code>libuv</code> hay V8 Heap.</li>
+            <li><strong>Bẫy PV:</strong> nhầm tưởng TCP/HTTP chạy trên <code>libuv</code> thread pool (SAI — socket chạy <code>epoll</code>/kqueue/IOCP trên event loop; chỉ <code>fs</code>, <code>dns.lookup</code>, <code>crypto</code> async, <code>zlib</code> dùng 4-thread pool).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>Cầu nối #3 (35p Node.js Runtime):</strong> viết script 15 dòng đo 4 vs 8 lệnh <code>crypto.scrypt</code> thấy rõ tắc 4-thread pool (<code>UV_THREADPOOL_SIZE</code>); tạo 1 memory leak cố ý (Map global không giới hạn), mở <code>--inspect</code> Chrome DevTools chụp 2 Heap Snapshot &amp; chỉ ra Retainer.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#21–25, #41–43</strong> (Event loop phases, microtask/macrotask, <code>libuv</code> thread pool, Reactor, chặn event loop, Memory leak, V8 GC)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Vẽ đúng kiến trúc <code>V8 + libuv (epoll + 4-thread pool)</code>; giải thích được tại sao Sequential I/O nhanh hơn Random I/O 3–4× và 4 nguyên nhân gây memory leak Node.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S5 -->
+    <article class="session-card" data-sid="S5" data-phase="p1" data-errata="0" data-img="1">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S5" aria-label="Đánh dấu hoàn thành S5">
+          <span class="sid">S5</span>
+          <span class="session-title">Integration VNPay 13 Bước, Idempotency (AB14) &amp; Cầu nối #4 BullMQ</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 120p</span>
+          <span class="pill pill-purple">🖼️ MỞ ẢNH Tr.27–28</span>
+          <span class="pill pill-blue">Cầu nối #4</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/advanced_backend/16.%20Integration.md">16. Integration.md (42p, không có slide BTVN)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ (+ Ảnh bắt buộc)</div>
+          <div><strong>SÂU:</strong> Tr.4–5 (4 ưu tiên: Security → Reliability → Performance → Complexity); <strong>Tr.15–27 (13 bước Payment Flow — BẮT BUỘC MỞ ẢNH <code>page_27_img_02.png</code>)</strong>; <strong>Tr.28 (Money Flow T/T+1 + Đối soát — BẮT BUỘC MỞ ẢNH <code>page_28_img_02.png</code>)</strong>; Tr.31–34 (<code>HMACSHA512</code> + IP Whitelist); Tr.37 (Response codes); Tr.38 (IPN Retry 10 lần/5p: Duplication vs Race); Tr.39 (Concurrency Idempotent Handler); Tr.40 (Tracing); Tr.41 (QueryDR + Cron Đối soát + Refund).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV kinh điển:</strong> dùng <strong>Return URL (9.2.2)</strong> để cập nhật trạng thái đơn đã thanh toán (SAI — Return URL chỉ để UX, client có thể đóng tab/giả mạo; <strong>IPN 9.1.1 server-to-server</strong> mới là nguồn sự thật).</li>
+            <li><strong>Bẫy chạy nhiều instance:</strong> <code>@Cron</code> chạy 3 pod sẽ đối soát trùng 3 lần nếu không dùng <code>BullMQ</code> repeatable job / distributed lock.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>Cầu nối #4 (Lab VNPay Idempotency + BullMQ, Nấc 2):</strong> (1) Viết NestJS IPN endpoint verify <code>HMACSHA512</code> + xử lý 2 IPN song song bằng <code>AB14</code> (<code>SELECT ... FOR UPDATE</code> hoặc atomic <code>UPDATE orders SET status='PAID' WHERE id=$1 AND status='PENDING'</code>); (2) Nối <strong><code>@nestjs/bullmq</code></strong>: enqueue delayed job <code>QueryDR</code> (check đơn treo sau 15p) + repeatable job Cron đối soát cuối ngày.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#35, #40, #46</strong> (Prisma tx, BullMQ/Cron multi-instance, failure modes &amp; idempotency)</li>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#49</strong> (timeout, retry + jitter, circuit breaker)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Bắn 2 request IPN giống hệt nhau song song (<code>Promise.all</code>) → DB chỉ cập nhật thanh toán &amp; trừ kho <strong>đúng 1 lần</strong>, request thứ 2 trả mã idempotent sạch; job <code>BullMQ</code> chạy &amp; retry đúng backoff.</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="callout callout-amber" data-phase-banner="p1">
+      <div class="callout-title">⚡ CỔNG KIỂM TRA ĐỔI CHIỀU (PIVOT GATE SAU S5)</div>
+      <div>• Nếu Đạt <strong>CHƯA có lịch PV gấp trong ≤2–3 tuần</strong> (mặc định ≥4–6 tuần) → đi tiếp <strong>Pha 2 (S6–S11)</strong> bên dưới.<br>
+      • Nếu <strong>CÓ lịch PV Mid gấp trong ≤2–3 tuần</strong> → kích hoạt <strong>Pivot Rule</strong>: nhảy thẳng sang <strong>Pha 3 (S12–S22) → Pha 4 (S23–S28)</strong>, hoãn Pha 2 sang ngay sau khi xong Kafka/PV.</div>
+    </div>
+
+    <!-- ==================== PHA 2 ==================== -->
+    <div class="phase-banner p2" data-phase-banner="p2">
+      <h3>PHA 2: 200LAB DEVOPS BLOCK 1 — PRODUCTION OPS THỰC CHIẾN TRÊN <code>omnipos-finledger-hub</code></h3>
+      <span class="sub">Tuần 2–3 · 6 Buổi (S6–S11) · Dừng cứng DevOps sau S11 — KHÔNG đụng K8s/EFK/EKS trước offer!</span>
+    </div>
+
+    <!-- S6 -->
+    <article class="session-card" data-sid="S6" data-phase="p2" data-errata="1" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S6" aria-label="Đánh dấu hoàn thành S6">
+          <span class="sid">S6</span>
+          <span class="session-title">DevOps Intro, Linux Ops &amp; Container Fundamentals (+ AB15 Linux)</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 110p</span>
+          <span class="pill pill-red">⚠️ Errata p3/5/6, p17, p20</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/devops/slides/introducing.pdf">introducing.pdf (20p)</a>
+            <a class="file-link" href="../../Tài%20Liệu/devops/slides/lession_2.pdf">lession_2.pdf (25p — L2 Docker &amp; Linux)</a>
+            <a class="file-link" href="../../Tài%20Liệu/advanced_backend/15.%20Operating%20System.md">15. Operating System.md (Tr.35–42, 47)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>LƯỚT (15p):</strong> <code>introducing.pdf</code>.</div>
+          <div><strong>SÂU:</strong> <code>lession_2.pdf</code> (Container vs VM, Linux filesystem, quyền, process) + <code>AB15</code> Tr.35–42 (Inode, hard/soft link, <code>chmod</code>, <code>sed</code>/<code>awk</code>, Bash) &amp; BTVN Tr.47.</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong><code>lession_2.pdf</code> p3/5/6:</strong> viết sai <code>"Visualization"</code> (đúng: <strong>Virtualization</strong>).</li>
+            <li><strong>ERRATUM p17:</strong> gọi <code>/root</code> là thư mục gốc (<strong>SAI</strong> → thư mục gốc là <code>/</code>, <code>/root</code> là home của user root).</li>
+            <li><strong>ERRATUM p20:</strong> gọi <code>/etc</code> là thư mục dữ liệu user (<strong>SAI</strong> → <code>/etc</code> chứa config hệ thống, user ở <code>/home</code>).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Thực hành BTVN <code>AB15</code> Tr.47: viết bash script nhỏ dùng <code>sed</code>/<code>awk</code> thay biến <code>$IMAGE_TAG</code> trong file YAML mẫu + kiểm tra <code>chmod +x</code>, <code>ps aux</code>, <code>ss -tulpn</code>, <code>ulimit -n</code>.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#33, #37</strong> (<code>spawn/exec/fork</code>, exit code <code>137</code> SIGKILL/OOM, signals)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Giải thích đúng Container (namespace + cgroups dùng chung kernel) khác VM thế nào; chạy thành công script <code>sed</code>/<code>awk</code> đổi tag ảnh.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S7 -->
+    <article class="session-card" data-sid="S7" data-phase="p2" data-errata="1" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S7" aria-label="Đánh dấu hoàn thành S7">
+          <span class="sid">S7</span>
+          <span class="session-title">Dockerfile Multi-Stage, Layer Cache &amp; OmniPOS Fix #1, #2</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 115p</span>
+          <span class="pill pill-red">⚠️ 6 Errata (L3 + Cheatsheet)</span>
+          <span class="pill pill-amber">OmniPOS #1 &amp; #2</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/devops/slides/lession_3.pdf">lession_3.pdf (31p — L3 Dockerfile)</a>
+            <a class="file-link" href="../../Tài%20Liệu/devops/cheatsheets/Docker%20Cheatsheet.pdf">Docker Cheatsheet.pdf (25p)</a>
+            <a class="file-link" href="../../omnipos-finledger-hub/apps/web/Dockerfile">omnipos/apps/web/Dockerfile</a>
+            <a class="file-link" href="../../omnipos-finledger-hub/apps/api/Dockerfile">omnipos/apps/api/Dockerfile (đã tồn tại 68 dòng)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> <code>lession_3.pdf</code> toàn bộ (Layer caching, Multi-stage build, Network bridge/host, Volume/Bind mount/tmpfs).</div>
+          <div><strong>TRA CỨU:</strong> <code>Docker Cheatsheet.pdf</code> (đặc biệt phần build/run/port/volume).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong><code>lession_3.pdf</code> p6:</strong> <code>FROM node:16</code> (EOL), <code>apt-get install</code> thiếu <code>-y</code>, <strong><code>COPY .</code> trước <code>npm install</code></strong> (phá sạch layer cache!).</li>
+            <li><strong>p8:</strong> giải thích sai cache invalidation (đúng: 1 layer đổi → <strong>TẤT CẢ layer phía sau bị rebuild</strong>).</li>
+            <li><strong>p16:</strong> bảng <code>ADD</code>/<code>COPY</code> xô lệch · <strong>p22:</strong> nhầm <code>network=host</code> thành port mapping · <strong>p28:</strong> typo <code>tmps</code> (<code>tmpfs</code>).</li>
+            <li><strong><code>Docker Cheatsheet</code> p18:</strong> <code>"8000:80" # guest:host</code> <strong>BỊ NGƯỢC</strong> (đúng: <strong><code>host:container</code></strong>!).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>OmniPOS Fix #1 &amp; #2:</strong><br>
+          (1) Sửa <code>apps/web/Dockerfile</code> (dòng 12, 39): nâng <code>FROM node:20-alpine</code> (gãy <code>ERR_UNKNOWN_BUILTIN_MODULE node:sqlite</code> với <code>pnpm@11.2.2</code>) lên <code>node:22-alpine</code> đồng bộ <code>apps/api/Dockerfile</code> (đối chiếu root <code>package.json</code> <code>&gt;=24.9.0</code>).<br>
+          (2) Vá bẫy ẩn trong <code>apps/api/Dockerfile</code> (68 dòng): thêm <strong><code>ENV HOST=0.0.0.0</code></strong> vì <a href="../../omnipos-finledger-hub/apps/api/src/config/env.schema.ts"><code>env.schema.ts:19</code></a> &amp; <a href="../../omnipos-finledger-hub/apps/api/src/main.ts"><code>main.ts:52</code></a> mặc định <code>127.0.0.1</code> → không nhận traffic ngoài container!</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#36</strong> (Graceful shutdown, <code>CMD ["node", ...]</code> thay <code>npm start</code> để nhận <code>SIGTERM</code> PID 1)</li>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#29</strong> (Lifecycle hooks + <code>enableShutdownHooks()</code>)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div><code>docker build</code> cả 2 image <code>web</code> và <code>api</code> xanh; đổi 1 dòng <code>src/</code> rebuild tận dụng cache <code>pnpm install</code>; chạy container <code>api</code> gọi được <code>GET /health</code> từ host.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S8 -->
+    <article class="session-card" data-sid="S8" data-phase="p2" data-errata="1" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S8" aria-label="Đánh dấu hoàn thành S8">
+          <span class="sid">S8</span>
+          <span class="session-title">Docker Compose (File đặt tên nhầm L7!) &amp; OmniPOS Fix #3</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 115p</span>
+          <span class="pill pill-red">⚠️ ERRATUM NẶNG p15 + Tên file</span>
+          <span class="pill pill-amber">OmniPOS #3</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/devops/slides/lession_7.pdf">lession_7.pdf (16p — đặt tên nhầm, Trang 1 là Lesson 4: Docker Compose + Registry)</a>
+            <a class="file-link" href="../../omnipos-finledger-hub/docker-compose.yaml">omnipos/docker-compose.yaml</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> Toàn bộ <code>lession_7.pdf</code> (Compose service, network, volume, healthcheck, registry).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Tên file đánh lừa:</strong> <code>lession_7.pdf</code> là <strong>L4 Compose</strong>, KHÔNG phải K8s (<code>lession_7-1.pdf</code> mới là L7 K8s).</li>
+            <li><strong>p3:</strong> <code>docker scan</code> đã khai tử (dùng <code>trivy</code>/<code>docker scout</code>) · <strong>p9:</strong> <code>version:</code> deprecated &amp; <code>mysql:5.7</code> EOL.</li>
+            <li><strong>p11:</strong> typo <code>depend_on</code> + thiếu <code>condition: service_healthy</code> · <strong>p12:</strong> typo <code>environments</code>.</li>
+            <li><strong>ERRATUM NẶNG p15:</strong> ghi SAI <code>docker compose down</code> xóa image (KHÔNG xóa image trừ khi thêm <code>--rmi</code>).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>OmniPOS Fix #3:</strong> Nâng cấp <code>omnipos-finledger-hub/docker-compose.yaml</code> (hiện chỉ có <code>postgres:16-alpine</code> 384m port <code>5434</code>) thành <strong>full stack</strong>: <code>postgres</code> (healthcheck <code>pg_isready</code>) → job/init <code>prisma migrate deploy</code> → <code>api</code> (<code>depends_on: condition: service_healthy</code>) → <code>web</code>. <strong>Tuân thủ tuyệt đối cổng cấm <code>K-01</code> (<code>3000/3001/5433/6379</code>).</strong></div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#34, #47</strong> (<code>PrismaService.onModuleInit</code>, health check liveness vs readiness — tránh liveness check DB)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div><code>docker compose up -d</code> dựng sạch 1 lệnh từ DB trống → migrate tự chạy → gọi được API &amp; Web qua cổng hợp lệ; <code>docker compose down</code> và kiểm chứng image vẫn còn.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S9 -->
+    <article class="session-card" data-sid="S9" data-phase="p2" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S9" aria-label="Đánh dấu hoàn thành S9">
+          <span class="sid">S9</span>
+          <span class="session-title">GitHub Actions CI/CD + Trivy + GHCR (Bỏ Jenkins) &amp; OmniPOS Fix #5</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 110p</span>
+          <span class="pill pill-amber">OmniPOS #5 · 0 Slide</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/devops/DevOps%20for%20Backend%20Developer.xlsx">DevOps for Backend Developer.xlsx (syllabus B5–B6 — 0 slide PDF)</a>
+            <span class="file-link"><code>omnipos-finledger-hub/.github/workflows/ci.yml</code> (tạo mới)</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> Kiến trúc CI pipeline hiện đại cho monorepo Node/pnpm + Container security scanning + GHCR.</div>
+          <div><strong>BỎ HẲN:</strong> Jenkins (<code>0/215</code> JD).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV CI/CD:</strong> chạy <code>docker build</code> nhưng không cache layer CI, không scan lỗ hổng image (Trivy), hoặc dùng <code>:latest</code> thay vì commit SHA tag.</li>
+            <li><strong>Nhắc <code>K-04</code>:</strong> đảm bảo <code>Tài Liệu/devops/</code> đã nằm trong <code>.gitignore</code> của <code>advance-be</code>.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>OmniPOS Fix #5:</strong> Tự tay tạo <code>omnipos-finledger-hub/.github/workflows/ci.yml</code> chạy đủ 6 bước: <code>pnpm lint</code> → <code>pnpm check-types</code> → <code>pnpm test</code> → <code>docker build</code> (<code>api</code> &amp; <code>web</code>) → <code>Trivy</code> scan HIGH/CRITICAL → push image tag SHA lên <strong>GHCR</strong>.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#36, #37</strong> (Unit test <code>Test.createTestingModule</code>, e2e Supertest trong CI)</li>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#39</strong> (Stub vs Mock vs Spy)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Push 1 PR/branch test lên GitHub: toàn bộ 6 job CI xanh, thấy report Trivy và image có mặt trên GHCR.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S10 -->
+    <article class="session-card" data-sid="S10" data-phase="p2" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S10" aria-label="Đánh dấu hoàn thành S10">
+          <span class="sid">S10</span>
+          <span class="session-title">Bù 2 Lỗ Hổng Ngoài 200Lab: HTTPS Reverse Proxy &amp; Backup/Restore Drill</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 115p</span>
+          <span class="pill pill-amber">OmniPOS #4 &amp; #7</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <span class="file-link"><em>Bổ sung ngoài 200Lab (200Lab không dạy)</em></span>
+            <a class="file-link" href="../../omnipos-finledger-hub/apps/api/src/config/env.schema.ts">env.schema.ts (L45–75)</a>
+            <a class="file-link" href="../../omnipos-finledger-hub/apps/api/Dockerfile">apps/api/Dockerfile (L53)</a>
+            <a class="file-link" href="../../omnipos-finledger-hub/checks/m1/reconcile.sh">checks/m1/reconcile.sh</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> TLS termination (HTTPS Reverse Proxy), Cookie security (<code>HttpOnly; Secure; SameSite</code>), <code>trust proxy</code>, PostgreSQL logical backup/restore (<code>pg_dump -Fc</code> / <code>pg_restore</code>) &amp; đối soát toàn vẹn sổ cái.</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy chết người trên OmniPOS:</strong> <code>apps/api/Dockerfile:53</code> hardcode <code>NODE_ENV=production</code>, mà <code>env.schema.ts:45-75</code> <strong>từ chối boot</strong> nếu <code>AUTH_COOKIE_SECURE !== true</code> → chạy HTTP thường sẽ không bao giờ login được nếu không có HTTPS Reverse Proxy + <code>WEB_ORIGIN=https://...</code>!</li>
+            <li><strong>Bẫy backup:</strong> chỉ tạo file <code>.dump</code> mà chưa từng restore thử = coi như chưa có backup.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>OmniPOS Fix #4 &amp; #7:</strong><br>
+          (1) Dựng <strong>Caddy</strong> (hoặc Traefik / Cloudflare Tunnel) làm HTTPS Reverse Proxy đứng trước <code>api</code> + <code>web</code>, cấu hình <code>AUTH_COOKIE_SECURE=true</code>, <code>WEB_ORIGIN=https://...</code>, test login giữ cookie sạch ở <code>NODE_ENV=production</code>.<br>
+          (2) Thực hành diễn tập <code>pg_dump -Fc</code> từ Postgres OmniPOS → <code>pg_restore</code> sang 1 DB sạch → chạy <code>checks/m1/reconcile.sh</code> kiểm chứng <strong><code>reconcile = 0</code></strong>.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#49</strong> (<code>trust proxy</code> sau reverse proxy + rate limit)</li>
+            <li>Ôn <a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#40</strong> (Cookie flags <code>HttpOnly; Secure; SameSite</code>)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Login/refresh cookie chạy thật qua HTTPS ở <code>NODE_ENV=production</code>; restore từ file dump sang DB mới &amp; <code>checks/m1/reconcile.sh</code> in <code>reconcile = 0</code>.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S11 -->
+    <article class="session-card" data-sid="S11" data-phase="p2" data-errata="1" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S11" aria-label="Đánh dấu hoàn thành S11">
+          <span class="sid">S11</span>
+          <span class="session-title">Prometheus + Grafana + postgres_exporter (OmniPOS Fix #6) → HARD STOP!</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 115p</span>
+          <span class="pill pill-red">⚠️ GAP PromQL + Đổi PG</span>
+          <span class="pill pill-amber">OmniPOS #6</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/devops/slides/lession_22.pdf">lession_22.pdf (p3–6, p10–24 Prometheus + Grafana)</a>
+            <span class="file-link"><code>omnipos-finledger-hub/apps/api/</code> (đã có <code>/health</code> + <code>nestjs-pino</code>)</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> <code>lession_22.pdf</code> p3–6 (3 trụ Observability), <strong>p10–24</strong> (Prometheus Pull model, Metric types Counter/Gauge/Histogram, Grafana).</div>
+          <div><strong>HOÃN SAU OFFER:</strong> p25–31 (EFK trên K8s).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>GAP PromQL trong slide:</strong> thiếu hàm cốt lõi <code>rate(...[5m])</code> cho Counter và <code>histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))</code> cho p95 latency.</li>
+            <li><strong>Đổi stack:</strong> slide dùng <code>mysqld_exporter</code> → đổi sang <strong><code>postgres_exporter</code></strong>.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>OmniPOS Fix #6:</strong> Gắn <code>prom-client</code> phơi endpoint <code>GET /metrics</code> trên NestJS API (RED metrics + Node default metrics: Event Loop Lag, Heap Used) + thêm <code>prometheus</code>, <code>postgres_exporter</code>, <code>grafana</code> vào Compose profile obs; bắn tải nhẹ thấy p95 latency &amp; PG active connections nhảy thật trên Grafana.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#48</strong> &amp; <a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#45, #46</strong> (Observability RED, <code>nestjs-pino</code>, <code>AsyncLocalStorage</code>, <code>monitorEventLoopDelay</code>, CPU profiling)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Mở Grafana thấy đủ 4 panel live: RPS, Error rate 5xx, Latency p95 (dùng đúng <code>histogram_quantile</code>), Event Loop Lag + PG connections. <strong>CHỐT CỨNG PHA 2 — DỪNG DEVOPS TẠI ĐÂY!</strong></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="callout callout-red" data-phase-banner="p2">
+      <div class="callout-title">⛔ HARD STOP DEVOPS SAU S11</div>
+      <div>Khóa sổ <strong>7/7 fix Production Ops</strong> trên <code>omnipos-finledger-hub</code>. Tuyệt đối <strong>KHÔNG mở bất kỳ slide K8s/EFK/EKS nào trước khi có offer</strong> — chuyển thẳng sang Pha 3 (System Design).</div>
+    </div>
+
+    <!-- ==================== PHA 3 ==================== -->
+    <div class="phase-banner p3" data-phase-banner="p3">
+      <h3>PHA 3: KHÓA 3 — SYSTEM DESIGN HIGHLY CONCURRENT SYSTEMS (RONINHUB)</h3>
+      <span class="sub">Tuần 3–5 · 11 Buổi (S12–S22) · Chú ý 13 trang ảnh slide bắt buộc phải mở PDF gốc!</span>
+    </div>
+
+    <!-- S12 -->
+    <article class="session-card" data-sid="S12" data-phase="p3" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S12" aria-label="Đánh dấu hoàn thành S12">
+          <span class="sid">S12</span>
+          <span class="session-title">K3-01 System Design Framework + CAP + Vá Nợ Redis 66/100 &amp; Typo L47</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 95p</span>
+          <span class="pill pill-green">Vá nợ Redis AB06</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/01.%20System%20Design-%20In-Depth%20Understanding.md">01. System Design- In-Depth Understanding.md (47p)</a>
+            <a class="file-link" href="../../labs/lesson-06-redis/my-solution.mjs">labs/lesson-06-redis/my-solution.mjs (sửa nợ cũ)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> Toàn bộ <code>01</code> (Khung 4 bước SD, phân tách FR/NFR trên Tinder/DoorDash/Binance, BTVN Tr.45 CAP).</div>
+          <div><strong>ÔN CHỐT (35p):</strong> 3 điểm yếu lộ ra khi PV Bài 06 Redis (66/100).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV SD:</strong> nhảy vào vẽ kiến trúc khi chưa chốt FR/NFR &amp; ước lượng tải.</li>
+            <li><strong>Bẫy CAP:</strong> P (Partition) không phải lựa chọn (mạng luôn có thể đứt) — thực tế là chọn CP hay AP <em>khi</em> mạng phân mảnh.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>(1) Sửa typo thừa dấu <code>}</code> dòng 47 <code>labs/lesson-06-redis/my-solution.mjs</code> &amp; chạy lại <code>hw-check.sh</code> 5/5.<br>
+          (2) Ôn 3 điểm yếu Redis (chọn kiểu dữ liệu theo thao tác, Redis không phải lớp bảo đảm cuối → DB <code>UNIQUE</code>/fencing, <code>maxmemory-policy</code> LFU vs <code>noeviction</code>).<br>
+          (3) Viết bảng FR/NFR + phân tích CAP cho 1 app (Tinder hoặc Binance).</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#48</strong> (Cache-aside, stampede, fallback khi Redis chết)</li>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#38</strong> (<code>CacheModule</code> &amp; bẫy <code>CacheInterceptor</code> per-user)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Trả lời lại 3 câu Redis từng bị điểm thấp đạt ≥8/10; trình bày được khung 4 bước System Design mạch lạc.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S13 -->
+    <article class="session-card" data-sid="S13" data-phase="p3" data-errata="0" data-img="1">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S13" aria-label="Đánh dấu hoàn thành S13">
+          <span class="sid">S13</span>
+          <span class="session-title">K3-02 Design Principles, TRIZ &amp; Estimation URL Shortener</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 110p</span>
+          <span class="pill pill-purple">🖼️ MỞ ẢNH Tr.4, 23, 25, 30</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/02.%20Design%20Principles%20%26%20Estimation.md">02. Design Principles &amp; Estimation.md (36p)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ (+ Ảnh bắt buộc)</div>
+          <div><strong>SÂU:</strong> Toàn bộ <code>02</code>.</div>
+          <div><strong>BẮT BUỘC MỞ ẢNH SLIDE/PDF:</strong> <strong>Tr.4, Tr.23, Tr.25, Tr.30</strong> (4 mindmap Estimation / Scalability / Performance / Availability chỉ có trong ảnh!). BTVN Tr.34 (LSM/Bitmap/URL Shortener).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy tài liệu:</strong> đọc mỗi <code>.md</code> sẽ mất toàn bộ 4 mindmap cốt lõi.</li>
+            <li><strong>Bẫy PV:</strong> lạm dụng công nghệ mới (chọn sai <em>Boring Tech</em>) hoặc quên Little's Law &amp; Rule of 72 khi tính tăng trưởng 5 năm.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Tự tay tính lại (không nhìn đáp án) bài toán ước lượng <strong>URL Shortener</strong> ra đúng 4 con số chuẩn: <strong><code>100 TPS</code> ghi / <code>10K QPS</code> đọc / <code>17.6 TB</code> lưu trữ / <code>2.2 GB</code> cache</strong>; áp dụng TRIZ Separation (Time / Space / Parts-vs-Whole) cho 1 bottleneck của OmniPOS.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#44</strong> (Scale dọc/ngang, stateless)</li>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#42, #43</strong> (Scale ngang NestJS, tối ưu p95/p99)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Tự tính lại bảng Estimation URL Shortener sai số &lt;10% trong 10 phút; giải thích được Little's Law bằng ví dụ quán cà phê/API.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S14 -->
+    <article class="session-card" data-sid="S14" data-phase="p3" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S14" aria-label="Đánh dấu hoàn thành S14">
+          <span class="sid">S14</span>
+          <span class="session-title">K3-03 Database (Phần 1): Big Table 8 Bước, Partitioning &amp; Sharding</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 105p</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/03.%20Database.md">03. Database.md (45p — Phần 1: Tr.1–24)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> Tr.1–24 (Giới hạn single-node <code>~20K QPS / 200–1000 TPS</code>, bậc thang 8 bước Big Table, Partitioning vs Sharding ngưỡng <code>≥50M/200M</code>, 8 nhược điểm sharding, Range hot-spot vs Hash, <strong>4 case chọn Partition Key</strong>: <code>Order→user_id</code>, <code>Payment→KHÔNG shard</code>, <code>Metric→TSDB</code>, <code>Discord→channel_id</code>).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV kinh điển:</strong> hễ thấy DB lớn là đòi Sharding ngay (bỏ qua Index, Read Replica, Archiving, Partitioning) — hoặc đòi shard bảng <code>Payment</code> (phá vỡ ACID/cross-shard tx!).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Lập bảng <strong>Bậc thang 8 bước xử lý Big Table</strong> và giải thích lý do chọn/không chọn Sharding cho đủ 4 case (<code>Order</code>, <code>Payment</code>, <code>Metric</code>, <code>Discord</code>) + áp chiếu sang bảng sổ cái OmniPOS.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#47</strong> (Connection pool, PgBouncer, <code>max_connections</code>)</li>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#35</strong> (Prisma interactive tx, timeout/isolation)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Trả lời trúng lý do <strong>KHÔNG shard bảng Payment</strong> và chỉ ra được ≥5/8 nhược điểm của Sharding (cross-shard join, rebalance, global unique ID...).</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S15 -->
+    <article class="session-card" data-sid="S15" data-phase="p3" data-errata="0" data-img="1">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S15" aria-label="Đánh dấu hoàn thành S15">
+          <span class="sid">S15</span>
+          <span class="session-title">K3-03 Database (Phần 2): LSM-Tree vs B+Tree, Polyglot &amp; TiDB Contention</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 105p</span>
+          <span class="pill pill-purple">🖼️ MỞ ẢNH Tr.25, 26, 35</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/03.%20Database.md">03. Database.md (45p — Phần 2: Tr.25–45)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ (+ Ảnh bắt buộc)</div>
+          <div><strong>SÂU:</strong> Tr.25–45 (<strong>LSM-Tree vs B+Tree</strong>, ScyllaDB, ClickHouse Bitmap + RLE, Elasticsearch, TimescaleDB, TiDB Contention) + BTVN Tr.37 (Rate Limit).</div>
+          <div><strong>BẮT BUỘC MỞ ẢNH SLIDE/PDF:</strong> <strong>Tr.25, Tr.26, Tr.35</strong> (ma trận TiDB Contention chỉ nằm trong ảnh!).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV:</strong> tưởng NoSQL nhanh hơn SQL ở mọi tác vụ — phải phân tích theo <strong>Write amplification vs Read amplification</strong> (LSM-Tree tối ưu ghi tuần tự nối thẳng <code>AB15</code> Tr.32 vs B+Tree tối ưu đọc ngẫu nhiên/range).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Vẽ bảng <strong>Polyglot Persistence Decision Matrix</strong> (khi nào chọn PostgreSQL, ScyllaDB, ClickHouse, ES, TimescaleDB); tự phác thảo BTVN Tr.37 (Rate Limit) trước khi sang S16.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#29</strong> (Keyset pagination vs <code>OFFSET</code> cho 1M dòng)</li>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#44</strong> (Multi-tenant DB isolation / RLS)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Giải thích đúng cơ chế MemTable → SSTable → Compaction của LSM-Tree &amp; lý do ClickHouse nén cực tốt bằng Bitmap + RLE.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S16 -->
+    <article class="session-card" data-sid="S16" data-phase="p3" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S16" aria-label="Đánh dấu hoàn thành S16">
+          <span class="sid">S16</span>
+          <span class="session-title">K3-04 Caching, Lua Token Bucket (H0–H8) &amp; PR Drill 7 Bugs</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 120p</span>
+          <span class="pill pill-green">Lab H0–H8 · Port 6381</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/04.%20Caching.md">04. Caching.md (39p)</a>
+            <a class="file-link" href="../../reports/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/k2_lesson_04_caching_teacher_guide.html">k2_lesson_04_caching_teacher_guide.html</a>
+            <a class="file-link" href="../../labs/k2-lesson-04-caching/hw/token-bucket.lua">labs/k2-lesson-04-caching/hw/token-bucket.lua</a>
+            <a class="file-link" href="../../labs/k2-lesson-04-caching/drill/rate-limit.guard.ai-snippet.ts">drill/rate-limit.guard.ai-snippet.ts</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>LƯỚT (10p):</strong> Tr.4, 8–11 (trùng <code>AB2/AB6</code>) &amp; Tr.26–30 (trùng Kafka §5).</div>
+          <div><strong>SÂU:</strong> Tr.6–7 (ngưỡng Redis <code>50K SET / 80K GET</code>), <strong>Tr.12–16 (Rate Limit + Batch Token Bucket)</strong>, Tr.18–25 (Counter 1M QPS / Pika DB, Broadcast pointer), Tr.33–37 (Lua/ZSET/HLL/Bitmap/Bloom). <em>(Xem video trước buổi!)</em></div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV Rate Limit:</strong> dùng <code>GET</code> rồi <code>SET</code> ở app → race condition dưới tải đồng thời (phải gói vào <strong>Redis Lua</strong> atomic).</li>
+            <li><strong>Bẫy cổng:</strong> K2L04 chạy Redis cổng <strong><code>6381</code></strong> (KHÔNG đụng <code>6379</code> L06 &amp; <code>6380</code> OmniPOS M2).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>(1) Dựng container Redis port <code>6381</code> (<a href="../../labs/k2-lesson-04-caching/00-containers.sh"><code>00-containers.sh</code></a>).<br>
+          (2) Điền <strong><code>hw/token-bucket.lua</code> (<code>__1__..__8__</code>)</strong> &amp; chấm 9/9 bằng <a href="../../labs/k2-lesson-04-caching/hw-check.sh"><code>hw-check.sh</code></a>.<br>
+          (3) Review bắt 7 bug cố ý trong <code>drill/rate-limit.guard.ai-snippet.ts</code>.</div>
+          <div class="copy-snippet">
+            <code>bash labs/k2-lesson-04-caching/00-containers.sh up main &amp;&amp; HW_LUA=labs/k2-lesson-04-caching/hw/token-bucket.lua bash labs/k2-lesson-04-caching/hw-check.sh</code>
+            <button class="btn btn-xs copy-btn" type="button" data-copy="bash labs/k2-lesson-04-caching/00-containers.sh up main && HW_LUA=labs/k2-lesson-04-caching/hw/token-bucket.lua bash labs/k2-lesson-04-caching/hw-check.sh">📋</button>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#49</strong> (Rate limiting multi-instance bằng Redis Lua, <code>429 Retry-After</code>)</li>
+            <li>Ôn <a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#48</strong></li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div><strong><code>hw-check.sh</code> PASS 9/9 (<code>H0–H8</code>)</strong> + tìm đúng ≥6/7 bug trong <code>rate-limit.guard.ai-snippet.ts</code>.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S17 -->
+    <article class="session-card" data-sid="S17" data-phase="p3" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S17" aria-label="Đánh dấu hoàn thành S17">
+          <span class="sid">S17</span>
+          <span class="session-title">K3-05 Communication, HTTP/2, gRPC &amp; Bẫy K8s L4 Service</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 110p</span>
+          <span class="pill pill-blue">≤30p K8s Service skim</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/05.%20Communication.md">05. Communication.md (31p)</a>
+            <a class="file-link" href="../../Tài%20Liệu/devops/cheatsheets/K8S%20CHEAT%20SHEET.pdf">K8S CHEAT SHEET.pdf (đọc lướt mục Service ≤30p)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>LƯỚT:</strong> Tr.7–11 (trùng <code>AB15</code>) &amp; Tr.22 (học sâu ở Kafka).</div>
+          <div><strong>SÂU:</strong> Tr.5–6 (khung 4 lớp), <strong>Tr.13–14 (Reactor/Netty)</strong>, Tr.16/18 (HTTP/2 + Protobuf), <strong>Tr.21 (REST vs gRPC + bẫy K8s L4 Service)</strong>, Tr.24–25 (MQTT + QUIC), BTVN Tr.29 (Distributed Tx).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV kinh điển Tr.21:</strong> gRPC chạy trên <strong>HTTP/2 multiplexing (1 TCP connection dài)</strong> → qua K8s Service mặc định (L4 TCP load balancing) mọi RPC dính vào đúng <strong>1 Pod duy nhất</strong>! Giải pháp: L7 proxy (Envoy/Linkerd) hoặc Client-side LB + Headless Service.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Vẽ so sánh 1 trang <strong>REST/HTTP1.1 vs gRPC/HTTP2 vs WebSocket vs SSE vs MQTT</strong>; ghi chú ngắn cơ chế K8s Service L4 từ <code>K8S CHEAT SHEET.pdf</code> (≤30p, KHÔNG đào sâu K8s khác).</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#26, #27, #28</strong> (Stream, Backpressure <code>highWaterMark</code>, <code>pipe</code> vs <code>pipeline</code>)</li>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#41</strong> (<code>@MessagePattern</code> vs <code>@EventPattern</code>, transport gRPC/TCP)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Giải thích trôi chảy bẫy gRPC + K8s L4 Service và 2 cách khắc phục; phân biệt rõ TCP head-of-line blocking vs HTTP/2 vs QUIC.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S18 -->
+    <article class="session-card" data-sid="S18" data-phase="p3" data-errata="0" data-img="1">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S18" aria-label="Đánh dấu hoàn thành S18">
+          <span class="sid">S18</span>
+          <span class="session-title">K3-06 Microservices (Phần 1): DDD, 6 Luật Tách Service &amp; 2PC</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 95p</span>
+          <span class="pill pill-purple">🖼️ MỞ ẢNH Tr.19</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/06.%20Microservices.md">06. Microservices.md (40p — Phần 1: Tr.1–21)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ (+ Ảnh bắt buộc)</div>
+          <div><strong>SÂU:</strong> Tr.7–13 (DDD + 6 luật tách service), <strong>Tr.17–20 (2PC — Two-Phase Commit)</strong>.</div>
+          <div><strong>BẮT BUỘC MỞ ẢNH SLIDE/PDF:</strong> <strong>Tr.19</strong> (2PC blocking/coordinator failure anomaly chỉ rõ trên ảnh!).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV:</strong> khuyên tách microservice ngay từ ngày 1 (phải chọn <strong>Modular Monolith</strong> trước) hoặc đề xuất dùng 2PC cho thanh toán/đơn hàng tải cao (2PC giữ lock xuyên network, coordinator chết là treo toàn hệ thống).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Viết checklist <strong>6 luật quyết định tách service</strong> + vẽ bảng trạng thái failure của 2PC ở Phase 1 vs Phase 2 (trích từ ảnh Tr.19).</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#50</strong> (Modular Monolith vs Microservices, <code>@nestjs/event-emitter</code> không bền)</li>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#50</strong> (Sync vs Async communication)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Nêu đúng 3 điều kiện thực sự đáng tách microservice và chứng minh được điểm yếu blocking của 2PC bằng sơ đồ.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S19 -->
+    <article class="session-card" data-sid="S19" data-phase="p3" data-errata="0" data-img="1">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S19" aria-label="Đánh dấu hoàn thành S19">
+          <span class="sid">S19</span>
+          <span class="session-title">K3-06 Microservices (Phần 2): Saga, Pivot Tx, Outbox &amp; BTVN Liveness 1M IoT</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 115p</span>
+          <span class="pill pill-purple">🖼️ MỞ ẢNH Tr.28, Tr.32</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/06.%20Microservices.md">06. Microservices.md (40p — Phần 2: Tr.22–40)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ (+ Ảnh bắt buộc)</div>
+          <div><strong>SÂU:</strong> <strong>Tr.22–31 (Choreography Saga, Pivot Tx, Lost Update → Semantic Lock, Dirty Read → Reorder/Re-read)</strong>, Tr.32–33 (Outbox giải Dual-Write, KHÔNG phải Distributed Tx), <strong>Tr.36 BTVN Liveness (1M IoT heartbeat 3s)</strong>.</div>
+          <div><strong>BẮT BUỘC MỞ ẢNH SLIDE/PDF:</strong> <strong>Tr.28</strong> (Pivot Tx) &amp; <strong>Tr.32</strong> (Outbox).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV CỰC HAY HỎI:</strong> nhầm <strong>Transactional Outbox</strong> là giải pháp thay thế Saga/Distributed Tx! <strong>SAI</strong> — Outbox chỉ giải bài toán <strong>Dual-Write</strong> (ghi DB + bắn event cùng 1 service); nhất quán xuyên nhiều service vẫn là <strong>Saga</strong> (nhớ ACD không có I → phải tự bù isolation bằng Semantic Lock / Reorder).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>BẮT BUỘC TRƯỚC KHI MỞ BÀI 07:</strong> Tự vẽ lên giấy/Excalidraw phương án thiết kế <strong>BTVN Tr.36 — Theo dõi Liveness 1 triệu thiết bị IoT gửi heartbeat mỗi 3 giây</strong> (tính QPS = 333K/s, chỉ ra tại sao DB/Redis đơn thuần bị nghẽn).</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#46</strong> (Failure modes: timeout, idempotency, Outbox, Saga, DLQ)</li>
+            <li>Ôn <a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#49</strong> (Retry storm &amp; budget)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Phân biệt chuẩn 3 tầng: <strong>2PC vs Saga vs Outbox</strong>; giải thích được Pivot Transaction &amp; Semantic Lock; có sẵn bản nháp giải pháp Liveness 1M IoT.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S20 -->
+    <article class="session-card" data-sid="S20" data-phase="p3" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S20" aria-label="Đánh dấu hoàn thành S20">
+          <span class="sid">S20</span>
+          <span class="session-title">K3-07 DSA in System Design: Timing Wheel O(1), LMAX Disruptor &amp; Power of Three</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 110p</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/07.%20DSA.md">07. DSA.md (32p)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> Tr.5–6 (Memory Locality / CPU Cache Line), <strong>Tr.8–16 (Lời giải Liveness: Redis ZSET <code>O(log N)</code> → Timing Wheel <code>O(1)</code> → Kafka Hierarchical Timing Wheel)</strong>, <strong>Tr.18–22 (Queue Contention &amp; LMAX Disruptor / Mechanical Sympathy)</strong>, Tr.26/28 (Diagramming &amp; Power of Three).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV:</strong> biết Redis ZSET cho delay/timeout nhưng không thấy giới hạn <code>O(log N)</code> + network hop khi đẩy lên 333K ops/s; hoặc bỏ qua False Sharing trên CPU cache line.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Đối chiếu bản nháp BTVN Liveness ở S19 với lời giải Timing Wheel Tr.8–16; ghi chép 1 trang mẫu <strong>Power of Three + Diagramming</strong> để dùng trong 2 buổi Mock S21–S22.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#34, #35</strong> (<code>cluster</code> vs <code>worker_threads</code>, <code>SharedArrayBuffer</code>, <code>piscina</code>)</li>
+            <li>Ôn <a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#41</strong> (Event loop lag)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Vẽ tay được cơ chế <strong>Timing Wheel (<code>O(1)</code>)</strong> và giải thích bằng lời vì sao Ring Buffer của LMAX Disruptor giảm lock contention.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S21 -->
+    <article class="session-card" data-sid="S21" data-phase="p3" data-errata="0" data-img="1">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S21" aria-label="Đánh dấu hoàn thành S21">
+          <span class="sid">S21</span>
+          <span class="session-title">K3-08 URL Shortener — Mock Whiteboard #1 (Token Range + ZK vs Snowflake)</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 105p</span>
+          <span class="pill pill-purple">🖼️ MỞ ẢNH Tr.20</span>
+          <span class="pill pill-green">Mock #1</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/08.%20URL%20Shortener.md">08. URL Shortener.md (24p)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ (+ Ảnh bắt buộc)</div>
+          <div><strong>SÂU:</strong> Toàn bộ <code>08</code> (4 chiến lược sinh ID: <strong>Token Range + ZK</strong> thắng, Snowflake ≥11 ký tự bị loại; Polyglot ScyllaDB + PG; GSI trên <code>hash(long_url)</code>).</div>
+          <div><strong>BẮT BUỘC MỞ ẢNH SLIDE/PDF:</strong> <strong>Tr.20</strong> (kiến trúc cuối cùng!).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV:</strong> đề xuất <strong>Snowflake ID</strong> cho URL Shortener mà không tính độ dài Base62 (64-bit Snowflake ra <strong>≥11 ký tự</strong>, vi phạm yêu cầu URL ngắn 7 ký tự!).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>Mock Whiteboard #1 (30p bấm giờ):</strong> Đóng slide, tự trình bày toàn bộ thiết kế URL Shortener (Estimation từ S13 → Token Range + ZK → ScyllaDB+PG → Cache → Redirect 301 vs 302) rồi chấm chéo với ảnh Tr.20.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#21, #22, #24</strong> (Request lifecycle, Middleware/Guard/Interceptor/Pipe, <code>ExecutionContext</code>)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Tự trình bày trọn vẹn URL Shortener trong 30p không mở slide, giải thích trúng lý do loại Snowflake &amp; đánh đổi <code>301</code> vs <code>302</code>.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S22 -->
+    <article class="session-card" data-sid="S22" data-phase="p3" data-errata="0" data-img="1">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S22" aria-label="Đánh dấu hoàn thành S22">
+          <span class="sid">S22</span>
+          <span class="session-title">K3-09 Microblogging (Threads) — Capstone Mock #2 (Hybrid Push+Pull, 6 Nhánh)</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 120p</span>
+          <span class="pill pill-purple">🖼️ MỞ ẢNH Tr.22–23</span>
+          <span class="pill pill-green">Capstone Mock #2</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/09.%20Design%20a%20Microblogging%20System%20(Threads).md">09. Design a Microblogging System (Threads).md (27p)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ (+ Ảnh bắt buộc)</div>
+          <div><strong>SÂU:</strong> Toàn bộ <code>09</code> (Fan-out on Write vs Read → <strong>Hybrid Push+Pull</strong>, Active User Liveness ngưỡng 7 ngày).</div>
+          <div><strong>BẮT BUỘC MỞ ẢNH SLIDE/PDF:</strong> <strong>Tr.22–23</strong> (kiến trúc tổng 6 nhánh: ScyllaDB, Kafka, Redis Cluster, Neo4j, PG, Liveness!).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV:</strong> chỉ dùng Fan-out on Write cho mọi user → gặp tài khoản KOL 10M follower sẽ tạo "celebrity storm" sập queue/DB.</li>
+            <li><strong>Bẫy lãng phí RAM:</strong> build feed cache cho cả user không đăng nhập 6 tháng (phải lọc bằng Active User Liveness 7 ngày).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div><strong>Capstone Mock Whiteboard #2 (45p bấm giờ):</strong> Tự thiết kế <strong>Threads / Newsfeed</strong> kết nối đủ kiến thức K3 (<code>02</code> Estimation + <code>03</code> Polyglot + <code>04</code> Cache + <code>07</code> Liveness) rồi đối chiếu 6 nhánh ở ảnh Tr.22–23.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#39</strong> (Serialization/select tối ưu payload feed)</li>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#30, #31, #32</strong> (Operational vs Programmer error, <code>uncaughtException</code>, Exception Filter)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Trình bày đủ 6 nhánh kiến trúc Threads trong 40p và trả lời được câu xoáy <em>"KOL 20M follower đăng bài thì luồng đọc/ghi đi qua đâu?"</em>.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PHA 4 ==================== -->
+    <div class="phase-banner p4" data-phase-banner="p4">
+      <h3>PHA 4: KHÓA 4 — KAFKA NÂNG CAO 2025 (RONINHUB)</h3>
+      <span class="sub">Tuần 5–6 · 6 Buổi (S23–S28) · Đã sắp thứ tự chuẩn 13 file không đánh số + vá các bẫy chết người!</span>
+    </div>
+
+    <!-- S23 -->
+    <article class="session-card" data-sid="S23" data-phase="p4" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S23" aria-label="Đánh dấu hoàn thành S23">
+          <span class="sid">S23</span>
+          <span class="session-title">Message Broker Matrix, Kafka Intro &amp; Why Kafka (Zero-Copy vs SSL)</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 110p</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Message%20Broker.md">Message Broker.md (15p)</a>
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Kafka%20Introduction.md">Kafka Introduction.md (7p)</a>
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Why%20Kafka..md">Why Kafka..md (2 dấu chấm! 26p)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> Ma trận 5 tiêu chí chọn broker (<code>Message Broker</code> Tr.5–8: DB Queue, Redis List/PubSub/Stream, RabbitMQ, NATS, Pulsar); Event vs Response &amp; 5 APIs (<code>Kafka Introduction</code>); Broker/Client/Parallelism (<strong>Sequential I/O Tr.17, Zero-Copy Tr.18, Page Cache Tr.19, Cheap Consumer Tr.20</strong> — nối thẳng <code>AB15 OS</code> Tr.32!).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>BẪY PV CỰC XỊN (<code>Why Kafka..md</code> Tr.18):</strong> <strong>Zero-Copy (<code>sendfile</code>) BỊ VÔ HIỆU HÓA khi bật SSL/TLS hoặc broker-side compression/decompression</strong> (vì dữ liệu buộc phải copy lên User Space để mã hóa/giải nén!).</li>
+            <li>So sánh thẳng <strong>Redis Stream / BullMQ</strong> vs <strong>Kafka</strong> vs <strong>RabbitMQ</strong> (khi nào BullMQ đủ dùng, khi nào cần Kafka log replay &amp; throughput lớn).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Lập bảng <strong>Broker Selection Matrix</strong> (BullMQ/Redis vs RabbitMQ vs Kafka vs NATS) và vẽ sơ đồ so sánh 4 bước copy thông thường vs Zero-Copy <code>sendfile</code> + chú thích điểm gãy khi bật TLS.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li>Ôn <a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#40, #41</strong> (So sánh BullMQ vs Kafka transport trong NestJS)</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Giải thích được 4 trụ tốc độ của Kafka nối từ <code>AB15 OS</code> và trả lời trúng câu xoáy <em>"Bật SSL thì Zero-Copy còn chạy không?"</em>.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S24 -->
+    <article class="session-card" data-sid="S24" data-phase="p4" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S24" aria-label="Đánh dấu hoàn thành S24">
+          <span class="sid">S24</span>
+          <span class="session-title">Core Concepts (KRaft, murmur2 % N, ISR) &amp; Serialization</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 110p</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Core%20Concepts.md">Core Concepts.md (29p)</a>
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Serialization.md">Serialization.md (7p)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> <code>Core Concepts.md</code> (KRaft vs ZK từ Kafka 4.0, 3 case Ordering theo Partition, Offset <code>O(1)</code>, 6 trường Record, <code>murmur2 % N</code> + bẫy tăng partition, Consumer Group, <code>RF=3</code> &amp; ISR).</div>
+          <div><strong>LƯỚT (15p):</strong> <code>Serialization.md</code> (tránh <code>bytes → string → object</code>, Avro/Protobuf vs JSON).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV kinh điển:</strong> tăng số partition cho topic đang chạy có key → công thức <code>murmur2(key) % N</code> đổi kết quả → <strong>vỡ thứ tự (ordering) tạm thời</strong> cho cùng 1 <code>order_id</code>/<code>user_id</code>!</li>
+            <li><strong>Bẫy Consumer Group:</strong> số consumer &gt; số partition thì các consumer dư sẽ <strong>ngồi không (idle)</strong>, không tăng throughput.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Vẽ bảng ánh xạ 3 tình huống Ordering (1 partition, key-based partition, multi-key) và chạy tay ví dụ phân phối 6 partition cho 2 → 4 → 8 consumer trong cùng 1 group.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#26, #27</strong> (Stream chunk/backpressure đối chiếu Kafka consumer pull/poll)</li>
+            <li>Ôn <a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#39</strong></li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Nêu đúng 6 trường của 1 Kafka Record, giải thích được ISR &amp; hậu quả khi tăng partition lên topic cần ordering theo key.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S25 -->
+    <article class="session-card" data-sid="S25" data-phase="p4" data-errata="1" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S25" aria-label="Đánh dấu hoàn thành S25">
+          <span class="sid">S25</span>
+          <span class="session-title">Producer Internals + Bổ Sung Độ Bền Không Mất Dữ Liệu (6 câu CCDAK)</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 115p</span>
+          <span class="pill pill-red">⚠️ GAP Producer: thiếu min.insync=2</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Producer.md">Producer.md (34p)</a>
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/CCDAK%20Exam_2.md">CCDAK Exam_2.md (đúng 6 câu: Q17, Q22, Q42, Q43, Q58, Q75)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> <code>Producer.md</code> (<code>acks=0/1/all</code>, hệ quả Retry, Batching <code>linger.ms</code>/<code>batch.size</code>, Compression <code>lz4</code>/<code>zstd</code> 5–7× JSON, Sticky Partitioner, <code>max.in.flight.requests.per.connection &lt;= 5</code>, Idempotent Producer <code>PID + Seq</code>) + <strong>BẮT BUỘC BỔ SUNG</strong> 3 tham số độ bền: <strong><code>min.insync.replicas=2</code> (<code>RF=3</code>)</strong>, <strong><code>unclean.leader.election.enable=false</code></strong>, <strong>High Watermark</strong>.</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>LỖ HỔNG QUAN TRỌNG của <code>Producer.md</code>:</strong> chỉ nói <code>acks=all</code> mà <strong>thiếu <code>min.insync.replicas=2</code> + <code>unclean.leader.election.enable=false</code></strong>! Nếu ISR rớt xuống còn 1 (chỉ còn Leader), <code>acks=all</code> vẫn báo thành công rồi mất dữ liệu nếu Leader chết ngay sau đó.</li>
+            <li><strong>Bẫy ordering khi retry:</strong> nếu <code>max.in.flight &gt; 1</code> mà tắt idempotence thì batch sau có thể ghi trước batch trước khi retry.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Lập bảng <strong>Durability &amp; Throughput Tuning</strong> cho 2 profile thực tế: (1) Payment/FinLedger (<code>acks=all</code>, <code>RF=3</code>, <code>min.insync.replicas=2</code>, <code>unclean=false</code>, <code>enable.idempotence=true</code>); (2) Clickstream/Log (<code>acks=1</code>, <code>lz4</code>, <code>linger.ms=20</code>).</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#49</strong> (Retry + Idempotency)</li>
+            <li>Ôn <a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#46</strong></li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Trả lời không vấp tổ hợp cấu hình <strong>"không mất dữ liệu"</strong> (<code>acks=all + RF=3 + min.insync.replicas=2 + unclean.leader.election=false</code>) và giải thích vai trò High Watermark.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S26 -->
+    <article class="session-card" data-sid="S26" data-phase="p4" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S26" aria-label="Đánh dấu hoàn thành S26">
+          <span class="sid">S26</span>
+          <span class="session-title">Liveness, Cooperative Sticky Rebalance &amp; Patterns §1–§2 (Sizing + Claim Check)</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 105p</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Liveness.md">Liveness.md (5p)</a>
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Group%20Membership%20%26%20Partition%20Assignment.md">Group Membership &amp; Partition Assignment.md (17p)</a>
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Problems%20%26%20Patterns.md">Problems &amp; Patterns.md (§1–§2, Tr.2–14)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> <code>Liveness.md</code> (Poll Thread <code>max.poll.interval.ms=5m</code> vs Heartbeat Thread <code>3s</code> / <code>session.timeout.ms=45s</code>, luật <code>session &gt; 3×heartbeat</code>); <code>Group Membership</code> (Group Coordinator vs Group Leader, 2-phase JoinGroup/SyncGroup, Eager vs <strong>Cooperative Sticky</strong>); <code>Problems &amp; Patterns</code> <strong>§1 Partition Sizing</strong> (Write vs Read-bound, giới hạn 4K/broker, 5 bước thu nhỏ) &amp; <strong>§2 Large Message</strong> (&gt;1MB → S3 Claim Check).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV Consumer Rebalance:</strong> xử lý 1 batch lâu hơn <code>max.poll.interval.ms</code> dù Heartbeat Thread vẫn sống → Consumer vẫn bị kick khỏi group → gây <strong>Rebalance Storm</strong> và xử lý lặp vô tận!</li>
+            <li><strong>Bẫy gửi file lớn qua Kafka:</strong> đẩy payload 10MB vào Kafka làm phình page cache, nghẽn replication → phải dùng <strong>S3 Claim Check</strong> (đẩy link + metadata).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Vẽ sơ đồ so sánh <strong>Eager ("Stop-the-World") vs Cooperative Sticky Rebalance</strong>; giải bài tập tính số Partition cho 1 topic Write-bound vs Read-bound (từ §1) &amp; thiết kế luồng S3 Claim Check cho hóa đơn PDF OmniPOS.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#36, #37</strong> (Graceful shutdown consumer khi <code>SIGTERM</code> để LeaveGroup sạch, tránh chờ hết <code>session.timeout.ms</code>)</li>
+            <li>Ôn <a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#47</strong></li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Phân biệt rõ vai trò Poll Thread vs Heartbeat Thread; giải thích được vì sao Cooperative Sticky không làm đứng toàn bộ group khi deploy rolling update.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S27 -->
+    <article class="session-card" data-sid="S27" data-phase="p4" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S27" aria-label="Đánh dấu hoàn thành S27">
+          <span class="sid">S27</span>
+          <span class="session-title">Problems &amp; Patterns §3–§6: Lag → Prometheus, Pipeline &amp; Outbox Debezium</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 115p</span>
+          <span class="pill pill-green">Nối S11 Prometheus</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Problems%20%26%20Patterns.md">Problems &amp; Patterns.md (§3–§4 Tr.15–24, §5 Tr.25–46, §6 Tr.47–61)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> <strong>§3 Message Lag</strong> (Monitoring First: Burrow / Kafka Lag Exporter → <strong>Prometheus + Grafana</strong> đã dựng ở S11!), <strong>§4 Long-running Task</strong> (Async vs Liveness Tuning vs <strong>Pipeline</strong>), <strong>§6 Dual-Write &amp; Transactional Outbox</strong> (Tr.47–61: bảng <code>outbox</code> <code>BYTEA</code> + Debezium / Kafka Connect / Strimzi — đối chiếu <code>K3-06</code> &amp; <code>K3-09</code>).</div>
+          <div><strong>LƯỚT (20p):</strong> §5 Request &amp; Reply (Tr.25–46).</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>Bẫy PV Lag:</strong> thấy lag tăng là vội tăng số consumer vượt số partition (vô dụng!) thay vì đo xem nút thắt là DB chậm, GC pause, hay thiếu partition.</li>
+            <li><strong>Bẫy Outbox:</strong> dùng polling <code>SELECT * FROM outbox</code> tải cao gây tải DB vs <strong>CDC Debezium đọc Postgres WAL</strong> (đối chiếu Sequential I/O!).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>Thiết kế bảng <code>outbox</code> (PostgreSQL <code>BYTEA</code> + <code>aggregate_id</code> làm partition key + <code>created_at</code>) cho luồng tạo đơn OmniPOS → vẽ kiến trúc Debezium CDC → Kafka → Consumer &amp; chỉ rõ metric cảnh báo lag trên Prometheus.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li><a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> <strong>#46, #48</strong> (Transactional Outbox + Observability)</li>
+            <li>Ôn <a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> <strong>#46</strong></li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Phân tích đủ 3 chiến lược xử lý Long-running Task (tại sao Pipeline tốt hơn tăng <code>max.poll.interval.ms</code> vô tội vạ) và vẽ trọn vẹn luồng Outbox + Debezium CDC.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S28 -->
+    <article class="session-card" data-sid="S28" data-phase="p4" data-errata="1" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S28" aria-label="Đánh dấu hoàn thành S28">
+          <span class="sid">S28</span>
+          <span class="session-title">Patterns §7–§8 (Manual Commit + Idempotency), Fraud Detection &amp; 20 Câu CCDAK</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 110p</span>
+          <span class="pill pill-red">⚠️ ERRATUM ĐỎ Tr.70/72 + CCDAK 81%</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 File tài liệu chính xác</div>
+          <div class="file-list">
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Problems%20%26%20Patterns.md">Problems &amp; Patterns.md (§7–§8, Tr.62+)</a>
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/Fraud%20Detection%20System.md">Fraud Detection System.md (3p)</a>
+            <a class="file-link" href="../../Tài%20Liệu/Khóa%204.%20Khóa%20Học%20Kafka%20Nâng%20Cao%202025%20–%20Ứng%20Dụng%20Trong%20System%20Design%20Và%20Microservices%20Cùng%20Roninhub/CCDAK%20Exam_2.md">CCDAK Exam_2.md (CHỈ ~20 câu lõi đã lọc trong Q1–Q87)</a>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Đọc SÂU / LƯỚT / BỎ</div>
+          <div><strong>SÂU:</strong> <strong>§7 Exactly-Once</strong> (<code>At-Least-Once + Idempotent Consumer UNIQUE(request_id)</code>), <strong>§8 Ordering</strong> (Total vs Partial, End-to-End key + idempotence, Distributed Lock xuyên process); <strong><code>Fraud Detection System.md</code></strong> (Ví Binance 100 txns/5p — TiDB + Kafka + Redis Sliding Window); <strong>~20 câu lõi <code>CCDAK Exam_2.md</code></strong>.</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Cảnh báo Errata / Bẫy PV</div>
+          <ul>
+            <li><strong>BẪY CỰC NGUY HIỂM <code>Problems &amp; Patterns.md</code> Tr.70 &amp; Tr.72:</strong> slide <strong>KHUYÊN NHẦM <code>enable.auto.commit=true</code></strong>! <strong>PHẢI SỬA DỨT KHOÁT:</strong> auto-commit cứ mỗi 5s tự commit offset bất kể app xử lý xong chưa → crash giữa chừng = <strong>MẤT MESSAGE</strong>; hoặc xử lý xong chưa kịp commit = <strong>TRÙNG MESSAGE</strong>. Chuẩn thực chiến: <strong><code>enable.auto.commit=false</code> + Manual <code>commitSync</code>/<code>commitAsync</code> sau khi DB transaction/idempotency đã chốt</strong>!</li>
+            <li><strong>CẢNH BÁO <code>CCDAK Exam_2.md</code>:</strong> <strong>81% file (Tr.34→139)</strong> lỗi lặp Q3 &gt;300 lần, VÀ <strong>Q21, Q37, Q38, Q39, Q44, Q67, Q73 sai dòng <code>Answer:</code> so với <code>Explanation:</code></strong> (chỉ tin <code>Explanation:</code> / docs chính thức!).</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Lab / Sản phẩm thực chiến</div>
+          <div>(1) Viết pseudocode/TypeScript consumer chuẩn: <code>enable.auto.commit=false</code> → bắt transaction DB <code>INSERT INTO processed_events(event_id) ... ON CONFLICT DO NOTHING</code> → nghiệp vụ → <code>commitSync()</code>.<br>
+          (2) Thiết kế nhanh case <strong>Fraud Detection (100 txns/5p)</strong> trong 15p.<br>
+          (3) Làm &amp; chấm ~20 câu lõi <code>CCDAK Exam_2.md</code> (tránh các câu lỗi lặp/đáp án).</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <ul>
+            <li>Tổng ôn các câu còn yếu trong <a href="../../interview-bank/vi/nestjs.md"><code>nestjs.md</code></a> #21–50 &amp; <a href="../../interview-bank/vi/nodejs.md"><code>nodejs.md</code></a> #21–50 (chốt sổ 60/60 câu Middle+Senior).</li>
+          </ul>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Chỉ ra rành mạch 2 lỗi mất/trùng của <code>enable.auto.commit=true</code>; giải thích được <em>"Exactly-Once nghiệp vụ = At-Least-Once + Idempotent Consumer"</em>; đạt ≥17/20 câu CCDAK lõi &amp; chốt được kiến trúc Fraud Detection.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== BUFFER & MOCK ==================== -->
+    <div class="phase-banner pb" data-phase-banner="pb">
+      <h3>BUỔI ĐỆM &amp; TỔNG DUYỆT CUỐI TUẦN 6 (S29–S30)</h3>
+      <span class="sub">Hoàn tất đánh giá thực chiến Level 3 &amp; đóng gói CV trước khi rải CV Đợt 1</span>
+    </div>
+
+    <!-- S29 -->
+    <article class="session-card" data-sid="S29" data-phase="pb" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S29" aria-label="Đánh dấu hoàn thành S29">
+          <span class="sid">S29</span>
+          <span class="session-title">Full Mid-Level Mock Interview End-to-End (Level 3 · 4 Vòng Bấm Giờ)</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 90–105p</span>
+          <span class="pill pill-blue">Final Mock ≥75/100</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 Phạm vi đánh giá</div>
+          <div>4 vòng liên tiếp bấm giờ tổng hợp toàn bộ 4 Pha + <a href="../../interview-bank/index.html"><code>interview-bank/index.html</code></a>.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 4 Vòng Bấm Giờ</div>
+          <div>(1) NestJS/NodeJS lõi (DI, Guard, <code>libuv</code>, BullMQ) <strong>20p</strong>;<br>
+          (2) Hỏi xoáy Production Ops trên <code>omnipos-finledger-hub</code> (Dockerfile, HTTPS cookie, CI, Prometheus, <code>pg_dump</code>) <strong>20p</strong>;<br>
+          (3) Mini System Design <strong>25p</strong>;<br>
+          (4) Kafka failure modes (Durability, Rebalance, Outbox, Manual Commit) <strong>25p</strong>.</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Mốc so sánh</div>
+          <div>Nâng trực tiếp từ mốc Mock Bài 06 Redis <strong>66/100</strong> lên chuẩn Mid-Level vững ở cả 4 trụ cột.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Đầu ra</div>
+          <div>Bảng điểm chi tiết 4 vòng + danh sách điểm cần vá nhanh trong buổi Buffer S30 (nếu còn mảng yếu).</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <div>Ôn lại đúng các nhánh <em>"Hỏi xoáy tiếp"</em> từng vấp trong buổi Mock.</div>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>Tổng điểm <strong>≥ 75/100</strong>, <strong>không có mảng nào dưới 6/10</strong>.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- S30 -->
+    <article class="session-card" data-sid="S30" data-phase="pb" data-errata="0" data-img="0">
+      <div class="session-head">
+        <div class="session-left">
+          <input type="checkbox" class="session-check" data-check="S30" aria-label="Đánh dấu hoàn thành S30">
+          <span class="sid">S30</span>
+          <span class="session-title">Buffer Trượt Lịch + Đóng Gói CV / Case Study &amp; Rải CV Đợt 1</span>
+        </div>
+        <div class="session-tags">
+          <span class="pill">⏱ 90p</span>
+          <span class="pill pill-green">Launch CV Wave 1</span>
+        </div>
+      </div>
+      <div class="session-grid">
+        <div class="cell">
+          <div class="cell-label">📄 Sản phẩm nguồn</div>
+          <div>Repo <code>omnipos-finledger-hub</code> (7/7 fix) + <code>labs/k2-lesson-04-caching/hw/token-bucket.lua</code>.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🎯 Nội dung buổi</div>
+          <div>Bù trễ (nếu có buổi nào bị lấn trong 6 tuần) + đóng gói thành tích kỹ thuật bằng số liệu thực đo được đưa thẳng lên CV.</div>
+        </div>
+        <div class="cell cell-errata">
+          <div class="cell-label">⚠️ Lưu ý CV</div>
+          <div>Mọi gạch đầu dòng trên CV đều phải có lệnh/số liệu thật giải trình được khi interviewer đào sâu.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🛠️ Đầu ra CV / Case Study</div>
+          <div>Viết <strong>3 gạch đầu dòng chuẩn số liệu thật</strong> từ <code>omnipos-finledger-hub</code>: CI+Trivy+GHCR, HTTPS+Cookie production, Prometheus p95, <code>reconcile = 0</code>, Lua Token Bucket <code>H0–H8</code>.</div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">🗣️ 20–30p interview-bank</div>
+          <div>Luyện bài giới thiệu dự án 3 phút (STAR) gắn với kiến trúc &amp; failure modes đã tự tay xử lý.</div>
+        </div>
+        <div class="cell cell-pass">
+          <div class="cell-label">✅ Pass Gate</div>
+          <div>CV hoàn chỉnh với bằng chứng thật → <strong>Bắt đầu rải CV Đợt 1!</strong></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- PIVOT RULE -->
+  <section class="block" id="sec-pivot">
+    <h2>Luật Đổi Chiều (Pivot Rule — Khi bất ngờ có lịch PV gấp trong ≤ 2–3 tuần)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Thời điểm phát hiện có lịch PV gấp</th><th>Hành động chuyển ray sạch (0 lãng phí)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Đang ở Pha 1 (S1–S5)</strong></td>
+            <td><strong>KHÔNG cắt Pha 1!</strong> Học cho hết S5 (chỉ 1 tuần — vì NestJS Auth/DI, Node <code>libuv</code>, VNPay/BullMQ là cửa ải vòng 1). Ngay sau S5, nhảy thẳng <strong>S12 → S22 (K3)</strong> rồi <strong>S23 → S28 (K4)</strong>; hoãn <strong>S6–S11 (200Lab B1)</strong> sang ngay sau vòng PV (hoặc song song tối cuối tuần nếu còn sức).</td>
+          </tr>
+          <tr>
+            <td><strong>Đang ở giữa Pha 2 (S6–S11)</strong></td>
+            <td><strong>Chốt nốt buổi hiện tại cho sạch git/docker</strong>, tạm đóng băng phần còn lại của Pha 2 (ghi 1 handoff 5 dòng) → nhảy thẳng sang <strong>S12 → S28 (K3 + K4)</strong>. Nếu chỉ còn <strong>≤ 10 ngày</strong> trước ngày PV, nén nhanh theo đường găng 8 buổi cốt lõi: <code>S13 (Estimation)</code> → <code>S14–S15 (DB)</code> → <code>S16 (Caching/Lua)</code> → <code>S18–S19 (Microservices/Saga/Outbox)</code> → <code>S21/S22 (chọn 1 mock)</code> → <code>S23+S25+S27+S28 (Kafka lõi)</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CONSOLIDATED RED WATCHLIST -->
+  <section class="block" id="sec-watchlist">
+    <h2>Bảng Canh Nhanh: Errata Đỏ · 13 Trang Ảnh Bắt Buộc · 7 Bản Vá OmniPOS</h2>
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>🔴 Top Errata Phải Đóng Dấu Ngay Trong Buổi</h4>
+        <ul>
+          <li><strong>S1 (`8. Security` Tr.7/12):</strong> <code>"lower"</code> → <code>"slower"</code>; Bcrypt vẫn hợp chuẩn (dù Argon2id mới hơn).</li>
+          <li><strong>S2 (`8. Security` Tr.31):</strong> JWT ký bằng <code>HS256</code>/<code>RS256</code>/<code>EdDSA</code>, <strong>KHÔNG phải AES</strong>.</li>
+          <li><strong>S6 (`lession_2.pdf` p3/17/20):</strong> <code>Virtualization</code> (không phải Visualization); gốc là <code>/</code> (không phải <code>/root</code>); user ở <code>/home</code> (không phải <code>/etc</code>).</li>
+          <li><strong>S7 (`lession_3.pdf` + `Docker Cheatsheet`):</strong> bỏ <code>node:16</code>, <code>COPY package*</code> trước <code>install</code>, đổi 1 layer → rebuild mọi layer sau; port <code>host:container</code> (cheatsheet p18 ghi ngược!).</li>
+          <li><strong>S8 (`lession_7.pdf` = L4 Compose):</strong> <code>docker compose down</code> <strong>KHÔNG</strong> xóa image; bỏ <code>docker scan</code> &amp; <code>version:</code>.</li>
+          <li><strong>S11 (`lession_22.pdf`):</strong> thiếu <code>rate()</code> &amp; <code>histogram_quantile()</code>; đổi <code>mysqld_exporter</code> → <code>postgres_exporter</code>.</li>
+          <li><strong>S25 (`Producer.md`):</strong> phải thêm <code>min.insync.replicas=2</code> + <code>unclean.leader.election.enable=false</code> + High Watermark.</li>
+          <li><strong>S28 (`Problems &amp; Patterns` Tr.70/72 &amp; `CCDAK Exam_2`):</strong> <strong>CẤM <code>enable.auto.commit=true</code></strong> (dùng manual commit + idempotency); 81% <code>CCDAK Exam_2</code> hỏng lặp Q3 + 7 câu sai <code>Answer:</code> (Q21/37/38/39/44/67/73).</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>🖼️ 13 Trang Ảnh Slide K3 + 2 Ảnh VNPay Bắt Buộc Mở PDF</h4>
+        <ul>
+          <li><strong>S5 (`16. Integration`):</strong> <code>page_27_img_02.png</code> (13 bước Payment Flow) &amp; <code>page_28_img_02.png</code> (Money Flow T/T+1).</li>
+          <li><strong>S13 (`02. Design Principles`):</strong> <strong>Tr.4, Tr.23, Tr.25, Tr.30</strong> (4 mindmap lõi).</li>
+          <li><strong>S15 (`03. Database`):</strong> <strong>Tr.25, Tr.26, Tr.35</strong> (ma trận TiDB Contention).</li>
+          <li><strong>S18 (`06. Microservices` P1):</strong> <strong>Tr.19</strong> (2PC Coordinator failure anomaly).</li>
+          <li><strong>S19 (`06. Microservices` P2):</strong> <strong>Tr.28</strong> (Pivot Tx) &amp; <strong>Tr.32</strong> (Outbox).</li>
+          <li><strong>S21 (`08. URL Shortener`):</strong> <strong>Tr.20</strong> (kiến trúc cuối cùng).</li>
+          <li><strong>S22 (`09. Threads`):</strong> <strong>Tr.22–23</strong> (kiến trúc tổng 6 nhánh).</li>
+        </ul>
+        <h4 style="margin-top: 12px;">🔧 7 Bản Vá Thực Chiến Trên <code>omnipos-finledger-hub</code></h4>
+        <ol style="margin: 0; padding-left: 18px; font-size: 13px;">
+          <li><strong>Fix #1 (S7):</strong> <code>apps/web/Dockerfile:12,39</code> nâng khỏi <code>node:20-alpine</code> (lỗi <code>node:sqlite</code>).</li>
+          <li><strong>Fix #2 (S7):</strong> <code>apps/api/Dockerfile</code> thêm <code>ENV HOST=0.0.0.0</code>.</li>
+          <li><strong>Fix #3 (S8):</strong> Full-stack <code>docker-compose.yaml</code> né cổng <code>K-01</code> (<code>3000/3001/5433/6379</code>).</li>
+          <li><strong>Fix #4 (S10):</strong> HTTPS Reverse Proxy thỏa <code>NODE_ENV=production</code> + <code>AUTH_COOKIE_SECURE=true</code>.</li>
+          <li><strong>Fix #5 (S9):</strong> <code>.github/workflows/ci.yml</code> (6 bước + Trivy + GHCR).</li>
+          <li><strong>Fix #6 (S11):</strong> <code>prom-client</code> <code>/metrics</code> + <code>postgres_exporter</code> + Grafana.</li>
+          <li><strong>Fix #7 (S10):</strong> Diễn tập <code>pg_dump -Fc</code> → <code>pg_restore</code> → <code>reconcile = 0</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 5 POST-OFFER -->
+  <section class="block" id="sec-phase5">
+    <h2>Phụ Lục Pha 5 — Post-Offer: <code>200Lab Block 2</code> (K8s + EFK/Loki + EKS + 16 Ebooks)</h2>
+    <p style="margin-top: 0; color: var(--text-muted);"><em>Chỉ mở sau khi đã ký offer / onboard xong; học theo đúng nhu cầu hạ tầng công ty mới — ước ~6–8 buổi.</em></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Thứ tự</th><th>File tài liệu chính xác (<code>Tài Liệu/devops/</code>)</th><th>Trọng tâm</th><th>Cảnh báo Errata đã scout (BẮT BUỘC lưu ý)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>P5.1</strong></td>
+            <td>
+              <a href="../../Tài%20Liệu/devops/slides/lession_7-1.pdf"><code>slides/lession_7-1.pdf</code></a> (15p — L7 K8s Arch)<br>
+              <a href="../../Tài%20Liệu/devops/slides/lession_10.pdf"><code>slides/lession_10.pdf</code></a> (8p — L10 kubectl/Pod)<br>
+              <a href="../../Tài%20Liệu/devops/cheatsheets/K8S%20CHEAT%20SHEET.pdf"><code>cheatsheets/K8S CHEAT SHEET.pdf</code></a> (29p)
+            </td>
+            <td>Control Plane (<code>apiserver</code>, <code>etcd</code>, <code>scheduler</code>, <code>controller-manager</code>), Worker (<code>kubelet</code>, <code>kube-proxy</code>, CRI), Pod lifecycle.</td>
+            <td>• <strong><code>lession_7-1.pdf</code>:</strong> <code>dockershim</code> đã bị gỡ từ <strong>K8s v1.24</strong> (dùng <code>containerd</code>/<code>CRI-O</code>); typo <strong><code>Kubeadmin</code></strong> (đúng: <code>kubeadm</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>P5.2</strong></td>
+            <td><a href="../../Tài%20Liệu/devops/slides/lession_12.pdf"><code>slides/lession_12.pdf</code></a> (16p — L12 NS/Service/Ingress)</td>
+            <td>Namespace, ClusterIP/NodePort/LoadBalancer, Headless Service, Ingress Controller.</td>
+            <td>• <strong>ERRATUM NẶNG p13:</strong> slide nói Headless Service không có DNS — <strong>SAI!</strong> Headless Service (<code>clusterIP: None</code>) <strong>CÓ bản ghi DNS <code>A</code>/<code>AAAA</code></strong> trỏ thẳng tới IP từng Pod (nền tảng cho StatefulSet &amp; client-side LB gRPC).</td>
+          </tr>
+          <tr>
+            <td><strong>P5.3</strong></td>
+            <td>
+              <a href="../../Tài%20Liệu/devops/slides/lession_16.pdf"><code>slides/lession_16.pdf</code></a> (21p — L16 Workload/HPA)<br>
+              <a href="../../Tài%20Liệu/devops/slides/lession_18.pdf"><code>slides/lession_18.pdf</code></a> (9p — StatefulSet/DaemonSet/Job/CronJob)
+            </td>
+            <td>ReplicaSet, Deployment Rolling Update, HPA, StatefulSet, DaemonSet, Job/CronJob.</td>
+            <td>• <strong><code>lession_16.pdf</code>:</strong> bỏ hoàn toàn <strong>ReplicationController (RC)</strong> đã legacy; <strong>Rolling Update mặc định tạo Pod mới TRƯỚC</strong> theo <code>maxSurge</code> rồi mới tắt Pod cũ theo <code>maxUnavailable</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>P5.4</strong></td>
+            <td>
+              <a href="../../Tài%20Liệu/devops/slides/lession_18_1.pdf"><code>slides/lession_18_1.pdf</code></a> (13p — PV/PVC/CM/Secret)<br>
+              <s><a href="../../Tài%20Liệu/devops/slides/lession_19.pdf"><code>slides/lession_19.pdf</code></a></s> (<strong>XÓA/BỎ QUA</strong>)
+            </td>
+            <td>StorageClass, PV/PVC, ConfigMap, Secret (base64 ≠ encryption → External Secrets/KMS).</td>
+            <td>• <strong><code>lession_18_1.pdf</code>:</strong> field đúng là <strong><code>accessModes</code></strong> (số nhiều).<br>• <strong><code>lession_19.pdf</code> (13p): TRÙNG LẶP 100% với <code>lession_18_1.pdf</code> — XÓA/BỎ QUA!</strong></td>
+          </tr>
+          <tr>
+            <td><strong>P5.5</strong></td>
+            <td>
+              <a href="../../Tài%20Liệu/devops/slides/lession_20.pdf"><code>slides/lession_20.pdf</code></a> (10p — RBAC)<br>
+              <a href="../../Tài%20Liệu/devops/slides/lession_22.pdf"><code>slides/lession_22.pdf</code></a> (<strong>p25–31</strong> Logging)
+            </td>
+            <td>ServiceAccount, Role/ClusterRole, RoleBinding/ClusterRoleBinding; Logging tập trung.</td>
+            <td>• <strong>ERRATUM NẶNG <code>lession_20.pdf</code> p3:</strong> ghi nhầm <code>RoleBinding</code> vs <code>ClusterRoleBinding</code> khác nhau ở User vs Group — <strong>SAI!</strong> Khác nhau ở <strong>phạm vi quyền (<code>namespace-scoped</code> vs <code>cluster-wide</code>)</strong>.<br>• <strong><code>lession_22.pdf</code> p25–31:</strong> EFK nặng RAM trên Compose local → ưu tiên <strong>Grafana Loki + Alloy</strong> cho stack nhẹ, chỉ dùng EFK khi cụm K8s công ty dùng sẵn.</td>
+          </tr>
+          <tr>
+            <td><strong>P5.6</strong></td>
+            <td>B17–B18 AWS EKS <em>(0 slide PDF)</em> + <code>ebooks/</code> (16 sách) + <a href="../../Tài%20Liệu/Khóa%203.%20Khóa%20Học%20System%20Design%20Highly%20Concurrent%20Systems%20Cùng%20Roninhub/master-software-architecture.md"><code>master-software-architecture.md</code></a> (400p)</td>
+            <td>EKS IAM/IRSA, ALB Ingress, Autoscaler — chỉ học theo docs chính thức nếu công ty mới chạy EKS; 16 ebooks dùng làm tủ sách tra cứu.</td>
+            <td>Không có slide gốc cho EKS; tra cứu theo tài liệu AWS chính thức phiên bản hiện hành.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 8: UNRESOLVED QUESTIONS / RISKS -->
+  <section class="block" id="sec-risks">
+    <h2>8. Unresolved Questions / Risks (Các ẩn số thực sự cần Đạt chốt)</h2>
+    <ol>
+      <li><strong>Ngày chốt mục tiêu rải CV &amp; lịch phỏng vấn thực tế của Đạt:</strong> Nếu Đạt đang bị áp lực tài chính/nghỉ việc buộc phải rải CV trong <strong>≤ 3 tuần</strong>, cần chốt kích hoạt <strong>Pivot Rule (<code>PA2-Urgent</code>)</strong> ngay từ sau Buổi S5 thay vì chạy mặc định <code>PA3-Split+</code>.</li>
+      <li><strong>Đích deploy thật cho HTTPS Reverse Proxy (Buổi S10):</strong> Đạt muốn test HTTPS cho <code>omnipos-finledger-hub</code> ở mức <strong>local/home PC với Caddy self-signed / Cloudflare Tunnel</strong> (0đ) hay thuê 1 VPS/PaaS nhỏ để có URL live gắn thẳng vào CV? (Cả 2 đều giải quyết được <code>AUTH_COOKIE_SECURE=true</code>, nhưng Cloudflare Tunnel hoặc VPS có domain thật tạo điểm cộng cực lớn khi interviewer bấm thử link trên CV.)</li>
+      <li><strong>Năng lực giữ nhịp <code>20–30p/ngày</code> <code>interview-bank</code> song song 5 buổi/tuần:</strong> Mốc Bài 06 Redis đạt <code>66/100</code> cho thấy rủi ro lớn nhất không phải thiếu tài liệu, mà là <strong>"hiểu khi nghe video nhưng nói ra miệng bị vấp dưới áp lực hỏi xoáy"</strong>. Nếu Đạt thấy tuần đầu bị hụt giờ 20–30p này, cần cắt 15p đầu mỗi buổi chính dành riêng cho 2 câu mock nói thành tiếng (không bỏ qua daily mock).</li>
+      <li><strong>Rủi ro Git trên <code>advance-be</code> (đang dirty):</strong> <code>Tài Liệu/devops/</code> (193.6 MB) chưa nằm trong <code>.gitignore</code> và <code>labs/lesson-06-redis/my-solution.mjs</code> vẫn untracked. Cần Đạt xác nhận quyết định đưa <code>Tài Liệu/devops/</code> vào <code>.gitignore</code> (và có commit <code>my-solution.mjs</code> hay không) trước khi chạy bất kỳ thao tác git nào.</li>
+    </ol>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SEPARATED GOVERNANCE APPENDIX (NEVER BLENDED INTO SINGLE WINNER) -->
+  <!-- ========================================================================= -->
+  <div class="gov-divider" id="sec-governance">
+    <div>
+      <strong style="color: var(--purple); font-size: 15px;">PHỤ LỤC QUẢN TRỊ ĐỘC LẬP — <code>--ultra</code> VERIFIER RANKING &amp; <code>--advice</code> KONGMING SUPERVISION</strong>
+      <div style="font-size: 12.8px; color: var(--text-muted);">Tách biệt hoàn toàn khỏi nội dung ứng viên thắng cuộc (Single-Winner Finalizer — không trộn ứng viên).</div>
+    </div>
+    <span class="pill pill-purple">Single-Winner Integrity Verified</span>
+  </div>
+
+  <!-- RANKING APPENDIX -->
+  <section class="block">
+    <h2>A. Phụ Lục Xếp Hạng <code>--ultra</code> Best-of-5 (Anonymized Kongming Verifier)</h2>
+    <p style="margin-top: 0; color: var(--text-muted);">5 ứng viên <code>brainstormer</code> độc lập (read-only) được ẩn danh <code>A..E</code>, giao nguyên văn 100% không cắt xén cho Verifier chấm trên 5 tiêu chí (1–20 điểm/tiêu chí) kèm spot-check trực tiếp trên đĩa.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hạng</th>
+            <th>Ẩn danh (Slot gốc)</th>
+            <th>C1. Faithfulness</th>
+            <th>C2. Grounding &amp; Errata</th>
+            <th>C3. AC &amp; Executability</th>
+            <th>C4. Unknowns</th>
+            <th>C5. Trade-offs</th>
+            <th>Tổng / 100</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight">
+            <td><strong>#1 🏆</strong></td>
+            <td><strong>Candidate A (Original #4)</strong></td>
+            <td><strong>19</strong></td>
+            <td><strong>19</strong></td>
+            <td><strong>19</strong></td>
+            <td><strong>18</strong></td>
+            <td><strong>19</strong></td>
+            <td><strong>94 / 100</strong></td>
+          </tr>
+          <tr>
+            <td>#2</td>
+            <td>Candidate C (Original #5)</td>
+            <td>18</td>
+            <td>18</td>
+            <td>16</td>
+            <td>18</td>
+            <td>17</td>
+            <td><strong>87 / 100</strong></td>
+          </tr>
+          <tr>
+            <td>#3</td>
+            <td>Candidate E (Original #3)</td>
+            <td>16</td>
+            <td>16</td>
+            <td>15</td>
+            <td>17</td>
+            <td>18</td>
+            <td><strong>82 / 100</strong></td>
+          </tr>
+          <tr>
+            <td>#4</td>
+            <td>Candidate D (Original #2)</td>
+            <td>16</td>
+            <td>17</td>
+            <td>13</td>
+            <td>18</td>
+            <td>17</td>
+            <td><strong>81 / 100</strong></td>
+          </tr>
+          <tr>
+            <td>#5</td>
+            <td>Candidate B (Original #1)</td>
+            <td>14</td>
+            <td>12</td>
+            <td>12</td>
+            <td>17</td>
+            <td>18</td>
+            <td><strong>73 / 100</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>#1 Candidate A (Original #4 · 94/100 — Thắng tuyệt đối, +7 điểm, đồng thuận 5/5 tiêu chí):</strong> Duy nhất không nhồi quá tải buổi nào ở cả 4 pha, duy nhất có 2 buổi đệm/Full Mock riêng (S29–S30), duy nhất đưa đầy đủ <code>drill/rate-limit.guard.ai-snippet.ts</code> (7 bugs) + Redis <code>6381</code> + <code>hw-check.sh H0–H8</code> vào S16, và map chuẩn 59/60 câu Middle+Senior <code>interview-bank</code> khớp đĩa 100%.</li>
+      <li><strong>#2 Candidate C (Original #5 · 87/100):</strong> Grounding chắc (bắt trúng typo <code>A34_S012C}</code> tại <code>my-solution.mjs:47</code>, 100% <code>interview-bank</code> khớp đĩa), nhưng 0 buổi đệm, nhồi Prom+Backup vào B11, nhồi <code>01</code>+<code>02</code> vào B12 (lệch trang ảnh) và sót PR drill 7 bugs.</li>
+      <li><strong>#3 Candidate E (Original #3 · 82/100):</strong> Chia tải Pha 2 &amp; Capstone sạch, Dual-Gate Pivot hay, nhưng không ghi mã câu <code>interview-bank</code> (B12–B27), sót nợ Redis 66/100 + PR drill, nhồi 83 trang <code>01+02</code> vào B12, và ghi thừa việc thêm <code>healthcheck: pg_isready</code> vốn đã tồn tại sẵn ở <code>docker-compose.yaml:11</code>.</li>
+      <li><strong>#4 Candidate D (Original #2 · 81/100):</strong> Mở đầu phản biện giả định sắc &amp; bắt chuẩn lệch Node version, nhưng tự đánh mất tính khả thi do nhồi cả <code>URL Shortener + Threads</code> vào B21 (115p) và nhồi Kafka §5–§8 + Fraud + CCDAK + Final Mock vào B27 (120p).</li>
+      <li><strong>#5 Candidate B (Original #1 · 73/100):</strong> Có 2 ý hay (Grafana <code>3300:3000</code> né <code>K-01</code>, Soft-Launch CV S24), nhưng bị loại nặng vì <strong>bịa chủ đề không tồn tại trong <code>interview-bank/vi/{nestjs,nodejs}.md</code></strong> ở ≥5 buổi, vỡ toán học thời lượng S20/S21, và dời <code>.gitignore</code> 193.6 MB sang Tuần 2.</li>
+    </ul>
+  </section>
+
+  <!-- KONGMING ADVICE PANEL -->
+  <section class="block">
+    <h2>B. Ghi Chú Cố Vấn Kongming (<code>--advice</code> Checkpoint 1 &amp; Checkpoint 2)</h2>
+    <div class="callout callout-green">
+      <div class="callout-title">✅ Quyết định Checkpoint 2: GO — Xuất bản trực tiếp Candidate A (Original #4) không hòa trộn</div>
+      <div>Cấu trúc 28 buổi chính + S29 Full Mock + S30 Buffer của Candidate A đạt độ sạch, khả thi và bám đĩa cao nhất. Đính kèm riêng <strong>3 Caveat vận hành thực chiến</strong> sau để Đạt lưu ý khi chạy:</div>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>Checkpoint 2 — 3 Caveat Vận Hành Thực Chiến</h4>
+        <ol>
+          <li><strong>Chi tiết vận hành Pha 2 (S7, S8, S11):</strong>
+            <ul>
+              <li>Ở <strong>S11</strong>, map cổng Grafana khỏi mặc định <code>3000</code> (vd <code>3300:3000</code>) vì <code>3000</code> là <strong>cổng cấm <code>K-01</code></strong>.</li>
+              <li>Ở <strong>S7</strong>, chốt đồng bộ 1 bản Node duy nhất cho cả 2 Dockerfile (<code>node:22-alpine</code> đã verify chạy mượt <code>pnpm@11.2.2</code> tại <code>apps/api/Dockerfile:8-13</code>, hoặc <code>node:24-alpine</code> khớp <code>package.json:6 &gt;=24.9.0</code>); lưu ý <code>docker-compose.yaml:11</code> đã có sẵn <code>healthcheck: pg_isready</code> cho <code>postgres</code>.</li>
+              <li>Áp <strong>timebox 20 phút/lỗi config</strong> trong Pha 2 — quá 20p thì giao boilerplate YAML cho AI theo <em>Bảng Ranh Giới Vai 3 Cột</em> để không tràn giờ sang Pha 3.</li>
+            </ul>
+          </li>
+          <li><strong>Van giảm áp cho Buổi S16 (<code>K3-04</code>):</strong> Bắt buộc xem xong video <code>04. Caching</code> trước giờ học; nếu hết 120p vẫn còn dở phần review 7 bug <code>drill/rate-limit.guard.ai-snippet.ts</code> thì đẩy gọn sang đầu S17 hoặc quỹ đệm <strong>S30</strong>, không kéo dài quá 120p.</li>
+          <li><strong>Hiệu chỉnh nhỏ ở Pre-Flight &amp; <code>interview-bank</code>:</strong> (a) Ở S11, lưu ý <code>monitorEventLoopDelay()</code> nằm tại <code>nodejs.md #41</code> (<code>#46</code> nêu event loop lag nói chung); câu Middle duy nhất còn thiếu là <code>nodejs.md #38</code> (<code>require</code> module caching), ghép 3 phút vào S3 cạnh Circular Dependency; (b) Có thể cân nhắc gửi thăm dò 3–5 CV ngay sau <strong>S25</strong> để tận dụng 1–2 tuần HR sàng lọc trong lúc chạy nốt S26–S30.</li>
+        </ol>
+      </div>
+
+      <div class="mini-card">
+        <h4>Checkpoint 1 — Tóm Tắt Cảnh Báo Chiến Lược Đã Đưa Vào Bộ Lọc</h4>
+        <ul>
+          <li><strong>Conditional Go:</strong> giữ 4 Pha Pre-Offer + đẩy K8s/EFK/EKS sang Pha 5; bắt buộc có Buffer + Mock để tránh vỡ ngân sách ẩn (+25–35%) và quên đầu Pha 1–2.</li>
+          <li><strong>3 bẫy lớn từ 4 bộ hồ sơ scout:</strong> (1) Mang đáp án sai từ slide đi PV (<code>enable.auto.commit=true</code>, thiếu <code>min.insync=2</code>, AES JWT, <code>compose down</code>, <code>8000:80</code>); (2) Mù slide ảnh K3/VNPay + lệch stack MySQL/Jenkins; (3) Học chay lý thuyết quá lâu + kẹt mìn môi trường cục bộ.</li>
+          <li><strong>Cổng lọc 4-Check:</strong> Cap thời lượng + Buffer · Artifact-per-Session · Inline Errata &amp; Visual Pin · Spaced-Recall cụ thể.</li>
+        </ul>
+        <div class="callout callout-amber" style="margin-top: 10px;">
+          <div class="callout-title">🚀 Câu chốt hành động từ Cố vấn</div>
+          <div><strong>Dừng tuyệt đối mọi buổi lên/sửa kế hoạch sau khi mở bản HTML này</strong> — mở terminal làm 5 phút Pre-Flight (<code>.gitignore</code> <code>Tài Liệu/devops/</code>) và bật video <code>8. Security</code> bước thẳng vào <strong>Buổi S1 ngay hôm nay</strong>!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 14px;">
+      <div class="callout-title">ℹ️ Runtime Disclosures &amp; Verification Receipt</div>
+      <div style="font-size: 13px; color: var(--text-muted);">
+        • <strong><code>--ultra</code> disclosure:</strong> Chạy dưới dạng same-tier best-of-5 (5 ứng viên <code>brainstormer</code> độc lập + 1 verifier <code>kongming</code> ẩn danh trên cùng model mặc định của runtime Antigravity thay vì xác minh bất đối xứng hai tầng).<br>
+        • <strong><code>--advice</code> disclosure:</strong> Chạy cố vấn cùng model qua subagent <code>kongming</code> ở Checkpoint 1 và Checkpoint 2 trên runtime hiện tại (không thể pin model ngoài <code>fable</code>/<code>astra</code>).
+      </div>
+      <div class="receipt-box" id="ultraReceipt">ultra: picked=4/5 margin=high unanimous=yes rejected_all=no</div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  const STORAGE_KEY = 'master-roadmap-261122-v1';
+  const THEME_KEY = 'master-roadmap-261122-theme';
+  const TOTAL_SESSIONS = 30;
+
+  const cards = Array.from(document.querySelectorAll('.session-card'));
+  const banners = Array.from(document.querySelectorAll('[data-phase-banner]'));
+  const checkboxes = Array.from(document.querySelectorAll('.session-check[data-check]'));
+  const preflightCheck = document.getElementById('preflightCheck');
+  const progressFill = document.getElementById('progressFill');
+  const progressText = document.getElementById('progressText');
+  const searchInput = document.getElementById('searchInput');
+  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  const themeToggle = document.getElementById('themeToggle');
+  const resetBtn = document.getElementById('resetBtn');
+  const toastEl = document.getElementById('toast');
+
+  let activeFilter = 'all';
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 1900);
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : { done: {}, preflight: false };
+    } catch (e) {
+      return { done: {}, preflight: false };
+    }
+  }
+
+  function saveState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      /* ignore storage quota errors */
+    }
+  }
+
+  const state = loadState();
+  if (!state.done || typeof state.done !== 'object') state.done = {};
+
+  function updateUI() {
+    let completed = 0;
+    const phaseCounts = { p1: [0, 5], p2: [0, 6], p3: [0, 11], p4: [0, 6], pb: [0, 2] };
+
+    cards.forEach(function (card) {
+      const sid = card.getAttribute('data-sid');
+      const phase = card.getAttribute('data-phase');
+      const isDone = Boolean(state.done[sid]);
+      card.classList.toggle('done', isDone);
+      const cb = card.querySelector('.session-check[data-check]');
+      if (cb) cb.checked = isDone;
+      if (isDone) {
+        completed += 1;
+        if (phaseCounts[phase]) phaseCounts[phase][0] += 1;
+      }
+    });
+
+    if (preflightCheck) preflightCheck.checked = Boolean(state.preflight);
+
+    const pct = Math.round((completed / TOTAL_SESSIONS) * 100);
+    progressFill.style.width = pct + '%';
+    progressText.textContent = completed + ' / ' + TOTAL_SESSIONS + ' buổi (' + pct + '%)';
+
+    Object.keys(phaseCounts).forEach(function (p) {
+      const el = document.getElementById('stat-' + p);
+      if (el) {
+        const label = p === 'pb' ? 'Đệm' : p.toUpperCase();
+        el.textContent = label + ': ' + phaseCounts[p][0] + '/' + phaseCounts[p][1];
+      }
+    });
+
+    applyFilter();
+  }
+
+  function applyFilter() {
+    const query = (searchInput.value || '').trim().toLowerCase();
+    const visiblePhases = {};
+
+    cards.forEach(function (card) {
+      const phase = card.getAttribute('data-phase');
+      const hasImg = card.getAttribute('data-img') === '1';
+      const hasErrata = card.getAttribute('data-errata') === '1';
+      const isDone = card.classList.contains('done');
+
+      let matchFilter = true;
+      if (activeFilter === 'p1' || activeFilter === 'p2' || activeFilter === 'p3' || activeFilter === 'p4' || activeFilter === 'pb') {
+        matchFilter = phase === activeFilter;
+      } else if (activeFilter === 'img') {
+        matchFilter = hasImg;
+      } else if (activeFilter === 'errata') {
+        matchFilter = hasErrata;
+      } else if (activeFilter === 'todo') {
+        matchFilter = !isDone;
+      }
+
+      const matchQuery = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+      const show = matchFilter && matchQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) visiblePhases[phase] = true;
+    });
+
+    banners.forEach(function (banner) {
+      const bp = banner.getAttribute('data-phase-banner');
+      banner.style.display = visiblePhases[bp] ? '' : 'none';
+    });
+  }
+
+  checkboxes.forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      const sid = cb.getAttribute('data-check');
+      state.done[sid] = cb.checked;
+      saveState(state);
+      updateUI();
+      showToast(cb.checked ? '✅ Đã chốt hoàn thành ' + sid : '↩ Đã bỏ đánh dấu ' + sid);
+    });
+  });
+
+  if (preflightCheck) {
+    preflightCheck.addEventListener('change', function () {
+      state.preflight = preflightCheck.checked;
+      saveState(state);
+      showToast(preflightCheck.checked ? '✅ Pre-Flight hoàn tất — sẵn sàng S1!' : '↩ Đã bỏ đánh dấu Pre-Flight');
+    });
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeFilter = btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+
+  resetBtn.addEventListener('click', function () {
+    if (!window.confirm('Xóa toàn bộ dấu tích tiến độ (30 buổi + Pre-Flight) để bắt đầu lại?')) return;
+    state.done = {};
+    state.preflight = false;
+    saveState(state);
+    updateUI();
+    showToast('↺ Đã đặt lại toàn bộ tiến độ');
+  });
+
+  // Theme handling
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeToggle.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
+  }
+  const savedTheme = (function () {
+    try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+  })();
+  setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+  themeToggle.addEventListener('click', function () {
+    const cur = document.documentElement.getAttribute('data-theme');
+    setTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  // Copy CLI buttons
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const text = btn.getAttribute('data-copy') || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast('📋 Đã copy lệnh vào clipboard!');
+        }).catch(function () {
+          showToast('Không thể copy tự động — hãy bôi đen lệnh');
+        });
+      } else {
+        showToast('Trình duyệt không hỗ trợ clipboard API');
+      }
+    });
+  });
+
+  updateUI();
+})();
+</script>
+</body>
+</html>

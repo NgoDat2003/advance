@@ -1,0 +1,29 @@
+name: lesson-05-networking
+
+services:
+  # Cụm Backend nội bộ (Intranet - Slide 5): KHÔNG phơi ports ra máy ngoài!
+  # Chỉ có container `nginx` đứng cùng mạng nội bộ Docker mới gọi được `be:3000` và `be:3001`.
+  be:
+    image: node:22-alpine
+    container_name: l05-net-be
+    working_dir: /app
+    environment:
+      BIND_HOST: 0.0.0.0
+      CORE_PORT: "3000"
+      ORDERS_PORT: "3001"
+    volumes:
+      - ./:/app:ro
+    command: ["node", "--no-warnings", "--experimental-strip-types", "be-server.ts"]
+
+  # Cổng gác Reverse Proxy (Slide 22 & 35):
+  # Bên trong container lắng nghe đúng cổng `:80` (chuẩn Slide 35);
+  # Ánh xạ ra `127.0.0.1:8080` trên máy Windows để không cần quyền Admin cổng 80 và an toàn trên Wi-Fi công cộng.
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: l05-net-nginx
+    depends_on:
+      - be
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro

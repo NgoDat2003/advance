@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Vong Lap 4 Ca Chong Quen & 7 Ngay Full-Time Sprint (162 Cau + 7 Ban Va)",
+    "subtitle": "8.0h/ngay tai nha · 0% AI Copy-Paste · Nao nho qua Co Bap Tay & Giong Noi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "v1-morning",
+        "title": "1. Ca Sang & Phanh No SRS",
+        "narrative": "08:30 kiem tra Due + Hard. Neu > 25 cau thi bat Phanh Cung xa ve < 10 truoc khi noi to 17-18 cau moi (60-90s).",
+        "focus_nodes": ["s0_open", "d1_brake", "s1_brake_clear", "s1_intake", "s2_bridge"]
+      },
+      {
+        "id": "v2-afternoon",
+        "title": "2. Ngu Trua & Phau Thuat Code Tay",
+        "narrative": "12:00 ngu trua 35p dong goi ky uc dot 1. 13:30 tat 100% AI Autocomplete, tu go tay 1 Patch/ngay tren hoc/nest & psql.",
+        "focus_nodes": ["w1_nap", "s3_patch", "s3_verify"]
+      },
+      {
+        "id": "v3-evening",
+        "title": "3. Truy Xuat Lanh & Khoa So Đem",
+        "narrative": "19:30 noi not 9-10 cau nhe, boc lanh 5 cau dong man hinh + giai thich git diff, xuat JSON backup va ngu truoc 22:30.",
+        "focus_nodes": ["s4_evening", "s4_cold_recall", "s4_backup"]
+      },
+      {
+        "id": "v4-gates",
+        "title": "4. Ngay 7 Sát Hạch 4 Cong & Rai CV",
+        "narrative": "Ngay 6 cham dich 162/162 cau. Ngay 7 nap 0 cau moi, quet sach SRS, go Patch 7 Jest Spec, vuot Full Mock Level-3 va ban loat CV chu luc.",
+        "focus_nodes": ["d2_day7_gates", "t_pass_offer", "s_rework"]
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "lane_srs", "label": "Sang: SRS & Khau Ngu (08:30-12:00)", "role": "user" },
+    { "id": "lane_code", "label": "Trua & Chieu: Ngu Nén + Go Tay 0% AI (12:00-16:30)", "role": "worker" },
+    { "id": "lane_recall", "label": "Toi: Cold Recall & Backup (19:30-21:30)", "role": "orchestrator" },
+    { "id": "lane_gate", "label": "Ngay 7-9: 4 Cong Kiem Dinh & San Offer", "role": "approver" }
+  ],
+  "steps": [
+    {
+      "id": "s0_open",
+      "label": "08:30 Mo Phong On Focus 162 Cau",
+      "description": "Chi bat 162 cau trong tam (18 HEMIDI + 60 Thuc chien + 84 Tech), dong bang 116 cau an.",
+      "lane": "lane_srs",
+      "kind": "start"
+    },
+    {
+      "id": "d1_brake",
+      "label": "No SRS + Chua Biet > 25?",
+      "description": "Phanh No SRS cung: chan hien tuong on cai moi xoa sach cai cu.",
+      "lane": "lane_srs",
+      "kind": "decision"
+    },
+    {
+      "id": "s1_brake_clear",
+      "label": "Bat Phanh Cung: Xa No Ve < 10",
+      "description": "Tam khoa 100% cau moi trong ca sang de tra dut diem the den han.",
+      "lane": "lane_srs",
+      "kind": "action"
+    },
+    {
+      "id": "s1_intake",
+      "label": "Ca 1: Noi To & Ghi Am 17-18 Cau Moi",
+      "description": "Nhin de -> thu am 60-90s theo 3 y -> Space doi chieu -> go 3 tu khoa vao Note.",
+      "lane": "lane_srs",
+      "kind": "action"
+    },
+    {
+      "id": "s2_bridge",
+      "label": "Ca 2 (11:15): Thu Đè Câu Vấp + Đọc Mồi File Code",
+      "description": "Nghe lai 3-4 file ghi am vap, thu de ban chuan 60s va xem truoc file muc tieu buoi chieu.",
+      "lane": "lane_srs",
+      "kind": "subprocess"
+    },
+    {
+      "id": "w1_nap",
+      "label": "12:00 An Trua + Ngu Trua 35 Phut",
+      "description": "Cam luot MXH; giup Hippocampus dong goi tri nho dot 1 truoc ca code.",
+      "lane": "lane_code",
+      "kind": "wait"
+    },
+    {
+      "id": "s3_patch",
+      "label": "Ca 3 (13:30-16:30): Tu Go 1 Patch (0% AI)",
+      "description": "Tat Copilot/Inline Suggest. Go tay 15-35 dong Patch 1..7 khop chu de buoi sang.",
+      "lane": "lane_code",
+      "kind": "action"
+    },
+    {
+      "id": "s3_verify",
+      "label": "Kiem Chung Song psql / Redis / Jest",
+      "description": "Chay prisma migrate, 2-terminal FOR UPDATE, tat Redis thu Outbox, pnpm test xanh.",
+      "lane": "lane_code",
+      "kind": "subprocess"
+    },
+    {
+      "id": "s4_evening",
+      "label": "Ca 4 (19:30): Noi Not 9-10 Cau Nhanh Phu",
+      "description": "Hoan tat du dinh muc 26-28 cau/ngay trong Ngay 1-6 (Ngay 7 = 0 cau moi).",
+      "lane": "lane_recall",
+      "kind": "action"
+    },
+    {
+      "id": "s4_cold_recall",
+      "label": "20:15 Cold Recall 5 Cau + Giảng Git Diff",
+      "description": "Đóng hết tài liệu, bốc ngẫu nhiên 5 câu + chỉ vào git diff giải thích thành tiếng.",
+      "lane": "lane_recall",
+      "kind": "action"
+    },
+    {
+      "id": "s4_backup",
+      "label": "21:15 Xuat JSON Backup & Ngu Đủ Giấc",
+      "description": "Hen lich SRS +1d/+3d/+7d; Ngay 6 can dich 162/162 cau.",
+      "lane": "lane_recall",
+      "kind": "wait"
+    },
+    {
+      "id": "d2_day7_gates",
+      "label": "Ngay 7: Đạt 4 Cong Gate 1..4?",
+      "description": "Gate 1 (12/12 Đỏ), Gate 2 (7 Patch & Test xanh), Gate 3 (0 câu tự hủy), Gate 4 (Mock >=12/15).",
+      "lane": "lane_gate",
+      "kind": "decision"
+    },
+    {
+      "id": "s_rework",
+      "label": "Thu Am Sua Nong 3 Lan Tai Ban",
+      "description": "Bat ky cau nao noi nguoc ban chat hoac vuot 90s phai thu am de lai ngay.",
+      "lane": "lane_gate",
+      "kind": "action"
+    },
+    {
+      "id": "t_pass_offer",
+      "label": "Toi Ngay 7-9: Ban CV Đợt 1 & Đi PV Chốt Offer",
+      "description": "Nop 10-15 JD chon loc (<12km, 14-22M Gross), may do vu khi theo JD va di thi dinh cao.",
+      "lane": "lane_gate",
+      "kind": "terminal-success"
+    }
+  ],
+  "transitions": [
+    { "from": "s0_open", "to": "d1_brake", "kind": "normal", "label": "Kiem tra hang doi" },
+    { "from": "d1_brake", "to": "s1_brake_clear", "kind": "branch-true", "condition": "> 25 cau" },
+    { "from": "d1_brake", "to": "s1_intake", "kind": "branch-false", "condition": "<= 25 cau" },
+    { "from": "s1_brake_clear", "to": "s2_bridge", "kind": "normal", "label": "No < 10" },
+    { "from": "s1_intake", "to": "s2_bridge", "kind": "normal", "label": "Xong 17-18 cau" },
+    { "from": "s2_bridge", "to": "w1_nap", "kind": "normal", "label": "12:00 dong may" },
+    { "from": "w1_nap", "to": "s3_patch", "kind": "normal", "label": "13:30 tinh tao" },
+    { "from": "s3_patch", "to": "s3_verify", "kind": "normal", "label": "Chay that" },
+    { "from": "s3_verify", "to": "s4_evening", "kind": "normal", "label": "19:30 vao Ca 4" },
+    { "from": "s4_evening", "to": "s4_cold_recall", "kind": "normal", "label": "20:15 dong phao" },
+    { "from": "s4_cold_recall", "to": "s4_backup", "kind": "normal", "label": "Luu moc SRS" },
+    { "from": "s4_backup", "to": "d2_day7_gates", "kind": "normal", "label": "Sau 6 ngay + Patch 7" },
+    { "from": "d2_day7_gates", "to": "s_rework", "kind": "branch-false", "condition": "Con vap" },
+    { "from": "s_rework", "to": "d2_day7_gates", "kind": "retry", "label": "Sat hach lai" },
+    { "from": "d2_day7_gates", "to": "t_pass_offer", "kind": "branch-true", "condition": "Pass 4/4 Gates" }
+  ]
+}

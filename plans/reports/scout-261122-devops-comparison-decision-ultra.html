@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So Sánh 1-1 &amp; Quyết Định Chọn Khóa DevOps + Lộ Trình Chèn (22/11/2026)</title>
+<style>
+:root {
+  --bg: #f5f7f9; --surface: #ffffff; --surface-2: #edf2f6; --fg: #17202a; --muted: #5b6876; --line: #d9e0e7;
+  --accent: #0b6e79; --accent-soft: #dff0f1; --ok: #1f7a3f; --ok-soft: #e1f3e7; --part: #9a6200; --part-soft: #fbefd8;
+  --no: #a3332b; --no-soft: #f8e3e1; --tc: #5a3fa8; --tc-soft: #ece6fa;
+  --f-body: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1116; --surface: #141b22; --surface-2: #1b242e; --fg: #e6edf3; --muted: #95a3b3; --line: #28333f;
+    --accent: #39c5cf; --accent-soft: #133136; --ok: #56d364; --ok-soft: #14301f; --part: #e3b341; --part-soft: #382a10;
+    --no: #f85149; --no-soft: #3a1a19; --tc: #bc8cff; --tc-soft: #291f3f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1116; --surface: #141b22; --surface-2: #1b242e; --fg: #e6edf3; --muted: #95a3b3; --line: #28333f;
+  --accent: #39c5cf; --accent-soft: #133136; --ok: #56d364; --ok-soft: #14301f; --part: #e3b341; --part-soft: #382a10;
+  --no: #f85149; --no-soft: #3a1a19; --tc: #bc8cff; --tc-soft: #291f3f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.65 var(--f-body); }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nav-links a { text-decoration: none; font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 7px; color: var(--muted); border: 1px solid transparent; }
+.nav-links a:hover { color: var(--fg); background: var(--surface-2); }
+.nav-links a.active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.theme-btn { cursor: pointer; background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px; font: 600 .82rem var(--f-body); }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 18px 72px; }
+h1 { font-size: 1.8rem; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 1.28rem; margin: 42px 0 14px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.03rem; margin: 22px 0 8px; }
+p, li { max-width: 82ch; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+code { font-family: var(--f-mono); font-size: .85em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.flags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.flag { font: 600 .78rem var(--f-mono); padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.flag.ok { background: var(--ok-soft); color: var(--ok); }
+.flag.tc { background: var(--tc-soft); color: var(--tc); }
+.verdict-box { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--ok); border-radius: 10px; padding: 20px 24px; margin-top: 22px; }
+.verdict-box h2 { margin: 0 0 10px; border: 0; padding: 0; font-size: 1.2rem; color: var(--ok); }
+.verdict-box p { margin: 8px 0; }
+.podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 20px 0; }
+.podium-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.podium-card.win1 { border-top: 4px solid var(--ok); }
+.podium-card.win2 { border-top: 4px solid var(--accent); }
+.podium-card.win3 { border-top: 4px solid var(--no); }
+.rank-badge { font: 700 .76rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .89rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 700; font-size: .77rem; text-transform: uppercase; letter-spacing: .03em; background: var(--surface-2); }
+tr:last-child td { border-bottom: 0; }
+.tag { display: inline-block; font-size: .74rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.ok-t { background: var(--ok-soft); color: var(--ok); }
+.part-t { background: var(--part-soft); color: var(--part); }
+.no-t { background: var(--no-soft); color: var(--no); }
+.tc-t { background: var(--tc-soft); color: var(--tc); }
+.muted-t { background: var(--surface-2); color: var(--muted); }
+.bars { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.bar-row { display: grid; grid-template-columns: 185px 1fr 90px; align-items: center; gap: 10px; font-size: .88rem; }
+.bar-track { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+.bar-fill.low { background: var(--no); }
+.bar-fill.ok { background: var(--ok); }
+.gate { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+.gate-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 10px; }
+.gate-head h3 { margin: 0; }
+.gate.g0 { border-left: 4px solid var(--no); }
+.gate.g1 { border-left: 4px solid var(--accent); }
+.gate.g2 { border-left: 4px solid var(--ok); }
+.gate.g3 { border-left: 4px solid var(--tc); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin: 14px 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+.card h3 { margin-top: 2px; }
+.card ul { padding-left: 19px; margin: 8px 0; }
+.card li { margin: 5px 0; }
+.card.warn { border-left: 4px solid var(--no); }
+.card.okc { border-left: 4px solid var(--ok); }
+.checklist { list-style: none; padding: 0; margin: 10px 0; }
+.checklist li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-bottom: 1px solid var(--line); max-width: none; }
+.checklist li:last-child { border-bottom: 0; }
+.checklist input[type="checkbox"] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--ok); cursor: pointer; flex: 0 0 auto; }
+.checklist li.done label { text-decoration: line-through; color: var(--muted); }
+.callout { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+.receipt { font: .82rem var(--f-mono); color: var(--muted); margin-top: 34px; padding-top: 14px; border-top: 1px dashed var(--line); }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 120px 1fr 75px; } }
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="nav-links">
+      <a href="./scout-261122-devops-k8s-cao-van-thanh-ultra.html">Khóa 1: Cao Văn Thành (K8s)</a>
+      <a href="./scout-261122-devops-backend-200lab-ultra.html">Khóa 2: 200Lab (DevOps BE)</a>
+      <a class="active" href="./scout-261122-devops-comparison-decision-ultra.html">So Sánh 1-1 &amp; Quyết Định</a>
+      <a href="./scout-261112-1111-study-acceleration-ultra.html">Lộ Trình 20 Buổi (12/11)</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Đổi Sáng / Tối</button>
+  </div>
+</nav>
+
+<main>
+<h1>So Sánh 1-1 &amp; Quyết Định Chọn Khóa DevOps + Thời Điểm Học</h1>
+<p class="muted">Tổng hợp 2 đợt <code>/ak:scout --ultra</code> (10 luồng scout độc lập + 2 vòng kiểm định &amp; tư vấn <code>kongming</code>, ngày 22/11/2026) để trả lời dứt khoát hai câu hỏi: <strong>(1) Chọn khóa nào giữa Cao Văn Thành K8s vs 200Lab vs Dokploy?</strong> và <strong>(2) Học ngay bây giờ hay sau đúng bài giảng nào?</strong></p>
+<div class="flags">
+  <span class="flag">Wave 1: 25/29 (13 unique)</span>
+  <span class="flag">Wave 2: 28/32 (12 unique)</span>
+  <span class="flag tc">--advice (kongming final)</span>
+  <span class="flag ok">--html</span>
+</div>
+
+<div class="verdict-box">
+  <h2>PHÁN QUYẾT CUỐI CÙNG (KONGMING FINAL COUNSEL)</h2>
+  <p><strong>1. Chọn khóa nào?</strong> Nếu phải chọn giữa 2 khóa học bên ngoài, <strong>Khóa 2 (200Lab — DevOps for Backend Developer) thắng áp đảo Khóa 1 (Cao Văn Thành — CodeStar K8s)</strong> cho mục tiêu Middle Backend/Fullstack (~1.5 YOE, NestJS/Next.js/PG). Tuy nhiên, <strong>KHÔNG học full bất kỳ khóa nào trong 2 khóa này lúc này!</strong> Công thức thắng lớn nhất là: <strong>Trục chính = <code>BAO_CAO_LO_TRINH_DEVOPS_DOKPLOY.md</code> (Tuần 2–6 rút gọn ~2–3 tuần) + Nhặt lọc đúng 20% tinh hoa của 200Lab (Buổi 13–14 Prometheus/Grafana trên Node.js + <code>Docker Cheatsheet.pdf</code>)</strong>. Đẩy toàn bộ phần K8s sang hậu-offer (200Lab Buổi 7–12 chạy <code>k3d</code>/<code>kind</code> trước → CodeStar K8s chỉ tham khảo chọn lọc sau 6–12 tháng nếu công việc thực tế dùng EKS/Helm/ArgoCD).</p>
+  <p><strong>2. Học khi nào — sau bài giảng nào?</strong> <strong>TUYỆT ĐỐI KHÔNG HỌC NGAY LÚC NÀY.</strong> Đạt đang có nút cổ chai phỏng vấn thực tế là <strong>DI, JWT (<code>JwtStrategy</code>), BullMQ, Event Loop</strong> (từng trượt 2 buổi phỏng vấn gần đây — <code>brainstorm-261112:194,204</code>) và 2 bài lab còn dở (<code>labs/lesson-05-networking/</code> + <code>labs/k2-lesson-04-caching/hw/token-bucket.lua</code>). Thời điểm vàng để mở DevOps (Gate 2) là <strong>NGAY SAU KHI HỌC XONG <code>K4 Problems &amp; Patterns</code></strong> (bài cuối Đợt 3 của Lộ trình Tăng tốc 12/11 — khoảng 4 tuần nữa), lúc đó song song rải CV và deploy live <code>omnipos-finledger-hub</code> có HTTPS + CI + Prometheus.</p>
+</div>
+
+<div class="podium">
+  <div class="podium-card win1">
+    <div>
+      <div class="rank-badge" style="color:var(--ok)">#1 TRỤC CHÍNH (GATE 2)</div>
+      <h3 style="margin:6px 0;">Dokploy 6-Tuần (Rút gọn 2–3 tuần)</h3>
+      <p class="muted" style="font-size:.9rem;"><code>BAO_CAO_LO_TRINH_DEVOPS_DOKPLOY.md</code> — Duy nhất mở khóa được <strong>HTTPS/TLS tự động</strong> (vượt chốt <code>env.schema.ts:71-75</code>), UFW firewall, backup/restore Postgres và GitHub Actions CI cho <code>omnipos-finledger-hub</code>.</p>
+    </div>
+    <div><span class="tag ok-t">Ưu tiên 1 · Xóa lỗi "không deploy thật"</span></div>
+  </div>
+  <div class="podium-card win2">
+    <div>
+      <div class="rank-badge" style="color:var(--accent)">#2 CHERRY-PICK (GATE 2) &amp; K8S RAMP (GATE 3A)</div>
+      <h3 style="margin:6px 0;">Khóa 2: 200Lab DevOps for Backend</h3>
+      <p class="muted" style="font-size:.9rem;">Giàu giá trị nhất ở <strong>Buổi 13–14 Prometheus + Grafana (<code>prom-client</code> Node.js)</strong> &amp; <code>Docker Cheatsheet.pdf</code> (nhặt ngay ~6–8h ở Gate 2), cộng thêm <strong>Buổi 7–12 K8s local $0</strong> (có đủ Service/Ingress) cho hậu-offer.</p>
+    </div>
+    <div><a href="./scout-261122-devops-backend-200lab-ultra.html"><strong>Xem báo cáo chi tiết Khóa 2 →</strong></a></div>
+  </div>
+  <div class="podium-card win3">
+    <div>
+      <div class="rank-badge" style="color:var(--no)">#3 HOÃN DÀI HẠN / BỎ QUA (GATE 3B)</div>
+      <h3 style="margin:6px 0;">Khóa 1: Cao Văn Thành (CodeStar K8s)</h3>
+      <p class="muted" style="font-size:.9rem;">Định vị K8s/AWS CloudOps Admin; bản 08–10/2022 cũ (EKS 1.22/1.23, Helm v2 Tiller, Terraform 1.1.7, <code>DB_PASSWORD</code> trong ConfigMap), <strong>mất Buổi 5/Lab 5 Networking</strong>, bắt trả tiền AWS, đồ án PHP/MySQL/Jenkins.</p>
+    </div>
+    <div><a href="./scout-261122-devops-k8s-cao-van-thanh-ultra.html"><strong>Xem báo cáo chi tiết Khóa 1 →</strong></a></div>
+  </div>
+</div>
+
+<h2>1. Ma Trận So Sánh 1-1 Toàn Diện (3 Lựa Chọn)</h2>
+<div class="panel">
+  <div class="tbl"><table>
+    <tr>
+      <th style="width:19%">Tiêu chí</th>
+      <th style="width:27%">Khóa 1: Cao Văn Thành (CodeStar K8s)</th>
+      <th style="width:27%">Khóa 2: 200Lab (DevOps for Backend)</th>
+      <th style="width:27%">Dokploy 6-Tuần (<code>BAO_CAO_...md</code>)</th>
+    </tr>
+    <tr>
+      <td><strong>Link gốc chính thức</strong></td>
+      <td><a href="https://codestar.vn/course/khoa-hoc-kubernetes-administrator/" target="_blank" rel="noreferrer">codestar.vn/.../kubernetes-administrator</a><br><a href="https://codestar.vn/teacher/cao-van-thanh/" target="_blank" rel="noreferrer">Giảng viên Cao Văn Thành</a></td>
+      <td><a href="https://200lab.io" target="_blank" rel="noreferrer">200lab.io</a> (Việt Trần, Tín Phạm, Thịnh Lê)<br><a href="https://200lab.io/blog" target="_blank" rel="noreferrer">200lab.io/blog</a></td>
+      <td>Có sẵn 100% trong repo: <code>BAO_CAO_LO_TRINH_DEVOPS_DOKPLOY.md</code></td>
+    </tr>
+    <tr>
+      <td><strong>Đối tượng mục tiêu</strong></td>
+      <td>DevOps / K8s Admin / CloudOps (4–7+ YOE)</td>
+      <td><strong>Backend Developer</strong> (Node/Go/React) muốn làm chủ deploy + metrics + K8s cơ bản</td>
+      <td><strong>Fullstack / Backend (1–4 YOE)</strong> muốn tự ship sản phẩm lên VPS thật an toàn</td>
+    </tr>
+    <tr>
+      <td><strong>Độ khớp Stack (NestJS / Next.js / PG)</strong></td>
+      <td><span class="tag no-t">Kém</span> Đồ án PHP-FPM + Nginx + MySQL + Jenkins</td>
+      <td><span class="tag ok-t">Tốt</span> Go + <strong>Node.js + ReactJS</strong> + <code>prom-client</code> (chỉ đổi MySQL → <code>postgres_exporter</code>)</td>
+      <td><span class="tag ok-t">Khớp 100%</span> Chạy thẳng trên chính <code>omnipos-finledger-hub</code></td>
+    </tr>
+    <tr>
+      <td><strong>Khớp 215 JD VN (band 1.5 YOE → Mid)</strong></td>
+      <td><span class="tag no-t">Rất thấp (1.4%)</span> K8s chỉ 3/215 JD; EKS/Helm/ArgoCD = 0/215</td>
+      <td><span class="tag part-t">Trung bình</span> Docker/Compose/CI trúng JD; nhưng >50% là K8s/EFK/EKS/Jenkins chưa cần</td>
+      <td><span class="tag ok-t">Cao nhất</span> Đánh trúng Docker (10/215), GitHub Actions CI (7/215) &amp; xóa lỗi "không deploy thật"</td>
+    </tr>
+    <tr>
+      <td><strong>Vượt chốt HTTPS <code>env.schema.ts:71-75</code>?</strong></td>
+      <td><span class="tag no-t">KHÔNG</span> (dựa vào Cloud LB / Ingress trả phí)</td>
+      <td><span class="tag no-t">KHÔNG</span> (thiếu slide Nginx, không dạy Traefik/Caddy TLS)</td>
+      <td><span class="tag ok-t">CÓ</span> (Tuần 4 &amp; 6: DNS + Traefik/Caddy tự cấp Let's Encrypt HTTPS)</td>
+    </tr>
+    <tr>
+      <td><strong>Docker &amp; Compose + Backup DB</strong></td>
+      <td>Rất mỏng (dạy Docker ở Buổi 3 sau khi đã dựng K8s!)</td>
+      <td>Docker/Compose tốt (B2–4 + Cheat Sheet 25p), <strong>thiếu backup/restore DB</strong></td>
+      <td>Đầy đủ nhất (W2–3 + bắt buộc diễn tập <code>pg_dump</code> → xóa volume → restore)</td>
+    </tr>
+    <tr>
+      <td><strong>CI/CD Pipeline</strong></td>
+      <td>Jenkins + ArgoCD GitOps (PHP)</td>
+      <td>Lệch đời: Excel = Jenkins/Blue Ocean, bản mới = GitHub Actions (<strong>0 slide trong Zip 3</strong>)</td>
+      <td><strong>GitHub Actions / GitLab CI</strong> + tag commit-SHA + diễn tập rollback</td>
+    </tr>
+    <tr>
+      <td><strong>K8s Networking (Service &amp; Ingress)</strong></td>
+      <td><span class="tag no-t">BỊ MẤT FILE</span> (thiếu <code>Buoi5.pdf</code> &amp; <code>Lab5.pdf</code>)</td>
+      <td><span class="tag ok-t">ĐẦY ĐỦ</span> (<code>lession_12.pdf</code> — chỉ lưu ý sửa lỗi p13 Headless DNS)</td>
+      <td>Chủ động hoãn sang sau capstone (L41, L234)</td>
+    </tr>
+    <tr>
+      <td><strong>Observability (Metrics &amp; Logs)</strong></td>
+      <td>Cluster-level: Prom Operator <code>ServiceMonitor</code> + ELK 7.17.3 (<code>hostPath</code> cũ)</td>
+      <td><strong>App-level xuất sắc:</strong> Node/Go <code>prom-client</code> + PromQL + Grafana + EFK</td>
+      <td>Nhẹ (uptime/logs ở W5; Prom/Grafana/Loki ở §8)</td>
+    </tr>
+    <tr>
+      <td><strong>IaC / Helm / GitOps</strong></td>
+      <td><strong>Có đủ</strong> (Terraform 1.1.7, Helm [slide dính Tiller cũ], ArgoCD, AWS EKS)</td>
+      <td><strong>Không có</strong> (0 Terraform, 0 Helm, 0 ArgoCD)</td>
+      <td>Git webhook Dokploy; Ansible/Terraform để §8 sau capstone</td>
+    </tr>
+    <tr>
+      <td><strong>Chất lượng &amp; độ tiện bộ tài liệu</strong></td>
+      <td>24 PDF ảnh scan <strong>1.7 GB</strong> (0 text, không copy/search được), có 12 Lab PDF nhưng biên soạn từ <strong>08–10/2022</strong></td>
+      <td>13 PDF tiếng Việt <strong>5.1 MB</strong> (100% text) + 2 Cheat Sheet 54p; <strong>thiếu slide CI/CD, Nginx, AWS &amp; 0 Lab PDF</strong>; ZIP trùng nhiều ebook</td>
+      <td>Checklist + DoD từng tuần sắc gọn, sát Windows WSL2 + VPS</td>
+    </tr>
+    <tr>
+      <td><strong>Chi phí Cloud &amp; Tải RAM máy (0.7 GB trống)</strong></td>
+      <td><span class="tag no-t">Tốn USD AWS</span> (EKS ~$73/tháng + EC2 + ELB + rủi ro IAM Admin)</td>
+      <td>B3–4 &amp; B13–14: <strong>$0, ~0.5–1 GB RAM (an toàn)</strong> · B7–16 Minikube+EFK: <strong>4–8+ GB RAM (tràn RAM!)</strong></td>
+      <td><strong>$0 local</strong> + <code>~$4–6/tháng</code> VPS 2 GB RAM khi ship live</td>
+    </tr>
+  </table></div>
+</div>
+
+<h2>2. Bằng Chứng Thị Trường: 215 JD Tuyển Dụng Việt Nam (10/2026)</h2>
+<p class="muted">Đếm chính xác trên toàn bộ 215 tin tuyển dụng Fullstack/Backend TypeScript (<code>evidence_packet_recruitment_research.md:31-261</code>) để thấy rõ kỹ năng nào thật sự ra offer ở dải 1–4 năm kinh nghiệm (12–38M VNĐ):</p>
+<div class="panel">
+  <div class="bars">
+    <div class="bar-row"><strong>Cloud / AWS (EC2/S3/ECS)</strong><div class="bar-track"><div class="bar-fill ok" style="width:93%"></div></div><span>20 / 215 (9.3%)</span></div>
+    <div class="bar-row"><strong>Docker (explicit in JD)</strong><div class="bar-track"><div class="bar-fill ok" style="width:47%"></div></div><span>10 / 215 (4.7%)</span></div>
+    <div class="bar-row"><strong>CI/CD (GitHub Actions)</strong><div class="bar-track"><div class="bar-fill" style="width:33%"></div></div><span>7 / 215 (3.3%)</span></div>
+    <div class="bar-row"><strong>Kubernetes / K8s</strong><div class="bar-track"><div class="bar-fill low" style="width:14%"></div></div><span>3 / 215 (1.4%)</span></div>
+    <div class="bar-row"><strong>Terraform</strong><div class="bar-track"><div class="bar-fill low" style="width:5%"></div></div><span>1 / 215 (0.5%)</span></div>
+    <div class="bar-row"><strong>EKS / Jenkins / Helm / EFK</strong><div class="bar-track"><div class="bar-fill low" style="width:1%"></div></div><span>0 / 215 (0.0%)</span></div>
+  </div>
+  <p class="muted" style="margin-top:12px;"><strong>Ghi chú định lượng:</strong> Trong khi đó, SQL/Database (+38.7% YoY), Tiếng Anh (+52.9% YoY), NestJS/React/Next.js + Redis + Transaction/Locking là yêu cầu lõi xuyên suốt dải 15–50M. Ba tin hiếm hoi có K8s (#16 Remote Senior, #169 DEK Tech, #183 MB Bank) đều không đủ lý do để Đạt bỏ ngang việc vá <strong>DI, JWT, BullMQ, Event Loop</strong> (3 lý do thật sự khiến Đạt trượt 2 buổi phỏng vấn gần đây).</p>
+</div>
+
+<h2>3. Trả Lời Câu Hỏi "Học Khi Nào — Sau Bài Giảng Nào?" (Lộ Trình 4 Cổng)</h2>
+<p>Gắn thẳng vào kế hoạch đang chạy <a href="./scout-261112-1111-study-acceleration-ultra.html"><code>scout-261112-1111-study-acceleration-ultra.html</code></a> (20 buổi) và <code>brainstorm-261112-2200-nestjs-super-a-z.html</code>:</p>
+
+<div class="gate g0">
+  <div class="gate-head">
+    <h3>GATE 0 — Đóng Băng DevOps, Vá Lỗ Hổng Trượt Phỏng Vấn</h3>
+    <span class="tag no-t">NGAY BÂY GIỜ (~5–6 ngày) · 0 GIỜ K8S/200LAB</span>
+  </div>
+  <ul>
+    <li>Hoàn tất dứt điểm Sprint <strong>NestJS Super</strong> (<code>DI</code>, <code>JWT + JwtStrategy</code>, <code>BullMQ</code>, <code>Pessimistic/Optimistic/Redlock</code>) — đóng thẳng 3 lỗ hổng làm trượt 2 cuộc phỏng vấn gần đây.</li>
+    <li>Hoàn thành nốt <strong>3 khối <code>TODO(Đạt)</code> trong <code>AB5 Networking</code></strong> (<code>labs/lesson-05-networking/{subnet-calc.ts, gw-router.ts, nginx/nginx.conf}</code>) — bài Nginx Reverse Proxy này chính là nền trực tiếp cho Dokploy Tuần 4.</li>
+    <li><em>Vệ sinh repo 30 phút (không xem video):</em> Sửa <code>omnipos-finledger-hub/apps/web/Dockerfile:12,39</code> từ <code>node:20-alpine</code> → <code>node:22-alpine</code> (tránh lỗi crash <code>node:sqlite</code> với <code>pnpm@11.2.2</code>) và dọn stub <code>advance-be/package.json</code> (<code>"name": "devops"</code>) nếu không dùng.</li>
+  </ul>
+</div>
+
+<div class="gate g1">
+  <div class="gate-head">
+    <h3>GATE 1 — Chạy Hết Lộ Trình Tăng Tốc 12/11 (Đợt 1 → Đợt 2 → Đợt 3)</h3>
+    <span class="tag tc-t">~3.5–4 TUẦN (18.5 buổi còn lại) · CHƯA MỞ DEVOPS</span>
+  </div>
+  <ul>
+    <li><strong>Đợt 1 (5.5 buổi còn lại):</strong> <code>AB8 Security</code> (2b — JWT/RBAC + Base64 ≠ encryption) → <code>AB15 OS</code> (1.5b — p10–31, 43–46 + lướt p39–42 Linux CLI để <strong>cắt bỏ luôn Dokploy Tuần 1</strong>!) → <code>AB16 Integration</code> (2b — HMAC, retry, idempotency).</li>
+    <li><strong>Đợt 2 (6 buổi — giữ đúng thứ tự nối bài tập):</strong> <code>K3-01</code> (0.5) → <code>K3-02</code> (1) → <code>K3-03</code> (1) → <code>K3-04</code> (1 — điền nốt 8 chỗ trống trong <code>labs/k2-lesson-04-caching/hw/token-bucket.lua</code>) → <code>K3-05</code> (1) → <code>K3-06 Microservices</code> (1.5).</li>
+    <li><strong>Đợt 3 (7 buổi):</strong> <code>K3-07 DSA</code> (0.5) → <code>K3-08/09</code> (1.5) → <code>K4 Why Kafka</code> (1) → <code>K4 Intro/Broker/Core</code> (1) → <code>K4 Liveness/Group/Producer</code> (1) → <strong><code>K4 Problems &amp; Patterns</code> (1.5 — §4, §6 Outbox, §7 EOS)</strong>.</li>
+    <li><strong>Mốc mở khóa Gate 2:</strong> Chính xác <strong>ngay sau khi xong bài <code>K4 Problems &amp; Patterns</code></strong>.</li>
+  </ul>
+</div>
+
+<div class="gate g2">
+  <div class="gate-head">
+    <h3>GATE 2 — Sprint DevOps Thực Chiến &amp; Ship Live <code>omnipos-finledger-hub</code></h3>
+    <span class="tag ok-t">NGAY SAU K4 PROBLEMS &amp; PATTERNS · 2–3 TUẦN (~15–20 GIỜ)</span>
+  </div>
+  <ul>
+    <li><strong>Tuần A (Local $0 · RAM an toàn ~0.5–1 GB — đóng Chrome khi chạy):</strong>
+      <ol>
+        <li><em>Dokploy W2–W3 rút gọn + 200Lab <code>Docker Cheatsheet.pdf</code> (3–4h):</em> Verify build cả <code>api</code> + <code>web</code> Dockerfile; viết <code>compose.yaml</code> ghép <code>api + web + pg (384m) + redis (128m)</code>, đặt <code>HOST=0.0.0.0</code>; diễn tập <code>pg_dump</code> → xóa volume → <code>pg_restore</code>.</li>
+        <li><em>Dokploy W5 CI (2–3h):</em> Tạo <code>omnipos-finledger-hub/.github/workflows/ci.yml</code> (typecheck + Jest + Docker build + commit-SHA tag). <em>(Chỉ xem 200Lab B5–6 nếu video là GitHub Actions; bỏ ngay nếu là Jenkins.)</em></li>
+        <li><em><strong>Nhặt ngọc 200Lab B13–14 (4–6h):</strong></em> Gắn <code>prom-client</code> lộ <code>/metrics</code> vào <code>apps/api</code> (HTTP p95, error rate, wallet/voucher counters) + chạy <code>prometheus</code>, <code>grafana</code>, <strong><code>postgres_exporter</code></strong> dưới profile <code>--profile obs</code> (tắt khi xong).</li>
+      </ol>
+    </li>
+    <li><strong>Tuần B (Ship Live HTTPS · Dokploy W4 &amp; W6 · ~$4–6/tháng VPS 2 GB RAM):</strong>
+      <ol>
+        <li><em>Dokploy W4 (3–4h):</em> SSH key, UFW chỉ mở <code>22, 80, 443</code> (cấm lộ 5434/6380), trỏ DNS, bật Traefik/Caddy TLS đạt chuẩn <strong><code>AUTH_COOKIE_SECURE=true</code></strong> (<code>env.schema.ts:71-75</code>) + sinh bộ JWT secret production.</li>
+        <li><em>Dokploy W6 Capstone (3–4h):</em> Cài Dokploy, nối Git auto-deploy, cố tình release hỏng để diễn tập rollback + test restore DB, viết runbook 1 trang → dán URL live HTTPS + ảnh Grafana lên CV!</li>
+      </ol>
+    </li>
+  </ul>
+</div>
+
+<div class="gate g3">
+  <div class="gate-head">
+    <h3>GATE 3 — Mở Rộng Kubernetes (Hậu-Offer &amp; Máy Đủ RAM ≥ 24–32 GB)</h3>
+    <span class="tag part-t">SAU KHI KÝ OFFER MIDDLE (Q1–Q2 2027+)</span>
+  </div>
+  <ul>
+    <li><strong>Pha 3A (~2–3 tuần, $0 cloud):</strong> Học <strong>200Lab Buổi 7–12</strong> (gồm <code>lession_12.pdf</code> Service/Ingress + <code>K8S CHEAT SHEET.pdf</code>) trên <strong><code>k3d</code> hoặc <code>kind</code></strong> (nhẹ hơn Minikube), deploy thử chính container NestJS của mình.</li>
+    <li><strong>Pha 3B (Tùy chọn, sau 6–12 tháng nếu công ty dùng K8s thật):</strong> Chỉ khi cần <strong>Helm v3, ArgoCD GitOps, Terraform IaC hoặc AWS EKS</strong> mới tham khảo chọn lọc ý tưởng từ <strong>Khóa 1 (Cao Văn Thành)</strong> — nhưng dùng cú pháp tài liệu chính thức mới nhất (tuyệt đối bỏ Helm v2 Tiller, bỏ EKS 1.22, bỏ <code>DB_PASSWORD</code> trong ConfigMap và bỏ PHP/Jenkins).</li>
+  </ul>
+</div>
+
+<h2>4. Checklist Hành Động Tích Xanh (Lưu Tự Động Trên Trình Duyệt)</h2>
+<div class="panel">
+  <ul class="checklist" id="actionList">
+    <li><input type="checkbox" id="c1"><label for="c1"><strong>[Gate 0]</strong> Hoàn tất NestJS Super sprint (DI, JWT/<code>JwtStrategy</code>, BullMQ, 3 loại Lock) và trả lời miệng &lt;3 phút mỗi chủ đề.</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2"><strong>[Gate 0]</strong> Hoàn thiện 3 <code>TODO(Đạt)</code> ở <code>labs/lesson-05-networking/</code> và pass 5 cổng <code>npm --prefix labs/lesson-05-networking test</code>.</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3"><strong>[Vệ sinh nhanh]</strong> Vá <code>omnipos-finledger-hub/apps/web/Dockerfile:12,39</code> lên <code>node:22-alpine</code>; kiểm tra và dọn stub gốc <code>advance-be/package.json</code>.</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4"><strong>[Gate 1]</strong> Chạy xong Đợt 1 (<code>AB8 → AB15 → AB16</code>), Đợt 2 (<code>K3-01..06</code> + điền 8 ô trống <code>token-bucket.lua</code>) và Đợt 3 (<code>K3-07..09 → K4 Problems &amp; Patterns</code>).</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5"><strong>[Dọn kho 200Lab]</strong> Chỉ giải nén ~10 MB lõi (13 slide VN + 2 Cheat Sheet + Excel) vào <code>Tài Liệu/devops/200lab/</code> (đổi tên <code>lession_7.pdf</code> → Lesson 4, xóa <code>lession_19.pdf</code> trùng); để 250 MB ebook ngoài repo.</label></li>
+    <li><input type="checkbox" id="c6"><label for="c6"><strong>[Gate 2A — Local $0]</strong> Dựng full <code>compose.yaml</code> + test <code>pg_dump</code>/restore + tạo <code>.github/workflows/ci.yml</code> + gắn <code>prom-client</code> <code>/metrics</code> + <code>postgres_exporter</code> + Grafana (200Lab B13–14) trong <code>--profile obs</code>.</label></li>
+    <li><input type="checkbox" id="c7"><label for="c7"><strong>[Gate 2B — Live HTTPS]</strong> Thuê 1 VPS 2 GB RAM, chạy Dokploy W4+W6 mở khóa <code>AUTH_COOKIE_SECURE=true</code> (<code>env.schema.ts:71-75</code>), diễn tập rollback và cập nhật link live lên CV.</label></li>
+    <li><input type="checkbox" id="c8"><label for="c8"><strong>[Gate 3 — Hậu-Offer]</strong> Học 200Lab B7–12 bằng <code>k3d</code>/<code>kind</code>; chỉ chạm Helm v3 / ArgoCD / Terraform (CodeStar/Docs mới) khi công việc thực sự cần.</label></li>
+  </ul>
+</div>
+
+<h2>5. Điều Kiện Đảo Chiều (Khi Nào Nên Đổi Quyết Định?)</h2>
+<div class="grid2">
+  <div class="card warn">
+    <h3>Chú ý nếu Đạt CHƯA mua khóa 200Lab</h3>
+    <ul>
+      <li>Nếu 3 file ZIP ở <code>Downloads</code> chỉ là bộ tài liệu xem trước và Đạt phải tốn tiền mua mới khóa 200Lab: <strong>không cần mua chỉ để lấy Buổi 13–14</strong> — docs chính thức của <code>prom-client</code> + Prometheus/Grafana Docker Compose hoàn toàn miễn phí và cập nhật hơn.</li>
+      <li>Nếu Đạt đã có sẵn video/ZIP (<code>$0</code> chi phí biên): cứ giữ và nhặt đúng 20% theo bảng Gate 2 ở trang Khóa 2.</li>
+    </ul>
+  </div>
+  <div class="card okc">
+    <h3>Khi nào kết luận sẽ lật ngược?</h3>
+    <ul>
+      <li><strong>Nếu Đạt muốn chuyển hẳn sang Junior DevOps / SRE</strong> (thay vì Middle Backend/Fullstack 22–38M): Đẩy Dokploy W1–W6 + 200Lab B3–14 lên <em>trước</em> K3/K4 System Design.</li>
+      <li><strong>Nếu ngân sách VPS = $0 tuyệt đối ở Gate 2B:</strong> Vẫn chạy Gate 2A local đầy đủ, dùng Cloudflare Tunnel hoặc VM free-tier (Oracle Always Free / PaaS free) để chứng minh HTTPS <code>AUTH_COOKIE_SECURE=true</code> mà không tốn phí.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout">
+  <strong>Minh bạch giao thức thực thi (Zero-Drop Flag Report):</strong>
+  <code>/ak:scout</code> (2 đợt hoàn chỉnh), <code>--ultra</code> (Wave 1: 5/5 ứng viên + Kongming verifier; Wave 2: 5/5 ứng viên + Kongming verifier; chạy theo chế độ <em>same-tier best-of-5</em> do runtime dùng chung tier mạnh nhất của phiên), <code>--advice</code> (<code>kongming</code> giám sát ở cả 2 đợt trên cùng model phiên), <code>/ak:vibe</code> (chỉ chạy Step 1 intake &amp; khóa ranh giới, không tạo worktree/branch/PR vì đây là tác vụ phân tích &amp; xuất báo cáo học tập), <code>--html</code> (xuất đủ bộ 3 báo cáo HTML tự chứa trong <code>D:/study/advance-be/plans/reports/</code>).
+</div>
+
+<p class="receipt">Wave 1 (Cao Văn Thành K8s) — ultra: union=25/29 single_candidate_only=13<br>Wave 2 (200Lab DevOps BE) — ultra: union=28/32 single_candidate_only=12<br>verifier + final counsel: kongming · generated: 2026-11-22</p>
+</main>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const saved = localStorage.getItem('scout-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  document.getElementById('themeToggle').addEventListener('click', function(){
+    const cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('scout-theme', next);
+  });
+  const boxes = document.querySelectorAll('#actionList input[type="checkbox"]');
+  boxes.forEach(function(cb){
+    const key = 'devops-decision-check-' + cb.id;
+    if (localStorage.getItem(key) === '1') {
+      cb.checked = true;
+      cb.closest('li').classList.add('done');
+    }
+    cb.addEventListener('change', function(){
+      localStorage.setItem(key, cb.checked ? '1' : '0');
+      cb.closest('li').classList.toggle('done', cb.checked);
+    });
+  });
+})();
+</script>
+</body>
+</html>

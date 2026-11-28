@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn phỏng vấn Minh Trí</title>
+<style>
+:root{
+  --bg:#f6f5f1;--surface:#ffffff;--surface-2:#f1efe9;--fg:#1c1c1f;--muted:#5c5c66;--border:#e2dfd7;
+  --accent:#2b59c3;--accent-soft:#e8eefc;
+  --ok:#17784a;--ok-soft:#e2f3e9;--warn:#935600;--warn-soft:#fcf0d9;--bad:#b3261e;--bad-soft:#fde7e4;--fall:#475467;--fall-soft:#eceef2;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.04);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111214;--surface:#1a1c20;--surface-2:#23262c;--fg:#ececf0;--muted:#a4a7b1;--border:#30333a;
+    --accent:#8fb1ff;--accent-soft:#1c2945;
+    --ok:#64d39d;--ok-soft:#13301f;--warn:#f1b85c;--warn-soft:#352812;--bad:#ff8d82;--bad-soft:#3b1714;--fall:#b8bfcb;--fall-soft:#262a31;
+    --shadow:none;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111214;--surface:#1a1c20;--surface-2:#23262c;--fg:#ececf0;--muted:#a4a7b1;--border:#30333a;
+  --accent:#8fb1ff;--accent-soft:#1c2945;
+  --ok:#64d39d;--ok-soft:#13301f;--warn:#f1b85c;--warn-soft:#352812;--bad:#ff8d82;--bad-soft:#3b1714;--fall:#b8bfcb;--fall-soft:#262a31;
+  --shadow:none;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+code{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:.88em;background:var(--surface-2);padding:.08em .35em;border-radius:5px}
+pre{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.86em;line-height:1.5}
+pre code{background:none;padding:0}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top-in{max-width:920px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:15px;line-height:1.3;flex:1;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+@media (max-width:560px){.brand{font-size:14px}.brand small{display:none}html{scroll-padding-top:104px}}
+.btn{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+nav.toc{max-width:920px;margin:0 auto;padding:8px 16px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+nav.toc a.on{color:var(--accent);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+main{max-width:920px;margin:0 auto;padding:20px 16px 140px;overflow-wrap:anywhere}
+.viewnote{font-size:13px;color:var(--muted);margin:0 0 14px}
+section{margin:0 0 40px}
+h2{font-size:24px;line-height:1.3;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2 .n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-size:15px;display:grid;place-items:center}
+h3{font-size:18px;margin:22px 0 10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin:0 0 12px}
+.card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.callout{border-radius:14px;padding:14px 16px;margin:0 0 12px;border:1px solid}
+.callout>:first-child{margin-top:0}.callout>:last-child{margin-bottom:0}
+.callout.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.callout.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.callout.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.callout.info{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.callout h3{margin:0 0 8px;font-size:17px}
+.b{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.4;padding:1px 8px;border-radius:999px;vertical-align:1px;white-space:nowrap}
+.b.ok{background:var(--ok-soft);color:var(--ok)}
+.b.warn{background:var(--warn-soft);color:var(--warn)}
+.b.bad{background:var(--bad-soft);color:var(--bad)}
+.b.fall{background:var(--fall-soft);color:var(--fall)}
+.b.info{background:var(--accent-soft);color:var(--accent)}
+.fill{background:var(--warn-soft);color:var(--warn);font-weight:600;border-radius:6px;padding:0 .3em}
+.say{position:relative;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin:0 0 12px;font-size:17.5px}
+.say p{margin:0 0 10px}.say p:last-child{margin:0}
+.say .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.muted{color:var(--muted)}
+ul,ol{padding-left:1.3em}
+li{margin:.2em 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{font-size:14px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:2px 9px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:15.5px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+@media (max-width:560px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+.five{counter-reset:f;list-style:none;padding:0;display:grid;gap:10px}
+.five li{counter-increment:f;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px 12px 52px;position:relative;margin:0}
+.five li::before{content:counter(f);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:8px;background:var(--accent);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+details.fc{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin:0 0 10px;box-shadow:var(--shadow)}
+details.fc>summary{list-style:none;cursor:pointer;padding:14px 124px 14px 16px;position:relative;font-weight:600}
+details.fc>summary::-webkit-details-marker{display:none}
+details.fc>summary::after{content:"Hiện đáp án";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
+details.fc[open]>summary::after{content:"Ẩn"}
+details.fc.more>summary::after{content:"Xem"}
+details.fc.more[open]>summary::after{content:"Ẩn"}
+details.fc>summary .tag{font-weight:500}
+details.fc .ans{padding:0 16px 14px;border-top:1px dashed var(--border)}
+details.fc .ans>:first-child{margin-top:12px}
+@media (max-width:560px){details.fc>summary{padding-right:16px;padding-bottom:36px}details.fc>summary::after{top:auto;bottom:10px;transform:none;left:16px;right:auto}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.flow{display:flex;align-items:stretch;gap:6px;margin:12px 0}
+.flow .node{flex:1 1 0;min-width:0;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:14.5px;line-height:1.4}
+.flow .node b{display:block;font-size:14.5px}
+.flow .node span{color:var(--muted);font-size:13px}
+.flow .node.hl{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.flow .node.okn{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.flow .node.warnn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.flow .arr{flex:none;align-self:center;color:var(--muted);font-size:18px;line-height:1}
+.flow-note{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}
+.pyr{display:grid;gap:4px;justify-items:center;margin:12px 0}
+.pyr div{border:1px solid var(--border);border-radius:9px;padding:6px 10px;text-align:center;font-size:14px;line-height:1.4}
+.pyr .p1{width:46%;background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.pyr .p2{width:70%;background:var(--surface-2)}
+.pyr .p3{width:94%;background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+@media (max-width:560px){.pyr .p1,.pyr .p2,.pyr .p3{width:100%}}
+#e2e td:nth-child(2) code{white-space:nowrap;overflow-wrap:normal}
+#e2e td:first-child{min-width:140px}
+@media (max-width:640px){.flow{flex-direction:column}.flow .arr{transform:rotate(90deg);align-self:center}}
+.periods{display:flex;gap:4px;align-items:stretch;margin:12px 0;overflow-x:auto;padding-bottom:4px}
+.periods .pc{flex:1 0 74px;border-radius:9px;padding:7px 8px;font-size:12.5px;line-height:1.35;text-align:center;border:1px solid var(--border)}
+.periods .pc b{display:block;font-size:14px}
+.periods .lock{background:var(--fall-soft);color:var(--fall)}
+.periods .open{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.periods .anchor{flex:none;display:flex;align-items:center;padding:0 8px;font-size:12px;font-weight:700;color:var(--bad);border-left:3px solid var(--bad);white-space:nowrap}
+.jwt{display:flex;flex-wrap:wrap;gap:0;font-family:Consolas,ui-monospace,monospace;font-size:14px;margin:10px 0}
+.jwt span{padding:6px 10px}
+.jwt .h{background:var(--bad-soft);color:var(--bad);border-radius:8px 0 0 8px}
+.jwt .p{background:var(--accent-soft);color:var(--accent)}
+.jwt .s{background:var(--ok-soft);color:var(--ok);border-radius:0 8px 8px 0}
+.jwt .d{background:var(--surface-2);color:var(--muted)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--border)}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+.claim{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin:0 0 10px}
+.claim h4{margin:0 0 4px;font-size:16px}
+.claim .q{color:var(--muted);font-size:15px;margin:0 0 6px}
+.claim .a{margin:0;font-size:15.5px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{width:19px;height:19px;margin-top:4px;flex:none;accent-color:var(--accent)}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin:0 0 8px}
+.tl .t{flex:none;font-variant-numeric:tabular-nums;font-weight:700;font-size:14.5px;min-width:104px;color:var(--accent)}
+.tl li.past{opacity:.55}
+.tl li.now{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
+.tl li.now .t::after{content:"Đang ở đây";display:block;font-size:12px;font-weight:600;color:var(--bg);background:var(--accent);border-radius:999px;padding:0 8px;margin-top:4px;width:max-content}
+.tl input{width:19px;height:19px;margin-top:3px;flex:none;accent-color:var(--accent)}
+.tl input:checked~.d{text-decoration:line-through;color:var(--muted)}
+@media (max-width:560px){.tl li{flex-wrap:wrap}.tl .t{min-width:0}}
+#timer{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:10px 12px;width:240px}
+#timer .disp{font-variant-numeric:tabular-nums;font-size:38px;font-weight:700;text-align:center;line-height:1.1;margin:2px 0 8px}
+#timer .pre,#timer .ctl{display:flex;gap:6px;justify-content:center;margin:0 0 6px}
+#timer .pre .btn,#timer .ctl .btn{padding:4px 10px;font-size:13.5px}
+#timer .lbl{font-size:12.5px;color:var(--muted);text-align:center;margin:0 0 2px}
+#timer.low .disp{color:var(--warn)}
+#timer.done .disp{color:var(--bad)}
+#timer.done{animation:pulse 1s 3}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--bad) 35%,transparent)}}
+#timer.min{width:auto;padding:6px}
+#timer.min .body{display:none}
+#timer .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#timer .head b{font-size:13px}
+@media (max-width:560px){#timer{left:16px;right:16px;width:auto;bottom:12px}#timer.min{left:auto}}
+@media print{header.top,#timer,.no-print,.row .btn{display:none!important}body{background:#fff;color:#000}main{padding:0}details.fc{break-inside:avoid}}
+.pts{margin:4px 0 10px}
+.pts li{margin:.3em 0;font-size:16.5px}
+.say .pts{margin:0;padding-left:1.2em}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Minh Trí Consulting · Full-stack Developer<small>Quick Technical với anh Dũng · Thứ Hai 09/11/2026, 14:00–14:30 · Microsoft Teams</small></div>
+    <button class="btn" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối">◐ Giao diện</button>
+  </div>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#canh-bao">Đã chốt</a>
+    <a href="#tom-tat">Tờ 1 trang</a>
+    <a href="#nen">Ôn 1 giờ</a>
+    <a href="#chuan">Đáp án chuẩn</a>
+    <a href="#gioi-thieu">Giới thiệu</a>
+    <a href="#du-an">Dự án</a>
+    <a href="#claim">Bảng claim</a>
+    <a href="#ky-thuat">10 câu kỹ thuật</a>
+    <a href="#e2e">E2E Playwright</a>
+    <a href="#dinh-huong">Định hướng</a>
+    <a href="#lich">Lịch</a>
+    <a href="#teams">Teams</a>
+  </nav>
+</header>
+
+<main>
+<p class="viewnote">Đây là bản xem của file <code>interview-prep/minh-tri-consulting-full-stack-developer.md</code>. Muốn sửa nội dung thì sửa file .md, không sửa file này. Đồng hồ bấm giờ nằm ở góc dưới bên phải; dấu tích của bạn được lưu trên trình duyệt này.</p>
+
+<section id="canh-bao">
+  <h2><span class="n">!</span>Đọc trước khi tập</h2>
+  <div class="callout ok">
+    <h3>Đã chốt ngày 08/11: 5 chỗ form nói khác code</h3>
+    <p>Bạn đã quyết từng chỗ, nên câu nói dưới đây là bản cuối. Các mục khác trong trang đã sửa theo.</p>
+    <ol>
+      <li><span class="b ok">✅ đã chốt</span> <b>SSO Microsoft Entra ID: nói là cách đăng nhập của hệ thống, đúng như form</b> (bạn quyết). Phần bạn làm thật, theo lời bạn kể ngày 08/11: tích hợp thư viện MSAL, mở popup đăng nhập bằng tài khoản công ty, lưu token để đăng nhập. Code đó nằm trên repo công ty, không có trên máy hay trên GitHub của bạn. Chỉ nhận "em làm" cho đúng phần đó. Xác minh token ở backend, chặn người ngoài, làm mới token thì nói theo kiểu "theo chuẩn thì…". Câu nói, các câu hỏi tiếp theo và câu nối khi anh Dũng đối chiếu CV nằm ở <a href="#sso">mục SSO</a> dưới bảng claim.</li>
+      <li><span class="b ok">✅ có thật</span> <span class="b info">sửa kết luận cũ</span> <b>E2E Playwright: có thật, ở dự án QA/QC.</b> Lần scout trước chỉ quét ổ đĩa nên ghi "không có file test Playwright", và kết luận đó sai. Repo công khai <code>NgoDat2003/qaqc_fe</code> (05–06/2026, bạn commit) có bộ Playwright E2E khoảng 50 test, gồm 5 vai trò, một luồng vòng đời QAM → QC → SM → QAM, cùng test phân quyền, test hồi quy, smoke và preflight. Bạn không cần bịa gì, chỉ cần hiểu bộ test của chính mình: đọc <a href="#e2e">mục E2E Playwright</a>. Giữ E2E ở dự án QA/QC, đừng chuyển sang hệ thống hợp đồng, vì bên đó test bằng Jest. Cypress thì chưa dùng thực tế; câu nói cũng ở mục E2E.</li>
+      <li><span class="b ok">✅ đã chốt</span> <b>Số năm</b> (bạn đồng ý). Câu nói: "Dạ 1,5 năm là em tính cả Node.js với Express từ 2024. PostgreSQL em dùng thực tế từ tháng 5 năm nay ở dự án QA/QC, còn NestJS từ tháng 7 ở hệ thống hợp đồng, đều ở TTVH." ETL bị hỏi thì kể phần tích hợp kênh Lazada ở TADALABS (2025) và phần đối soát, xuất SAP ở TTVH (2026).</li>
+      <li><span class="b ok">✅ đã chốt</span> <b>Dry-run và chữ "transaction" trong form</b> (bạn đồng ý). Câu nói: "Dạ em tách bằng cách chỉ cho bước chốt được ghi. Bước mô phỏng là API chỉ đọc: gọi hàm tính thuần trên dữ liệu hiện tại, trả về lịch mới và phần chênh lệch. Nó không ghi gì nên không cần transaction, cũng không để lại bản nháp. Bước chốt mới mở transaction: khóa dòng hợp đồng bằng <code>SELECT … FOR UPDATE</code>, kiểm tra <code>updatedAt</code> để không ghi đè người vừa sửa (409), tính lại bằng đúng hàm đó với mốc khóa mới nhất, xóa và sinh lại các kỳ còn PENDING sau mốc khóa, ghi audit, rồi commit một lần. Lỗi ở bước nào thì rollback hết." Đừng nói "em mở transaction rồi rollback cho phần mô phỏng".</li>
+      <li><span class="b ok">✅ đã chốt</span> <b>Khóa kỳ và xóa hợp đồng</b> (bạn quyết: chưa làm là vì chưa kịp, nói cho đúng nghiệp vụ). Câu nói: "Dạ kỳ đã chốt thì không sửa trực tiếp. Kỳ đã xuất SAP không đổi khỏi PAID được (403), điều khoản chi tiền bị khóa (403), phụ lục chỉ sinh lại các kỳ chưa trả sau mốc khóa. Về nghiệp vụ, hợp đồng đã có kỳ xuất SAP thì không được xóa cứng, vì mất dấu vết để đối chiếu với SAP. Muốn kết thúc thì đi qua thanh lý; chỉ hợp đồng tạo nhầm, chưa phát sinh thanh toán mới được xóa. Phần chặn xóa đó em chưa kịp làm trước khi nghỉ. Nếu làm, em kiểm tra ở service trước khi xóa: có kỳ PAID hoặc log xuất SAP thì trả 409 và gợi ý thanh lý. Rồi em đổi khóa ngoại của log xuất từ <code>ON DELETE CASCADE</code> sang <code>ON DELETE RESTRICT</code> để DB chặn thêm một lớp." Vẫn tránh chữ "mọi".</li>
+    </ol>
+    <p><b>Chưa có nguồn</b> (không phải mâu thuẫn, chỉ kể đúng những gì bạn nhớ chắc): file workflow n8n (tìm chưa hết ổ), con số "1–2 giờ/ngày", "100%", "toàn bộ bill kẹt".</p>
+  </div>
+  <div class="callout warn">
+    <h3>Kiểm tra bản CV đã nộp</h3>
+    <p>Tài liệu này soạn theo file <code>CV_Ngo_Quoc_Dat_Fullstack_Developer.pdf</code> ở thư mục gốc. File đó sửa lần cuối lúc 16:12 ngày 31/10, tức sau lúc bạn nộp form (10:07 ngày 29/10). Bạn mở lại bản đã upload (bấm "Chỉnh sửa phản hồi" trong email của Google Biểu mẫu) và so 3 chỗ: chức danh và tháng bắt đầu ở TADALABS, số cửa hàng, dòng Công nghệ của từng công ty. Chỗ nào khác thì nói theo bản đã upload, vì anh Dũng cầm bản đó.</p>
+  </div>
+  <p class="muted" style="font-size:14px">Hợp đồng chuẩn bị (bản thắng của brainstorm --ultra): <code>plans/reports/brainstorm-261108-1052-minh-tri-interview-prep.md</code>.</p>
+</section>
+
+<section id="tom-tat">
+  <h2><span class="n">1</span>Tờ 1 trang (đọc lại sáng thứ Hai)</h2>
+  <div class="callout info">
+    <p><b>Buổi này là gì.</b> Thư mời ghi rõ: "để hai bên có thể trao đổi rõ hơn về các yêu cầu kỹ thuật cũng như định hướng công việc". Anh Dũng đã đọc form và CV của bạn rồi mới mời. 30 phút chỉ đủ khoảng 6–10 câu, và gần như chắc chắn bám vào chính những gì bạn viết trong form. Đây là buổi kiểm chứng claim, không phải thi đố.</p>
+  </div>
+  <h3>5 điều phải nhớ</h3>
+  <ol class="five">
+    <li><b>Mở bằng kết quả, rồi mới tới cách làm.</b> Ví dụ: "Kế toán xuất bút toán sang SAP B1 đúng kỳ, không trùng. Em làm vậy bằng ba lớp…"</li>
+    <li><b>Xương sống là phần đã xác minh.</b> Gồm chống xuất trùng 3 lớp, khóa kỳ đã xuất (403), mốc khóa và Dry-run (API mô phỏng chỉ đọc), lịch thanh toán tự sinh, contract-first (DTO, OpenAPI, Orval), và bộ Playwright E2E ở dự án QA/QC. Phần nào chưa điền thì nói đúng chữ trong form rồi dừng. Năm chỗ form khác code thì nói theo câu ở khối <b>Đã chốt</b> đầu trang. Câu hỏi lý thuyết thì nói theo mục <a href="#chuan">Đáp án miệng chuẩn</a> ngay dưới.</li>
+    <li><b>Số liệu dùng đúng như bản anh Dũng cầm.</b> Chuỗi <b>200+</b> cửa hàng (không phải 300+), 100+ hợp đồng, 1–2 giờ/ngày. Bỏ các chữ "100%" và "toàn bộ" nếu không chứng minh được.</li>
+    <li><b>Bí thì:</b> "Dạ cho em vài giây sắp xếp ý ạ." Sau đó trả lời theo thứ tự: định nghĩa, cách hoạt động, một ví dụ. Không biết thật thì nói: "Phần này em chưa làm thực tế, theo em hiểu thì…, nếu gặp em sẽ…".</li>
+    <li><b>Bị vặn mức tự chấm "thiết kế và tối ưu hệ thống"</b> thì nói phạm vi thật (xem Câu hiệu chỉnh ở mục Bảng claim). Không tự hạ mức trước khi bị hỏi.</li>
+  </ol>
+  <h3>Tờ từ khóa</h3>
+  <p class="muted">Liếc trước giờ vào, không đọc trong lúc nói.</p>
+  <div class="card">
+    <p><b>Mở</b></p>
+    <div class="chips"><span class="chip">Fullstack</span><span class="chip">React/Next.js + NestJS/PostgreSQL</span><span class="chip">1 năm 8 tháng</span><span class="chip">TADALABS ERP/POS</span><span class="chip">TTVH hợp đồng 100+, SAP B1, n8n</span></div>
+    <p><b>Dự án</b></p>
+    <div class="chips"><span class="chip">Turborepo</span><span class="chip">DTO → OpenAPI → Orval</span><span class="chip">lịch thanh toán: chu kỳ, miễn tiền thuê, fit-out, lẻ ngày</span><span class="chip">Dry-run = API <code>simulate</code> chỉ đọc, chung hàm tính với lúc lưu</span><span class="chip">mốc khóa = kỳ đã trả hoặc đã xuất gần nhất</span><span class="chip">khóa kỳ PAID/403</span><span class="chip">chống trùng 3 lớp</span><span class="chip"><code>FOR UPDATE</code> + <code>updatedAt</code> (409)</span><span class="chip">đăng nhập Entra ID qua MSAL (popup, tài khoản công ty), phiên JWT trong cookie httpOnly, RBAC 4 vai trò</span><span class="chip">đối soát 08:00</span></div>
+    <p><b>Nền</b></p>
+    <div class="chips"><span class="chip">JWT: header.payload.signature; <code>verify</code> khác <code>decode</code>. Hệ thống em: access/refresh trong cookie httpOnly, refresh xoay vòng. Token Entra: RS256, xác minh bằng JWKS, kiểm <code>iss</code>, <code>aud</code>, <code>exp</code></span><span class="chip">E2E ở QA/QC: khoảng 50 test, 5 vai trò · đăng nhập qua API, mỗi vai trò một context · <code>data-testid</code> · runId · <code>E2E_ALLOW_MUTATION</code> · trace khi chạy lại</span><span class="chip">Event loop: timers, poll, check; <code>nextTick</code> chạy trước Promise</span><span class="chip">API v1→v2: expand, migrate, contract</span><span class="chip">Memory leak: chụp 3 heap snapshot</span><span class="chip">Hủy request: AbortController, signal</span><span class="chip">Vòng đời request NestJS: guard, interceptor, pipe</span></div>
+    <p><b>EPM</b></p>
+    <div class="chips"><span class="chip">NUMERIC</span><span class="chip">transaction</span><span class="chip">ON CONFLICT</span><span class="chip">watermark</span><span class="chip">materialized view</span><span class="chip"><code>SUM() OVER</code></span><span class="chip">EXPLAIN ANALYZE</span></div>
+  </div>
+  <details class="fc more">
+    <summary>Thông tin buổi phỏng vấn</summary>
+    <div class="ans">
+      <dl class="kv">
+        <dt>Vòng</dt><dd>Chưa rõ có mấy vòng. Mới biết vòng này là Quick Technical Interview.</dd>
+        <dt>Hình thức</dt><dd>Online, 30 phút, 14:00–14:30 thứ Hai 09/11/2026, với anh Dũng, cố vấn kỹ thuật của Minh Trí Consulting.</dd>
+        <dt>Nền tảng</dt><dd>Microsoft Teams (link <code>teams.microsoft.com</code> trong thư mời).</dd>
+        <dt>Độ khó</dt><dd>Chưa rõ, thiếu dữ liệu. Không tìm thấy review nào.</dd>
+        <dt>Điểm lạ</dt><dd>Chưa biết có live coding hay chia sẻ màn hình không (hỏi HR trong email xác nhận).</dd>
+        <dt>Công ty</dt><dd>Chỉ có đoạn tự giới thiệu trong form. Minh Trí phát triển Web App quản trị tài chính và kinh doanh (EPM), gồm biểu mẫu nhập liệu nghiệp vụ, tích hợp và xử lý dữ liệu từ nhiều nguồn, tính chỉ tiêu tài chính, và Executive Dashboards. Stack trong form: Node.js/NestJS (TypeScript), React, RESTful API, PostgreSQL, Data Integration/ETL. Chữ ký email ghi địa chỉ 454 Võ Chí Công, P. Long Trường.</dd>
+        <dt>Người nghe</dt><dd>Vòng đã biết (anh Dũng, cố vấn kỹ thuật) → <code>peer-tech</code>. Thư mời có nhắc "định hướng công việc", nên chuẩn bị thêm vài câu <code>hiring-manager</code> <span class="b info">suy luận</span>.</dd>
+      </dl>
+    </div>
+  </details>
+</section>
+
+<section id="nen">
+  <h2><span class="n">⚡</span>Ôn technical 1 giờ: từ nền tới thực tế</h2>
+  <p>Lộ trình 1 giờ, đi từ nền tới thực tế. Mỗi khối 15 phút: đọc bảng, che cột phải rồi tự nói lại từng dòng; xong thì mở các câu liên quan, và kết bằng một câu nối với dự án của bạn.</p>
+  <h3>Khối 1 (15 phút): JavaScript và TypeScript</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Chủ đề</th><th>Nói gọn</th></tr></thead><tbody>
+    <tr><td><code>var</code>, <code>let</code>, <code>const</code></td><td><code>var</code> có phạm vi cả hàm và bị kéo lên đầu (hoisting); <code>let</code>, <code>const</code> có phạm vi trong khối; <code>const</code> không gán lại được, nhưng object bên trong vẫn sửa được.</td></tr>
+    <tr><td><code>==</code> và <code>===</code></td><td><code>==</code> ép kiểu rồi mới so; <code>===</code> so cả kiểu. Luôn dùng <code>===</code>.</td></tr>
+    <tr><td>Closure</td><td>Hàm nhớ được biến của nơi nó được tạo ra, kể cả khi hàm cha đã chạy xong. Ví dụ hàm đếm, debounce.</td></tr>
+    <tr><td>Promise, async/await</td><td>Promise là kết quả sẽ có trong tương lai; async/await là cách viết Promise cho dễ đọc; bắt lỗi bằng try/catch; <code>Promise.all</code> chạy song song.</td></tr>
+    <tr><td><code>this</code>, arrow function</td><td><code>this</code> tùy vào cách hàm được gọi; arrow function không có <code>this</code> riêng mà lấy <code>this</code> ở ngoài.</td></tr>
+    <tr><td><code>interface</code> và <code>type</code></td><td>Đều mô tả kiểu dữ liệu; <code>interface</code> mở rộng được bằng <code>extends</code>; <code>type</code> làm được union, ví dụ một giá trị là chuỗi hoặc số.</td></tr>
+    <tr><td><code>any</code>, <code>unknown</code>, generic</td><td><code>any</code> tắt kiểm tra kiểu; <code>unknown</code> bắt kiểm tra trước khi dùng. Generic là viết một hàm dùng được cho nhiều kiểu mà vẫn giữ kiểu.</td></tr>
+  </tbody></table></div>
+  <p><b>Ôn thêm:</b> Không có câu nào khác cho khối này; đọc kỹ bảng là đủ.</p>
+  <div class="say"><p><b>Nối với dự án:</b> "Dạ Bên em dùng TypeScript cả frontend lẫn backend; type của API sinh tự động bằng Orval, nên backend đổi API là frontend báo lỗi ngay lúc build."</p></div>
+  <h3>Khối 2 (15 phút): Backend với Node.js, NestJS, REST</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Chủ đề</th><th>Nói gọn</th></tr></thead><tbody>
+    <tr><td>REST</td><td>Mỗi tài nguyên có một URL, dùng HTTP method (GET, POST, PUT, DELETE) để thao tác, server không lưu trạng thái giữa các request (stateless).</td></tr>
+    <tr><td>Middleware</td><td>Hàm chạy giữa request và handler, gọi <code>next()</code> để đi tiếp; dùng để log, xác thực, đọc body.</td></tr>
+    <tr><td>Dependency injection</td><td>Class không tự new thứ nó cần, mà khai báo trong constructor, NestJS tạo sẵn và đưa vào. Dễ thay thế, test thì đưa bản giả vào, cả app dùng chung một instance.</td></tr>
+    <tr><td>JwtStrategy (Passport)</td><td>Quy định lấy token ở đâu, kiểm chữ ký và hạn bằng key nào, xong trả về user để gắn vào request. <code>JwtAuthGuard</code> gắn lên route sẽ chạy strategy này; sai thì trả 401.</td></tr>
+    <tr><td>Queue: BullMQ với Redis</td><td>Việc chạy lâu thì đẩy thành job vào hàng đợi trên Redis rồi trả lời ngay; worker chạy nền lấy ra làm, có thử lại, hẹn giờ. Chưa dùng thực tế thì nói "em nắm khái niệm".</td></tr>
+  </tbody></table></div>
+  <p><b>Ôn thêm:</b> Event loop (câu 2), JWT (câu 1), vòng đời request NestJS (câu 6) ở <a href="#ky-thuat">mục 10 câu kỹ thuật</a>; idempotent, PUT, PATCH, status code (câu 12) ở <a href="#chuan">mục Đáp án chuẩn</a>.</p>
+  <div class="say"><p><b>Nối với dự án:</b> "Dạ Ở hệ thống hợp đồng, <code>JwtAuthGuard</code> chạy trước, rồi <code>PermissionsGuard</code> kiểm quyền theo 4 vai trò; token nằm trong cookie httpOnly, refresh token xoay vòng."</p></div>
+  <h3>Khối 3 (15 phút): Database</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Chủ đề</th><th>Nói gọn</th></tr></thead><tbody>
+    <tr><td>Khóa chính, khóa ngoại, chuẩn hóa</td><td>Khóa chính định danh một dòng; khóa ngoại trỏ sang khóa chính của bảng khác; chuẩn hóa là mỗi thông tin chỉ lưu ở một chỗ.</td></tr>
+    <tr><td><code>INNER JOIN</code> và <code>LEFT JOIN</code></td><td><code>INNER</code> chỉ lấy dòng khớp ở cả hai bảng; <code>LEFT</code> lấy hết bảng bên trái, không khớp thì cột bên phải là null.</td></tr>
+    <tr><td><code>WHERE</code> và <code>HAVING</code></td><td><code>WHERE</code> lọc trước khi gom nhóm; <code>HAVING</code> lọc sau <code>GROUP BY</code>.</td></tr>
+  </tbody></table></div>
+  <p><b>Ôn thêm:</b> Index (câu 13), transaction và isolation level (câu 5), khóa lạc quan và bi quan (câu 4), chống trùng (câu 3) ở <a href="#chuan">mục Đáp án chuẩn</a>; lưu tiền bằng NUMERIC (câu 7) ở <a href="#ky-thuat">mục 10 câu kỹ thuật</a>.</p>
+  <div class="say"><p><b>Nối với dự án:</b> "Dạ Bảng kỳ thanh toán có index ghép theo hợp đồng, trạng thái và ngày cuối kỳ; lúc lưu khóa dòng bằng FOR UPDATE và kiểm updatedAt để không ghi đè người vừa sửa (409)."</p></div>
+  <h3>Khối 4 (15 phút): Frontend với React, Next.js</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Chủ đề</th><th>Nói gọn</th></tr></thead><tbody>
+    <tr><td><code>props</code> và <code>state</code></td><td><code>props</code> do cha truyền xuống, chỉ đọc; <code>state</code> là của chính component, đổi thì component vẽ lại.</td></tr>
+    <tr><td>Virtual DOM, <code>key</code></td><td>React vẽ ra cây mới, so với cây cũ, chỉ cập nhật chỗ đổi. <code>key</code> giúp nhận ra từng phần tử trong list; dùng id, không dùng index.</td></tr>
+    <tr><td>Controlled và uncontrolled</td><td>Controlled là giá trị input nằm trong state; uncontrolled là giá trị nằm ở DOM, đọc qua ref, như React Hook Form.</td></tr>
+  </tbody></table></div>
+  <p><b>Ôn thêm:</b> useEffect, server state và client state (câu 15), Next.js (câu 16), XSS và CSRF (câu 14) ở <a href="#chuan">mục Đáp án chuẩn</a>; tối ưu render và form (câu 10), cancel request (câu 5) ở <a href="#ky-thuat">mục 10 câu kỹ thuật</a>.</p>
+  <div class="say"><p><b>Nối với dự án:</b> "Dạ Ở POS, giỏ hàng nhiều hóa đơn để Zustand, danh mục sản phẩm để TanStack Query; form hợp đồng dùng React Hook Form với Zod, ràng buộc nhiều ô bằng superRefine."</p></div>
+  <div class="callout warn"><p><b>Khi bí:</b> (0) Quên cái mình đã từng dùng, như JWT: xin vài giây, rồi kể nó chạy thế nào trong dự án ("ở hệ thống em, đăng nhập xong thì…"), lý thuyết sẽ nhớ ra dần theo. (1) Nghe chưa rõ thì hỏi lại: "Dạ ý anh là… phải không ạ?". (2) Biết một phần thì nói phần biết: "Dạ phần này em nắm ở mức dùng được; theo em hiểu thì…". (3) Không biết gì thì nói thẳng và nói cách sẽ học: "Dạ cái này em chưa dùng nên chưa nắm; nếu gặp em sẽ đọc tài liệu chính thức và thử một ví dụ nhỏ trước ạ." (4) Bí liền hai câu thì dùng câu hiệu chỉnh rồi kéo về phần mạnh: "Dạ mức đó em chấm theo phần em tự thiết kế và dựng từ đầu là hệ thống hợp đồng; kiến thức nền sâu em đang củng cố thêm. Nếu được, em kể anh cách em xử lý một bài toán thật ở hệ thống đó ạ." Không bịa, không xin lỗi nhiều lần, không nói "em toàn vibe code".</p></div>
+</section>
+
+<section id="chuan">
+  <h2><span class="n">★</span>Đáp án miệng chuẩn: 16 câu lý thuyết</h2>
+  <p>Mỗi câu viết theo cách hiểu: nói cái ý chính trước, như "nó giải quyết chuyện gì" hay "khác nhau ở chỗ nào", rồi mới tới chi tiết. <b>Trả lời</b> là 3–4 ý nói theo thứ tự, khoảng 30–45 giây. <b>Dễ nhớ</b> là câu móc để nhớ, không cần nói ra. <b>Hỏi thêm</b> là câu hay bị hỏi tiếp. Nói lại bằng lời của bạn, đủ ý là được.</p>
+  <div class="callout info"><p>Bị hỏi chi tiết "bên em làm thế nào" thì dùng thêm khối <a href="#canh-bao">Đã chốt</a>, <a href="#claim">bảng claim</a>, <a href="#sso">mục SSO</a> và <a href="#e2e">mục E2E</a>.</p></div>
+  <div class="row no-print">
+    <button class="btn" type="button" data-expand="chuan">Mở hết đáp án</button>
+    <button class="btn" type="button" data-timer="45">⏱ Bấm 45 giây</button>
+  </div>
+
+  <h3>Chủ đề anh Dũng dễ hỏi từ form</h3>
+  <details class="fc">
+    <summary>1. Dry-run (tính thử trước khi lưu) làm thế nào cho đúng? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Dry-run là cho người dùng xem trước kết quả mà chưa lưu gì. Em tách phần tính và phần lưu thành hai phần riêng.</li><li>Khi xem trước, hệ thống tính lịch thanh toán và tổng tiền cho hợp đồng gốc, phụ lục hay thanh lý để người dùng xem, không ghi gì vào database.</li><li>Khi bấm chốt, hệ thống mở <b>transaction</b>, tính lại bằng dữ liệu mới nhất rồi mới lưu.</li><li>Hai bước dùng chung một hàm tính, nên số lưu và số xem trước luôn khớp.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Như bấm "xem trước bản in" trước khi in thật.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Lỡ có người sửa hợp đồng giữa lúc xem và lúc chốt thì sao?"</i> → Lúc xem, client giữ phiên bản của hợp đồng, tức thời điểm cập nhật cuối (updatedAt). Khi chốt thì gửi kèm phiên bản đó lên server. Trong transaction, server so với phiên bản hiện tại: khác nghĩa là đã có người sửa, thì rollback và báo người dùng tải lại bản mới (409). Khớp thì mới tính lại và lưu.</li><li><i>"Sao không lưu bản nháp?"</i> → Em làm theo nhu cầu của người dùng. Hợp đồng nhập lên hệ thống là hợp đồng đã ký xong, nên không có bước soạn hay duyệt nháp; thêm bản nháp chỉ làm thêm thao tác. Bản nháp hợp khi cần lưu dở hoặc duyệt nhiều bước, còn ở đây thì không.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>2. Khóa kỳ (period locking) làm thế nào? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Khóa kỳ là theo nguyên tắc kế toán: kỳ đã chốt, tức đã thanh toán hoặc đã xuất sang kế toán, thì không được thay đổi, vì số liệu đó đã dùng để báo cáo và đối chiếu.</li><li>Về kỹ thuật, trước mọi thao tác ghi, backend kiểm tra kỳ đó đã chốt chưa; chốt rồi thì từ chối và trả lỗi 403.</li><li>Cần điều chỉnh thì không sửa kỳ cũ, mà ghi điều chỉnh vào kỳ đang mở. Bên em là tạo <b>phụ lục</b>, hệ thống chỉ tính lại các kỳ chưa thanh toán.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Sổ đã ký chốt thì không tẩy xóa; sai thì ghi dòng điều chỉnh ở trang mới.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Có chặn ở database không, ví dụ bằng trigger?"</i> → Em chưa làm trigger ở database. Hiện mọi thao tác ghi đều đi qua API, nên chặn ở service là đủ cho phạm vi này; em không muốn làm phức tạp khi chưa cần. Nếu sau này có đường ghi khác như script, ETL hay hệ thống khác ghi thẳng vào database, em sẽ thêm trigger hoặc ràng buộc ở database để chặn thêm một lớp.</li><li><i>"Sao trả 403 mà không trả 409?"</i> → 403 là không ai được sửa nữa, bất kể vai trò. Dùng 409 hay 422 cũng được, miễn có mã lỗi riêng để frontend hiện đúng thông báo.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>3. Hai người bấm cùng lúc, chống xử lý trùng thế nào? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Để chặn trùng thì dùng <b>transaction</b>, trong đó <code>SELECT … FOR UPDATE</code> khóa dòng hợp đồng: request khác muốn sửa dòng đó phải chờ request đầu xong.</li><li>Khóa xong phải kiểm tra lại điều kiện, ví dụ kỳ này đã xuất chưa, rồi mới ghi. Nếu không, request thứ hai chờ xong vẫn ghi trùng.</li><li>Chốt chặn cuối là <b>unique</b> ở database, đặt trên đúng thứ không được trùng: tạo hợp đồng thì unique theo mã hợp đồng, xuất theo kỳ thì unique theo hợp đồng và kỳ. Request thứ hai bị từ chối và trả 409.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Đặt vé xem phim: một ghế chỉ bán được một lần.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Idempotency key là gì?"</i> → Là một mã duy nhất client tạo cho mỗi thao tác, ví dụ một UUID, gửi kèm request trong header Idempotency-Key. Server lưu mã đó cùng kết quả. Nếu cùng mã gửi lại, do bấm hai lần hay mạng chập chờn nên gửi lại, server không làm lại mà trả kết quả cũ. Giống mã đơn hàng: gửi lại cùng mã thì không tạo đơn mới.</li><li><i>"Idempotency key khác unique chỗ nào?"</i> → Unique chặn ở database theo dữ liệu nghiệp vụ, trùng thì báo lỗi 409. Idempotency key chặn theo từng lần gọi, gọi lại thì trả đúng kết quả cũ chứ không báo lỗi. Hai cái dùng bổ sung cho nhau.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>4. Khóa lạc quan và khóa bi quan khác gì? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li><b>Khóa bi quan</b> là khóa trước rồi mới làm, bằng <code>SELECT … FOR UPDATE</code>: đang có request xử lý thì request sau phải chờ xong mới chạy tiếp.</li><li><b>Khóa lạc quan</b> thì không khóa, mà thêm cột version hoặc updatedAt. Lúc lưu so giá trị đó với lúc đọc; nếu đã thay đổi thì trả 409 để người dùng tải lại.</li><li>Bi quan hợp với đoạn xử lý ngắn, nhiều người tranh nhau; lạc quan hợp với form mở sửa lâu, ít khi đụng nhau.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Bi quan như khóa cửa phòng họp; lạc quan như Git push bị từ chối vì có người push trước.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Deadlock là gì, tránh sao?"</i> → Là hai transaction mỗi bên giữ một khóa và chờ khóa của bên kia, nên chờ nhau mãi. Tránh bằng cách luôn khóa theo cùng một thứ tự, ví dụ sắp theo id, để khóa lần lượt, và giữ transaction ngắn. PostgreSQL tự phát hiện deadlock và hủy một bên, nên code bắt lỗi rồi thử lại.</li><li><i>"Dùng cả hai cùng lúc được không?"</i> → Được. Lạc quan để không ghi đè người vừa sửa, bi quan cho đoạn tính toán ngắn bên trong transaction.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>5. Transaction và isolation level? PostgreSQL mặc định mức nào? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Transaction là gom nhiều thao tác thành một khối theo <b>ACID</b>, làm hết hoặc không làm gì.</li><li><b>Isolation level</b> là quyết định transaction thấy dữ liệu ở thời điểm nào. PostgreSQL có 3 mức.</li><li><b>Read Committed</b> (mặc định) là lấy dữ liệu tại thời điểm thực thi từng câu lệnh, nên đọc lại có thể ra số khác. <b>Repeatable Read</b> là lấy dữ liệu tại thời điểm transaction bắt đầu, nên đọc lại vẫn ra cùng số.</li><li><b>Serializable</b> cũng lấy dữ liệu lúc transaction bắt đầu, nhưng kiểm tra thêm: nếu dữ liệu mình đã đọc bị transaction khác sửa song song, làm kết quả có thể sai, thì PostgreSQL hủy một bên để chạy lại.</li></ul></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Mức</th><th>Lấy dữ liệu lúc nào</th><th>Đọc lại có ra số khác không</th></tr></thead>
+        <tbody>
+          <tr><td>Read Committed (mặc định)</td><td>lúc chạy từng câu lệnh</td><td>có thể</td></tr>
+          <tr><td>Repeatable Read</td><td>lúc transaction bắt đầu</td><td>không</td></tr>
+          <tr><td>Serializable</td><td>lúc transaction bắt đầu, kèm kiểm tra xung đột</td><td>không; xung đột thì hủy một bên</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted"><b>Dễ nhớ:</b> Ba mức khác nhau ở lúc lấy dữ liệu: từng câu lệnh, đầu transaction, đầu transaction kèm kiểm tra.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"ACID là gì?"</i> → A: làm hết hoặc không làm gì. C: dữ liệu luôn đúng ràng buộc. I: không thấy phần làm dở của nhau. D: commit rồi thì không mất.</li><li><i>"Sao không phải 4 mức?"</i> → Chuẩn SQL có 4 mức, nhưng Read Uncommitted trong PostgreSQL chạy y như Read Committed, nên thực tế còn 3.</li><li><i>"Khi nào dùng mức nào?"</i> → Read Committed cho hầu hết trường hợp, cộng với khóa đúng dòng cần khóa. Repeatable Read cho báo cáo cần nhiều câu query nhất quán. Serializable khi quy tắc nằm trên nhiều dòng mà không có ràng buộc nào chặn sẵn, ví dụ tổng tỷ lệ phân bổ không được vượt 100%.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>6. Dữ liệu tài chính đã phát sinh có được xóa không? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Dữ liệu tài chính không được xóa cứng, vì cần giữ lịch sử để đối chiếu.</li><li>Cần xóa thì chỉ đánh dấu là đã xóa (<b>soft delete</b>), dữ liệu vẫn còn.</li><li>Còn số đã ghi sổ mà bị sai thì không xóa, cũng không sửa, mà ghi thêm một <b>bút toán đảo</b>; muốn kết thúc hợp đồng thì đi qua thanh lý.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Tài chính chỉ ghi thêm, không xóa.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Soft delete có nhược điểm gì?"</i> → Dữ liệu vẫn nằm đó, nên query nào cũng phải nhớ lọc bản đã xóa.</li><li><i>"Database có chặn thêm được không?"</i> → Có: đặt khóa ngoại <code>ON DELETE RESTRICT</code>, còn dữ liệu con thì database không cho xóa dữ liệu cha.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>7. Contract-first API là gì? Được lợi gì? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Contract-first là định nghĩa rõ API trước: backend trả về thế nào, frontend dùng ra sao, để hai bên chung một format chuẩn.</li><li>Bản định nghĩa đó là file <b>OpenAPI</b>, phía backend. Frontend dùng Orval sinh ra sẵn hook TanStack Query từ file đó, đỡ mất thời gian viết tay lại từng API.</li><li>Lợi nhất là backend đổi API thì sinh lại code, frontend báo lỗi TypeScript ngay lúc build: lệch là thấy liền, không đợi lên production.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Một bản vẽ chung, hai đội cùng xây.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Code-first khác design-first thế nào?"</i> → Khác nhau ở cái gì có trước. Design-first là viết bản mô tả trước rồi mới code. Code-first là viết code trước, rồi sinh bản mô tả từ code, ví dụ từ DTO của NestJS.</li><li><i>"Đổi API mà không làm hỏng client cũ?"</i> → Chỉ thêm, không xóa hay đổi tên field cũ; thay đổi lớn thì ra version mới.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>8. Monorepo và Turborepo để làm gì? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li><b>Monorepo</b> là một repo chứa cả frontend, backend và code dùng chung, thay vì mỗi dự án một repo.</li><li>Lợi là sửa API và frontend trong cùng một lần commit, type dùng chung thì lấy thẳng, không phải đóng gói rồi cài lại.</li><li><b>Turborepo</b> là công cụ tối ưu build, test và CI cho monorepo. Nó nhanh hơn nhờ ba thứ: build đúng thứ tự phụ thuộc, chạy song song phần chạy được, và cache, phần nào không đổi thì không build lại.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Một nhà kho chung, Turborepo là người điều phối.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Khi nào không nên dùng monorepo?"</i> → Khi các dự án không liên quan nhau, do các team khác nhau quản lý; để chung chỉ thêm rối.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>9. SSO với Microsoft Entra ID chạy theo chuẩn nào? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>SSO là app mình không tự lo đăng nhập nữa, mà giao cho Microsoft. Người dùng đăng nhập ở trang Microsoft bằng tài khoản công ty, app chỉ nhận lại token để biết người đó là ai.</li><li>Chuẩn đứng sau là <b>OpenID Connect</b>, xây trên OAuth 2.0: OAuth 2.0 lo cấp quyền gọi API (access token), OpenID Connect thêm phần cho biết là ai (ID token).</li><li>Luồng là: sang trang Microsoft đăng nhập, Microsoft trả về một mã, app đổi mã đó lấy token. App chạy trên trình duyệt thì thêm <b>PKCE</b>, để ai lấy trộm được mã cũng không đổi được token.</li><li>Backend nhận token thì kiểm bằng public key của Microsoft: đúng công ty, đúng app, còn hạn thì cho vào.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Đưa thẻ nhân viên cho bảo vệ (Microsoft) kiểm, rồi nhận thẻ ra vào (token).</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"ID token khác access token thế nào?"</i> → ID token để biết ai đang đăng nhập; access token là vé để gọi API.</li><li><i>"Chặn người ngoài công ty thế nào?"</i> → Đăng ký app dạng single-tenant, chỉ tài khoản công ty vào được; bật thêm Assignment required để chỉ người được gán mới vào.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>10. Đối soát dữ liệu giữa nhiều hệ thống làm thế nào? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Đối soát là xem dữ liệu từ các phía đã khớp nhau chưa, ví dụ doanh thu bán hàng với chứng từ kế toán.</li><li>So theo từng cấp: theo brand, theo cửa hàng, theo ngày; chỗ nào lệch mới xuống từng bill, từng dòng. Như vậy truy vết lỗi đúng và nhanh hơn.</li><li>Chỉ so chứng từ đã chốt, và cho phép lệch nhỏ do làm tròn, để không báo động giả.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Như đối chiếu sổ quỹ với sao kê ngân hàng: khớp tổng là xong, lệch mới dò từng dòng.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Job lỗi thì sao?"</i> → Job kéo dữ liệu sang các hệ thống không phải em làm; job em làm là so khớp xem dữ liệu sync qua đã đúng chưa. Theo chuẩn thì lỗi tạm như rớt mạng thì tự thử lại; lỗi do dữ liệu sai thì tách dòng đó ra, phần còn lại chạy tiếp, rồi gửi cảnh báo cho người xử lý.</li><li><i>"Chạy lại có bị trùng không?"</i> → Theo chuẩn thì phải làm <b>idempotent</b>, tức chạy lại bao nhiêu lần cũng ra cùng kết quả: mỗi dòng có khóa riêng, có rồi thì cập nhật, chưa có thì thêm (upsert).</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>11. Test E2E thế nào cho đúng? Playwright có gì hay? <span class="b info tag">từ form</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>E2E giống cho một "robot" mở trình duyệt thật, test như một người dùng. Nhưng nó chậm và dễ lỗi vặt nhất.</li><li>Nên phần lớn em viết unit test vì nhanh; E2E chỉ dùng cho luồng quan trọng như đăng nhập, phân quyền, luồng nghiệp vụ chính. Đó là <b>kim tự tháp test</b>.</li><li>Playwright thì một test chạy được nhiều vai trò, mỗi vai trò một phiên riêng, nên dễ test role này có được quyền này không. Lỗi thì có trace để xem lại từng bước.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Unit test nhiều vì nhanh; E2E ít vì chậm nhưng giống thật.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Test flaky là gì, xử lý sao?"</i> → Là test lúc qua lúc không. Thường do chờ sai hoặc dữ liệu đụng nhau; sửa đúng nguyên nhân, không dùng retry để che.</li><li><i>"Chạy E2E trên CI thế nào?"</i> → Mỗi lần mở pull request thì tự dựng database test, chạy app, chạy test, rồi lưu báo cáo và trace để xem.</li></ul>
+    </div>
+  </details>
+
+  <h3>Kiến thức nền</h3>
+  <details class="fc">
+    <summary>12. Idempotent là gì? PUT khác PATCH? Status code nào cho lỗi nào? <span class="b fall tag">nền tảng</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li><b>Idempotent</b> là gọi một hay nhiều lần cùng một API, cùng một payload, thì dữ liệu trên server vẫn như gọi một lần.</li><li>GET, PUT, DELETE là idempotent; POST thì không, vì gọi hai lần là tạo hai bản ghi.</li><li>PUT là thay cả row, tức cả đối tượng; PATCH là chỉ đổi vài column.</li><li>Status code: 200 thành công, 400 gửi sai, 401 chưa đăng nhập, 403 không có quyền, 404 không có, 409 conflict, tức bị trùng hoặc có người vừa sửa, 500 là lỗi server.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Bấm nút thang máy nhiều lần, thang vẫn chỉ tới một lần.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"DELETE lần hai trả 404, còn idempotent không?"</i> → Vẫn idempotent: trên server bản ghi vẫn là đã xóa, chỉ có mã trả về khác.</li><li><i>"Phân trang kiểu nào?"</i> → Offset là bỏ qua N dòng rồi lấy, trang càng sâu càng chậm. Cursor là lấy tiếp từ dòng cuối của trang trước, nên trang nào cũng nhanh như nhau.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>13. Khi nào thêm index? Query chậm xử lý thế nào? <span class="b fall tag">nền tảng</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Em thêm <b>index</b> cho cột khóa ngoại, vì PostgreSQL không tự tạo index cho khóa ngoại, và cho cột hay dùng sau WHERE, ORDER BY.</li><li>Đổi lại, index làm ghi dữ liệu chậm hơn và tốn chỗ, nên chỉ thêm khi có query cần.</li><li>Khi chậm thì chạy <b>EXPLAIN ANALYZE</b> xem query đang chạy thế nào: nếu đang quét cả bảng (Seq Scan) thì xem lại index.</li><li>Nếu đã dùng index, query nhanh mà API vẫn chậm, thì tối ưu phía service, như gộp các query bị N+1, hoặc cache bằng Redis cho dữ liệu ít đổi.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Index là mục lục: đọc nhanh hơn, ghi chậm hơn.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"N+1 là gì?"</i> → Là lấy danh sách một lần, rồi mỗi dòng lại hỏi database thêm một lần: 100 dòng là 101 lần hỏi. Sửa bằng cách lấy hết một lần bằng JOIN hoặc IN.</li><li><i>"Có index mà database không dùng?"</i> → Ví dụ bọc cột trong hàm như <code>lower(email)</code>, hoặc tìm kiểu <code>LIKE '%abc'</code>: mục lục không tra được từ giữa chữ.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>14. Lưu token ở đâu cho an toàn? XSS và CSRF khác gì? <span class="b fall tag">nền tảng</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Lưu token trong cookie <b>httpOnly</b>, vì JavaScript không đọc được, nên bị <b>XSS</b> cũng không lấy được. Để trong localStorage thì dễ bị lấy ra.</li><li>Để chặn thêm <b>CSRF</b> thì dùng <b>SameSite</b>, để cookie không đi theo request từ trang lạ.</li><li>(Nếu còn thời gian) Access token để hạn ngắn; refresh token mỗi lần dùng thì đổi cái mới, cái cũ bị dùng lại tức là đã lộ, thu hồi hết phiên.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> httpOnly chặn XSS lấy token; SameSite chặn CSRF mượn cookie.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"CORS có chống CSRF không?"</i> → Không hẳn. CORS chỉ chặn trang lạ đọc kết quả, còn request vẫn được gửi đi.</li><li><i>"Đăng xuất với JWT thế nào?"</i> → Xóa cookie và thu hồi refresh token ở server; access token hạn ngắn sẽ tự hết.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>15. useEffect dùng thế nào? Server state khác client state chỗ nào? <span class="b fall tag">nền tảng</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li><b>useEffect</b> là chỗ làm những việc cần chạy sau khi React vẽ xong màn hình, như gọi API, đăng ký sự kiện, đặt hẹn giờ.</li><li>Mảng dependency là danh sách "cái gì đổi thì chạy lại": không có mảng thì lần nào vẽ cũng chạy, mảng rỗng thì chạy một lần, có giá trị thì chạy lại khi giá trị đó đổi. Hàm return là dọn dẹp: gỡ sự kiện, hủy hẹn giờ, hủy request trước khi chạy lại hoặc rời trang.</li><li><b>Server state</b> là dữ liệu trả về từ API, backend giữ bản gốc. Vì người khác có thể sửa nên nó có thể cũ đi, cần cache và tải lại: giao cho <b>TanStack Query</b>.</li><li><b>Client state</b> là dữ liệu chỉ có ở phía frontend, như giỏ hàng chưa gửi, modal đang mở, tab đang chọn: dùng useState, hoặc Zustand, Redux khi cần dùng chung nhiều nơi.</li><li>Không chép dữ liệu từ API vào Zustand, vì sẽ có hai bản và dễ lệch nhau.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Effect là làm sau khi vẽ, cleanup là dọn trước khi đi. Dữ liệu mượn thì TanStack Query, dữ liệu của mình thì useState.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"staleTime là gì?"</i> → Là dữ liệu được coi là còn mới trong bao lâu; trong lúc đó TanStack Query dùng cache, không gọi lại API.</li><li><i>"Sao ở môi trường dev effect chạy hai lần?"</i> → StrictMode ở dev cố tình chạy hai lần để lộ effect quên dọn dẹp; production chỉ chạy một lần.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>16. Next.js: SSR, SSG, CSR, Server Component khác nhau thế nào? <span class="b fall tag">nền tảng</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li><b>SSR</b> là vẽ ở server mỗi lần có request; <b>SSG</b> là vẽ sẵn một lần lúc build; <b>CSR</b> là vẽ ở trình duyệt.</li><li>React thuần thì là CSR. Next.js cho chọn từng trang dùng SSR, SSG hay CSR, tùy trang đó cần SEO và cần dữ liệu mới tới đâu.</li><li><b>Server Component</b> là component chạy ở server, lấy dữ liệu xong gửi HTML xuống, và không gửi JavaScript của nó xuống trình duyệt, nên trang nhẹ hơn. Cần bấm, gõ, dùng state thì thêm <code>'use client'</code> để thành Client Component, chạy ở trình duyệt.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> SSG là món nấu sẵn, SSR là nấu khi khách gọi, CSR là đưa nguyên liệu cho khách tự nấu.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Lỗi hydration là gì?"</i> → Hydration là lúc trình duyệt gắn JavaScript vào HTML server gửi xuống. Nếu HTML hai bên vẽ ra khác nhau, ví dụ do dùng ngày giờ lúc render, thì báo lỗi; sửa bằng cách đưa phần đó vào useEffect.</li><li><i>"Next.js 15 đổi gì về cache?"</i> → fetch mặc định không còn cache, muốn cache phải khai báo rõ.</li></ul>
+    </div>
+  </details>
+</section>
+
+<section id="gioi-thieu">
+  <h2><span class="n">2</span>Giới thiệu bản thân (≤60 giây)</h2>
+  <p class="muted">Bản này dựa trên bản bạn đã duyệt ngày 03/11. TTVH chuyển sang thì quá khứ, câu cuối đổi sang EPM, OmniChat được bỏ để giữ trong 60 giây. <span class="b info">suy từ JD</span></p>
+  <div class="say">
+    <p>"Dạ em chào anh Dũng. Em là Đạt, Fullstack Developer. Frontend em làm React và Next.js, backend em làm Node.js và NestJS với PostgreSQL. Em đi làm từ tháng 3/2025, đến nay được 1 năm 8 tháng. Ở TADALABS em làm phân hệ bán hàng POS trên nền ERPNext cho chuỗi bán lẻ. Gần đây nhất ở Tập đoàn Thịnh Thế Vinh Hoa, chuỗi hơn 200 cửa hàng F&amp;B, em thiết kế và phát triển hệ thống quản lý hơn 100 hợp đồng thuê mặt bằng, giúp kế toán xuất bút toán sang SAP B1 đúng kỳ và không trùng, và em dựng job đối soát doanh thu hằng ngày, kiểm tra dữ liệu từ iPOS sync sang SAP đã khớp chưa. Bốn mảng anh chị mô tả trong form là biểu mẫu nghiệp vụ, tích hợp nhiều nguồn, tính chỉ tiêu tài chính và dashboard. Bài toán đó rất gần với những gì em vừa làm, nên em rất muốn trao đổi thêm với anh ạ."</p>
+    <div class="tools no-print"><button class="btn" type="button" data-timer="60">⏱ Tập 60 giây</button></div>
+  </div>
+  <h3>Nếu được hỏi về việc nghỉ</h3>
+  <div class="say">
+    <p>"Dạ công ty đang thu hẹp nhân sự, ngày làm việc cuối của em là 06/11 nên em có thể đi làm ngay. Quản lý trực tiếp của em là anh Trần Quang Tri, IT Manager, sẵn sàng xác nhận nếu bên mình cần ạ."</p>
+  </div>
+  <ul>
+    <li>Vế "anh Tri sẵn sàng xác nhận" chỉ nói nếu anh Tri vẫn đồng ý làm tham chiếu sau khi bạn đã nghỉ. Chưa hỏi lại thì bỏ vế đó.</li>
+    <li><i>"CV ghi TTVH là 'hiện tại'?"</i> → "Dạ CV em gửi ngày 29/10, lúc đó em vẫn còn làm ạ."</li>
+    <li>Nói xong thì dừng. Không kể khổ, không chê công ty cũ.</li>
+  </ul>
+</section>
+
+<section id="du-an">
+  <h2><span class="n">3</span>Dự án tiêu biểu: hệ thống hợp đồng + đối soát</h2>
+  <p class="muted">Form câu 4. Phần lớn đã xác minh trong code ngày 08/11.</p>
+
+  <h3>Kiến trúc (đã xác minh trong code)</h3>
+  <div class="flow" role="img" aria-label="Next.js gọi API NestJS qua hook do Orval sinh; NestJS dùng Prisma với PostgreSQL">
+    <div class="node"><b>Next.js 15 (web)</b><span>React Hook Form + Zod · TanStack Query · Zustand</span></div><div class="arr">→</div>
+    <div class="node hl"><b>Hook có type</b><span>Orval sinh từ OpenAPI, OpenAPI sinh từ DTO</span></div><div class="arr">→</div>
+    <div class="node"><b>NestJS 10 (api)</b><span>JwtAuthGuard → PermissionsGuard (RBAC 4 vai trò) → service</span></div><div class="arr">→</div>
+    <div class="node"><b>PostgreSQL</b><span>Prisma · tiền Decimal(15,2) · index ghép</span></div>
+  </div>
+  <div class="flow" role="img" aria-label="Xuất SAP: kỳ thanh toán đến hạn, sinh file Excel Journal Entry, kế toán import vào SAP B1">
+    <div class="node"><b>Kỳ thanh toán đến hạn</b><span>đủ mã vendor, cửa hàng, thương hiệu</span></div><div class="arr">→</div>
+    <div class="node hl"><b>Xuất theo kỳ YYYY-MM</b><span>exceljs: JE-Header + JE-Line</span></div><div class="arr">→</div>
+    <div class="node"><b>SAP Business One</b><span>kế toán import file Journal Entry</span></div>
+  </div>
+  <p class="flow-note">Monorepo Turborepo + pnpm. Đăng nhập Microsoft Entra ID qua MSAL (đã chốt, xem <a href="#sso">mục SSO</a>), phiên bằng JWT trong cookie httpOnly, RBAC 4 vai trò.</p>
+
+  <h3>Bản 2 phút</h3>
+  <p class="muted">Kết quả đi trước. Vế nào còn ô trống mà chưa điền thì bỏ hẳn vế đó.</p>
+  <div class="say">
+    <p>"Dạ dự án tiêu biểu nhất của em là hệ thống quản lý hợp đồng thuê mặt bằng ở TTVH. Kết quả là kế toán quản lý trọn vòng đời hơn 100 hợp đồng, gồm ký mới, phụ lục và thanh lý, thay cho bảng tính Excel trước đây, và xuất bút toán sang SAP B1 đúng kỳ, không trùng.</p>
+    <p>Code em làm 100%, từ database, backend NestJS đến frontend Next.js. Lead và quản lý hỗ trợ em phần lấy nghiệp vụ. Kiến trúc là monorepo Turborepo, API theo kiểu contract-first: từ DTO sinh OpenAPI, rồi Orval sinh hook có type cho frontend, nên đổi API là TypeScript báo lỗi ngay ở frontend.</p>
+    <p>Phần khó nhất là tiền. Lịch thanh toán tự sinh theo chu kỳ trả, có tính số ngày miễn tiền thuê, ngày fit-out và lẻ ngày. Một hợp đồng còn có thể phân bổ cho nhiều cửa hàng SAP. Khi kế toán thêm phụ lục giữa kỳ, hệ thống cho mô phỏng trước (Dry-run) lịch dòng tiền mới mà không ghi đè bản gốc: API mô phỏng chỉ đọc dữ liệu và tính bằng đúng hàm mà lúc lưu dùng, nên cùng dữ liệu thì số xem trước khớp số lưu. Lúc lưu, hệ thống tính lại trong transaction với mốc khóa mới nhất, và chỉ sinh lại các kỳ chưa trả nằm sau mốc khóa, là kỳ đã trả hoặc đã xuất SAP gần nhất.</p>
+    <p>Chống xuất trùng em làm ba lớp. Một, kiểm tra đủ mã SAP trước khi xuất. Hai, ghi log xuất và chuyển kỳ sang 'đã trả' trong cùng một transaction. Ba, kỳ đã xuất bị khóa, API trả 403 nếu cố đổi.</p>
+    <p>Ngoài ra em dựng job đối soát doanh thu mỗi sáng: so tổng tiền bill trong DB trung gian với nhóm chứng từ đã đẩy lên SAP B1, theo từng cửa hàng và từng ngày, lệch thì báo qua Telegram <span class="fill">[bạn điền: các bước trong n8n, job lỗi thì sao]</span>, giúp kế toán tiết kiệm khoảng 1–2 giờ mỗi ngày."</p>
+    <div class="tools no-print"><button class="btn" type="button" data-timer="120">⏱ Tập 2 phút</button><button class="btn" type="button" data-timer="300">⏱ Bản 5 phút</button></div>
+  </div>
+  <div class="callout warn"><p>🔎 Cách so khớp ở câu cuối lấy theo báo cáo kiểm tra DB ngày 21/10 trên máy (<code>D:\study\advance-be\plans\reports\dbx-check-261021-0918-gom-bill-sap-16-20-10.md</code>). Bot báo lệch trong báo cáo đó là bot của bạn thì giữ câu này. Không phải thì quay về đúng chữ trong form.</p></div>
+
+  <h3>Mốc khóa và Dry-run</h3>
+  <div class="periods" role="img" aria-label="Ví dụ: các kỳ đã trả hoặc đã xuất nằm trước mốc khóa và bị khóa; các kỳ PENDING sau mốc được sinh lại">
+    <div class="pc lock"><b>T7</b>PAID 🔒</div>
+    <div class="pc lock"><b>T8</b>PAID 🔒</div>
+    <div class="pc lock"><b>T9</b>đã xuất SAP 🔒</div>
+    <div class="anchor">mốc khóa</div>
+    <div class="pc open"><b>T10</b>PENDING ↻</div>
+    <div class="pc open"><b>T11</b>PENDING ↻</div>
+    <div class="pc open"><b>T12</b>PENDING ↻</div>
+  </div>
+  <p class="flow-note">Ví dụ minh họa. Mốc khóa là ngày muộn hơn giữa ngày cuối kỳ đã trả gần nhất và ngày cuối tháng xuất SAP gần nhất. Phụ lục chỉ sinh lại các kỳ PENDING bên phải mốc. Dry-run tính đúng phần bên phải này nhưng không ghi gì vào DB.</p>
+
+  <h3>Chống xuất trùng: 3 lớp</h3>
+  <div class="flow" role="img" aria-label="Ba lớp chống xuất trùng bút toán SAP">
+    <div class="node"><b>1. Kiểm tra trước</b><span>đủ mã vendor chủ nhà, mã cửa hàng SAP, mã thương hiệu; thiếu thì báo đúng trường</span></div><div class="arr">→</div>
+    <div class="node hl"><b>2. Một transaction</b><span><code>FOR UPDATE</code> theo id → ghi log xuất SAP → kỳ sang đã trả</span></div><div class="arr">→</div>
+    <div class="node okn"><b>3. Khóa sau khi xuất</b><span>không rời PAID (403), khóa điều khoản chi tiền, tự loại hợp đồng đã xuất trong kỳ</span></div>
+  </div>
+  <p class="flow-note">Lớp em sẽ thêm, nói khi bị hỏi: kiểm tra lại điều kiện sau khi khóa, và unique (hợp đồng, kỳ) ở DB. Hiện bước chọn hợp đồng đủ điều kiện chạy trước khi khóa.</p>
+
+  <h3>Đối soát doanh thu 08:00</h3>
+  <div class="flow" role="img" aria-label="Luồng đối soát: iPOS, SQL Server trung gian, so khớp với SAP, báo Telegram">
+    <div class="node"><b>iPOS</b><span>bill bán hàng của cửa hàng</span></div><div class="arr">→</div>
+    <div class="node warnn"><b>SQL Server trung gian 🔎</b><span>một DB tổng + 6 DB theo thương hiệu</span></div><div class="arr">→</div>
+    <div class="node warnn"><b>So khớp 🔎</b><span>tổng bill so với nhóm chứng từ đã tạo trên SAP (trạng thái D), theo cửa hàng và ngày</span></div><div class="arr">→</div>
+    <div class="node"><b>Telegram</b><span>báo cửa hàng và hóa đơn bị lệch (theo form)</span></div>
+  </div>
+  <p class="flow-note">Không có file workflow n8n trên máy. Hai ô 🔎 lấy theo báo cáo kiểm tra DB ngày 21/10; ô Telegram theo form.</p>
+
+  <h3>Bản 5 phút: 3 tầng hỏi sâu</h3>
+  <p class="muted">Bản 2 phút cộng với các câu dưới đây. Chỉ trả lời khi bị hỏi, đừng tự kể hết. Đọc câu hỏi, nói thử, rồi mới mở đáp án.</p>
+  <div class="row no-print"><button class="btn" type="button" data-expand="drill">Mở hết đáp án</button></div>
+  <div id="drill">
+    <details class="fc"><summary><span class="b fall">1. Cơ chế</span> "Dry-run cụ thể em làm thế nào?"</summary><div class="ans"><p><span class="b ok">✅ theo code</span> "Dạ em có một API mô phỏng riêng. Nó chỉ đọc hợp đồng, các phụ lục và mốc khóa, rồi tính lịch mới bằng đúng hàm lập kế hoạch mà lúc lưu dùng, trả về phần chênh lệch. Không có transaction, không có bảng nháp, không ghi gì. Dùng chung hàm nên cùng dữ liệu thì số xem trước khớp số lưu. Lúc lưu, hệ thống tính lại trong transaction với mốc khóa mới nhất."</p></div></details>
+    <details class="fc"><summary><span class="b fall">1. Cơ chế</span> "Giữa lúc xem trước và lúc lưu, có người xuất SAP thì sao?"</summary><div class="ans"><p><span class="b ok">✅ theo code</span> "Dạ lúc lưu hệ thống không dùng lại số xem trước, mà tính lại trong transaction với mốc khóa mới nhất, nên số lưu luôn đúng theo dữ liệu hiện tại. Chặt hơn nữa là gửi kèm mốc khóa lúc xem trước, lúc lưu thấy khác thì báo kế toán xem lại; đó là lớp em sẽ thêm."</p><p class="muted">Đừng nói lớp 409 bắt được trường hợp này: xuất SAP không đổi <code>updatedAt</code> của hợp đồng.</p></div></details>
+    <details class="fc"><summary><span class="b fall">1. Cơ chế</span> "Khóa kỳ ở tầng app hay DB?"</summary><div class="ans"><p><span class="b ok">✅ theo code</span> "Dạ ở tầng service, vì cần ngữ cảnh nghiệp vụ và trả lỗi rõ cho người dùng. Mỗi hợp đồng có một mốc khóa, là ngày cuối của kỳ đã trả gần nhất hoặc của tháng xuất SAP gần nhất, lấy ngày muộn hơn. Phụ lục chỉ được sinh lại các kỳ còn PENDING sau mốc đó. Kỳ đã xuất SAP thì không đổi khỏi PAID được (403). Điều khoản chi tiền (tài khoản chủ nhà, thuế, cách hạch toán) bị khóa khi đã chi hoặc đã xuất (403). Muốn chặt hơn thì thêm trigger ở DB để chặn cả đường ghi không qua API; đó là lớp em sẽ thêm."</p></div></details>
+    <details class="fc"><summary><span class="b fall">1. Cơ chế</span> "Transaction gồm những gì?"</summary><div class="ans"><p><span class="b ok">✅ theo code</span> "Dạ trong một transaction: khóa dòng hợp đồng và kỳ thanh toán bằng <code>SELECT … FOR UPDATE</code>, sắp theo id để tránh deadlock; ghi log xuất SAP gồm hợp đồng, kỳ, số bút toán, nợ và có; rồi chuyển kỳ sang đã trả. Các việc đó cùng thành công hoặc cùng thất bại, và transaction có timeout 15 giây."</p></div></details>
+    <details class="fc"><summary><span class="b fall">2. Sự cố</span> "Hai kế toán bấm xuất cùng lúc thì sao?"</summary><div class="ans"><p><span class="b ok">✅ theo code</span> "Dạ trong transaction em khóa dòng hợp đồng và kỳ bằng <code>FOR UPDATE</code>, sắp theo id, nên request thứ hai phải chờ request đầu xong. Để chắc chắn không trùng thì sau khi khóa phải kiểm tra lại trạng thái kỳ, và có unique (hợp đồng, kỳ) ở DB làm chốt chặn cuối; hai lớp đó là phần em sẽ thêm."</p><p class="muted">Lý thuyết đầy đủ ở câu 3 <a href="#chuan">mục Đáp án miệng chuẩn</a>.</p></div></details>
+    <details class="fc"><summary><span class="b fall">2. Sự cố</span> "Màn hình đếm số lần xuất, vậy xuất lại được à? Sao không trùng?"</summary><div class="ans"><p><span class="b ok">✅ theo code</span> "Xuất cả kỳ thì hợp đồng nào đã có log xuất trong kỳ đó sẽ bị loại ra và hiện cảnh báo đã xuất. API có tùy chọn cho phép xuất lại có chủ đích, và lần xuất nào cũng ghi log, nên màn hình đếm được."</p><p>Bị vặn tiếp thì nói: "Xuất theo danh sách kỳ chọn tay thì em chưa chặn bằng ràng buộc DB, đó là chỗ em sẽ thêm unique."</p></div></details>
+    <details class="fc"><summary><span class="b fall">2. Sự cố</span> "Kỳ đã khóa mà cần điều chỉnh thì sao?"</summary><div class="ans"><p><span class="b ok">✅ theo code</span> "Không sửa kỳ đã khóa. Kế toán tạo phụ lục. Hệ thống tính ngày bắt đầu áp dụng không sớm hơn ngày sau mốc khóa, rồi sinh lại các kỳ chưa trả từ đó. Lúc lưu có khóa dòng hợp đồng và kiểm tra <code>updatedAt</code>, ai vừa sửa thì báo 409. Phụ lục đụng vào kỳ miễn tiền thuê thì báo 400."</p></div></details>
+    <details class="fc"><summary><span class="b fall">3. Đánh đổi</span> "Sao xuất file Excel theo template Journal Entry mà không gọi API của SAP B1?"</summary><div class="ans"><p><span class="fill">[bạn điền: lý do thật]</span>. Không nhớ thì đừng đoán lý do.</p></div></details>
+    <details class="fc"><summary><span class="b fall">3. Đánh đổi</span> "Sao dùng n8n mà không viết service NestJS?"</summary><div class="ans"><p><span class="fill">[bạn điền: lý do thật]</span></p></div></details>
+    <details class="fc"><summary><span class="b fall">3. Đánh đổi</span> "Làm lại thì em đổi gì?"</summary><div class="ans"><p>Gợi ý lấy từ chính code của bạn, đồng ý thì nói:</p><ol><li>Unique (hợp đồng, kỳ) hoặc idempotency key cho log xuất SAP, và kiểm tra điều kiện bên trong transaction.</li><li>Chặn xóa hợp đồng đã có kỳ xuất SAP, thay vì xóa theo dây chuyền cả log.</li><li>Đẩy phần tổng hợp dashboard xuống SQL khi dữ liệu lớn.</li></ol></div></details>
+  </div>
+
+  <div class="callout bad"><p><b>Không chia sẻ source code TTVH hay TADALABS.</b> Đó là code của công ty. Nếu cần minh họa, vẽ sơ đồ trên whiteboard của Teams hoặc draw.io.</p></div>
+
+  <h3>Bốn mảng EPM trong form ↔ việc bạn đã làm</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Chữ trong form</th><th>Việc đã làm (nguồn)</th></tr></thead>
+    <tbody>
+      <tr><td>"biểu mẫu nhập liệu nghiệp vụ"</td><td>Form hợp đồng và phụ lục nhiều tầng điều kiện, React Hook Form + Zod (form của bạn). Form chính sách bán hàng ở TADALABS (cv.md).</td></tr>
+      <tr><td>"tích hợp và xử lý dữ liệu từ nhiều nguồn"</td><td>Đối soát iPOS → DB trung gian → SAP B1 bằng n8n (CV, form). Master data SAP: vendor, cửa hàng, thương hiệu (Phụ lục 4).</td></tr>
+      <tr><td>"tính toán các chỉ tiêu tài chính"</td><td>Lịch thanh toán theo chu kỳ, miễn tiền thuê, fit-out, lẻ ngày, phân bổ nhiều cửa hàng; bút toán nợ/có xuất SAP (Phụ lục 4). Dry-run dòng tiền (cv.md, form).</td></tr>
+      <tr><td>"Executive Dashboards"</td><td>Dashboard chi phí/công nợ hợp đồng (form); cảnh báo hết hạn xanh/vàng/đỏ 180/90/30 ngày (Phụ lục 4); dashboard điểm chất lượng QA/QC cho 200+ cửa hàng (CV).</td></tr>
+    </tbody>
+  </table></div>
+  <p>Không nhận là đã làm hệ thống EPM. Câu đúng là: "bài toán rất gần với những gì em đã làm".</p>
+
+  <details class="fc more">
+    <summary>Story Mapping (không có story-bank.md, nên mọi dòng đều là gap)</summary>
+    <div class="ans">
+      <p class="muted">Chỉ dùng con số có trong CV đã nộp hoặc trong form.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>#</th><th>Người nghe</th><th>Chủ đề</th><th>Câu chuyện nguồn</th><th>Fit</th><th>Gap?</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>peer-tech</td><td>Dự án tiêu biểu</td><td>Hợp đồng + đối soát TTVH</td><td>strong</td><td>Dry-run ✅ theo code; các bước n8n <span class="fill">[bạn điền]</span></td></tr>
+          <tr><td>2</td><td>peer-tech</td><td>Thiết kế API, kiến trúc</td><td>Contract-first, chống xuất trùng</td><td>strong</td><td>Không có</td></tr>
+          <tr><td>3</td><td>peer-tech</td><td>Tích hợp nhiều nguồn</td><td>iPOS → DB trung gian → SAP B1</td><td>strong</td><td>6 DB: 🔎 một DB tổng + 6 DB theo thương hiệu; khi job lỗi thì sao <span class="fill">[bạn điền]</span></td></tr>
+          <tr><td>4</td><td>peer-tech</td><td>Tối ưu hiệu năng</td><td>TanStack Query cache ở POS (cv.md); index ghép và dọn index trùng (code)</td><td>partial</td><td>Chưa có số đo trước/sau</td></tr>
+          <tr><td>5</td><td>hiring-manager</td><td>Làm việc với người dùng nghiệp vụ</td><td>Lấy yêu cầu từ Pháp chế, Kế toán, QA/QC, Vận hành</td><td>strong</td><td>✅ bạn kể ngày 09/11: phụ lục từ ghi đè chuyển sang lưu lịch sử theo hợp đồng cha và version</td></tr>
+          <tr><td>6</td><td>hiring-manager</td><td>Định hướng</td><td>CV: lên Middle Fullstack trong 1–2 năm</td><td>strong</td><td>Không có</td></tr>
+          <tr><td>7</td><td>peer-tech</td><td>Kiểm thử, chất lượng</td><td>Playwright E2E ở QA/QC (khoảng 50 test, 5 vai trò, sự cố 2 test lỗi ngày 18/05); Jest trên PostgreSQL thật ở hệ thống hợp đồng (code)</td><td>strong</td><td>Không có</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+</section>
+
+<section id="claim">
+  <h2><span class="n">4</span>Bảng claim (anh Dũng cầm form và CV)</h2>
+  <p class="muted" style="font-size:14.5px">Nhãn: <span class="b ok">✅</span> đã xác minh (Phụ lục 3–4 của file VOIP24H, hoặc bạn xác nhận ngày 03/11) · <span class="b ok">✅ theo code</span> scout repo hợp đồng và repo QA/QC (<code>qaqc_fe</code>, <code>qaqc_be</code>) ngày 08/11, kèm tên file · <span class="b ok">✅ đã chốt</span> bạn quyết câu nói ngày 08/11 · <span class="b warn">🔎</span> theo tài liệu trên máy, bạn liếc lại · <span class="fill">[bạn điền]</span> · <span class="b fall">↘</span> câu thu hẹp, dùng khi không điền được. Tên file trong các thẻ chỉ để bạn tra, không đọc ra khi nói.</p>
+
+  <div class="claim"><h4>Node.js/NestJS: "thiết kế và tối ưu hệ thống" <span class="muted">· form câu 2</span></h4><p class="q">Hỏi: "Em tối ưu gì trong NestJS?"</p><p class="a"><span class="b ok">✅</span> Thiết kế: tự dựng backend hệ thống hợp đồng (module hợp đồng, lịch thanh toán, xuất SAP), contract-first, transaction chống trùng. <span class="b ok">✅ theo code</span> Ví dụ cụ thể: khóa dòng <code>FOR UPDATE</code> sắp theo id để tránh deadlock; refresh token xoay vòng, token cũ bị dùng lại thì thu hồi mọi phiên (<code>auth.service.ts:83</code>); guard toàn cục cho JWT, phân quyền và giới hạn tần suất request (Throttler). <span class="b fall">↘</span> Tối ưu hiệu năng có số đo trước/sau thì chưa có, xem Câu hiệu chỉnh bên dưới.</p></div>
+
+  <div class="claim"><h4>React: "thiết kế và tối ưu hệ thống" <span class="muted">· form câu 2</span></h4><p class="q">Hỏi: "Tối ưu render thế nào?"</p><p class="a"><span class="b ok">✅</span> TanStack Query cache danh mục hàng nghìn sản phẩm ở POS (cv.md). Giỏ hàng nhiều hóa đơn để trong Zustand <code>cart.store.ts</code>, dữ liệu server để TanStack Query (Phụ lục 3).</p></div>
+
+  <div class="claim"><h4>REST: "thiết kế và tối ưu hệ thống" <span class="muted">· form câu 2</span></h4><p class="q">Hỏi: "Làm sao frontend và backend không lệch nhau?"</p><p class="a"><span class="b ok">✅</span> DTO → OpenAPI → Orval. Mã lỗi đúng nghĩa: 400 dữ liệu sai, 403 khi khóa kỳ, 409 khi người khác vừa sửa. <span class="b ok">✅ theo code</span> Danh sách có phân trang (<code>skip</code>/<code>take</code>); chưa làm versioning API, bị hỏi thì nói khái niệm (câu 3 phần kỹ thuật).</p></div>
+
+  <div class="claim"><h4>PostgreSQL; "tối ưu schema/index PostgreSQL" <span class="muted">· form câu 2, câu 6</span></h4><p class="q">Hỏi: "Kể một index em đã thêm, vì sao?"</p><p class="a"><span class="b ok">✅</span> Schema hợp đồng và phụ lục (<code>parentContractId</code>), lịch thanh toán, tiền <code>Decimal(15,2)</code>. <span class="b ok">✅ theo code</span> "Bảng kỳ thanh toán có index ghép (<code>leaseContractId</code>, <code>status</code>, <code>periodEnd</code>), khớp truy vấn tìm kỳ đã trả gần nhất của một hợp đồng để tính mốc khóa: lọc theo hợp đồng và trạng thái, sắp <code>periodEnd</code> giảm dần. Em cũng có migration dọn 3 index trùng với unique index, vì unique đã tự tạo index rồi." <span class="muted">(schema.prisma:329, payment-anchor.service.ts:20, migration 20261007103000_drop_redundant_sap_code_indexes)</span> <span class="b fall">↘</span> "Ca có đo trước/sau bằng EXPLAIN ANALYZE thì em chưa có để kể. Gặp query chậm em chạy EXPLAIN ANALYZE, xem Seq Scan ở đâu rồi thêm index theo cột lọc và cột JOIN."</p></div>
+
+  <div class="claim"><h4>ETL: "tự triển khai độc lập", 1 năm <span class="muted">· form câu 2, câu 3</span></h4><p class="q">Hỏi: "Chạy lại có trùng không? Lỗi giữa chừng thì sao?"</p><p class="a"><span class="b warn">🔎</span> Khóa so khớp theo báo cáo kiểm tra DB ngày 21/10: tổng tiền bill so với tổng nhóm chứng từ đã tạo trên SAP (trạng thái <code>D</code>), theo cửa hàng và ngày. <span class="fill">[các bước trong n8n, chạy lại có trùng không, job lỗi thì sao]</span>: trên máy không có file workflow n8n. <span class="b fall">↘</span> Chỉ kể đúng luồng đã ghi trong form.</p></div>
+
+  <div class="claim"><h4>Số năm theo công nghệ: NestJS/PostgreSQL 1,5 năm <span class="muted">· form câu 3</span></h4><p class="q">Hỏi: "CV ghi NestJS ở TTVH, sao form ghi 1,5 năm?"</p><p class="a"><span class="b ok">✅ đã chốt</span> Câu nói ở mục 3 khối <a href="#canh-bao">Đã chốt</a>. Theo git: backend Express + MySQL từ 03/2024 (<code>backend_web</code>); PostgreSQL + Prisma từ 05/05/2026 (QA/QC, <code>qaqc_be</code>); NestJS từ 27/07/2026 (hệ thống hợp đồng). React (từ 03/2024) và REST bằng Express (từ 03/2024) khớp khoảng 2 năm.</p></div>
+
+  <div class="claim"><h4>Dry-run <span class="muted">· cv.md, form câu 4</span></h4><p class="q">Hỏi: "Tính ở đâu, lưu ở đâu?"</p><p class="a"><span class="b ok">✅ theo code</span> Tính ở backend; API <code>simulate</code> chỉ đọc, không lưu gì, dùng chung hàm lập kế hoạch với lúc lưu (xem 3 tầng hỏi sâu). Chữ "transaction" trong form thì nói theo mục 4 khối <a href="#canh-bao">Đã chốt</a>: chỉ bước chốt mới có transaction.</p></div>
+
+  <div class="claim"><h4>Khóa kỳ <span class="muted">· cv.md, form câu 4</span></h4><p class="q">Hỏi: "Khóa thế nào?"</p><p class="a"><span class="b ok">✅</span> 403, khóa điều khoản chi tiền. <span class="b ok">✅ theo code</span> Mốc khóa tính theo từng hợp đồng; điều chỉnh đi qua phụ lục, chỉ sinh lại kỳ chưa trả sau mốc khóa. Không có bảng hay API "khóa sổ cả tháng" riêng; "ngày khóa sổ" chính là mốc khóa.</p></div>
+
+  <div class="claim"><h4>Xuất SAP không trùng <span class="muted">· CV</span></h4><p class="q">Hỏi: "Chặn trùng thế nào?"</p><p class="a"><span class="b ok">✅</span> Ba lớp (xem bản 2 phút), cộng với việc tự loại hợp đồng đã xuất trong kỳ. <span class="b ok">✅ theo code</span> Xuất lại và bấm đồng thời: xem 3 tầng hỏi sâu; nói thật chỗ chưa có unique constraint.</p></div>
+
+  <div class="claim"><h4>Dashboard theo dõi chi phí/công nợ <span class="muted">· form câu 4</span></h4><p class="q">Hỏi: "Dashboard tính thế nào? Dữ liệu lớn thì sao?"</p><p class="a"><span class="b ok">✅ theo code</span> Chi phí thuê theo tháng, tiền cọc đang giữ, các kỳ sắp đến hạn (Prisma <code>aggregate</code>), tỷ trọng theo thương hiệu, giá thuê trên m². Tính bằng Prisma rồi cộng trong JS, chưa có cache (<code>dashboard-metrics.service.ts</code>). Câu nói: "Với hơn 100 hợp đồng thì cách này đủ nhanh. Dữ liệu cỡ EPM thì em sẽ đẩy phần tổng hợp xuống SQL và làm bảng tổng hợp sẵn."</p></div>
+
+  <div class="claim"><h4>Biểu mẫu nhiều tầng điều kiện <span class="muted">· form câu 4, câu 6</span></h4><p class="q">Hỏi: "Kể một validate khó?"</p><p class="a"><span class="b ok">✅ theo code</span> Zod 4 + React Hook Form: ngưỡng cảnh báo phải đỏ &lt; vàng &lt; xanh; khi thanh lý, ngày thanh lý không được trước ngày bắt đầu thuê, số tiền giữ lại không vượt tiền cọc cộng tiền thuê chưa dùng, file PDF tối đa 50MB; bảng giá bậc thang phải đúng thứ tự. Dùng <code>superRefine</code> để báo lỗi đúng ô. <span class="muted">(lease-contract-drawer.schema.ts:97, lease-contract-termination.schema.ts:50)</span></p></div>
+
+  <div class="claim"><h4>"6 DB trung gian" (CV) và "DB trung gian MSSQL" (form)</h4><p class="q">Hỏi: "Mấy DB, DB gì?"</p><p class="a"><span class="b warn">🔎</span> Theo báo cáo kiểm tra DB ngày 21/10: một SQL Server trung gian, gồm một DB tổng và 6 DB theo từng thương hiệu. Câu nói khớp cả hai: "Dạ dữ liệu bán hàng từ iPOS đổ về một SQL Server trung gian, trong đó có một DB tổng và 6 DB theo từng thương hiệu." Không nêu tên thương hiệu hay mã cửa hàng.</p></div>
+
+  <div class="claim"><h4>"1–2 giờ/ngày", "100%", "toàn bộ bill kẹt" <span class="muted">· CV, form</span></h4><p class="q">Hỏi: "Đo thế nào?"</p><p class="a">✅ bạn nêu ngày 09/11: trước khi có job, kế toán dò lỗi trên report rồi báo IT, IT dò nguyên nhân ở DB rồi báo đối tác (iPOS, Beetech) sửa dữ liệu; có ca mất cả buổi sáng. 1–2 giờ/ngày là ước tính từ đó. <span class="b fall">↘</span> Bỏ "100%" và "toàn bộ". Nói "kế toán ước tính" nếu đúng là ước tính.</p></div>
+
+  <div class="claim"><h4>Kiểm thử, E2E Playwright và Cypress <span class="muted">· form câu 6</span></h4><p class="q">Hỏi: "Em test thế nào? Cypress dùng cho gì?"</p><p class="a"><span class="b ok">✅ theo code</span> Ở 2 dự án. Hệ thống hợp đồng: Jest, 47 file test API (có 3 e2e API và 12 kịch bản chạy trên PostgreSQL thật) và 58 file test web. QA/QC (<code>qaqc_fe</code>, 05–06/2026): bộ Playwright E2E khoảng 50 test, unit test bằng Vitest. Câu nói: "Dạ ở hệ thống hợp đồng em test bằng Jest, có các kịch bản chạy trên PostgreSQL thật. E2E thì em dựng bằng Playwright ở dự án QA/QC, khoảng 50 test: chạy luồng nhiều vai trò từ lập kế hoạch audit tới đóng action plan, có test phân quyền và test hồi quy cho bug đã gặp." Cypress, CI, và dòng E2E POS trong CV: xem <a href="#e2e">mục E2E Playwright</a>.</p></div>
+
+  <div class="claim"><h4>POS trên ERPNext <span class="muted">· CV, form câu 6</span></h4><p class="q">Hỏi: "Em làm phần nào?"</p><p class="a"><span class="b ok">✅</span> Giao diện POS: thanh toán, giỏ hàng, đổi trả, đơn bán (khoảng 165 commit). API <code>search_pos_invoices</code>, <code>get_pos_invoice_total_payment</code> (Frappe/MySQL, nên không dùng làm ví dụ PostgreSQL).</p></div>
+
+  <div class="claim"><h4>Microsoft SSO + RBAC, JWT <span class="muted">· CV, form</span></h4><p class="q">Hỏi: "Vẽ luồng đăng nhập"</p><p class="a"><span class="b ok">✅ đã chốt</span> Bạn quyết ngày 08/11: nói SSO là cách đăng nhập của hệ thống. Câu nói, sơ đồ và 6 câu hỏi tiếp theo ở <a href="#sso">mục SSO</a> ngay dưới các thẻ này. <span class="b ok">✅ theo code</span> (hệ thống hợp đồng) Access và refresh JWT trong cookie httpOnly; refresh xoay vòng, token cũ bị dùng lại thì thu hồi mọi phiên; tài khoản email và mật khẩu thì băm Argon2id. RBAC: 4 vai trò ADMIN, SITE, ACCOUNTANT, LEGAL; bảng vai trò → quyền; decorator <code>@RequirePermissions</code> và <code>PermissionsGuard</code> chạy sau <code>JwtAuthGuard</code>. <span class="muted">(auth.service.ts, role-permissions.ts, permissions.guard.ts)</span></p></div>
+
+  <div class="claim"><h4>Redis, MongoDB, SQL Server, Docker, GitHub Actions <span class="muted">· CV</span></h4><p class="q">Hỏi: "Dùng vào việc gì?"</p><p class="a"><span class="b ok">✅ theo code</span> Docker: <code>qaqc_be</code> có <code>Dockerfile</code> và <code>railway.json</code> (bạn commit 05/05 và 01/06/2026) để đóng gói backend QA/QC và deploy lên Railway; nói đúng mức "cơ bản" như cv.md. <span class="b warn">🔎</span> SQL Server: DB trung gian để đối soát (báo cáo 21/10). <span class="fill">[bạn điền: Redis, MongoDB, GitHub Actions, một câu mỗi cái]</span>. Hệ thống hợp đồng không dùng Redis (Phụ lục 4); repo hợp đồng và <code>qaqc_fe</code> đều không có workflow CI. <span class="b fall">↘</span> Không chắc thì đừng tự nhắc.</p></div>
+
+  <div class="claim"><h4>"Thiết kế và phát triển toàn bộ" <span class="muted">· CV</span></h4><p class="q">Hỏi: "Một mình à? Ai review?"</p><p class="a"><span class="b ok">✅</span> Bạn xác nhận ngày 03/11: code 100% của bạn (173 commit), lead và quản lý hỗ trợ lấy nghiệp vụ.</p></div>
+
+  <h3 id="sso">SSO: câu nói và câu hỏi tiếp theo <span class="b ok">✅ đã chốt 08/11</span></h3>
+  <p class="muted">Phần bạn làm thật, theo lời bạn kể: tích hợp MSAL, mở popup đăng nhập bằng tài khoản công ty, lưu token để đăng nhập. Chỉ nhận "em làm" cho phần đó. Câu hỏi sâu hơn thì trả lời theo kiểu "theo chuẩn thì…".</p>
+  <div class="say">
+    <p>"Dạ đăng nhập dùng Microsoft Entra ID. Em tích hợp thư viện MSAL: người dùng bấm đăng nhập thì mở popup Microsoft, đăng nhập bằng tài khoản công ty, MSAL trả token về và lưu trong cache, frontend dùng token đó để vào hệ thống. Phiên đăng nhập phía hệ thống hợp đồng là JWT access và refresh trong cookie httpOnly, refresh xoay vòng, và phân quyền RBAC theo 4 vai trò, kiểm tra bằng guard."</p>
+    <div class="tools no-print"><button class="btn" type="button" data-timer="60">⏱ Tập 60 giây</button></div>
+  </div>
+  <div class="flow" role="img" aria-label="Luồng đăng nhập: bấm đăng nhập, MSAL mở popup Microsoft, đăng nhập bằng tài khoản công ty, MSAL nhận token và lưu cache, vào hệ thống với phiên JWT trong cookie httpOnly, mỗi request qua JwtAuthGuard rồi PermissionsGuard">
+    <div class="node"><b>Bấm đăng nhập</b><span>gọi <code>loginPopup</code> trong sự kiện click</span></div><div class="arr">→</div>
+    <div class="node hl"><b>Popup Microsoft</b><span>tài khoản công ty, Entra ID xác thực</span></div><div class="arr">→</div>
+    <div class="node"><b>MSAL nhận token</b><span>lưu trong cache của MSAL</span></div><div class="arr">→</div>
+    <div class="node okn"><b>Vào hệ thống</b><span>phiên JWT trong cookie httpOnly → JwtAuthGuard → PermissionsGuard (4 vai trò)</span></div>
+  </div>
+  <p class="flow-note">Ba ô đầu là phần bạn làm với MSAL. Ô cuối là phiên và phân quyền của hệ thống hợp đồng (code thật). Hai phần nối với nhau ra sao thì trả lời theo chuẩn, ở thẻ "Backend xác minh token thế nào?".</p>
+  <div class="flow" role="img" aria-label="Luồng refresh: so hash của phiên; khớp thì xoay vòng token; không khớp thì thu hồi mọi phiên">
+    <div class="node"><b>Refresh</b><span>gửi refresh token</span></div><div class="arr">→</div>
+    <div class="node okn"><b>Hash khớp</b><span>cấp cặp token mới, lưu hash mới trong một lần ghi</span></div><div class="arr">→</div>
+    <div class="node warnn"><b>Hash không khớp</b><span>token cũ bị dùng lại → thu hồi mọi phiên của user</span></div>
+  </div>
+  <p class="flow-note">Luồng refresh là code thật của hệ thống hợp đồng.</p>
+  <details class="fc"><summary><span class="b fall">Theo chuẩn</span> "Backend xác minh token thế nào?"</summary><div class="ans"><p>"Theo chuẩn thì token của Entra ký RS256. Backend lấy public key từ JWKS của tenant, kiểm <code>iss</code> đúng tenant, <code>aud</code> đúng ứng dụng, và <code>exp</code>. Sau đó map <code>oid</code> hoặc email sang user nội bộ để lấy vai trò."</p><p class="muted">Gọi API của mình thì dùng access token cấp cho chính API đó; nếu backend chỉ xác minh một lần để tạo phiên riêng thì gửi ID token cũng được. Không dùng token của Microsoft Graph, vì backend không xác minh được loại đó. Chuẩn đứng sau (OpenID Connect, PKCE) ở câu 9 <a href="#chuan">mục Đáp án miệng chuẩn</a>.</p></div></details>
+  <details class="fc"><summary><span class="b fall">Theo chuẩn</span> "Chặn người ngoài công ty thế nào?"</summary><div class="ans"><p>"Ứng dụng đăng ký single-tenant, nên chỉ tài khoản của công ty đăng nhập được. Thêm nữa là bật Assignment required trong Enterprise Application, chỉ người hoặc nhóm được gán mới vào được."</p><p class="muted">Portfolio của bạn có ghi ý "assignment-required", nên nắm chắc câu này.</p></div></details>
+  <details class="fc"><summary><span class="b fall">Theo chuẩn</span> "Token hết hạn thì sao?"</summary><div class="ans"><p>"Gọi <code>acquireTokenSilent</code> để MSAL lấy token mới mà không hiện popup. MSAL báo cần tương tác lại thì mới gọi <code>acquireTokenPopup</code>."</p></div></details>
+  <details class="fc"><summary><span class="b fall">Theo chuẩn</span> "Popup bị trình duyệt chặn thì sao?"</summary><div class="ans"><p>"Phải gọi <code>loginPopup</code> ngay trong sự kiện click của người dùng thì trình duyệt mới cho mở."</p></div></details>
+  <details class="fc"><summary><span class="b fall">Theo chuẩn</span> "Lưu token ở đâu, có an toàn không?"</summary><div class="ans"><p>"MSAL mặc định lưu trong sessionStorage. Nếu trang bị XSS thì token có thể bị đọc. Chặt hơn là gửi token lên backend xác minh một lần, rồi backend phát phiên riêng trong cookie httpOnly, giống cách hệ thống hợp đồng đang giữ phiên."</p></div></details>
+  <details class="fc"><summary><span class="b ok">✅ theo code</span> "Argon2 trong CV dùng làm gì?"</summary><div class="ans"><p>"Dạ cho tài khoản đăng nhập bằng email và mật khẩu, mật khẩu băm Argon2id." Câu này đúng với code hệ thống hợp đồng.</p></div></details>
+  <div class="callout warn">
+    <p><b>Câu nối khi anh Dũng đối chiếu CV.</b> CV ghi Entra ID ở dòng Cổng Thông Tin Điều Hành, nên nếu bị hỏi SSO nằm ở hệ thống nào thì nói: "Dạ phần SSO em làm ở cổng thông tin chung trước, hệ thống hợp đồng đi theo cùng cơ chế đăng nhập đó."</p>
+  </div>
+
+  <h3>Câu hiệu chỉnh (chỉ dùng khi bị vặn mức tự chấm)</h3>
+  <div class="say"><p>"Dạ mức đó em chấm theo phần em tự thiết kế và dựng từ đầu, là backend và frontend hệ thống hợp đồng: kiến trúc monorepo, API contract-first, transaction chống xuất trùng, khóa kỳ. Còn tối ưu ở quy mô lớn, nhiều người dùng đồng thời thì em chưa có nhiều trải nghiệm thực tế. Em nói rõ để anh đánh giá đúng ạ."</p></div>
+</section>
+
+<section id="ky-thuat">
+  <h2><span class="n">5</span>10 câu kỹ thuật (viết theo cách hiểu)</h2>
+  <p>Câu 1–5 là 5 câu bạn bị hỏi và quên ở VOIP24H ngày 04/11. Câu 6–10 suy từ JD. Viết cùng kiểu với mục Đáp án chuẩn: <b>Trả lời</b> nói ý chính trước, <b>Dễ nhớ</b> là câu móc để nhớ, <b>Hỏi thêm</b> là câu hay bị hỏi tiếp.</p>
+  <div class="row no-print">
+    <button class="btn" type="button" data-expand="ky-thuat">Mở hết đáp án</button>
+    <button class="btn" type="button" data-timer="45">⏱ Bấm 45 giây</button>
+  </div>
+  <details class="fc">
+    <summary>1. JWT là gì? sign, verify, decode khác nhau thế nào? <span class="b warn tag">đã quên 04/11</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>JWT là một chuỗi token để frontend và backend xác thực với nhau: một chuỗi JSON được mã hóa base64 và ký số. Mã hóa base64 không phải mã hóa bảo mật, ai cầm token cũng đọc được payload, nên không để dữ liệu nhạy cảm trong đó.</li><li>Gồm 3 phần: header cho biết dùng thuật toán gì; payload chứa dữ liệu truyền đi, như id user, vai trò, hạn dùng; signature để chắc dữ liệu không bị sửa trên đường đi.</li><li>Khi token tới backend, backend dùng secret key tính lại chữ ký từ header và payload, rồi so với signature: khớp thì token hợp lệ, không khớp tức là bị sửa. Secret key dùng để ký và kiểm, không phải để đọc payload.</li><li>Với thư viện jsonwebtoken: <code>sign</code> là ký để tạo token; <code>verify</code> là kiểm chữ ký và hạn; <code>decode</code> chỉ đọc payload, không kiểm gì, nên không dùng decode để xác thực.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> JWT như vé xem phim có đóng dấu: ai cũng đọc được chữ trên vé, nhưng không ai làm giả được con dấu.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Thu hồi JWT thế nào?"</i> → Access token hạn ngắn thì tự hết. Refresh token lưu ở server nên thu hồi được. Cần chặn ngay thì dùng danh sách chặn, hoặc tăng phiên bản token của user.</li><li><i>"Token của Microsoft (SSO) kiểm thế nào?"</i> → Kiểm chữ ký bằng public key của Microsoft, rồi xem đúng công ty, đúng app, còn hạn.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>2. Event loop của Node.js chạy thế nào? <span class="b warn tag">đã quên 04/11</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Node chạy JavaScript trên một luồng nhưng không đứng chờ. Event loop là vòng lặp: gửi việc chờ lâu đi, làm việc khác, việc cũ xong thì quay lại lấy kết quả làm tiếp.</li><li>Ví dụ một API thanh toán chạy transaction lâu: Node gửi câu lệnh xuống database rồi không đứng chờ, mà đi xử lý API login. Database chạy xong, Node quay lại dùng kết quả để làm các bước sau.</li><li>Cách này chỉ đúng với việc chờ I/O như gọi database, gọi mạng, đọc file. Việc nặng CPU, như tính toán lớn ngay trong JavaScript, thì Node không gửi đi được, nên treo cả server; khi đó đẩy sang <code>worker_threads</code> hoặc job chạy nền.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Như nhân viên phục vụ: nhận order rồi giao cho bếp, không đứng chờ món; món xong thì bưng ra.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Node có thật là đơn luồng không?"</i> → Chỉ phần chạy JavaScript là một luồng. libuv có thread pool riêng để làm việc với file, mã hóa, nén.</li><li><i>"Các pha của event loop?"</i> → Timers (<code>setTimeout</code>), poll (I/O), check (<code>setImmediate</code>). Sau mỗi việc, Node chạy hết microtask: <code>process.nextTick</code> trước, rồi tới Promise.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>3. Nâng API v1 lên v2, có đổi database, mà v1 vẫn phải chạy? <span class="b warn tag">đã quên 04/11</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Bắt buộc không xóa cột cũ, mà để cột cũ và cột mới song song, để cả hai version đều chạy được. Cách này gọi là expand, migrate, contract.</li><li>Trong lúc chuyển, mỗi lần ghi thì ghi vào cả cột cũ và cột mới, để dữ liệu hai bên không lệch nhau.</li><li>Rồi migrate dữ liệu cũ từ cột cũ sang cột mới, chạy theo lô, trong khi API v1 vẫn hoạt động.</li><li>Sau đó chuyển dần client sang v2, theo dõi còn ai gọi v1 và báo trước ngừng hỗ trợ; hết người dùng v1 rồi mới xóa cột cũ.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Như làm cầu mới: làm xong cầu mới, cho xe qua dần, hết xe đi cầu cũ mới phá cầu cũ.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"v1 đọc dữ liệu kiểu mới thế nào?"</i> → Qua một lớp map, chuyển dữ liệu mới về đúng format cũ mà v1 đang trả.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>4. Tìm memory leak thế nào? <span class="b warn tag">đã quên 04/11</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Memory leak là bộ nhớ bị giữ lại dù không dùng nữa; sau một thời gian tràn RAM làm server sập.</li><li>Ví dụ hay gặp nhất: cache kết quả vào một Map toàn cục mà không bao giờ xóa. Mỗi user hay mỗi request mới thêm một dòng, RAM cứ tăng. Sửa bằng giới hạn kích thước và thời hạn cho cache, hoặc đưa cache sang Redis.</li><li>Ví dụ thứ hai: đăng ký listener hoặc <code>setInterval</code> mà không gỡ. Ở React là <code>setInterval</code> trong useEffect mà quên <code>clearInterval</code> ở cleanup, nên mỗi lần vào trang lại thêm một bộ đếm chạy ngầm.</li><li>Cách tìm: thấy RAM tăng dần, không giảm sau khi dọn rác; chạy <code>node --inspect</code>, chụp 3 heap snapshot (lúc đầu, sau khi tải, sau khi tải thêm), so xem loại object nào cứ tăng và ai đang giữ nó. Restart bằng PM2 chỉ là chữa cháy.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Như vòi nước quên khóa: mỗi lần rỉ một ít, lâu ngày ngập nhà.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Phân biệt leak với dùng nhiều bộ nhớ?"</i> → Leak thì sau khi bộ dọn rác (GC) chạy, bộ nhớ vẫn không giảm mà tiếp tục tăng.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>5. Hủy (cancel) một request thế nào? <span class="b warn tag">đã quên 04/11</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Em dùng <code>AbortController</code>: truyền <code>signal</code> vào fetch hoặc axios, cần hủy thì gọi <code>abort()</code>, và bỏ qua lỗi AbortError.</li><li>Mục đích là bỏ request cũ không còn cần, để kết quả cũ không về sau đè lên kết quả mới, ví dụ khi gõ ô tìm kiếm liên tục hoặc rời trang.</li><li>Trong React thì gọi <code>abort()</code> ở cleanup của useEffect. TanStack Query truyền sẵn <code>signal</code> vào queryFn.</li><li>Lưu ý: hủy ở client không tự làm server dừng xử lý. Server muốn dừng thì phải tự nghe sự kiện client ngắt kết nối.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Như gọi món rồi đổi ý: báo hủy để bếp không mang món cũ ra.</p>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>6. Một request trong NestJS đi qua những lớp nào? <span class="b info tag">suy từ JD</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Một request trong NestJS đi theo thứ tự: middleware, rồi <b>guard</b> để xác thực và kiểm quyền, rồi <b>interceptor</b>, rồi <b>pipe</b>, rồi tới controller và service.</li><li><b>Interceptor</b> nằm giữa guard và controller, bọc trước và sau để log, đo thời gian và format response.</li><li><b>Pipe</b> chạy ngay trước controller, để validate và chuyển dữ liệu đầu vào theo DTO; dữ liệu sai thì trả 400 luôn, không vào controller.</li><li>Có lỗi ở bất kỳ bước nào thì <b>exception filter</b> bắt và trả lỗi theo một format thống nhất.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Như vào tòa nhà: bảo vệ kiểm thẻ (guard), lễ tân kiểm giấy tờ (pipe), rồi mới gặp người cần gặp (controller).</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Sao phân quyền đặt ở guard mà không ở middleware?"</i> → Guard biết route nào sắp chạy, nên đọc được decorator quyền như @Roles; middleware chạy trước khi biết route.</li><li><i>"Dependency injection là gì?"</i> → Class không tự new những thứ mình cần, mà Nest đưa vào qua constructor. Khi test thì thay bằng bản giả (mock) cho dễ.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>7. Lưu tiền và dùng transaction trong PostgreSQL thế nào? <span class="b info tag">suy từ JD</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Tiền dùng kiểu <b>NUMERIC</b> hay DECIMAL, không dùng float, vì float tính lệch: 0.1 + 0.2 ra 0.30000000000000004, cộng nhiều dòng là lệch tiền.</li><li>Phía JavaScript, number cũng là float, nên tính bằng thư viện decimal; với VND không có số lẻ thì làm tròn về đồng, và làm tròn ở một chỗ.</li><li>Chia một khoản cho nhiều kỳ thì làm tròn từng phần, phần lẻ dồn vào kỳ cuối để tổng khớp đúng số gốc.</li><li><b>Transaction</b> để các bước cùng thành công hoặc cùng hủy, ví dụ ghi log xuất SAP và chuyển kỳ sang đã trả.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Tiền phải đếm chính xác như két sắt, không làm tròn kiểu ước lượng.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Bên em lưu tiền thế nào?"</i> → Dạ kiểu Decimal(15,2) trong PostgreSQL; khi tính lịch thanh toán thì làm tròn về đồng.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>8. Job ETL chạy lại mà không bị trùng (idempotent)? <span class="b info tag">suy từ JD</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Idempotent là chạy lại bao nhiêu lần cũng ra cùng kết quả. Job lỗi thì chắc chắn phải chạy lại, nên đây là yêu cầu số một.</li><li>Mỗi dòng có khóa riêng, ví dụ mã cửa hàng, ngày, mã hóa đơn; ghi bằng upsert: có rồi thì cập nhật, chưa có thì thêm (<code>INSERT … ON CONFLICT</code>).</li><li>Nạp vào bảng tạm (staging) trước, kiểm tra xong mới đẩy sang bảng chính.</li><li>Lấy dữ liệu theo mốc (watermark): nhớ lần trước lấy tới đâu, lần sau chỉ lấy phần mới.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Như điểm danh: gọi tên bao nhiêu lần thì danh sách vẫn mỗi người một dòng.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"Đối soát thì làm sao?"</i> → Xem câu 10 ở <a href="#chuan">mục Đáp án chuẩn</a>: so theo từng cấp, lệch mới xuống từng bill.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>9. Dashboard chậm khi dữ liệu lớn thì làm gì? <span class="b info tag">suy từ JD</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Ý chính: đừng tính lại từ bảng giao dịch lớn mỗi lần mở dashboard, mà tính sẵn rồi đọc.</li><li>Trước hết đẩy phần tổng hợp xuống SQL (<code>GROUP BY</code>, <code>SUM</code>) thay vì kéo dữ liệu về code để cộng, và thêm index theo kỳ, theo đơn vị.</li><li>Tính sẵn bằng bảng tổng hợp do job cập nhật, hoặc <b>materialized view</b>: lưu sẵn kết quả, đọc rất nhanh, định kỳ refresh.</li><li>Số ít đổi thì cache có thời hạn; dữ liệu nhiều thì phân trang, chỉ lấy cột cần.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Như báo cáo cuối ngày: tổng sẵn từ tối qua, sáng mở ra là đọc liền.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"View và materialized view khác gì?"</i> → View chỉ là câu query được đặt tên, mỗi lần đọc lại chạy lại. Materialized view lưu sẵn kết quả, đọc nhanh nhưng phải refresh.</li><li><i>"Tính lũy kế, so với kỳ trước thế nào?"</i> → Dùng window function: <code>SUM() OVER</code> để tính lũy kế, <code>LAG</code> để lấy giá trị kỳ trước.</li></ul>
+    </div>
+  </details>
+  <details class="fc">
+    <summary>10. React: tối ưu render và làm form nhiều điều kiện? <span class="b info tag">suy từ JD</span></summary>
+    <div class="ans">
+      <div class="say"><ul class="pts"><li>Component vẽ lại khi state của nó đổi, khi component cha vẽ lại, hoặc khi context nó dùng đổi.</li><li>Tối ưu: để state gần chỗ dùng; <code>React.memo</code> cho component con nặng; <code>useMemo</code>, <code>useCallback</code> để giữ nguyên giá trị và hàm truyền xuống, chỉ dùng khi có lý do; danh sách dài thì phân trang hoặc chỉ vẽ phần đang thấy.</li><li>Form lớn dùng React Hook Form: giá trị giữ trong ref nên gõ một ô không làm cả form vẽ lại. Zod để validate; ràng buộc giữa nhiều ô thì dùng <code>superRefine</code>. Backend vẫn validate lại.</li></ul></div>
+      <p class="muted"><b>Dễ nhớ:</b> Chỉ vẽ lại chỗ thay đổi, đừng vẽ lại cả trang.</p>
+      <p><b>Hỏi thêm:</b></p>
+      <ul><li><i>"useMemo khác useCallback?"</i> → useMemo nhớ kết quả của một phép tính; useCallback nhớ chính cái hàm.</li><li><i>"Kể một validate khó?"</i> → Dạ ngưỡng cảnh báo phải đỏ &lt; vàng &lt; xanh; khi thanh lý, tiền giữ lại không được vượt tiền cọc cộng tiền thuê chưa dùng. Cả hai em làm bằng superRefine.</li></ul>
+    </div>
+  </details>
+  <p class="muted" style="font-size:14px">Đáp án gốc của câu 1–5 nằm ở <code>interview-prep/voip24h-lap-trinh-vien-reactjs-nodejs.md</code>, mục Round 1 Debrief → Gaps Identified.</p>
+</section>
+
+<section id="e2e">
+  <h2><span class="n">6</span>E2E Playwright: bộ test QA/QC của chính bạn</h2>
+  <p class="muted">Nguồn: repo công khai <code>NgoDat2003/qaqc_fe</code>, nhánh <code>main</code>. Code E2E viết từ 05/05 đến 01/06/2026, do bạn commit. Lý thuyết E2E ở câu 11 <a href="#chuan">mục Đáp án miệng chuẩn</a>. Phần dưới đây để bạn hiểu bộ test của chính mình; tên file chỉ để tra, không đọc ra.</p>
+
+  <h3>Câu nói 30 giây</h3>
+  <div class="say">
+    <p>"Dạ ở dự án QA/QC em dựng bộ E2E bằng Playwright, khoảng 50 test. Có test cho các màn hình admin và QAM, test phân quyền cho 5 vai trò, test hồi quy cho bug đã gặp, và một luồng vòng đời chạy đủ vai trò: QAM lập và giao kế hoạch audit, QC chấm checklist và upload bằng chứng, QAM tạo action plan, cửa hàng khắc phục, rồi QAM nghiệm thu và đóng. Test chạy local bằng các lệnh <code>test:e2e</code>; test nào lỗi thì có trace, ảnh chụp và video để xem lại."</p>
+    <div class="tools no-print"><button class="btn" type="button" data-timer="30">⏱ Tập 30 giây</button></div>
+  </div>
+
+  <h3>E2E nằm ở đâu</h3>
+  <div class="pyr" role="img" aria-label="Kim tự tháp test: trên cùng ít test E2E, ở giữa test API, dưới cùng nhiều unit test">
+    <div class="p1"><b>E2E</b> · ít, chậm · đăng nhập, phân quyền, luồng chính</div>
+    <div class="p2"><b>API, integration</b> · vừa phải</div>
+    <div class="p3"><b>Unit</b> · nhiều, nhanh · Vitest ở QA/QC, Jest ở hệ thống hợp đồng</div>
+  </div>
+  <p>E2E mở trình duyệt thật và thao tác như người dùng, nên chậm và dễ lỗi vặt hơn hai tầng dưới. Vì vậy E2E chỉ viết cho luồng quan trọng như đăng nhập, phân quyền và luồng nghiệp vụ chính.</p>
+
+  <h3>Bộ test của bạn chia 4 lớp</h3>
+  <div class="flow" role="img" aria-label="Bốn lớp: playwright.config.ts, thư mục helpers, thư mục page-actions, các file spec">
+    <div class="node"><b>playwright.config.ts</b><span>cấu hình chung</span></div><div class="arr">→</div>
+    <div class="node"><b>e2e/helpers/</b><span>đăng nhập, gọi API, dữ liệu test, chờ trạng thái</span></div><div class="arr">→</div>
+    <div class="node hl"><b>e2e/page-actions/</b><span>thao tác giao diện theo vai trò, giống Page Object Model</span></div><div class="arr">→</div>
+    <div class="node okn"><b>e2e/*.spec.ts</b><span>kịch bản đọc như luồng nghiệp vụ</span></div>
+  </div>
+  <p class="flow-note">Ví dụ hàm trong page-actions: <code>createAndAssignPlanByUi</code>, <code>completeAuditByUi</code>, <code>submitRemediationByUi</code>.</p>
+
+  <h3>Luồng vòng đời, test dài nhất</h3>
+  <div class="flow" role="img" aria-label="Luồng vòng đời: QAM lập và giao kế hoạch, QC chấm và upload bằng chứng, QAM tạo action plan, SM khắc phục, QAM nghiệm thu và đóng">
+    <div class="node"><b>QAM</b><span>lập và giao kế hoạch audit</span></div><div class="arr">→</div>
+    <div class="node"><b>QC</b><span>chấm checklist, upload bằng chứng</span></div><div class="arr">→</div>
+    <div class="node"><b>QAM</b><span>tạo action plan</span></div><div class="arr">→</div>
+    <div class="node"><b>SM</b><span>khắc phục, nộp lại</span></div><div class="arr">→</div>
+    <div class="node okn"><b>QAM</b><span>nghiệm thu, đóng</span></div>
+  </div>
+  <p class="flow-note">Mỗi bước là một <code>test.step</code> trong <code>e2e/portfolio/full-ui-lifecycle-portfolio.spec.ts</code>, nên báo cáo hiện rõ hỏng ở bước nào. Video trong portfolio quay từ luồng này, bằng chế độ thao tác giống người thật trong <code>e2e/portfolio-driver/</code>.</p>
+
+  <h3>13 khái niệm, mỗi cái gắn một file của bạn <span class="b fall">để tra, không đọc tên file ra</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Khái niệm</th><th>Trong code của bạn</th><th>Nói thế nào</th></tr></thead>
+    <tbody>
+      <tr><td><code>baseURL</code> và <code>webServer</code></td><td><code>playwright.config.ts:5-6</code>, <code>:25-32</code></td><td>Không có biến <code>E2E_BASE_URL</code> thì Playwright tự chạy <code>npm run dev</code> và dùng lại server đang chạy. Có biến đó thì test chạy vào môi trường đã deploy.</td></tr>
+      <tr><td>Đăng nhập qua API</td><td><code>e2e/helpers/auth.ts:14-21</code></td><td><code>loginAs</code> gọi thẳng <code>POST /api/auth/login</code> bằng <code>page.request</code>. Cookie dùng chung với trình duyệt, nên vào <code>/dashboard</code> là đã đăng nhập. Cách này nhanh và ít lỗi vặt hơn gõ form. Form đăng nhập vẫn có test riêng (<code>loginViaForm</code>, <code>admin-auth.spec.ts</code>).</td></tr>
+      <tr><td>Mỗi vai trò một context</td><td><code>e2e/helpers/session.ts:5-18</code></td><td><code>browser.newContext()</code> cho mỗi vai trò cookie và localStorage riêng, nên chạy nhiều vai trò trong một test mà không lẫn phiên.</td></tr>
+      <tr><td>Tự chờ, assertion kiểu web-first</td><td><code>auth.ts:19</code>, <code>rbac-scope.spec.ts:37</code></td><td><code>expect(locator).toBeVisible()</code> tự thử lại tới khi đạt hoặc hết timeout, nên không cần <code>sleep</code>. Thao tác như <code>click</code>, <code>fill</code> cũng tự chờ phần tử sẵn sàng.</td></tr>
+      <tr><td>Locator bền</td><td><code>e2e/helpers/selectors.ts</code></td><td>Ưu tiên <code>getByRole</code>, <code>getByText</code>, <code>getByTestId</code>. Nút quan trọng gắn <code>data-testid</code>. Tránh chọn theo class CSS, vì đổi giao diện là test gãy.</td></tr>
+      <tr><td>Dữ liệu test không đụng nhau</td><td><code>e2e/helpers/test-data.ts:23-30</code></td><td><code>makeRunId()</code> ghép thời gian với một đoạn UUID, tên dữ liệu thành "E2E &lt;tên&gt; &lt;runId&gt;". Chạy nhiều lần không trùng nhau và không đụng dữ liệu thật.</td></tr>
+      <tr><td>Chặn test ghi nhầm DB</td><td><code>e2e/support/golden-flow-seed.ts:49-53</code></td><td>Test có ghi dữ liệu chỉ chạy khi <code>E2E_ALLOW_MUTATION=true</code>, và chỉ bật biến này trên DB test dùng xong bỏ. Không bật thì test tự <code>skip</code> (<code>regression-critical-bugs.spec.ts:36</code>).</td></tr>
+      <tr><td>Preflight</td><td><code>e2e/preflight.spec.ts</code></td><td>Chạy trước để kiểm tra frontend và backend có lên không, 5 tài khoản có đăng nhập được không, dữ liệu mẫu đủ chưa. Thiếu thì báo lỗi rõ ngay, khỏi đợi luồng dài chạy 5 phút rồi mới gãy ở bước 4.</td></tr>
+      <tr><td>Chạy tuần tự</td><td><code>playwright.config.ts:10</code></td><td><code>fullyParallel: false</code> vì các test dùng chung một DB, chạy song song dễ giẫm dữ liệu của nhau. Đánh đổi là chạy chậm hơn.</td></tr>
+      <tr><td>Bằng chứng khi lỗi</td><td><code>playwright.config.ts:11-17</code></td><td><code>retries: 1</code>. Trace bật ở lần chạy lại, ảnh chụp khi lỗi, video giữ lại khi lỗi, báo cáo HTML. Xem bằng <code>npx playwright show-report</code> và trace viewer.</td></tr>
+      <tr><td>Chờ trạng thái backend</td><td><code>e2e/helpers/polling.ts</code></td><td><code>pollUntil</code> gọi lại API theo chu kỳ tới khi đúng điều kiện, thay vì chờ cố định vài giây.</td></tr>
+      <tr><td>Test phân quyền</td><td><code>e2e/rbac-scope.spec.ts:22-38</code></td><td>Lấy một action plan nằm ngoài phạm vi của SM, đăng nhập bằng SM rồi mở thẳng bằng URL, phải thấy thông báo không có quyền. Đây là kiểm tra kiểu IDOR: không chỉ ẩn nút, backend cũng phải chặn.</td></tr>
+      <tr><td>Test hồi quy cho bug thật</td><td><code>e2e/regression-critical-bugs.spec.ts:22-32</code></td><td>Từng có bug danh sách audit mở chi tiết bằng <code>assignmentId</code> thay vì <code>auditId</code>. Test này giữ cho bug đó không quay lại.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Chuyện sự cố thật để kể</h3>
+  <div class="callout info">
+    <p><b>Báo cáo ngày 18/05 trong repo.</b> Lúc đó bộ test có 39 test, 37 đạt, 2 lỗi ở màn kế hoạch audit. Test chờ ô "Chọn cửa hàng…" hiện ngay khi mở trang, nhưng giao diện chỉ hiện dòng giao việc sau khi bấm "+ Thêm cửa hàng", tức là render có điều kiện.</p>
+    <p>Hướng đúng là sửa test theo hành vi thật, không mock dữ liệu cho test qua. Trên <code>main</code>, test đã được viết lại: kiểm tra trạng thái rỗng trước, rồi bấm "+ Thêm cửa hàng" và kiểm tra hộp chọn cửa hàng (<code>e2e/qam-audit-plans.spec.ts:44-50</code>).</p>
+  </div>
+
+  <h3>Mẫu một test, rút gọn từ <code>rbac-scope.spec.ts</code></h3>
+  <p class="muted">Để hiểu, không cần thuộc.</p>
+<pre><code>test("SM không mở được action plan ngoài phạm vi", async ({ page }) =&gt; {
+  await loginAs(page, "sm");                          // đăng nhập qua API
+  await page.goto(`/action-plans/${outOfScopeId}`);   // vào thẳng bằng URL
+  await expect(page.getByText(/không có quyền|403/i)) // tự chờ tới khi hiện
+    .toBeVisible();
+});</code></pre>
+
+  <h3>Playwright hay Cypress</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>Playwright</th><th>Cypress</th></tr></thead>
+    <tbody>
+      <tr><td>Trình duyệt</td><td>Chromium, Firefox, WebKit (nhân của Safari)</td><td>Chrome, Edge, Firefox; WebKit vẫn đang thử nghiệm</td></tr>
+      <tr><td>Nhiều vai trò, nhiều tab</td><td>Mỗi vai trò một context; nhiều tab, nhiều domain</td><td>Chạy trong một tab; nhiều domain phải dùng <code>cy.origin</code></td></tr>
+      <tr><td>Chạy song song</td><td>Có sẵn, miễn phí (workers, sharding)</td><td>Qua Cypress Cloud (giới hạn theo gói) hoặc công cụ ngoài</td></tr>
+      <tr><td>Cách viết</td><td><code>async/await</code> như code bình thường</td><td>Chuỗi lệnh <code>cy.</code> tự xếp hàng, tự thử lại</td></tr>
+      <tr><td>Xem lại lỗi</td><td>Trace viewer: từng bước, DOM, network</td><td>Time-travel trong cửa sổ chạy test</td></tr>
+    </tbody>
+  </table></div>
+  <div class="say">
+    <p>"Dạ Cypress em chưa dùng thực tế. Em chọn Playwright vì luồng QA/QC cần nhiều vai trò trong một test, mà Playwright cho mỗi vai trò một browser context riêng rất gọn. Nó chạy song song sẵn không tốn phí, và trace viewer xem lại lỗi rất tiện."</p>
+  </div>
+
+  <h3>Câu dễ bị hỏi</h3>
+  <div class="row no-print"><button class="btn" type="button" data-expand="e2e-q">Mở hết đáp án</button></div>
+  <div id="e2e-q">
+    <details class="fc"><summary>"Test flaky thì xử lý sao?"</summary><div class="ans"><p>"Em tìm nguyên nhân trước. Hay gặp nhất là chờ sai, nên em dùng assertion tự chờ, không dùng <code>sleep</code> cố định. Thứ hai là dữ liệu đụng nhau, nên em đặt tên theo runId. Thứ ba là trạng thái dùng chung, nên em chạy tuần tự. Retry chỉ để lấy trace mà xem, không để che lỗi."</p></div></details>
+    <details class="fc"><summary>"Dữ liệu test lấy ở đâu, dọn thế nào?"</summary><div class="ans"><p>"Dạ chuẩn là mỗi test tự tạo dữ liệu riêng và dọn sau khi chạy, hoặc chạy trên DB test dựng mới rồi bỏ. Bên em dữ liệu nền là cửa hàng và checklist mẫu; dữ liệu tạo trong test đặt tên theo runId để không đụng nhau, và test có ghi dữ liệu chỉ chạy trên DB test dùng xong bỏ. Dọn tự động sau mỗi test là phần em sẽ thêm."</p><p class="muted">Theo code, quy tắc dọn dữ liệu vẫn chờ backend chốt, nên đừng nói là đã có dọn tự động.</p></div></details>
+    <details class="fc"><summary>"Đã chạy trên CI chưa?"</summary><div class="ans"><p>"Dạ chuẩn là chạy E2E trên CI ở mỗi pull request: job dựng PostgreSQL, chạy migrate và seed, khởi động app, cài trình duyệt bằng <code>npx playwright install --with-deps chromium</code>, chạy test, rồi lưu báo cáo HTML và trace làm artifact. Bên em đang chạy local bằng <code>test:e2e</code> và <code>test:e2e:regression</code>; đưa lên CI là bước em sẽ làm tiếp."</p><p class="muted">Repo không có workflow CI. Portfolio có ghi "Playwright CI", đừng lặp lại chữ đó.</p></div></details>
+    <details class="fc"><summary>"Có mock API trong E2E không?"</summary><div class="ans"><p>"E2E thật thì không mock backend. <code>page.route()</code> chỉ dùng khi cần giả lập lỗi mạng, lỗi 500 hoặc dịch vụ bên ngoài. Lần 18/05 có 2 test lỗi, em sửa test cho đúng giao diện chứ không mock cho qua."</p></div></details>
+    <details class="fc"><summary>"Làm lại thì cải thiện gì?"</summary><div class="ans"><ol><li>Đăng nhập mỗi vai trò một lần rồi lưu <code>storageState</code>, các test dùng lại phiên nên nhanh hơn.</li><li>Bỏ chờ <code>networkidle</code>, vì Playwright khuyên chờ phần tử cụ thể thay vì chờ mạng yên.</li><li>Đưa lên CI.</li><li>Mỗi worker một DB riêng để bật chạy song song.</li></ol></div></details>
+    <details class="fc"><summary><span class="b warn">CV</span> "CV ghi E2E cho luồng tạo đơn → thanh toán ở POS?"</summary><div class="ans"><p>Trên máy và trên GitHub không có code phần này. Bị hỏi thì lái sang QA/QC: "Dạ phần E2E em làm đầy đủ nhất là ở dự án QA/QC, em kể bên đó cho cụ thể ạ."</p></div></details>
+  </div>
+</section>
+
+<section id="dinh-huong">
+  <h2><span class="n">7</span>Định hướng công việc và câu hỏi ngược</h2>
+  <p class="muted">Thư mời có nhắc "định hướng công việc", nên chuẩn bị thêm mấy câu này <span class="b info">suy luận</span>.</p>
+  <div class="card">
+    <ul>
+      <li><b>"Định hướng 1–2 năm tới?"</b> → "Em muốn phát triển lên Middle Fullstack Developer trong 1–2 năm, như em ghi trong CV." Thêm ✅ bạn trả lời ngày 09/11: đào sâu backend (thiết kế database, hiệu năng, tích hợp dữ liệu), vẫn làm full-stack nếu có.</li>
+      <li><b>"Em mạnh frontend hay backend?"</b> → Form ghi Full-stack. ✅ bạn trả lời ngày 09/11: nền frontend lâu hơn (TADALABS), gần đây làm backend nhiều và muốn đi sâu backend</li>
+      <li><b>"Mức lương mong muốn?"</b> → "Dạ em muốn hỏi khung lương của vị trí này trước để đề xuất cho sát ạ." Hỏi lại lần nữa thì nói ✅ bạn trả lời ngày 09/11: 13–17 triệu; nên nói rõ gross và neo ở mức muốn nhận (xem buổi tập), hỏi rõ gross hay net. Ở VOIP24H ngày 04/11 bạn đã nói 17 triệu gross; muốn giữ mức đó thì điền vào đây.</li>
+      <li><b>"Làm onsite ở Long Trường được không?"</b> → ✅ bạn trả lời ngày 09/11: đi onsite được. Không nói về khoảng cách đi lại.</li>
+    </ul>
+  </div>
+  <h3>Câu hỏi ngược (chọn 3)</h3>
+  <ol class="five">
+    <li>"Dạ hệ thống EPM bên mình là sản phẩm của Minh Trí hay triển khai theo dự án cho từng khách hàng ạ? Dữ liệu nguồn thường lấy từ ERP nào?"</li>
+    <li>"Team kỹ thuật hiện có bao nhiêu người, và vị trí này sẽ bắt đầu với phần nào trước: biểu mẫu, tích hợp dữ liệu hay dashboard ạ?"</li>
+    <li>"Sau buổi hôm nay quy trình còn mấy vòng, và khi nào em có thể nhận phản hồi ạ?"</li>
+    <li>(Dự phòng) "Hình thức làm việc là onsite, hybrid hay remote ạ?"</li>
+  </ol>
+</section>
+
+<section id="lich">
+  <h2><span class="n">8</span>Lịch theo giờ</h2>
+  <p class="muted">Ô đang viền xanh là việc của giờ hiện tại. Tích xong việc nào thì việc đó gạch đi.</p>
+  <h3>Chủ nhật 08/11</h3>
+  <ol class="tl">
+    <li data-start="2026-11-08T11:00:00+07:00" data-end="2026-11-08T11:20:00+07:00"><input type="checkbox" data-k="lich-cn-1" aria-label="Xong"><span class="t">11:00–11:20</span><span class="d">Gửi email xác nhận cho chị Hiếu (có hỏi về live coding và chia sẻ màn hình), thử mở link Teams, quyết định có cho scout lại repo hợp đồng không.</span></li>
+    <li data-start="2026-11-08T11:20:00+07:00" data-end="2026-11-08T13:30:00+07:00"><input type="checkbox" data-k="lich-cn-2" aria-label="Xong"><span class="t">11:20–13:30</span><span class="d">Scout 20 phút nếu bạn cho phép, rồi nghỉ trưa.</span></li>
+    <li data-start="2026-11-08T13:30:00+07:00" data-end="2026-11-08T15:30:00+07:00"><input type="checkbox" data-k="lich-cn-3" aria-label="Xong"><span class="t">13:30–15:30</span><span class="d">Đọc khối Đã chốt và bảng claim (phần lớn đã điền theo code ngày 08/11), rồi điền nốt các ô còn trống. Ô nào không có sự thật thì chọn câu ↘.</span></li>
+    <li data-start="2026-11-08T15:30:00+07:00" data-end="2026-11-08T16:30:00+07:00"><input type="checkbox" data-k="lich-cn-4" aria-label="Xong"><span class="t">15:30–16:30</span><span class="d">Tập giới thiệu (≤60 giây) và dự án (≤2 phút, rồi ≤5 phút), bấm giờ, ghi âm nghe lại.</span></li>
+    <li data-start="2026-11-08T19:30:00+07:00" data-end="2026-11-08T19:50:00+07:00"><input type="checkbox" data-k="lich-cn-5a" aria-label="Xong"><span class="t">19:30–19:50</span><span class="d">Đọc khối Đã chốt, <a href="#sso">mục SSO</a> và <a href="#e2e">mục E2E Playwright</a>.</span></li>
+    <li data-start="2026-11-08T21:00:00+07:00" data-end="2026-11-08T22:00:00+07:00"><input type="checkbox" data-k="lich-cn-5" aria-label="Xong"><span class="t">21:00–22:00</span><span class="d">Dời từ 19:50 vì thêm mục mới. Đọc <a href="#chuan">mục Đáp án miệng chuẩn</a> 15 phút, nói thành tiếng câu 1–11. Rồi mock #1 30 phút (<code>/career-ops interview/practice</code>, có ít nhất 3 câu vặn mức tự chấm, 1 câu E2E và 1 câu SSO), sửa 3 câu yếu nhất. Ngủ trước 23:30.</span></li>
+  </ol>
+  <h3>Thứ Hai 09/11</h3>
+  <ol class="tl">
+    <li data-start="2026-11-09T08:30:00+07:00" data-end="2026-11-09T10:30:00+07:00"><input type="checkbox" data-k="lich-t2-1" aria-label="Xong"><span class="t">08:30–10:30</span><span class="d">Đọc email của HR (nếu có code trực tiếp thì thêm 30 phút SQL), nói lại 16 câu ở <a href="#chuan">mục Đáp án miệng chuẩn</a>, mock #2, ôn bảng claim, câu hỏi ngược, câu lương. Sau 10:30 không học thêm.</span></li>
+    <li data-start="2026-11-09T11:50:00+07:00" data-end="2026-11-09T13:20:00+07:00"><input type="checkbox" data-k="lich-t2-0" aria-label="Xong"><span class="t">11:50–13:20</span><span class="d">Ôn <a href="#nen">mục Ôn technical 1 giờ</a> (11:50–12:50), rồi luyện lần hai: hỏi dồn câu nền (12:50–13:20). Ăn nhẹ xen giữa.</span></li>
+    <li data-start="2026-11-09T13:20:00+07:00" data-end="2026-11-09T13:45:00+07:00"><input type="checkbox" data-k="lich-t2-2" aria-label="Xong"><span class="t">13:20–13:45</span><span class="d">Kiểm tra kỹ thuật (mục Hậu cần Teams).</span></li>
+    <li data-start="2026-11-09T13:50:00+07:00" data-end="2026-11-09T14:00:00+07:00"><input type="checkbox" data-k="lich-t2-3" aria-label="Xong"><span class="t">13:50</span><span class="d">Vào Teams.</span></li>
+    <li data-start="2026-11-09T14:00:00+07:00" data-end="2026-11-09T14:30:00+07:00"><input type="checkbox" data-k="lich-t2-4" aria-label="Xong"><span class="t">14:00–14:30</span><span class="d">Phỏng vấn với anh Dũng.</span></li>
+  </ol>
+</section>
+
+<section id="teams">
+  <h2><span class="n">9</span>Hậu cần Teams</h2>
+  <div class="card">
+    <label class="chk"><input type="checkbox" data-k="teams-1"><span>Thử camera, mic, chia sẻ màn hình. Tên hiển thị là "Ngô Quốc Đạt".</span></label>
+    <label class="chk"><input type="checkbox" data-k="teams-2"><span>Tắt thông báo, sạc đầy laptop, có 4G phát wifi dự phòng, chọn chỗ yên tĩnh.</span></label>
+    <label class="chk"><input type="checkbox" data-k="teams-3"><span>Mở sẵn trong một cửa sổ riêng: CV đúng bản đã nộp và form đã gửi. Chỉ để tra, không đọc khi nói.</span></label>
+    <label class="chk"><input type="checkbox" data-k="teams-4"><span>Mở sẵn whiteboard hoặc draw.io nếu cần vẽ sơ đồ. Không mở source code TTVH hay TADALABS.</span></label>
+    <label class="chk"><input type="checkbox" data-k="teams-5"><span>Nếu link lỗi, gọi chị Hiếu theo số trong chữ ký email.</span></label>
+  </div>
+  <div class="callout info"><p><b>Sau buổi:</b> ghi lại ngay các câu đã được hỏi, rồi chạy <code>/career-ops interview/debrief</code>.</p></div>
+</section>
+</main>
+
+<aside id="timer" class="min" aria-label="Đồng hồ bấm giờ tập nói">
+  <div class="head"><b>⏱ Bấm giờ</b><button class="btn" type="button" id="tToggle" aria-expanded="false">Mở</button></div>
+  <div class="body">
+    <p class="lbl" id="tLbl">Giới thiệu ≤60s · Dự án ≤2 phút, bản dài ≤5 phút</p>
+    <div class="disp" id="tDisp" aria-live="polite">1:00</div>
+    <div class="pre"><button class="btn" type="button" data-set="60">60s</button><button class="btn" type="button" data-set="120">2 phút</button><button class="btn" type="button" data-set="300">5 phút</button></div>
+    <div class="ctl"><button class="btn primary" type="button" id="tStart">Bắt đầu</button><button class="btn" type="button" id="tReset">Đặt lại</button></div>
+  </div>
+</aside>
+
+<script>
+(function () {
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var root = document.documentElement;
+  var savedTheme = store.get('mt-prep-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') root.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    store.set('mt-prep-theme', next);
+  });
+
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(function (cb) {
+    var key = 'mt-prep-chk:' + cb.getAttribute('data-k');
+    cb.checked = store.get(key) === '1';
+    cb.addEventListener('change', function () { store.set(key, cb.checked ? '1' : '0'); });
+  });
+
+  document.querySelectorAll('[data-expand]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var scope = document.getElementById(btn.getAttribute('data-expand'));
+      var open = btn.getAttribute('data-state') !== 'open';
+      scope.querySelectorAll('details').forEach(function (d) { d.open = open; });
+      btn.setAttribute('data-state', open ? 'open' : 'closed');
+      btn.textContent = open ? 'Gấp hết đáp án' : 'Mở hết đáp án';
+    });
+  });
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+  });
+
+  var panel = document.getElementById('timer');
+  var disp = document.getElementById('tDisp');
+  var startBtn = document.getElementById('tStart');
+  var toggle = document.getElementById('tToggle');
+  var total = 60, left = 60, tick = null;
+  function render() {
+    var m = Math.floor(left / 60), s = left % 60;
+    disp.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    panel.classList.toggle('low', left <= 10 && left > 0);
+    panel.classList.toggle('done', left === 0);
+  }
+  function stop() { if (tick) clearInterval(tick); tick = null; startBtn.textContent = left === 0 ? 'Lại' : 'Bắt đầu'; }
+  function beep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      var ctx = new Ctx(), o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(ctx.destination);
+      o.start(); setTimeout(function () { o.stop(); ctx.close(); }, 450);
+    } catch (e) {}
+  }
+  function start() {
+    if (tick) return;
+    if (left === 0) left = total;
+    render();
+    startBtn.textContent = 'Tạm dừng';
+    tick = setInterval(function () {
+      left = Math.max(0, left - 1);
+      render();
+      if (left === 0) { stop(); beep(); }
+    }, 1000);
+  }
+  function setTo(sec) { stop(); total = left = sec; render(); startBtn.textContent = 'Bắt đầu'; }
+  function openPanel() { panel.classList.remove('min'); toggle.textContent = 'Thu gọn'; toggle.setAttribute('aria-expanded', 'true'); }
+  toggle.addEventListener('click', function () {
+    var min = panel.classList.toggle('min');
+    toggle.textContent = min ? 'Mở' : 'Thu gọn';
+    toggle.setAttribute('aria-expanded', min ? 'false' : 'true');
+  });
+  startBtn.addEventListener('click', function () { if (tick) stop(); else start(); });
+  document.getElementById('tReset').addEventListener('click', function () { setTo(total); });
+  panel.querySelectorAll('[data-set]').forEach(function (b) {
+    b.addEventListener('click', function () { setTo(parseInt(b.getAttribute('data-set'), 10)); });
+  });
+  document.querySelectorAll('[data-timer]').forEach(function (b) {
+    b.addEventListener('click', function () { setTo(parseInt(b.getAttribute('data-timer'), 10)); openPanel(); start(); });
+  });
+  render();
+
+  function markSchedule() {
+    var now = Date.now();
+    document.querySelectorAll('[data-start]').forEach(function (li) {
+      var s = Date.parse(li.getAttribute('data-start')), e = Date.parse(li.getAttribute('data-end'));
+      li.classList.toggle('now', now >= s && now < e);
+      li.classList.toggle('past', now >= e);
+    });
+  }
+  markSchedule();
+  setInterval(markSchedule, 60000);
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CV — Ngo Quoc Dat — Fullstack Developer (NestJS / TypeScript)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0.34in;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    width: 711px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #000;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 5px;
+  }
+  .header h1 {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 2px;
+    color: #000;
+  }
+  .header .headline {
+    font-size: 13px;
+    font-weight: 600;
+    font-style: italic;
+    margin-bottom: 4px;
+    color: #111;
+  }
+  .contact-line {
+    font-size: 9.1px;
+    color: #111;
+    white-space: nowrap;
+  }
+  .contact-line a {
+    color: #000;
+    text-decoration: underline;
+  }
+  .contact-line span {
+    margin: 0 4px;
+    color: #333;
+  }
+  .section {
+    margin-top: 7px;
+  }
+  .section-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 1.5px;
+    margin-bottom: 4px;
+    color: #000;
+  }
+  .summary-text {
+    font-size: 9.8px;
+    line-height: 1.38;
+    color: #111;
+    text-align: justify;
+  }
+  .job-block {
+    margin-bottom: 5px;
+  }
+  .job-block:last-child {
+    margin-bottom: 0;
+  }
+  .row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .company-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: #000;
+  }
+  .job-dates {
+    font-size: 10px;
+    font-weight: 700;
+    color: #000;
+    white-space: nowrap;
+  }
+  .job-role {
+    font-size: 10px;
+    font-style: italic;
+    font-weight: 600;
+    color: #111;
+  }
+  .job-location {
+    font-size: 9.8px;
+    font-style: italic;
+    color: #222;
+  }
+  .job-context {
+    font-size: 9.5px;
+    font-style: italic;
+    color: #333;
+    margin: 1.5px 0 2.5px 0;
+    line-height: 1.3;
+  }
+  .bullets {
+    list-style: none;
+    padding-left: 0;
+  }
+  .bullets li {
+    position: relative;
+    padding-left: 13px;
+    margin-bottom: 3px;
+    font-size: 9.7px;
+    line-height: 1.36;
+    color: #111;
+    text-align: justify;
+  }
+  .bullets li:last-child {
+    margin-bottom: 0;
+  }
+  .bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    top: -0.5px;
+    font-size: 11px;
+    color: #000;
+  }
+  .edu-row {
+    font-size: 10px;
+  }
+  .edu-school {
+    font-style: italic;
+    color: #222;
+  }
+  .edu-details {
+    font-size: 9.6px;
+    color: #222;
+    margin-top: 1px;
+    line-height: 1.32;
+  }
+  .skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .skills-item {
+    font-size: 9.7px;
+    line-height: 1.34;
+    color: #111;
+  }
+  .skills-item b {
+    color: #000;
+  }
+  .ref-block {
+    font-size: 9.6px;
+    line-height: 1.35;
+    color: #111;
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Ngô Quốc Đạt</h1>
+    <div class="headline">Fullstack Developer (TypeScript, NestJS, Node.js)</div>
+    <div class="contact-line">
+      <a href="tel:(+84)377574337">(+84) 377 574 337</a><span>|</span>
+      <a href="mailto:ngodat200319@gmail.com">ngodat200319@gmail.com</a><span>|</span>
+      <a href="https://vn.linkedin.com/in/dat-ngo-028b3427b">linkedin.com/in/dat-ngo-028b3427b</a><span>|</span>
+      <a href="https://github.com/NgoDat2003">github.com/NgoDat2003</a><span>|</span>
+      <a href="https://ngodat-portfolio.vercel.app">ngodat-portfolio.vercel.app</a><span>|</span>
+      Ho Chi Minh City, Vietnam (Remote)
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL SUMMARY -->
+  <div class="section">
+    <div class="section-title">PROFESSIONAL SUMMARY</div>
+    <div class="summary-text">
+      Fullstack Software Engineer with production expertise in <b>TypeScript, NestJS, and Node.js</b>. Hands-on experience developing enterprise systems for large-scale retail chains (<b>300+ stores</b>), designing relational databases, ensuring transactional integrity on <b>PostgreSQL</b>, optimizing queries/indexing, and controlling financial state with <b>Period-locking</b> and <b>Dry-run simulation</b>. Proficient in Contract-First API development (OpenAPI / Orval), enterprise identity integration (Microsoft Entra ID SSO), automated data reconciliation and incident alerting via <b>n8n</b>, backed by a solid frontend architecture (<b>Next.js, React, Zustand</b>). Proactive, self-driven, and fully equipped for autonomous remote execution.
+    </div>
+  </div>
+
+  <!-- WORK EXPERIENCE -->
+  <div class="section">
+    <div class="section-title">WORK EXPERIENCE</div>
+
+    <!-- Company 1 -->
+    <div class="job-block">
+      <div class="row-between">
+        <span class="company-name">THINH THE VINH HOA GROUP</span>
+        <span class="job-dates">04/2026 - Present</span>
+      </div>
+      <div class="row-between">
+        <span class="job-role">Fullstack Web Developer</span>
+        <span class="job-location">Ho Chi Minh City</span>
+      </div>
+      <div class="job-context">
+        Multi-brand F&amp;B retail enterprise operating <b>300+ stores</b> nationwide (MayCha, Tam Hao, Thuc Coffee 24/7) integrated with SAP Business One ERP.
+      </div>
+      <ul class="bullets">
+        <li>
+          <b>Contract Management &amp; Transaction Integrity System (NestJS, PostgreSQL, Prisma):</b> Digitized leasing workflows for <b>100+ retail premises</b>, replacing fragmented spreadsheets; engineered an Addendum module featuring upfront financial simulation (<b>Dry-run</b>) and a <b>Period-locking</b> mechanism (blocking updates on closed accounting periods in PostgreSQL) to guarantee data immutability and financial audit compliance.
+        </li>
+        <li>
+          <b>Enterprise Operations Portal &amp; Access Architecture (NestJS 10, Turborepo, Next.js 15):</b> Developed operational dispatch modules and multi-tiered RBAC access controls for a nationwide network of <b>300+ stores</b>; implemented enterprise SSO via <b>Microsoft Entra ID (Azure AD via MSAL)</b> paired with custom NestJS Token Verification Guards for secure authorization.
+        </li>
+        <li>
+          <b>Automated Sales Data Reconciliation &amp; Incident Alerting (n8n Automation):</b> Designed automated <b>n8n</b> workflows to reconcile daily invoice and revenue completeness from POS across <b>300+ stores</b> into the central database; proactively detected synchronization failures and triggered instant alerts, minimizing incident resolution time.
+        </li>
+        <li>
+          <b>Thuc Coffee Brand Website &amp; CMS (React 19, Express, Drizzle ORM, PostgreSQL):</b> Developed the brand web platform and CMS; designed database schemas and executed data migration from legacy systems into PostgreSQL, optimizing indexes and query performance.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Company 2 -->
+    <div class="job-block">
+      <div class="row-between">
+        <span class="company-name">TADALABS</span>
+        <span class="job-dates">06/2025 - 03/2026</span>
+      </div>
+      <div class="row-between">
+        <span class="job-role">Frontend Developer</span>
+        <span class="job-location">Ho Chi Minh City</span>
+      </div>
+      <div class="job-context">
+        Technology firm delivering omni-channel retail management solutions and the Inno POS Enterprise ecosystem.
+      </div>
+      <ul class="bullets">
+        <li>
+          <b>Transaction State Management &amp; Multi-Tender Checkout (Zustand Slice Pattern):</b> Architected cart state handling multiple concurrent order tabs; built flexible checkout flows supporting split bills and multi-tender payments (Cash, POS Terminal, QR Code), ensuring transactional state consistency.
+        </li>
+        <li>
+          <b>Omni-channel Sales &amp; Inventory Modules (React, TypeScript, Vite):</b> Developed core retail POS modules including Sales Orders, Inventory Management, and multi-branch returns/warranty processing.
+        </li>
+        <li>
+          <b>Performance Optimization for Retail Catalogs:</b> Implemented <b>TanStack Query caching</b> to seamlessly render and filter catalogs with thousands of SKUs, reducing redundant network requests and maintaining sub-second UI responsiveness.
+        </li>
+        <li>
+          <b>Business Forms &amp; Automated E2E Testing (React Hook Form, Zod, Playwright):</b> Built policy configuration forms using <b>React Hook Form + Zod</b>; authored <b>Playwright E2E</b> automated test suites covering checkout-to-payment flows to prevent regression bugs in production releases.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <div class="section-title">EDUCATION</div>
+    <div class="edu-row">
+      <div class="row-between">
+        <div>
+          <b>Bachelor of Software Engineering</b> <span class="edu-school">— Industrial University of Ho Chi Minh City (IUH)</span>
+        </div>
+        <span class="job-dates">2021 - 2025</span>
+      </div>
+      <div class="edu-details">
+        GPA: 3.53 / 4.00 (Graduated with Distinction / Top Honors)
+      </div>
+    </div>
+  </div>
+
+  <!-- TECHNICAL SKILLS -->
+  <div class="section">
+    <div class="section-title">TECHNICAL SKILLS</div>
+    <div class="skills-list">
+      <div class="skills-item"><b>Languages:</b> TypeScript, JavaScript, SQL, HTML5/CSS3</div>
+      <div class="skills-item"><b>Backend:</b> NestJS 10, Node.js, Express.js, RESTful APIs, Microsoft Entra ID (Azure AD SSO), JWT, Argon2, RBAC, Database Transactions, Idempotency, Cron Jobs</div>
+      <div class="skills-item"><b>Databases:</b> PostgreSQL, MySQL, MongoDB, Prisma ORM, Drizzle ORM, Query Optimization, Indexing</div>
+      <div class="skills-item"><b>Frontend:</b> React.js (18/19), Next.js (App Router), TanStack Query, Zustand, React Hook Form, Zod, Tailwind CSS, Radix UI, Orval</div>
+      <div class="skills-item"><b>Testing &amp; DevOps:</b> Playwright E2E, n8n Automation, Docker (Basic), CI/CD, Postman, Git/GitHub, Vite, Turborepo</div>
+      <div class="skills-item"><b>Languages:</b> English (Professional working proficiency — Technical documentation &amp; engineering communication)</div>
+    </div>
+  </div>
+
+  <!-- REFERENCES -->
+  <div class="section">
+    <div class="section-title">REFERENCES</div>
+    <div class="ref-block">
+      <div><b>Tran Quang Tri</b> — IT Manager, Thinh The Vinh Hoa Group <i>(Direct Supervisor)</i></div>
+      <div>LinkedIn: <a href="https://www.linkedin.com/in/quang-tri-tr%E1%BA%A7n-226952182/" style="color: #000; text-decoration: underline;">linkedin.com/in/quang-tri-trần-226952182</a> | Contact info: <i>Available upon request or verified via referee</i></div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Kiến Trúc Mạng Bài 05 — Hành Trình URL, Nginx gw-routing & Intranet",
+    "subtitle": "Slide 5, 13, 15, 19, 27–31 & Homework Slide 35",
+    "visual_preset": "signal-flow",
+    "theme": "dark",
+    "animation": "trace",
+    "locale": "vi",
+    "views": [
+      {
+        "id": "ch1",
+        "title": "1. Phân giải DNS 4 tầng & hosts file (Slide 27, 32)",
+        "narrative": "Trình duyệt kiểm tra Browser Cache -> OS Cache & file hosts (127.0.0.1 api.omnipos.local) trước khi gửi Recursive Query ra DNS Resolver ngoài Internet.",
+        "focus_nodes": ["browser", "hosts-os", "dns-resolver"],
+        "highlight_route": ["browser", "hosts-os", "dns-resolver"]
+      },
+      {
+        "id": "ch2",
+        "title": "2. NAT Overload (PAT), Định tuyến & Bắt tay TCP/TLS (Slide 15, 19, 28–31)",
+        "narrative": "Gói tin cắt theo MSS 1460B (MTU 1500B), đi từ Private IP qua Modem NAT ra Public IP, nhảy qua các Router Internet và bắt tay TCP 3-Way + TLS Session Key tại cổng biên.",
+        "focus_nodes": ["browser", "home-nat", "isp-routers", "nginx-gw"],
+        "highlight_route": ["browser", "home-nat", "isp-routers", "nginx-gw"]
+      },
+      {
+        "id": "ch3",
+        "title": "3. Homework Slide 35: Nginx Reverse Proxy :80 & gw-routing",
+        "narrative": "Nginx đóng dấu X-Real-IP / X-Forwarded-For rồi rẽ nhánh /api/orders/ sang Orders BE (:3001) và mặc định / sang Core BE (:3000), chống bẫy tiền tố /api/orders-legacy.",
+        "focus_nodes": ["nginx-gw", "core-be", "orders-be"],
+        "highlight_route": ["nginx-gw", "orders-be"]
+      },
+      {
+        "id": "ch4",
+        "title": "4. Bảo vệ vùng Intranet & OmniPOS Loopback (127.0.0.1)",
+        "narrative": "Các dịch vụ Backend, Redis Rate Limit và PostgreSQL (127.0.0.1:5434) nằm kín trong Intranet; NestJS bật trust proxy = 1 và enableShutdownHooks (TCP FIN).",
+        "focus_nodes": ["core-be", "orders-be", "redis-ratelimit", "omnipos-pg"],
+        "highlight_route": ["nginx-gw", "core-be", "omnipos-pg"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "browser",
+      "label": "Browser / curl -v",
+      "role": "frontend",
+      "layer": 0,
+      "description": "Tách URL (Slide 26), cắt Segment MSS 1460B vừa khung MTU 1500B (Slide 13), khởi tạo TCP + TLS."
+    },
+    {
+      "id": "hosts-os",
+      "label": "OS Cache & hosts File",
+      "role": "storage",
+      "layer": 1,
+      "description": "Tra /etc/hosts hoặc C:\\Windows\\System32\\drivers\\etc\\hosts & bảng Kernel route -n (Slide 28, 32)."
+    },
+    {
+      "id": "home-nat",
+      "label": "Modem 6-in-1 & NAT (PAT)",
+      "role": "gateway",
+      "layer": 1,
+      "description": "Đổi Private IP (192.168.1.x/24) sang 1 Public IP chung nhờ Port Address Translation (Slide 15, 24)."
+    },
+    {
+      "id": "dns-resolver",
+      "label": "DNS 4 Tầng (Root/TLD/Auth)",
+      "role": "external",
+      "layer": 2,
+      "description": "Recursive Query tới ISP/8.8.8.8 -> Iterative Query qua Root (.), TLD (.com), Authoritative NS (Slide 27)."
+    },
+    {
+      "id": "isp-routers",
+      "label": "Internet Routers (OSPF/BGP)",
+      "role": "external",
+      "layer": 2,
+      "description": "Định tuyến Packet liên vùng qua nhiều hop Router (giao thức IP tầng 3 Unreliable - Slide 8, 30)."
+    },
+    {
+      "id": "nginx-gw",
+      "label": "Nginx Reverse Proxy (:80)",
+      "role": "gateway",
+      "layer": 3,
+      "description": "Chấm dứt TLS, gắn X-Real-IP / X-Forwarded-For, điều phối gw-routing (Homework Slide 35)."
+    },
+    {
+      "id": "orders-be",
+      "label": "Orders Backend (be:3001)",
+      "role": "backend",
+      "layer": 4,
+      "description": "Nhánh gw-routing location /api/orders/ -> xử lý đơn hàng tách biệt trong mạng nội bộ."
+    },
+    {
+      "id": "core-be",
+      "label": "Core Backend (be:3000)",
+      "role": "backend",
+      "layer": 4,
+      "description": "Nhánh mặc định location / -> xử lý /api/products, /api/flights (không nuốt nhầm /api/orders-legacy)."
+    },
+    {
+      "id": "redis-ratelimit",
+      "label": "Redis Rate Limit (:6379)",
+      "role": "cache",
+      "layer": 5,
+      "description": "Đọc IP khách hàng thật từ X-Forwarded-For khi bật trust proxy = 1 (Cầu nối sang Bài 06 Redis)."
+    },
+    {
+      "id": "omnipos-pg",
+      "label": "PostgreSQL (127.0.0.1:5434)",
+      "role": "database",
+      "layer": 5,
+      "description": "Khóa chặt vào card ảo Loopback lo & đóng kết nối lịch sự bằng gói TCP FIN (omnipos-finledger-hub)."
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "lan-zone",
+      "label": "Client & Home LAN (RFC 1918: 192.168.1.0/24)",
+      "role": "private-network",
+      "components": ["browser", "hosts-os", "home-nat"]
+    },
+    {
+      "id": "wan-zone",
+      "label": "Public Internet & DNS Hierarchy",
+      "role": "external-zone",
+      "components": ["dns-resolver", "isp-routers"]
+    },
+    {
+      "id": "dmz-edge",
+      "label": "DMZ Edge (Host 127.0.0.1:8080 -> Container :80)",
+      "role": "trust-boundary",
+      "components": ["nginx-gw"]
+    },
+    {
+      "id": "intranet-zone",
+      "label": "Backend Intranet / Docker Internal Network",
+      "role": "vpc",
+      "components": ["orders-be", "core-be", "redis-ratelimit", "omnipos-pg"]
+    }
+  ],
+  "connections": [
+    { "from": "browser", "to": "hosts-os", "kind": "sync", "label": "1. Tra hosts & route -n" },
+    { "from": "hosts-os", "to": "dns-resolver", "kind": "fallback", "label": "2. Cache Miss (UDP :53)" },
+    { "from": "browser", "to": "home-nat", "kind": "sync", "label": "3. Private IP Packet" },
+    { "from": "home-nat", "to": "isp-routers", "kind": "sync", "label": "4. NAT Overload (PAT)" },
+    { "from": "isp-routers", "to": "nginx-gw", "kind": "sync", "label": "5. TCP 3-Way + TLS" },
+    { "from": "nginx-gw", "to": "orders-be", "kind": "sync", "label": "gw-routing: /api/orders/" },
+    { "from": "nginx-gw", "to": "core-be", "kind": "sync", "label": "default: location /" },
+    { "from": "core-be", "to": "redis-ratelimit", "kind": "sync", "label": "X-Forwarded-For IP" },
+    { "from": "core-be", "to": "omnipos-pg", "kind": "sync", "label": "TCP :5432 (FIN)" },
+    { "from": "orders-be", "to": "omnipos-pg", "kind": "sync", "label": "Order Tx :5432" }
+  ]
+}

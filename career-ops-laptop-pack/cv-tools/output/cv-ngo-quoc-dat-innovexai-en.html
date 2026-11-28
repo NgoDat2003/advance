@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CV - Ngo Quoc Dat - Full-Stack Developer</title>
+<style>
+  :root { --page-margin: 33px; }
+  @page { size: A4; margin: 33px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.1px; line-height: 1.4; color: #111; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  .header { text-align: center; padding: 1px 0 7px; border-bottom: 2px solid #000; margin-bottom: 4px; }
+  .header h1 { font-size: 29.37px; font-weight: 900; line-height: 1.1; letter-spacing: 0.5px; }
+  .header .headline { font-size: 14.76px; font-weight: 700; line-height: 1.33; margin: 3px 0 4px; }
+  .contact { font-size: 12.8px; line-height: 1.33; color: #222; }
+  .contact .sep { margin: 0 7px; color: #666; }
+  h2 { font-size: 13.48px; font-weight: 900; line-height: 1.33; text-transform: uppercase; border-bottom: 1px solid #ccc; margin: 7px 0 5px; padding-bottom: 1px; }
+  .summary { font-size: 13.18px; }
+  .job { margin-bottom: 5px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .company { font-size: 14.09px; font-weight: 900; text-transform: uppercase; }
+  .dates { font-size: 13.1px; font-weight: 700; }
+  .role { font-size: 13.48px; font-weight: 700; }
+  .loc { font-size: 12.8px; color: #444; }
+  .desc { font-size: 12.73px; font-style: italic; color: #333; margin: 1px 0; }
+  ul { margin: 0 0 1px 16px; }
+  li { margin-bottom: 1.4px; }
+  .tech { font-size: 12.65px; font-style: italic; line-height: 1.33; color: #333; margin-top: 3px; }
+  .tech b { color: #111; }
+  .skills { margin-top: -2px; }
+  .kv { display: flex; font-size: 13.02px; padding: 1.6px 0; }
+  .kv .k { flex: 0 0 194px; font-weight: 700; }
+  .kv .v { flex: 1; }
+  .edu-title { font-size: 13.48px; }
+  .refs { font-size: 12.13px; line-height: 1.32; }
+  .refs .sep { margin: 0 7px; color: #666; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>NGO QUOC DAT</h1>
+  <div class="headline">Full-Stack Developer (React, Next.js, TypeScript, Node.js, PostgreSQL, REST APIs)</div>
+  <div class="contact">(+84) 377 574 337<span class="sep">|</span>ngodat200319@gmail.com<span class="sep">|</span>Ho Chi Minh City, Vietnam (Remote)</div>
+  <div class="contact"><a href="https://linkedin.com/in/dat-ngo-028b3427b">linkedin.com/in/dat-ngo-028b3427b</a><span class="sep">|</span><a href="https://github.com/NgoDat2003">github.com/NgoDat2003</a><span class="sep">|</span><a href="https://ngodat-portfolio.vercel.app">Portfolio: ngodat-portfolio.vercel.app</a></div>
+</div>
+
+<h2>Summary</h2>
+<p class="summary">Full-Stack Developer with nearly 2 years of practical web development experience on real-world retail and F&amp;B systems. Develops web applications with <b>React, Next.js and TypeScript</b>, builds backends with <b>Node.js (NestJS, Express)</b> and works daily with <b>PostgreSQL</b> and SQL. Experienced in <b>third-party API integrations and automation</b> (n8n, payment gateways, marketplace channels), testing with Playwright, performance tuning, and AI coding tools (<b>Claude Code, Cursor</b>).</p>
+
+<h2>Experience</h2>
+<div class="job">
+  <div class="row"><span class="company">Thinh The Vinh Hoa Group</span><span class="dates">04/2026 - Present</span></div>
+  <div class="row"><span class="role">Fullstack Web Developer</span><span class="loc">Ho Chi Minh City</span></div>
+  <div class="desc">F&amp;B group operating 200+ stores (MayCha, Tam Hao, Thuc Coffee, Tra Hu, Ga Gion Sot).</div>
+  <ul>
+    <li>Developed a lifecycle management web app for <b>100+ store lease contracts</b> (<b>Next.js, NestJS, Prisma, PostgreSQL</b>) with cost dry-run and period-locking, so accounting posts SAP B1 entries to the correct period without duplicates.</li>
+    <li>Built the Thuc Coffee <b>brand website</b> and CMS (<b>React 19, Express, Drizzle ORM, PostgreSQL</b>), migrating data from the legacy system to in-house infrastructure.</li>
+    <li><b>Automation scripts:</b> n8n workflows reconcile daily revenue from iPOS through <b>6 intermediate DBs</b> and flag stuck documents in SAP B1, saving accounting <b>1-2 hours/day</b>.</li>
+    <li>Built <b>REST APIs</b> (OpenAPI/Orval) and integrated Microsoft SSO (OAuth2/OIDC) with <b>5-role</b> access control for the QA/QC system of <b>200+ stores</b>.</li>
+    <li>Wrote <b>Playwright E2E</b> tests for the audit flow; gathered requirements with Legal, Accounting, QA/QC and Operations.</li>
+  </ul>
+  <div class="tech"><b>Tech:</b> TypeScript, Next.js, NestJS, Express, PostgreSQL, Prisma, Redis, n8n, Docker, GitHub Actions CI, Playwright</div>
+</div>
+
+<div class="job">
+  <div class="row"><span class="company">TADALABS</span><span class="dates">03/2025 - 03/2026</span></div>
+  <div class="row"><span class="role">Frontend Developer</span><span class="loc">Ho Chi Minh City</span></div>
+  <div class="desc">ERP/POS software company for retail chains (InnoERP on the ERPNext platform).</div>
+  <ul>
+    <li>Built the POS web app with <b>4 modules</b> (Sales, Inventory, Delivery, Repair Tickets) in <b>React, TypeScript</b>; multi-tab state with Zustand + Immer.</li>
+    <li>Improved performance: cached <b>thousands of products</b> with TanStack Query, cutting repeated API requests.</li>
+    <li><b>Third-party integrations:</b> multi-method payments via <b>VietQR</b>; OmniChat front end (Socket.IO) unifying <b>5 channels</b> (Shopee, Lazada, TikTok Shop, Facebook, Zalo OA).</li>
+    <li>Wrote <b>Python APIs</b> on ERPNext to look up POS invoices and total collections by payment method and counter.</li>
+  </ul>
+  <div class="tech"><b>Tech:</b> React, TypeScript, Zustand, TanStack Query, React Hook Form, Zod, Socket.IO, Python (ERPNext), MySQL</div>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <div class="kv"><span class="k">Front-end</span><span class="v">React 19, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS</span></div>
+  <div class="kv"><span class="k">Back-end</span><span class="v">Node.js, NestJS, Express.js, REST APIs, OpenAPI (Orval), JWT, Python</span></div>
+  <div class="kv"><span class="k">Databases &amp; SQL</span><span class="v">PostgreSQL, SQL, MySQL, MongoDB, Redis, Prisma, Drizzle ORM</span></div>
+  <div class="kv"><span class="k">APIs &amp; Automation</span><span class="v">n8n, VietQR, Socket.IO, Microsoft SSO (OAuth2/OIDC), SAP B1</span></div>
+  <div class="kv"><span class="k">Testing &amp; DevOps</span><span class="v">Playwright E2E, Git, Docker, GitHub Actions CI, Vite</span></div>
+  <div class="kv"><span class="k">AI Coding Tools</span><span class="v">Claude Code, Cursor, Gemini</span></div>
+  <div class="kv"><span class="k">Languages &amp; Soft Skills</span><span class="v">English (TOEIC 475) | Problem-solving, written communication</span></div>
+</div>
+
+<h2>Education</h2>
+<div class="row"><span class="edu-title"><b>Engineer's Degree in Software Engineering</b> - Industrial University of Ho Chi Minh City (IUH)</span><span class="dates">2021 - 2025</span></div>
+<p style="margin-top:1px">Degree classification: <b>Very Good</b>, GPA <b>3.53 / 4.00</b></p>
+
+<h2>References</h2>
+<p class="refs"><b>Mr. Tran Quang Tri</b> - IT Manager, Thinh The Vinh Hoa Group - Direct manager</p>
+<p class="refs">LinkedIn: linkedin.com/in/quang-tri-trần-226952182<span class="sep">|</span>Phone / email: available upon request</p>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CV - Ngo Quoc Dat - Frontend Developer</title>
+<style>
+  :root { --page-margin: 33px; }
+  @page { size: A4; margin: 33px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.1px; line-height: 1.4; color: #111; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  .header { text-align: center; padding: 1px 0 7px; border-bottom: 2px solid #000; margin-bottom: 4px; }
+  .header h1 { font-size: 29.37px; font-weight: 900; line-height: 1.1; letter-spacing: 0.5px; }
+  .header .headline { font-size: 14.76px; font-weight: 700; line-height: 1.33; margin: 3px 0 4px; }
+  .contact { font-size: 12.8px; line-height: 1.33; color: #222; }
+  .contact .sep { margin: 0 7px; color: #666; }
+  h2 { font-size: 13.48px; font-weight: 900; line-height: 1.33; text-transform: uppercase; border-bottom: 1px solid #ccc; margin: 7px 0 5px; padding-bottom: 1px; }
+  .summary { font-size: 13.18px; }
+  .job { margin-bottom: 5px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .company { font-size: 14.09px; font-weight: 900; text-transform: uppercase; }
+  .dates { font-size: 13.1px; font-weight: 700; }
+  .role { font-size: 13.48px; font-weight: 700; }
+  .loc { font-size: 12.8px; color: #444; }
+  .desc { font-size: 12.73px; font-style: italic; color: #333; margin: 1px 0; }
+  ul { margin: 0 0 1px 16px; }
+  li { margin-bottom: 1.4px; }
+  .tech { font-size: 12.65px; font-style: italic; line-height: 1.33; color: #333; margin-top: 3px; }
+  .tech b { color: #111; }
+  .skills { margin-top: -2px; }
+  .kv { display: flex; font-size: 13.02px; padding: 1.6px 0; }
+  .kv .k { flex: 0 0 194px; font-weight: 700; }
+  .kv .v { flex: 1; }
+  .edu-title { font-size: 13.48px; }
+  .refs { font-size: 12.13px; line-height: 1.32; }
+  .refs .sep { margin: 0 7px; color: #666; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>NGO QUOC DAT</h1>
+  <div class="headline">Frontend Developer (ReactJS, JavaScript/TypeScript, HTML5, CSS3, RESTful API)</div>
+  <div class="contact">(+84) 377 574 337<span class="sep">|</span>ngodat200319@gmail.com<span class="sep">|</span>Thu Duc City, Ho Chi Minh City</div>
+  <div class="contact"><a href="https://linkedin.com/in/dat-ngo-028b3427b">linkedin.com/in/dat-ngo-028b3427b</a><span class="sep">|</span><a href="https://github.com/NgoDat2003">github.com/NgoDat2003</a><span class="sep">|</span><a href="https://ngodat-portfolio.vercel.app">ngodat-portfolio.vercel.app</a></div>
+</div>
+
+<h2>Summary</h2>
+<p class="summary">Frontend Developer with nearly 2 years of experience, specializing in building Web Application interfaces with <b>ReactJS, Next.js, JavaScript/TypeScript, HTML5, CSS3</b>. Proficient in Responsive Design, Component Architecture, State management, RESTful API integration, JSON data handling, performance optimization and Git. Built the <b>Dashboard</b> interface for a chain of 200+ stores, a POS <b>Payment</b> module (VietQR, refunds) and realtime chat.</p>
+
+<h2>Experience</h2>
+<div class="job">
+  <div class="row"><span class="company">Thinh The Vinh Hoa Group</span><span class="dates">04/2026 - Present</span></div>
+  <div class="row"><span class="role">Fullstack Web Developer</span><span class="loc">Ho Chi Minh City</span></div>
+  <div class="desc">F&amp;B group operating a chain of 200+ stores (MayCha, Tam Hảo, Thức Coffee, Trà Hú, Gà Giòn Sốt).</div>
+  <ul>
+    <li>Built the <b>Dashboard</b> interface tracking quality scores, with QC fee calculation and payroll export, for the QA/QC platform serving <b>200+ stores</b>.</li>
+    <li>Integrated <b>RESTful APIs</b> with the Backend through OpenAPI (Orval) to process and display data; integrated Microsoft SSO login (MSAL) and access control for <b>5 roles</b> (QAM, QC, SM, AM, Admin).</li>
+    <li>Developed and optimized the Next.js interface for the lifecycle of <b>100+ premises lease contracts</b>, from signing to termination, with cost simulation (dry-run), so accounting posts entries in the correct period with no duplicates.</li>
+    <li>Built the Thức Coffee website and content management interfaces (React 19), replacing the legacy system; ensured <b>Responsive Design</b> and compatibility across devices.</li>
+    <li>Wrote Playwright E2E tests for the audit flow, fixed bugs and upgraded the interfaces; worked with QA/QC, Accounting, Legal and Operations on requirements analysis.</li>
+  </ul>
+  <div class="tech"><b>Tech stack:</b> TypeScript, React 19, Next.js, OpenAPI (Orval), Microsoft SSO (MSAL), Playwright, Git, GitHub Actions CI</div>
+</div>
+
+<div class="job">
+  <div class="row"><span class="company">TADALABS</span><span class="dates">03/2025 - 03/2026</span></div>
+  <div class="row"><span class="role">Frontend Developer</span><span class="loc">Ho Chi Minh City</span></div>
+  <div class="desc">Software company providing ERP/POS solutions for retail chains.</div>
+  <ul>
+    <li>Developed and optimized the <b>payment</b> module in the POS interface: split payments via <b>VietQR</b>, refunds back to the original method on returns and 3-tier promotions (item-level, invoice-level, coupon).</li>
+    <li>Built the sales interface with Component Architecture, managing State with <b>Zustand + Immer</b>: cashiers handle multiple invoices at once across tabs and check stock at other branches.</li>
+    <li>Optimized performance and user experience by caching a catalog of thousands of products with <b>TanStack Query</b>.</li>
+    <li>Built the <b>realtime chat</b> interface (OmniChat, Socket.IO): answering messages from <b>5 channels</b> (Shopee, Lazada, TikTok Shop, Facebook, Zalo OA) on a single screen, with order history inside the chat window.</li>
+  </ul>
+  <div class="tech"><b>Tech stack:</b> React, TypeScript, Vite, Zustand, TanStack Query, React Hook Form, Zod, Socket.IO</div>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <div class="kv"><span class="k">Framework &amp; languages</span><span class="v">ReactJS (React 19), Next.js, JavaScript, TypeScript, HTML5, CSS3</span></div>
+  <div class="kv"><span class="k">UI</span><span class="v">Responsive Design, Component Architecture, Tailwind CSS, Radix UI, Ant Design</span></div>
+  <div class="kv"><span class="k">State management</span><span class="v">Zustand, Immer, TanStack Query, React Hook Form, Zod</span></div>
+  <div class="kv"><span class="k">Chart libraries</span><span class="v">ECharts, Recharts, Chart.js</span></div>
+  <div class="kv"><span class="k">API integration</span><span class="v">RESTful API, JSON, OpenAPI (Orval), Socket.IO; working with Node.js/NestJS Backends</span></div>
+  <div class="kv"><span class="k">Tools</span><span class="v">Git, GitHub Actions CI, Playwright, Vite, Docker, Claude Code, Cursor</span></div>
+  <div class="kv"><span class="k">English &amp; soft skills</span><span class="v">TOEIC 475 | Requirements analysis, teamwork, working independently</span></div>
+</div>
+
+<h2>Education</h2>
+<div class="row"><span class="edu-title"><b>Engineer's Degree in Software Engineering</b> - Industrial University of Ho Chi Minh City (IUH)</span><span class="dates">2021 - 2025</span></div>
+<p style="margin-top:1px">Degree classification: <b>Very Good</b>, GPA <b>3.53 / 4.00</b></p>
+
+<h2>References</h2>
+<p class="refs"><b>Mr. Tran Quang Tri</b> - IT Manager, Thinh The Vinh Hoa Group - Direct manager</p>
+<p class="refs">LinkedIn: linkedin.com/in/quang-tri-trần-226952182<span class="sep">|</span>Phone / Email: available upon request</p>
+
+</body>
+</html>

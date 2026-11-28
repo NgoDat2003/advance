@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Hybrid Architecture: AgentKit v2.19.0 + Selective Matt Pocock Skills",
+    "subtitle": "How to integrate cherry-picked craft primitives into D:/study/advance-be and omnipos-finledger-hub without context bloat or rule conflicts",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "v1",
+        "title": "1. Current Local Stack",
+        "narrative": "AgentKit v2.19.0 already powers global workflows with 110 skills, 16 subagents, and 4 Windows-native security hooks.",
+        "focus_nodes": ["ak-core", "ak-agents", "ak-hooks", "ak-compilers"]
+      },
+      {
+        "id": "v2",
+        "title": "2. Matt Pocock Cherry-Pick Layer",
+        "narrative": "Only 5 high-leverage craft skills (TDD, deep modules, domain modeling, env retro, writing-for-agents) fill genuine gaps in AgentKit.",
+        "focus_nodes": ["mp-tdd", "mp-arch", "mp-domain", "mp-retro"]
+      },
+      {
+        "id": "v3",
+        "title": "3. Target Workspaces",
+        "narrative": "omnipos-finledger-hub absorbs TypeScript deep modules, TDD seams, and GLOSSARY.md; advance-be keeps its custom /thay watcher intact.",
+        "focus_nodes": ["ws-omnipos", "ws-advance", "ws-thay"]
+      }
+    ]
+  },
+  "boundaries": [
+    {
+      "id": "b-agentkit",
+      "label": "Global Layer: AgentKit v2.19.0 (Keep as Primary Engine)",
+      "role": "vpc",
+      "members": ["ak-core", "ak-agents", "ak-hooks", "ak-compilers"]
+    },
+    {
+      "id": "b-mattpocock",
+      "label": "Cherry-Pick Layer: mattpocock/skills v1.3.2 (5 of 39 Skills)",
+      "role": "cluster",
+      "members": ["mp-tdd", "mp-arch", "mp-domain", "mp-retro"]
+    },
+    {
+      "id": "b-local",
+      "label": "Project-Local Workspaces (Windows + PowerShell)",
+      "role": "trust-boundary",
+      "members": ["ws-omnipos", "ws-advance", "ws-thay", "ws-guard"]
+    }
+  ],
+  "components": [
+    {
+      "id": "ak-core",
+      "label": "AgentKit Core Workflow",
+      "role": "gateway",
+      "layer": 0,
+      "meta": "110 skills: brainstorm, plan, cook, debug, ship, handoff"
+    },
+    {
+      "id": "ak-agents",
+      "label": "16 Subagents (Kongming, Explore)",
+      "role": "worker",
+      "layer": 1,
+      "meta": "Multi-model counsel, parallel review, --ultra verifier"
+    },
+    {
+      "id": "ak-hooks",
+      "label": "4 Runtime Hooks (.cjs)",
+      "role": "auth",
+      "layer": 1,
+      "meta": "sensitive-file-guard, artifact-search-guard (Win native)"
+    },
+    {
+      "id": "ak-compilers",
+      "label": "Visual & Tool Compilers",
+      "role": "frontend",
+      "layer": 1,
+      "meta": "ak:diagram, ak:frontend-design, ak:retro git metrics"
+    },
+    {
+      "id": "mp-tdd",
+      "label": "MP: tdd + codebase-design",
+      "role": "backend",
+      "layer": 2,
+      "meta": "Seam-first vertical slices (Gap: no ak:tdd)"
+    },
+    {
+      "id": "mp-arch",
+      "label": "MP: setup-ts-deep-modules",
+      "role": "backend",
+      "layer": 2,
+      "meta": "dependency-cruiser boundary & cycle rules (beta)"
+    },
+    {
+      "id": "mp-domain",
+      "label": "MP: domain-modeling",
+      "role": "database",
+      "layer": 2,
+      "meta": "GLOSSARY.md ubiquitous language + strict 3-gate ADRs"
+    },
+    {
+      "id": "mp-retro",
+      "label": "MP: retro + writing-for-agents",
+      "role": "cache",
+      "layer": 2,
+      "meta": "Harness/linter tuning + no-op pruning (distinct from ak:retro)"
+    },
+    {
+      "id": "ws-omnipos",
+      "label": "omnipos-finledger-hub",
+      "role": "backend",
+      "layer": 3,
+      "meta": "NestJS 11 + Prisma 7 + Next 16 + pnpm/Turbo monorepo"
+    },
+    {
+      "id": "ws-advance",
+      "label": "D:/study/advance-be",
+      "role": "storage",
+      "layer": 3,
+      "meta": "Learning workspace: labs/, reports/, Tai Lieu/"
+    },
+    {
+      "id": "ws-thay",
+      "label": "Local /thay Pair-Teacher",
+      "role": "worker",
+      "layer": 4,
+      "meta": "teacher.mjs Ctrl+S watcher, 4-rung ladder (Keep over MP teach)"
+    },
+    {
+      "id": "ws-guard",
+      "label": "AGENTS.md Local Policy",
+      "role": "auth",
+      "layer": 4,
+      "meta": "Project-Local Only (blocks MP %TEMP% HTML output)"
+    }
+  ],
+  "connections": [
+    { "from": "ak-core", "to": "ak-agents", "kind": "async", "label": "dispatches" },
+    { "from": "ak-core", "to": "ak-hooks", "kind": "sync", "label": "guarded by" },
+    { "from": "ak-core", "to": "ak-compilers", "kind": "sync", "label": "renders" },
+    { "from": "ak-core", "to": "ws-omnipos", "kind": "sync", "label": "plan / cook / ship" },
+    { "from": "ak-compilers", "to": "ws-advance", "kind": "sync", "label": "HTML study guides" },
+    { "from": "mp-tdd", "to": "ws-omnipos", "kind": "sync", "label": "Jest seam tests" },
+    { "from": "mp-arch", "to": "ws-omnipos", "kind": "sync", "label": "lint:boundaries CI" },
+    { "from": "mp-domain", "to": "ws-omnipos", "kind": "sync", "label": "POS/Ledger GLOSSARY" },
+    { "from": "mp-retro", "to": "ws-advance", "kind": "async", "label": "prunes AGENTS.md" },
+    { "from": "mp-retro", "to": "ws-thay", "kind": "async", "label": "refines prompts" },
+    { "from": "ws-guard", "to": "ws-advance", "kind": "sync", "label": "enforces local output" },
+    { "from": "ws-thay", "to": "ws-omnipos", "kind": "bi-directional", "label": "live coding diff watch" }
+  ]
+}

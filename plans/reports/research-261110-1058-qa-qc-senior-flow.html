@@ -1,0 +1,476 @@
+<title>Quy trình QA/QC Senior</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: báo cáo một cột, dải quy trình 10 bước ngang (cuộn được), ma trận công cụ × bước, thẻ repo dạng lưới. */
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --fg:#17202a; --muted:#5b6876; --line:#d9e0e7;
+  --accent:#0b6e79; --accent-soft:#dff0f1;
+  --ok:#1f7a3f; --ok-soft:#e1f3e7; --part:#9a6200; --part-soft:#fbefd8; --no:#a3332b; --no-soft:#f8e3e1;
+  --tc:#5a3fa8; --tc-soft:#ece6fa;
+  --f-display:"Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1418; --surface:#161d23; --fg:#e4eaef; --muted:#97a5b2; --line:#2a343d;
+  --accent:#4cc3cf; --accent-soft:#163338;
+  --ok:#5fd08a; --ok-soft:#163222; --part:#f0b44c; --part-soft:#3a2c12; --no:#f08277; --no-soft:#3b1d1a;
+  --tc:#b59cff; --tc-soft:#2a2342; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0f1418; --surface:#161d23; --fg:#e4eaef; --muted:#97a5b2; --line:#2a343d;
+  --accent:#4cc3cf; --accent-soft:#163338;
+  --ok:#5fd08a; --ok-soft:#163222; --part:#f0b44c; --part-soft:#3a2c12; --no:#f08277; --no-soft:#3b1d1a;
+  --tc:#b59cff; --tc-soft:#2a2342; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 var(--f-body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:56px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:clamp(28px,4.2vw,40px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0;max-width:72ch}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;word-break:break-word}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{display:grid;gap:18px;min-width:0}
+.eyebrow{font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:17px;color:var(--muted)}
+.stack{display:grid;gap:10px}
+ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.callout{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--part);border-radius:8px;padding:16px 18px;display:grid;gap:8px}
+.callout.info{border-left-color:var(--accent)}
+.tldr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tldr div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:4px}
+.tldr b{font-family:var(--f-display)}
+.tldr span{color:var(--muted);font-size:14px}
+/* dải 10 bước */
+.rail{overflow-x:auto;padding-bottom:6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(118px,1fr));gap:6px;min-width:1200px}
+.rail li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:4px;align-content:start;position:relative}
+.rail li.tcov{border-color:var(--tc);box-shadow:inset 0 -3px 0 var(--tc)}
+.rail .n{font:600 11px var(--f-mono);color:var(--accent)}
+.rail .t{font-weight:700;font-size:13px;line-height:1.3}
+.rail .g{font-size:12px;color:var(--muted);line-height:1.4}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+/* thẻ bước */
+.steps{display:grid;gap:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .n{font:600 13px var(--f-mono);color:var(--accent);min-width:30px}
+summary h3{flex:1;min-width:200px}
+summary .tag{font:600 11px var(--f-mono);padding:2px 8px;border-radius:999px}
+details[open] summary{border-bottom:1px solid var(--line)}
+.body{padding:16px 18px;display:grid;gap:14px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 16px}
+.kv dt{font:600 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.kv dd{margin:0;min-width:0}
+@media (max-width:640px){.kv{grid-template-columns:1fr}.kv dt{padding-top:6px}}
+/* chips */
+.chip{font:600 11px var(--f-mono);padding:2px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+.c-ok{background:var(--ok-soft);color:var(--ok)}
+.c-part{background:var(--part-soft);color:var(--part)}
+.c-no{background:var(--no-soft);color:var(--no)}
+.c-tc{background:var(--tc-soft);color:var(--tc)}
+.c-acc{background:var(--accent-soft);color:var(--accent)}
+/* bảng */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+.matrix td,.matrix th{text-align:center;white-space:nowrap}
+.matrix td:first-child,.matrix th:first-child{text-align:left;white-space:normal;min-width:190px}
+.matrix tr.tc td{background:var(--tc-soft)}
+.cell{display:inline-grid;place-items:center;width:26px;height:22px;border-radius:4px;font:700 12px var(--f-mono)}
+.y{background:var(--ok-soft);color:var(--ok)} .p{background:var(--part-soft);color:var(--part)} .x{color:var(--line)}
+.num{font-variant-numeric:tabular-nums}
+/* thẻ repo */
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.repo{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.repo.tcov{border-color:var(--tc)}
+.repo header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.repo .meta{font:12px var(--f-mono);color:var(--muted)}
+.repo dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:13.5px}
+.repo dt{color:var(--muted);font-size:12px}
+.repo dd{margin:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.opt > div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start}
+.opt > div.rec{border-color:var(--accent)}
+pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font:13px/1.55 var(--f-mono)}
+footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<main class="wrap">
+
+<header class="stack">
+  <span class="eyebrow">Research · 10/11/2026 11:05 (Asia/Saigon) · dự án quan-ly-hop-dong</span>
+  <h1>Quy trình QA/QC kiểu Senior và bộ công cụ ráp từng bước</h1>
+  <p class="lead">Quy trình 10 bước dựa trên khung kiểm thử chuẩn (ISTQB), có thêm bước dựng ngược spec từ code cho dự án brownfield. Mỗi bước được đối chiếu với các repo mã nguồn mở đã kiểm chứng. TrueCourse chỉ phủ khoảng 3 trong 10 bước.</p>
+</header>
+
+<section>
+  <div class="tldr">
+    <div><b>TrueCourse phủ bước 6 và 8</b><span>Chạy test E2E/API từ tài liệu và phát hiện chỗ code lệch tài liệu. Các bước 1, 3 và 5 chỉ phủ một phần.</span></div>
+    <div><b>Không có một repo nào làm đủ</b><span>Phải ghép 4 đến 5 công cụ. Bước 2 (kế hoạch theo rủi ro) và bước 10 (báo cáo) hiện chưa có tool nào làm tốt.</span></div>
+    <div><b>Bộ đề xuất cho qlhd</b><span>AIUP để dựng spec và hỏi Option, Semgrep và audit-logic để soát code, Schemathesis cho API (qlhd đã có Swagger), TrueCourse cho E2E, Stryker để kiểm tra chất lượng test.</span></div>
+    <div><b>Vướng chính</b><span>Hầu hết tool đều ghi file vào repo đích (<code>docs/</code>, <code>.claude/</code>…). Đạt cần chọn: cho phép ghi vào qlhd, hay làm trên một bản clone nằm trong advance-be.</span></div>
+  </div>
+</section>
+
+<section id="senior">
+  <span class="eyebrow">Phần 1</span>
+  <h2>Cách làm của anh senior: mình biết được những gì</h2>
+  <div class="callout">
+    <b>Nói thẳng trước.</b>
+    <p>Không ai biết chính xác anh senior đang dùng bộ tool nào. Session omp trước cũng để đây là câu hỏi mở số 1. Những gì dưới đây là cách làm <em>dựng lại từ lời kể</em>, sau đó được đối chiếu với các công cụ có thật.</p>
+  </div>
+  <p>Từ lời kể của Đạt (ghi trong <code>research-261109-qa-code-to-ba-reverse-spec-repos.md</code>), cách làm gồm 5 ý:</p>
+  <ul>
+    <li><b>Quét toàn bộ code</b> và ra hàng trăm đến hàng nghìn lỗi: code chết, thiếu validate, race condition, và rule có ở API này mà thiếu ở API khác.</li>
+    <li><b>Dựng ngược code thành tài liệu BA</b> gồm Actors, Use Cases, Business Rules, GIVEN/WHEN/THEN, có trích dẫn <code>file:dòng</code>.</li>
+    <li><b>Gom các chỗ mơ hồ thành bảng Option A/B/C</b> để BA chọn. BA chọn "code đang sai" thì chỗ đó trở thành bug.</li>
+    <li><b>Chạy tách biệt khỏi repo dự án</b> (zero-import), và khai báo business rule trước khi quét.</li>
+    <li><b>Đưa link web và tài khoản</b> để AI tự mở trình duyệt và test trên app thật.</li>
+  </ul>
+  <p>Năm ý này khớp với một quy trình kiểm thử chuẩn, chỉ thêm một bước mà sách vở không có: <b>tự tạo ra tài liệu đặc tả (test basis) từ code</b> khi dự án không có tài liệu tốt. Phần 2 sắp xếp chúng lại thành 10 bước theo đúng thứ tự một QA lead sẽ làm.</p>
+</section>
+
+<section id="flow">
+  <span class="eyebrow">Phần 2</span>
+  <h2>Quy trình 10 bước</h2>
+  <div class="legend">
+    <span><i style="background:var(--tc)"></i>TrueCourse có tham gia</span>
+    <span>Bước 4 (soát code tĩnh) nên chạy song song ngay từ bước 1, đây là "shift-left".</span>
+  </div>
+  <div class="rail" role="region" aria-label="Dải 10 bước, cuộn ngang">
+    <ol>
+      <li class="tcov"><span class="n">01</span><span class="t">Test basis</span><span class="g">Dựng ngược spec từ code, rồi lập bảng GAP A/B/C</span></li>
+      <li><span class="n">02</span><span class="t">Kế hoạch theo rủi ro</span><span class="g">Module nào có tiền, có SAP thì test trước</span></li>
+      <li class="tcov"><span class="n">03</span><span class="t">Thiết kế test</span><span class="g">EP/BVA, bảng quyết định, chuyển trạng thái, RTM</span></li>
+      <li><span class="n">04</span><span class="t">Soát code tĩnh</span><span class="g">SAST, logic audit, code chết</span></li>
+      <li class="tcov"><span class="n">05</span><span class="t">Môi trường & data</span><span class="g">Docker, seed, tài khoản theo role</span></li>
+      <li class="tcov"><span class="n">06</span><span class="t">Thực thi</span><span class="g">Unit, API contract, E2E, phi chức năng</span></li>
+      <li><span class="n">07</span><span class="t">Kiểm tra bộ test</span><span class="g">Mutation testing</span></li>
+      <li class="tcov"><span class="n">08</span><span class="t">Defect & phân loại</span><span class="g">Code sai hay tài liệu sai, mức độ, bằng chứng</span></li>
+      <li><span class="n">09</span><span class="t">Regression & CI</span><span class="g">Cổng chặn khi merge</span></li>
+      <li><span class="n">10</span><span class="t">Exit & báo cáo</span><span class="g">Tiêu chí dừng, báo cáo tổng kết</span></li>
+    </ol>
+  </div>
+
+  <div class="steps">
+    <details open>
+      <summary><span class="n">01</span><h3>Test basis: dựng ngược spec và chốt các chỗ mơ hồ</h3><span class="tag c-tc">TrueCourse: một phần</span></summary>
+      <div class="body"><dl class="kv">
+        <dt>Mục tiêu</dt><dd>Có một bản spec <b>đã được Đạt/BA chốt</b> để làm chuẩn so sánh. Thiếu bước này thì mọi test chỉ là đoán.</dd>
+        <dt>Đầu vào</dt><dd>Code <code>apps/api/src/modules</code> (15 thư mục), Prisma schema, SRS V3 (<code>docs/SRS_MAYCHA_LEASE_MANAGEMENT_V3.md</code>), tài liệu phân tích nghiệp vụ, các plan.</dd>
+        <dt>Cách làm</dt><dd>(1) Dựng ngược code thành Use Case (<code>UC-xxx</code>) và Business Rule (<code>BR-xxx</code>) có trích <code>file:dòng</code>. (2) Đối chiếu với SRS V3: chỗ nào SRS nói X mà code làm Y thì ghi thành một câu hỏi. (3) Mỗi câu hỏi có 2 đến 3 cách hiểu, kèm một giá trị tạm dùng (assumed) để không chặn tiến độ.</dd>
+        <dt>Đầu ra</dt><dd><code>UC-xxx.md</code>, <code>entity_model.md</code>, <code>open_questions.md</code>, cùng danh sách "nghi bug" là những câu Đạt chọn "code đang sai".</dd>
+        <dt>Cổng ra</dt><dd>Không còn câu hỏi nào đánh dấu <code>Blocking</code> ở các module rủi ro cao.</dd>
+        <dt>Tool</dt><dd>AIUP <code>/reverse-engineer</code> và <code>/open-questions</code>, spec-kit clarify, infer-spec, shinpr <code>/recipe-reverse-engineer</code>. TrueCourse chỉ tách claim từ tài liệu có sẵn và báo các chỗ <b>tài liệu mâu thuẫn với tài liệu</b>.</dd>
+      </dl></div>
+    </details>
+
+    <details>
+      <summary><span class="n">02</span><h3>Kế hoạch test theo rủi ro</h3><span class="tag c-no">Chưa có tool tốt</span></summary>
+      <div class="body"><dl class="kv">
+        <dt>Mục tiêu</dt><dd>Dồn công sức vào nơi lỗi gây thiệt hại lớn nhất. Senior không test đều tất cả mọi thứ.</dd>
+        <dt>Cách làm</dt><dd>Chấm từng module theo <b>khả năng có lỗi × mức thiệt hại</b> (thang 1 đến 5). Ghi phạm vi, những gì không test, môi trường, tiêu chí vào và ra.</dd>
+        <dt>Áp vào qlhd</dt><dd>Theo tên module (đây là dự đoán ban đầu, cần Đạt xác nhận): <code>payment-schedules</code>, <code>payment-anchor</code>, <code>sap-export</code> có rủi ro <b>cao</b> vì dính tiền và hạch toán. <code>lease-contracts</code> và <code>access-control</code> ở mức cao hoặc trung bình. <code>geo</code> và <code>health</code> ở mức thấp.</dd>
+        <dt>Đầu ra</dt><dd>Một trang <code>test-plan.md</code> có bảng rủi ro.</dd>
+        <dt>Tool</dt><dd>Không có repo chuyên. Làm bằng Claude Code theo mẫu (ISTQB / IEEE 829).</dd>
+      </dl></div>
+    </details>
+
+    <details>
+      <summary><span class="n">03</span><h3>Thiết kế test case</h3><span class="tag c-tc">TrueCourse: một phần</span></summary>
+      <div class="body"><dl class="kv">
+        <dt>Mục tiêu</dt><dd>Biến mỗi BR thành các test case có chủ đích, không viết test theo cảm hứng.</dd>
+        <dt>Kỹ thuật</dt><dd><b>EP/BVA</b> (phân vùng tương đương, giá trị biên) cho số tiền, ngày, bậc giá. <b>Bảng quyết định</b> cho các tổ hợp điều kiện như "đẩy SAP khi nào". <b>Chuyển trạng thái</b> cho vòng đời hợp đồng (nháp, hiệu lực, chấm dứt). <b>RTM</b> để mỗi BR có ít nhất một test.</dd>
+        <dt>Đầu ra</dt><dd><code>TC-xxx.md</code> và ma trận truy vết BR → TC.</dd>
+        <dt>Tool</dt><dd>AIUP <code>/test-case</code> (ra <code>docs/test_cases/TC-001-*.md</code>), Playwright <i>planner</i> (ra <code>specs/*.md</code>), WardenIQ (sinh case từ PRD). TrueCourse tự gom claim thành flow nhưng không dùng các kỹ thuật EP/BVA.</dd>
+      </dl></div>
+    </details>
+
+    <details>
+      <summary><span class="n">04</span><h3>Soát code tĩnh, chạy song song từ đầu</h3><span class="tag c-no">TrueCourse: không</span></summary>
+      <div class="body"><dl class="kv">
+        <dt>Mục tiêu</dt><dd>Bắt lỗi mà không cần chạy app. Đây là chỗ ra "hàng trăm lỗi" trong lời kể.</dd>
+        <dt>Ba tầng</dt><dd>(1) <b>Cơ học</b>: <code>tsc</code>, ESLint, Semgrep (SAST), kiểm dependency. Nhanh, không cần LLM. (2) <b>Logic</b>: AI đọc từng dòng tìm race condition, thiếu transaction, rule lệch giữa hai endpoint, <code>catch</code> nuốt lỗi. (3) <b>Code chết</b>: hàm có test nhưng không có nơi nào gọi.</dd>
+        <dt>Đầu ra</dt><dd>Danh sách finding chia mức HIGH/MEDIUM/INFO, có <code>file:dòng</code>. Finding nào là quy tắc nghiệp vụ thì đưa vào bước 1 để hỏi BA.</dd>
+        <dt>Tool</dt><dd>Semgrep, dotclaude <code>audit-logic</code>, rune <code>logic-guardian</code>, desloppify, spec-kit converge (so code với spec).</dd>
+      </dl></div>
+    </details>
+
+    <details>
+      <summary><span class="n">05</span><h3>Môi trường và dữ liệu test</h3><span class="tag c-tc">TrueCourse: một phần</span></summary>
+      <div class="body"><dl class="kv">
+        <dt>Mục tiêu</dt><dd>Môi trường dựng lại được và dữ liệu biết trước, để test không lúc xanh lúc đỏ.</dd>
+        <dt>Cách làm</dt><dd>Docker Compose cho Postgres (qlhd đang dùng cổng 5433), seed có chủ đích (hợp đồng sắp hết hạn, bậc giá nhiều mốc), mỗi role một tài khoản để test phân quyền (PBAC).</dd>
+        <dt>Tool</dt><dd>TrueCourse ở bước Flow setup tự phát hiện dependency và viết script seed. opslane/verify chạy <code>compose up --wait</code> riêng cho từng lần chạy.</dd>
+      </dl></div>
+    </details>
+
+    <details>
+      <summary><span class="n">06</span><h3>Thực thi theo kim tự tháp test</h3><span class="tag c-tc">TrueCourse: mạnh nhất</span></summary>
+      <div class="body"><dl class="kv">
+        <dt>Unit / integration</dt><dd>Jest đã có sẵn trong qlhd. Ưu tiên test service tính lịch thanh toán, tính bậc giá.</dd>
+        <dt>API contract</dt><dd>qlhd có <code>SwaggerModule</code> trong <code>apps/api/src/main.ts</code>, tức là có OpenAPI lúc chạy. <b>Schemathesis</b> đọc spec này rồi tự sinh hàng nghìn request biên để tìm lỗi 500 và response sai schema, không cần LLM.</dd>
+        <dt>E2E</dt><dd>TrueCourse (lấy flow từ spec đã chốt), Playwright <i>generator</i> và <i>healer</i>, opslane/verify (chạy trình duyệt thật, chụp màn hình, lấy dòng DB làm bằng chứng).</dd>
+        <dt>Phi chức năng</dt><dd>Tùy chọn: ZAP (quét bảo mật web), k6 (tải), làm sau cùng.</dd>
+      </dl></div>
+    </details>
+
+    <details>
+      <summary><span class="n">07</span><h3>Kiểm tra lại chính bộ test</h3><span class="tag c-no">TrueCourse: không</span></summary>
+      <div class="body"><dl class="kv">
+        <dt>Mục tiêu</dt><dd>Test xanh chưa chắc đã bắt được bug. <b>Mutation testing</b> cố tình sửa code (đổi <code>&lt;</code> thành <code>&lt;=</code>, bỏ một dòng) rồi xem test có đỏ lên không. Mutant nào sống sót nghĩa là test đang hở ở chỗ đó.</dd>
+        <dt>Áp vào qlhd</dt><dd>Chạy Stryker với Jest, chỉ trên <code>payment-schedules</code> để có một điểm số (mutation score) làm mốc.</dd>
+        <dt>Tool</dt><dd>Stryker (stryker-js).</dd>
+      </dl></div>
+    </details>
+
+    <details>
+      <summary><span class="n">08</span><h3>Quản lý defect và phân loại</h3><span class="tag c-tc">TrueCourse: một phần</span></summary>
+      <div class="body"><dl class="kv">
+        <dt>Mục tiêu</dt><dd>Mỗi bug có bằng chứng tái hiện, có mức độ và độ ưu tiên, và phải trả lời được: <b>code sai hay tài liệu sai?</b></dd>
+        <dt>Mẫu bug</dt><dd>Tiêu đề, bước tái hiện, kết quả mong đợi (trích BR), kết quả thực tế, bằng chứng (ảnh, response, dòng DB), mức độ, module.</dd>
+        <dt>Tool</dt><dd>TrueCourse: test đỏ nghĩa là code và tài liệu đang lệch nhau. Source có bước <code>guard-adjudicate</code> để phân xử, nhưng mình chưa chạy thử. opslane/verify lưu bằng chứng trong <code>.verify/runs/</code>.</dd>
+      </dl></div>
+    </details>
+
+    <details>
+      <summary><span class="n">09</span><h3>Regression và cổng CI</h3><span class="tag c-part">Chỉ cấu hình</span></summary>
+      <div class="body"><dl class="kv">
+        <dt>Mục tiêu</dt><dd>Bug đã sửa không quay lại. Mỗi bug được sửa thì thêm một test regression.</dd>
+        <dt>Cách làm</dt><dd>CI chạy unit, API contract và các E2E cốt lõi trên mỗi PR. Bộ E2E đầy đủ chạy hằng đêm.</dd>
+        <dt>Tool</dt><dd>GitHub Actions và các tool ở bước 6. TrueCourse có package GitHub App cho bản hosted, bản local không dùng được.</dd>
+      </dl></div>
+    </details>
+
+    <details>
+      <summary><span class="n">10</span><h3>Tiêu chí dừng và báo cáo tổng kết</h3><span class="tag c-no">Chưa có tool tốt</span></summary>
+      <div class="body"><dl class="kv">
+        <dt>Mục tiêu</dt><dd>Quyết định "đủ để release chưa" dựa trên số liệu, không dựa trên cảm giác.</dd>
+        <dt>Tiêu chí mẫu</dt><dd>Mọi BR rủi ro cao đều có test pass. Không còn bug HIGH đang mở. Mutation score của module tiền đạt mức đã chốt ở bước 2. Không còn câu hỏi Blocking.</dd>
+        <dt>Tool</dt><dd>AIUP <code>/acceptance-protocol</code>, <code>/use-case-coverage</code>, <code>/test-case-coverage</code> (chưa dùng thử). Còn lại tự tổng hợp bằng Claude Code.</dd>
+      </dl></div>
+    </details>
+  </div>
+</section>
+
+<section id="matrix">
+  <span class="eyebrow">Phần 3</span>
+  <h2>Ma trận công cụ và các bước</h2>
+  <div class="legend"><span><span class="cell y">●</span> làm chính, đã kiểm chứng</span><span><span class="cell p">◐</span> làm một phần hoặc chưa kiểm chứng hết</span><span><span class="cell x">·</span> không làm</span></div>
+  <div class="tbl"><table class="matrix">
+    <thead><tr><th>Công cụ</th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th><th>06</th><th>07</th><th>08</th><th>09</th><th>10</th></tr></thead>
+    <tbody>
+      <tr class="tc"><td><b>TrueCourse</b> (đang chạy)</td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell y">●</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>AIUP marketplace</td><td><span class="cell y">●</span></td><td><span class="cell x">·</span></td><td><span class="cell y">●</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td></tr>
+      <tr><td>GitHub spec-kit</td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>infer-spec</td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>shinpr reverse-engineer</td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>Semgrep</td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell y">●</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>dotclaude audit-logic</td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell y">●</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>rune (logic-guardian, converge)</td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>desloppify</td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>Playwright Test Agents</td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell y">●</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>Schemathesis</td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell y">●</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>opslane/verify</td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell y">●</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td></tr>
+      <tr><td>Stryker</td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell y">●</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>WardenIQ</td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td></tr>
+      <tr><td>Quorvex AI</td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell p">◐</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td></tr>
+      <tr><td>ZAP · k6</td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell y">●</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td><td><span class="cell x">·</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="font-size:15px">Cột 02 trống hoàn toàn, cột 10 chỉ có ô "một phần". Senior vẫn phải tự làm hai bước này. Tool chỉ thay tay chân, không thay được quyết định nên test cái gì trước.</p>
+</section>
+
+<section id="repos">
+  <span class="eyebrow">Phần 4</span>
+  <h2>Chi tiết từng repo</h2>
+  <p>Số sao và ngày cập nhật lấy từ GitHub API lúc 11:00 ngày 10/11/2026. Nhãn <span class="chip c-ok">đã kiểm chứng</span> nghĩa là mình đã đọc README hoặc file SKILL thật. Nhãn <span class="chip c-part">từ session omp</span> nghĩa là chưa xác nhận được. Hai cột quan trọng nhất cho Đạt là <b>Ghi vào repo</b> và <b>LLM</b>.</p>
+  <div class="repos">
+
+    <article class="repo tcov"><header><h3>truecourse-ai/truecourse</h3><span class="meta num">★537 · 14/10/2026 · MIT</span></header>
+      <div class="chips"><span class="chip c-tc">đang chạy trên máy</span><span class="chip c-ok">đã đọc source</span></div>
+      <dl><dt>Làm gì</dt><dd>Lấy claim từ <code>.md</code>/OpenAPI, gom thành flow, sinh test E2E/API và chạy trên app thật. Conflict chỉ là tài liệu mâu thuẫn với tài liệu.</dd>
+      <dt>Không làm</dt><dd>Đọc code để sinh spec, soát logic code, mutation testing.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-ok">không</span> chạy trên bản copy tạm</dd>
+      <dt>LLM</dt><dd>Provider API qua <code>agy-bridge</code> (đang dùng Argon)</dd></dl></article>
+
+    <article class="repo"><header><h3>AI-Unified-Process/marketplace</h3><span class="meta num">★161 · 09/11/2026 · Apache-2.0</span></header>
+      <div class="chips"><span class="chip c-ok">đã đọc SKILL.md</span><span class="chip c-acc">khuyên dùng cho bước 1, 3</span></div>
+      <dl><dt>Làm gì</dt><dd><code>/reverse-engineer</code> ra <code>use_cases.puml</code>, <code>UC-XXX.md</code> có <code>BR-001…</code> và <code>entity_model.md</code>, có script <code>validate_use_case.py</code>. <code>/open-questions</code> ghi <code>OQ-XXX</code> với các "Readings (a)(b)(c)" và giá trị <code>Assumed</code>. Có thêm <code>/test-case</code>, <code>/use-case-test</code>.</dd>
+      <dt>Hợp qlhd</dt><dd>Có plugin <code>aiup-nestjs</code>, <code>aiup-nextjs</code>, <code>aiup-playwright</code>. Không có plugin cho Prisma, nhưng phần reverse-engineer không cần.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-no">có</span> <code>docs/</code></dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">chạy trong Claude Code</span></dd></dl></article>
+
+    <article class="repo"><header><h3>github/spec-kit</h3><span class="meta num">★149k · 10/11/2026 · MIT</span></header>
+      <div class="chips"><span class="chip c-ok">đã đọc file lệnh</span></div>
+      <dl><dt>Làm gì</dt><dd><b>clarify</b>: tối đa 5 câu hỏi, mỗi câu có bảng Option A đến E và một dòng <code>Recommended</code>, trả lời xong ghi thẳng vào spec. <b>converge</b>: so code với spec/plan/tasks, phân loại <code>missing</code>/<code>partial</code>/<code>contradicts</code>/<code>unrequested</code> có mức độ.</dd>
+      <dt>Lưu ý</dt><dd>Tên lệnh mới là <code>/speckit-*</code>. Converge cần có sẵn <code>spec.md</code>, <code>plan.md</code>, <code>tasks.md</code>. Spec-kit không tự dựng spec từ code.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-no">có</span> <code>.specify/</code>, <code>specs/</code></dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">chạy trong Claude Code</span></dd></dl></article>
+
+    <article class="repo"><header><h3>anrylu/infer-spec</h3><span class="meta num">★3 · 29/05/2026 · alpha v0.3</span></header>
+      <div class="chips"><span class="chip c-ok">đã đọc README</span><span class="chip c-part">trắc nghiệm (a)(b)(c): chưa xác nhận</span></div>
+      <dl><dt>Làm gì</dt><dd><code>/inferspec-scan</code> gom code theo capability (dùng graphify), ra <code>openspec/specs/&lt;cap&gt;/spec.md</code> có trích <code>file:line</code> và nhãn <code>[GAP]</code>. <code>/inferspec-cap</code> hỏi từng GAP một.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-no">có</span> <code>.claude/skills</code>, <code>openspec/</code></dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">chạy trong Claude Code</span> cần thêm Python và graphify</dd></dl></article>
+
+    <article class="repo"><header><h3>shinpr/claude-code-workflows</h3><span class="meta num">★714 · 06/11/2026 · MIT</span></header>
+      <div class="chips"><span class="chip c-ok">đã đọc README</span></div>
+      <dl><dt>Làm gì</dt><dd><code>/recipe-reverse-engineer "src/auth module"</code> sinh PRD và Design Doc từ code rồi kiểm lại tài liệu so với code. Chuỗi agent cụ thể thì README không ghi.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-no">có</span> <code>docs/prd</code>, <code>docs/design</code></dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">chạy trong Claude Code</span></dd></dl></article>
+
+    <article class="repo"><header><h3>MinhThang1009/dotclaude · audit-logic</h3><span class="meta num">★19 · 27/07/2026 · MIT</span></header>
+      <div class="chips"><span class="chip c-ok">đã đọc SKILL.md</span></div>
+      <dl><dt>Làm gì</dt><dd>Đọc từng dòng, không cho subagent tóm tắt hộ. Bắt buộc in bảng <code>| function | production caller(s) | unit test(s) | gaps |</code>, đọc cả file test. Mức độ có MEDIUM/INFO.</dd>
+      <dt>Lưu ý</dt><dd>Skill này <b>tự sửa code kèm test</b> và ghi file trạng thái <code>.claude/audit-logic-state.json</code>. Phải dặn rõ chỉ báo cáo.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-no">có</span> sửa code</dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">chạy trong Claude Code</span></dd></dl></article>
+
+    <article class="repo"><header><h3>Rune-kit/rune</h3><span class="meta num">★88 · 16/08/2026 · MIT</span></header>
+      <div class="chips"><span class="chip c-part">chi tiết skill: chưa xác nhận</span></div>
+      <dl><dt>Làm gì</dt><dd>README có nhắc <code>ba</code>, <code>logic-guardian</code> (tạo <code>.rune/INVARIANTS.md</code> cho tính tiền và state machine) và <code>autopsy</code>. <code>converge</code> chỉ xuất hiện trong release note. Mình không tìm được file SKILL để đọc.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-no">có</span> <code>.rune/</code> và hooks</dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">chạy trong Claude Code</span></dd></dl></article>
+
+    <article class="repo"><header><h3>peteromallet/desloppify</h3><span class="meta num">★4.1k · 27/10/2026</span></header>
+      <div class="chips"><span class="chip c-part">từ session omp</span></div>
+      <dl><dt>Làm gì</dt><dd>Kết hợp detector cơ học với LLM review để chấm "độ sạch" code. Hợp cho chất lượng code chung hơn là bug nghiệp vụ. Đạt đã có báo cáo thử: <code>research-261102-0858-desloppify-evaluation.md</code>.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-no">có</span> vòng lặp sửa code</dd>
+      <dt>LLM</dt><dd>Chạy trong agent harness</dd></dl></article>
+
+    <article class="repo"><header><h3>semgrep/semgrep</h3><span class="meta num">★17.6k · 10/11/2026 · LGPL-2.1</span></header>
+      <div class="chips"><span class="chip c-ok">tool chuẩn ngành</span></div>
+      <dl><dt>Làm gì</dt><dd>SAST theo pattern: injection, secret, lỗi dùng sai API. <code>semgrep scan --config auto</code> chạy thẳng trên thư mục.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-ok">không</span> chỉ đọc</dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">không cần</span></dd></dl></article>
+
+    <article class="repo"><header><h3>Playwright Test Agents</h3><span class="meta num">microsoft/playwright · chính chủ</span></header>
+      <div class="chips"><span class="chip c-ok">đã đọc docs</span></div>
+      <dl><dt>Làm gì</dt><dd><i>planner</i> khám phá app và ra <code>specs/*.md</code>. <i>generator</i> biến plan thành <code>tests/</code>, kiểm selector khi chạy. <i>healer</i> tự sửa test hỏng, hoặc bỏ qua nếu tính năng thật sự hỏng. Cài bằng <code>npx playwright init-agents --loop=claude</code>.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-no">có</span> <code>specs/</code>, <code>tests/</code>, file định nghĩa agent</dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">chạy trong Claude Code</span></dd></dl></article>
+
+    <article class="repo"><header><h3>schemathesis/schemathesis</h3><span class="meta num">★3.8k · 09/11/2026 · MIT</span></header>
+      <div class="chips"><span class="chip c-ok">tool chuẩn ngành</span><span class="chip c-acc">khớp Swagger của qlhd</span></div>
+      <dl><dt>Làm gì</dt><dd>Đọc OpenAPI rồi sinh request biên theo kiểu property-based, bắt lỗi 500, response sai schema, status code không khai báo.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-ok">không</span> CLI chạy bên ngoài</dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">không cần</span></dd></dl></article>
+
+    <article class="repo"><header><h3>opslane/verify</h3><span class="meta num">★115 · 16/10/2026 · MIT</span></header>
+      <div class="chips"><span class="chip c-ok">đã đọc README</span></div>
+      <dl><dt>Làm gì</dt><dd>Đọc plan, chốt acceptance criteria (có model thứ hai review), dựng toàn bộ stack bằng compose, chạy trình duyệt thật qua Playwright MCP, lưu bằng chứng: lệnh và exit code, ảnh chụp, dòng DB có đánh dấu theo lần chạy.</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-part">ít</span> <code>.verify/</code> (tự thêm vào gitignore)</dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">chạy trong Claude Code</span></dd></dl></article>
+
+    <article class="repo"><header><h3>stryker-mutator/stryker-js</h3><span class="meta num">★3.3k · 30/10/2026 · Apache-2.0</span></header>
+      <div class="chips"><span class="chip c-ok">tool chuẩn ngành</span></div>
+      <dl><dt>Làm gì</dt><dd>Mutation testing cho JS/TS, có runner cho Jest (qlhd đang dùng Jest 29).</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-part">ít</span> file cấu hình Stryker và thư mục báo cáo</dd>
+      <dt>LLM</dt><dd><span class="chip c-ok">không cần</span></dd></dl></article>
+
+    <article class="repo"><header><h3>adlerqa/wardeniq</h3><span class="meta num">★13 · 06/11/2026 · MIT</span></header>
+      <div class="chips"><span class="chip c-ok">đã đọc README</span></div>
+      <dl><dt>Làm gì</dt><dd>Sinh test case (Functional, E2E, API, phi chức năng) từ PRD, có Mind Map chấm tính năng là covered/partial/uncovered so với code. <b>Không thấy nói là có chạy test.</b></dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-ok">không</span> web app riêng ở cổng 8001</dd>
+      <dt>LLM</dt><dd>Ollama local hoặc provider key, kèm Docker và MongoDB</dd></dl></article>
+
+    <article class="repo"><header><h3>NihadMemmedli/quorvex_ai</h3><span class="meta num">★47 · 02/08/2026 · MIT</span></header>
+      <div class="chips"><span class="chip c-ok">đã đọc README</span><span class="chip c-no">cần API key</span></div>
+      <dl><dt>Làm gì</dt><dd>Khám phá app thật, sinh requirement và RTM, test Playwright tự sửa, test API từ OpenAPI, Nuclei/ZAP, k6. Dashboard ở cổng 3000 (trùng với TrueCourse).</dd>
+      <dt>Ghi vào repo</dt><dd><span class="chip c-ok">không</span></dd>
+      <dt>LLM</dt><dd><span class="chip c-no">cần provider key</span> vướng luật không dùng key trả phí và không dùng omp</dd></dl></article>
+
+  </div>
+  <div class="callout">
+    <b>Repo đã loại</b>
+    <p><code>EvolvingAgentsLabs/qa</code> đã bị archive và chỉ có 1 sao. <code>mthang1801/flow-trace-genesis</code> có 1 sao. <code>korayuysal/qualyx</code> có 2 sao. <code>dmux/speckit-assistant</code> có 15 sao và chỉ là giao diện bọc ngoài spec-kit. Session omp trước có đánh giá cao vài repo trong số này, nhưng số liệu thật không đủ để tin dùng.</p>
+  </div>
+</section>
+
+<section id="stack">
+  <span class="eyebrow">Phần 5</span>
+  <h2>Bộ đề xuất cho quan-ly-hop-dong</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Bước</th><th>Dùng gì</th><th>Lý do chọn</th></tr></thead>
+    <tbody>
+      <tr><td>01 Test basis</td><td>AIUP <code>/reverse-engineer</code> và <code>/open-questions</code>, đối chiếu với SRS V3</td><td>Đã kiểm chứng định dạng UC/BR/OQ có (a)(b)(c). Có plugin NestJS và Next.js. Chạy trong Claude Code nên không cần key.</td></tr>
+      <tr><td>02 Kế hoạch rủi ro</td><td>Claude Code và một mẫu <code>test-plan.md</code></td><td>Không có tool nào làm tốt bước này.</td></tr>
+      <tr><td>03 Thiết kế test</td><td>AIUP <code>/test-case</code> và kỹ thuật EP/BVA, bảng quyết định</td><td>Dùng tiếp ID UC/BR của bước 1 nên RTM tự khớp.</td></tr>
+      <tr><td>04 Soát code tĩnh</td><td>Semgrep và <code>audit-logic</code> (chỉ báo cáo)</td><td>Một tool cơ học, một tool logic. Semgrep không ghi gì vào repo.</td></tr>
+      <tr><td>05–06 Thực thi</td><td>Jest có sẵn, <b>Schemathesis</b> qua Swagger, <b>TrueCourse</b> cho E2E</td><td>TrueCourse đã chạy sẵn. Schemathesis là cách nhanh nhất để tìm lỗi 500 trên toàn bộ API.</td></tr>
+      <tr><td>07 Kiểm tra bộ test</td><td>Stryker trên <code>payment-schedules</code></td><td>Module tiền là nơi một test hở gây hại nhiều nhất.</td></tr>
+      <tr><td>08–10</td><td>Bảng bug, CI, báo cáo tổng kết: Claude Code tổng hợp</td><td>Làm khi đã có kết quả thật.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Cái vướng: hầu hết tool đều ghi file vào repo đích</h3>
+  <p>CLAUDE.md của qlhd cấm sửa repo khi chưa được phép. Có hai cách, và <b>Đạt là người chọn</b>:</p>
+  <div class="opt">
+    <div><span class="chip c-acc">Cách 1</span><h3>Bản clone trong advance-be</h3>
+      <p><code>git clone</code> qlhd vào <code>advance-be/tools/qa-sandbox/quan-ly-hop-dong</code> (đưa vào gitignore). Mọi tool ghi vào bản clone này. Repo gốc không bị đụng tới.</p>
+      <p><b>Lợi thêm:</b> nối bản clone vào TrueCourse như một repo local, thế là spec do AIUP sinh ra trong <code>docs/</code> được TrueCourse đọc thẳng. Điều này giải luôn câu hỏi "TrueCourse có đọc được spec nằm ở repo khác không" còn treo từ trước.</p>
+      <p><b>Đổi lại:</b> bản clone lệch dần so với repo gốc, nên phải <code>git pull</code> trước mỗi đợt.</p></div>
+    <div><span class="chip c-part">Cách 2</span><h3>Cho phép ghi vào qlhd trên một nhánh riêng</h3>
+      <p>Tạo nhánh <code>qa/reverse-spec</code> trong qlhd. Tool ghi <code>docs/use_cases</code> ngay trong repo, sau này có thể merge làm tài liệu chính thức.</p>
+      <p><b>Đổi lại:</b> phải được Đạt cho phép rõ ràng theo CLAUDE.md của qlhd, và dễ lẫn file tool như <code>.claude/</code>, <code>.specify/</code> vào repo thật.</p></div>
+  </div>
+</section>
+
+<section id="next">
+  <span class="eyebrow">Phần 6</span>
+  <h2>Thứ tự làm tiếp theo</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Việc</th><th>Ai làm</th><th>Kết quả nhìn thấy được</th></tr></thead>
+    <tbody class="num">
+      <tr><td>1</td><td>Chờ TrueCourse scan xong, xử lý conflict</td><td>Đạt bấm, Claude gợi ý</td><td>Không còn conflict mở</td></tr>
+      <tr><td>2</td><td>Chọn Cách 1 hoặc Cách 2 ở phần 5</td><td>Đạt</td><td>Có chỗ để tool ghi file</td></tr>
+      <tr><td>3</td><td>Chạy thử AIUP <code>/reverse-engineer</code> trên <code>payment-schedules</code></td><td>Claude</td><td><code>UC-xxx.md</code> có BR kèm <code>file:dòng</code> và <code>open_questions.md</code></td></tr>
+      <tr><td>4</td><td>Đạt trả lời các câu OQ (a)/(b)/(c)</td><td>Đạt</td><td>Spec đã chốt và danh sách nghi bug</td></tr>
+      <tr><td>5</td><td>Semgrep và Schemathesis trên qlhd khi app đang chạy</td><td>Claude chạy, Đạt xem</td><td>Danh sách finding và lỗi 500 có request tái hiện</td></tr>
+      <tr><td>6</td><td>Đưa spec đã chốt vào TrueCourse, chạy Flow setup và Flow generation</td><td>Đạt bấm</td><td>Flow và test cho module đó</td></tr>
+      <tr><td>7</td><td>Stryker trên <code>payment-schedules</code></td><td>Claude</td><td>Mutation score làm mốc</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="sources">
+  <span class="eyebrow">Phần 7</span>
+  <h2>Nguồn và câu hỏi còn mở</h2>
+  <ul>
+    <li>AIUP: <a href="https://github.com/AI-Unified-Process/marketplace" target="_blank" rel="noopener">github.com/AI-Unified-Process/marketplace</a>, đã đọc <code>aiup-core/skills/reverse-engineer/SKILL.md</code> và <code>open-questions/SKILL.md</code></li>
+    <li>spec-kit: <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener">github.com/github/spec-kit</a>, đã đọc <code>templates/commands/clarify.md</code> và <code>converge.md</code></li>
+    <li>audit-logic: <a href="https://github.com/MinhThang1009/dotclaude" target="_blank" rel="noopener">github.com/MinhThang1009/dotclaude</a>, đã đọc <code>plugins/audit-logic/skills/audit-logic/SKILL.md</code></li>
+    <li>Playwright Test Agents: <a href="https://playwright.dev/docs/test-agents" target="_blank" rel="noopener">playwright.dev/docs/test-agents</a></li>
+    <li>opslane/verify, WardenIQ, Quorvex, infer-spec, shinpr, rune: README trên GitHub</li>
+    <li>TrueCourse: source tại <code>tools/truecourse</code> commit <code>e66173d</code>, báo cáo <code>research-261110-1044-truecourse-code-to-ba-gap.md</code></li>
+    <li>Stack qlhd: <code>apps/api/package.json</code> (NestJS 10, Swagger 11, Prisma 7, Jest 29), <code>apps/web/package.json</code> (Next 15), <code>apps/api/src/main.ts</code> (SwaggerModule)</li>
+  </ul>
+  <div class="callout info">
+    <b>Câu hỏi còn mở</b>
+    <ul>
+      <li>Anh senior thật ra dùng tool nào? Chưa biết. Nếu hỏi được anh ấy thì hỏi tên tool cho bước 1 và bước 6.</li>
+      <li>Đạt chọn Cách 1 (bản clone) hay Cách 2 (nhánh trong qlhd)?</li>
+      <li>Thứ tự rủi ro các module ở bước 2 mới là dự đoán theo tên module, cần Đạt xác nhận theo nghiệp vụ thật.</li>
+      <li>Các tool cần provider key (Quorvex, WardenIQ bản đầy đủ) có chạy được qua <code>agy-bridge</code> không? Chưa thử, nên chưa đưa vào đề xuất.</li>
+      <li>Chi tiết skill <code>ba</code> và <code>converge</code> của rune chưa đọc được.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>File: <code>plans/reports/research-261110-1058-qa-qc-senior-flow.html</code>. Chỉ lưu local, chưa publish.</span>
+</footer>
+</main>

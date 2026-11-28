@@ -1,0 +1,104 @@
+{
+  "lang": "vi",
+  "page_format": "a4",
+  "country": "VN",
+  "candidate": {
+    "name": "Ngô Quốc Đạt",
+    "title": "Full-Stack Developer",
+    "phone": "(+84) 377 574 337",
+    "email": "ngodat200319@gmail.com",
+    "linkedin": {
+      "url": "https://linkedin.com/in/dat-ngo-028b3427b",
+      "display": "linkedin.com/in/dat-ngo-028b3427b"
+    },
+    "github": {
+      "url": "https://github.com/NgoDat2003",
+      "display": "github.com/NgoDat2003"
+    },
+    "portfolio": {
+      "url": "https://ngodat-portfolio.vercel.app",
+      "display": "ngodat-portfolio.vercel.app"
+    },
+    "location": "TP. Hồ Chí Minh"
+  },
+  "sections": {
+    "summary": "Professional Summary",
+    "competencies": "Core Competencies",
+    "experience": "Work Experience",
+    "education": "Education",
+    "skills": "Skills"
+  },
+  "summary": "Full-Stack Developer có kinh nghiệm thực chiến phát triển Cổng thông tin doanh nghiệp (Web Portal), Hệ thống quản lý hợp đồng, tích hợp hệ thống và tự động hóa quy trình vận hành cho chuỗi **300+ cửa hàng**. Thành thạo **TypeScript**, **JavaScript**, **Next.js (App Router)**, **NestJS**, **Node.js**, **PostgreSQL** (Prisma/Drizzle ORM) và **Turborepo**. Có tư duy hệ thống (System Thinking) chặt chẽ cùng thế mạnh xây dựng **RESTful APIs** chuẩn Contract-First (OpenAPI / Orval), tích hợp xác thực doanh nghiệp (**Microsoft Entra ID / Azure AD SSO**), xây dựng workflow tự động hóa với **n8n** và triển khai ứng dụng với **Docker**, **CI/CD**.",
+  "competencies": [
+    "TypeScript & JavaScript Full-Stack",
+    "Tích hợp Hệ thống & RESTful APIs (OpenAPI)",
+    "Tự động hóa Quy trình (n8n Automation)",
+    "Tư duy Hệ thống & Toàn vẹn Dữ liệu",
+    "Next.js, React & NestJS / Node.js",
+    "PostgreSQL, MySQL & MongoDB (Prisma/Drizzle)",
+    "Docker, CI/CD & Playwright E2E"
+  ],
+  "experience": [
+    {
+      "company": "Tập đoàn Thịnh Thế Vinh Hoa",
+      "role": "Fullstack Web Developer",
+      "location": "TP. Hồ Chí Minh",
+      "context": "Tập đoàn F&B đa thương hiệu vận hành chuỗi 300+ cửa hàng trên toàn quốc (MayCha, Tam Hảo, Thức Coffee 24/7) tích hợp hệ thống quản trị SAP Business One.",
+      "dates": "04/2026 - Hiện tại",
+      "bullets": [
+        "**Tự Động Hóa Giám Sát & Đồng Bộ Dữ Liệu Hệ Thống (n8n Automation):** Xây dựng các workflow tự động bằng **n8n** để tích hợp, đối soát tính đầy đủ của hóa đơn và doanh thu hàng ngày từ hệ thống POS chuỗi **300+ cửa hàng** về CSDL trung tâm; chủ động phát hiện giao dịch gián đoạn hoặc lỗi đồng bộ và kích hoạt cảnh báo tức thì, hỗ trợ xử lý sự cố vận hành kịp thời.",
+        "**Cổng Thông Tin Điều Hành & Tích Hợp Hệ Thống Doanh Nghiệp (Turborepo, Next.js 15, NestJS 10):** Phát triển các phân hệ điều phối vận hành, RESTful APIs và phân quyền truy cập nội bộ (RBAC) cho chuỗi **300+ cửa hàng**; tích hợp xác thực tập trung với **Microsoft Entra ID (Azure AD SSO via MSAL)**.",
+        "**Xây Dựng Hệ Thống Quản Lý Hợp Đồng (Next.js 15, NestJS, Prisma, PostgreSQL):** Số hóa quy trình quản lý **100+ hợp đồng** thuê mặt bằng thay thế bảng tính Excel; áp dụng tư duy hệ thống thiết kế module Phụ lục (Addendum) với tính năng **mô phỏng chi phí trước (Dry-run)** và cơ chế **Period-locking** bảo đảm tính bất biến của số liệu tài chính trước khi đồng bộ.",
+        "**Xây Dựng Website Thương Hiệu Thức Coffee (React 19, Express, Drizzle ORM, PostgreSQL):** Xây dựng website thương hiệu và API; thiết kế cơ sở dữ liệu mới và thực hiện chuyển đổi dữ liệu (**Data Migration**) từ nền tảng cũ, giúp doanh nghiệp chủ động mã nguồn và tối ưu chi phí vận hành."
+      ]
+    },
+    {
+      "company": "TadaLabs",
+      "role": "Frontend Developer",
+      "location": "TP. Hồ Chí Minh",
+      "context": "Công ty công nghệ phát triển giải pháp phần mềm quản trị bán lẻ đa kênh (Omni-channel Retail Tech) và hệ sinh thái máy bán hàng Inno POS Enterprise.",
+      "dates": "03/2025 - 03/2026",
+      "bullets": [
+        "**Phân Hệ Bán Hàng & Kho Hàng Đa Kênh (React, TypeScript, Vite):** Phát triển các module cốt lõi của hệ thống POS doanh nghiệp: Bán hàng (Sales Order), Quản lý Kho (Inventory) và quy trình xử lý đơn đổi trả / bảo hành sản phẩm đa chi nhánh.",
+        "**Quản Lý Trạng Thái Giao Dịch & Tích Hợp Thanh Toán (Zustand Slice Pattern):** Tổ chức state giỏ hàng và xử lý nhiều tab order song song; xây dựng module thanh toán linh hoạt hỗ trợ chia tách hóa đơn và tích hợp đa cổng thanh toán (Tiền mặt, Thẻ POS, Quét mã QR).",
+        "**Xử Lý Form Nghiệp Vụ & Tự Động Hóa Kiểm Thử E2E (React Hook Form, Zod, Playwright):** Xây dựng hệ thống form chính sách bán hàng với **React Hook Form + Zod**; viết kịch bản kiểm thử tự động với **Playwright E2E** mô phỏng luồng nghiệp vụ đầu-cuối từ tạo đơn đến hoàn tất thanh toán nhằm hạn chế rủi ro lỗi khi release.",
+        "**Tối Ưu Hiệu Năng Danh Mục Bán Lẻ:** Áp dụng **TanStack Query caching** để tối ưu hiển thị danh mục hàng nghìn sản phẩm, giúp giao diện thu ngân phản hồi nhanh và cuộn mượt khi tìm kiếm mặt hàng."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Kỹ sư Kỹ thuật Phần mềm",
+      "org": "Đại học Công nghiệp TP.HCM (IUH)",
+      "location": "TP. Hồ Chí Minh",
+      "year": "2021 - 2025",
+      "description": "GPA: 3.53 / 4.00 (Tốt nghiệp loại Giỏi)"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Ngôn ngữ",
+      "items": "TypeScript, JavaScript, HTML5/CSS3, SQL"
+    },
+    {
+      "category": "Backend & Tích hợp Hệ thống",
+      "items": "NestJS 10, Node.js, Express.js, RESTful APIs, OpenAPI / Orval, Microsoft Entra ID (Azure AD SSO), JWT, Argon2, RBAC, Cron Jobs"
+    },
+    {
+      "category": "Automation, DevOps & Testing",
+      "items": "n8n Automation, Docker (cơ bản), CI/CD, Playwright E2E, Postman, Git/GitHub, Vite, Turborepo"
+    },
+    {
+      "category": "Frontend",
+      "items": "React.js (18/19), Next.js (App Router), TanStack Query, Zustand, React Hook Form, Zod, Tailwind CSS, Radix UI, Ant Design, MSAL"
+    },
+    {
+      "category": "Cơ sở dữ liệu",
+      "items": "PostgreSQL, MySQL, MongoDB, Prisma ORM, Drizzle ORM"
+    },
+    {
+      "category": "Ngoại ngữ",
+      "items": "Tiếng Anh — Đọc hiểu tài liệu chuyên ngành & giao tiếp kỹ thuật tốt"
+    }
+  ]
+}

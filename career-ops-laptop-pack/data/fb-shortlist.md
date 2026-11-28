@@ -1,0 +1,353 @@
+# Facebook Groups & Search — JD Radar & Tracker
+
+> Tự động quét hàng giờ trên **49 Facebook Groups + 7 Search Queries**, chống trùng 4 tầng và đối chiếu với [cv.md](../cv.md) + [profile.yml](../config/profile.yml).
+> Cập nhật lần cuối: `2026-11-28T08:59:19.696Z` | Tổng theo dõi: **67** JD | 🆕 NEW: **1** | ⏳ WATCHING: **0** | ✅ APPLIED: **6** | ❌ SKIPPED: **60** | 🚫 Contact chặn: **0**
+
+## 🆕 Chờ bạn duyệt (NEW)
+
+- **`[FB-066]` [3.5/5] AI / Full-Stack Engineer (Frontend, Backend, SQL, API & Automation) — Vinh P Nguyen (Dự án công ty tại Texas, Mỹ)** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Junior / Middle (không áp số năm cứng) · Dự án dài hạn công ty tại Texas (cần mở bài gốc xem Remote/HCM & mức lương)
+  - **Đánh giá nhanh:** Khớp tốt phần Full-Stack (Frontend, Backend, SQL Database, API) + Automation (n8n) + kiến thức hệ sinh thái AI Agents trong CV. Cần mở bài gốc kiểm tra kỹ mức độ yêu cầu RAG/LLM chuyên sâu, tiếng Anh và giờ làm việc.
+  - **Liên hệ & File:** Xem bài gốc / Inbox Vinh P Nguyen trên FB · [Link bài FB](https://www.facebook.com/groups/tuyendungit.dev/posts/4219111205054912/) · [jds/fb-2026-11-28-fb_4219111205054912.md](../jds/fb-2026-11-28-fb_4219111205054912.md)
+  - **Trạng thái / Ghi chú:** Đợt 15:41 — Bấm Link bài FB xem bài gốc của Vinh P Nguyen để lấy JD chi tiết & liên hệ
+
+## ⏳ Đang theo dõi / Chờ phản hồi (WATCHING)
+
+_Chưa có JD nào ở trạng thái theo dõi._
+
+## ✅ Đã Apply (APPLIED)
+
+- **`[FB-002]` [4.4/5] Lập trình viên Thương mại Điện tử (Node.js/NestJS + React/Next.js) — Công ty TNHH Hiệp Lực Phát Triển Việt (SDVICO)** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 1 đến 2 năm · 10–15 triệu · 198/55 Thoại Ngọc Hầu, Tân Phú, TP.HCM
+  - **Đánh giá nhanh:** Khớp trực tiếp kinh nghiệm OmniChat 5 sàn (Shopee, Lazada, TikTok Shop) + NestJS + React/Next.js + SQL.
+  - **Liên hệ & File:** sdvicotuyendung@gmail.com · Zalo 0589329291 · [Link bài FB](https://www.facebook.com/search/posts/?q=%22Tuy%E1%BB%83n%20d%E1%BB%A5ng%20SDViCo%22%20%22L%E1%BA%ACP%20TR%C3%8CNH%20VI%C3%8AN%20TH%C6%AF%C6%A0NG%20M%E1%BA%A0I%20%C4%90I%E1%BB%86N%20T%E1%BB%AC%22) · [jds/fb-2026-11-26-fbhash_b071e2bf098a2faa.md](../jds/fb-2026-11-26-fbhash_b071e2bf098a2faa.md)
+  - **Trạng thái / Ghi chú:** Đã soạn email & thư ứng tuyển (hỏi còn tuyển không do bài gốc 03/11; đi làm Q2->Tân Phú ~15km)
+- **`[FB-046]` [4.3/5] Fullstack Engineer (Ưu tiên ứng dụng AI hiệu quả) — MarketEnterprise Vietnam** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Junior / Middle (Hiểu rõ >=1 ngôn ngữ/framework) · Tầng 7, 194 Golden Building, 473 Điện Biên Phủ, P.25, Bình Thạnh (T2–T6) · Thử việc 100% lương, BHXH full
+  - **Đánh giá nhanh:** Rất sát CV & cực gần Thủ Đức (Hàng Xanh/Cầu Sài Gòn): tuyển Fullstack nắm vững >=1 framework, nhấn mạnh biết ứng dụng AI làm việc hiệu quả (khớp Claude Code/Cursor/Gemini trong CV), kiến thức DB/Cloud/System Design; T2–T6, thử việc 100% lương, BHXH full lương, 12 phép + 5 nghỉ hè.
+  - **Liên hệ & File:** Email admin@marketenterprise.vn · SĐT 028 3512 4010 · https://marketenterprise.vn · [Link bài FB](https://www.facebook.com/groups/976129910262051/posts/1817898132751887/) · [jds/fb-2026-11-27-fb_1817898132751887.md](../jds/fb-2026-11-27-fb_1817898132751887.md)
+  - **Trạng thái / Ghi chú:** Đã soạn email gửi CV gốc về admin@marketenterprise.vn (27/11)
+- **`[FB-038]` [4.2/5] Fullstack Developer – Marketing Automation & CRM — Aura Medical** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 1–2 năm (không giới hạn ngôn ngữ) · 14 – 18 triệu/tháng · R1-96 Bùi Bằng Đoàn, Tân Hưng, Quận 7 (T2–T6, 09:00–17:30)
+  - **Đánh giá nhanh:** Khớp rất mạnh sau khi đọc full JD: đúng 1–2 năm Fullstack, REST API + OAuth2, SQL & thiết kế DB, trúng thẳng 2 điểm cộng lớn (OmniChat tích hợp Facebook/Zalo OA/TikTok + workflow n8n + Dashboard đối soát doanh thu). Chỉ thiếu UTM/Meta Pixel & FFmpeg.
+  - **Liên hệ & File:** Email auraclinichr23@gmail.com · Zalo/SĐT 0948831003 · [Link bài FB](https://www.facebook.com/groups/1873596913264732/posts/2151181102172977/) · [jds/fb-2026-11-27-fb_2151181102172977.md](../jds/fb-2026-11-27-fb_2151181102172977.md)
+  - **Trạng thái / Ghi chú:** Gửi CV qua email auraclinichr23@gmail.com tối 27/11 (chưa nhắn Zalo do ngoài giờ)
+- **`[FB-001]` [4.1/5] Lập trình viên Fullstack (ReactJS + NodeJS) — Công ty TNHH Khoa học & Kỹ thuật REECO (REECOTECH)** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Từ 2 năm (Middle) · Thỏa thuận · 39/2/4 Đường số 3, P. Thủ Đức, TP.HCM
+  - **Đánh giá nhanh:** Khớp ReactJS + NodeJS + PostgreSQL + Docker + GitHub Actions CI + AI Agent SDLC; rất gần nhà Thủ Đức/Cát Lái.
+  - **Liên hệ & File:** hr@reecotech.com.vn · Zalo 0356010754 (Uyên) · [Link bài FB](https://www.facebook.com/search/posts/?q=%22REECOTECH%22%20%22L%E1%BA%ACP%20TR%C3%8CNH%20VI%C3%8AN%20FULLSTACK%22) · [jds/fb-2026-11-26-fbhash_0ab149481b86fdd3.md](../jds/fb-2026-11-26-fbhash_0ab149481b86fdd3.md)
+  - **Trạng thái / Ghi chú:** Đã soạn email & thư ứng tuyển (chờ hỏi còn slot trước khi gửi do bài gốc 06/11)
+- **`[FB-003]` [4.0/5] Junior NodeJS Developer (NestJS / PostgreSQL / TypeORM) — HEMIDI** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Tối thiểu 1 năm (Junior) · 13–15 triệu · 483 Nguyễn Oanh, Gò Vấp, TP.HCM
+  - **Đánh giá nhanh:** Khớp mạnh Node.js/NestJS, PostgreSQL, đối soát dữ liệu & AI coding có trách nhiệm.
+  - **Liên hệ & File:** tramtran@hemidi.com · SĐT 0343270345 · [Link bài FB](https://www.facebook.com/search/posts/?q=%22HEMIDI%20TUY%E1%BB%82N%20D%E1%BB%A4NG%20JUNIOR%20NODEJS%20DEVELOPER%22) · [jds/fb-2026-11-26-fbhash_8b8c09a5cee4e2c6.md](../jds/fb-2026-11-26-fbhash_8b8c09a5cee4e2c6.md)
+  - **Trạng thái / Ghi chú:** Đã hoàn thành phỏng vấn trực tiếp vòng 1 onsite (40m38s) sáng 26/11, chờ kết quả vòng 2 cuối tuần
+- **`[FB-010]` [3.9/5] Developer Node.js / Python / Docker (AI Tools Claude & Codex) — Remote — Team Freelance Thủy Mai (Remote)** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Không giới hạn YoE cứng · 15 triệu/tháng (cứng) · Remote hoàn toàn
+  - **Đánh giá nhanh:** Khớp rất sát: Node.js + Python (ERPNext) + Docker + kinh nghiệm Claude Code/Codex từ cv.md; làm remote 15M/tháng (không benefit khác).
+  - **Liên hệ & File:** Inbox FB Thủy Mai (trên group IT Remote/Freelancer/Parttime) · [Link bài FB](https://www.facebook.com/groups/5097678227028214/posts/29036337062735662/) · [jds/fb-2026-11-26-fb_29036337062735662.md](../jds/fb-2026-11-26-fb_29036337062735662.md)
+  - **Trạng thái / Ghi chú:** Bài mới đăng 16:55 ngày 26/11 — bấm Link bài FB để inbox trực tiếp Thủy Mai
+
+## ❌ Đã Bỏ qua / Loại (SKIPPED)
+
+- **`[FB-014]` [3.4/5] Dạ có anh chị, bạn nào từng đi phỏng vấn off intern,fresher fullstack Js chưa ạ. Em xin ki — Từ group: Tuyển dụng Thực tập sinh IT** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: fresher · Viết câu trả lời... · TP.HCM
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: fullstack · Phù hợp Junior/1-3 năm.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/327940020092140/posts/1145889068297227/) · [jds/fb-2026-11-27-fb_1145889068297227.md](../jds/fb-2026-11-27-fb_1145889068297227.md)
+- **`[FB-015]` [3.4/5] Nguyễn Đình Tăng — Từ group: Việc làm IT - Tuyển dụng Backend/ Frontend devel** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: không ghi rõ số năm · Trong quá trình làm việc ở vị trí DevOps mình · TP.HCM
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: docker, jd_image_attached.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/268623039201252/posts/1164999026230311/) · [jds/fb-2026-11-27-fb_1164999026230311.md](../jds/fb-2026-11-27-fb_1164999026230311.md)
+- **`[FB-032]` [3.4/5] TUYỂN KỸ SƯ BACKEND & VẬN HÀNH (GO / DEVOPS) – UP TO 30 TRIỆU — Từ group: Sales IT Job - Việc làm Business Development/ Ac** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: không ghi rõ số năm · [HÀ ĐÔNG] TUYỂN KỸ SƯ BACKEND & VẬN HÀNH (GO · TP.HCM
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: backend, postgresql, mongodb.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/870098677890601/posts/1698941948339599/) · [jds/fb-2026-11-27-fb_1698941948339599.md](../jds/fb-2026-11-27-fb_1698941948339599.md)
+- **`[FB-004]` [3.4/5] NodeJS Developer (Middle) — FPT Software (HCM)** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Middle · Thỏa thuận · TP.HCM (CNC Thủ Đức / Tân Thuận Q7)
+  - **Đánh giá nhanh:** Bài mới 26/11 gần nhà (CNC Thủ Đức); lưu ý yêu cầu Tiếng Anh/Nhật tốt (TOEIC hiện 475) & ghi hỗ trợ onboard sau Tết.
+  - **Liên hệ & File:** NhanPTT@fpt.com · Zalo 0352817407 · [Link bài FB](https://www.facebook.com/groups/laptrinhvienit/posts/30858381463752018/) · [jds/fb-2026-11-26-fb_30858381463752018.md](../jds/fb-2026-11-26-fb_30858381463752018.md)
+  - **Trạng thái / Ghi chú:** Nên nhắn Zalo HR Nhàn hỏi có dự án nhận tháng 12 & mức TOEIC 475 có đạt không
+- **`[FB-009]` [3.4/5] Freelance Webflow CMS Developer (3+ năm KN) — NTQ Solution** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: từ 3 năm · Remote · Hợp đồng 2–3 tháng
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: frontend.
+  - **Liên hệ & File:** Email tuyen.nguyen8@ntq-solution.com.vn · Zalo/SĐT 0355234615 · [Link bài FB](https://www.facebook.com/groups/jobsitvietnam/posts/2373652443447141/) · [jds/fb-2026-11-26-fb_2373652443447141.md](../jds/fb-2026-11-26-fb_2373652443447141.md)
+  - **Trạng thái / Ghi chú:** Yêu cầu 3+ năm chuyên sâu Webflow CMS & tiếng Anh giao tiếp thành thạo (lệch CV)
+- **`[FB-005]` [3.3/5] Lập trình viên PHP, Node.js, Next.js (1 năm KN) — Van Duyen (HR/Headhunter)** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 1 năm · Chưa nêu rõ · TP.HCM
+  - **Đánh giá nhanh:** Đăng 25/11 đang cần gấp; khớp Node.js + Next.js nhưng có từ khóa PHP (không có trong CV).
+  - **Liên hệ & File:** Inbox Van Duyen (group Tuyển dụng IT - Việc làm PHP, Java, NET...) · [Link bài FB](https://www.facebook.com/search/posts/?q=%22Van%20Duyen%22%20%22C%E1%BA%A7n%20tuy%E1%BB%83n%201%20n%C4%83m%20kinh%20nghi%E1%BB%87m%20PHP%2C%20Nodejs%2C%20Nextjs%22) · [jds/fb-2026-11-26-fbhash_e4d9783ae4775e58.md](../jds/fb-2026-11-26-fbhash_e4d9783ae4775e58.md)
+  - **Trạng thái / Ghi chú:** Cần inbox Van Duyen xin JD đầy đủ xem có nhận thuần Node.js + Next.js không
+- **`[FB-065]` [3.2/5] Viết lập trình (Bash, Python hoặc Go) và sử dụng công cụ AI để tăng tốc công việc — công ty phần mềm doanh nghiệp toàn cầu cung cấp một nền tảng qu** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: không ghi rõ số năm · Một công ty phần mềm doanh nghiệp toàn cầu cu · TP.HCM
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: python, jd_image_attached.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/tuyendung.it.leader.pm.cto/posts/1482573357421102/) · [jds/fb-2026-11-28-fb_1482573357421102.md](../jds/fb-2026-11-28-fb_1482573357421102.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Trùng FB-063 (DevOps 3–8 năm & đòi tiếng Anh trôi chảy)
+- **`[FB-013]` [3.2/5] CÔNG TY TNHH VINMOS TUYỂN DỤNG — CÔNG TY TNHH VINMOS TUYỂN DỤNG** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 1 năm · Chế độ BHXH, Thưởng tháng 13, Lế, Tết, cơm tr · TP.HCM
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: jd_image_attached.
+  - **Liên hệ & File:** Zalo/SĐT 0328847464 · [Link bài FB](https://www.facebook.com/groups/1001557246671612/posts/3529237617236883/) · [jds/fb-2026-11-27-fb_3529237617236883.md](../jds/fb-2026-11-27-fb_3529237617236883.md)
+- **`[FB-016]` [3.2/5] Có kỹ năng Selenium, Appium, JUnit/TestNG và lập trình Java/Python. — Từ group: TUYỂN DỤNG DEV, TESTER, QA, BA, QC ✅✅✅** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Tối thiểu 3 năm · Có kỹ năng Selenium, Appium, JUnit/TestNG và · Địa điểm: Hà Nội | TP.HCM | Đà Nẵng
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: python.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/1523459548029885/posts/3086913731684451/) · [jds/fb-2026-11-27-fb_3086913731684451.md](../jds/fb-2026-11-27-fb_3086913731684451.md)
+- **`[FB-030]` [3.2/5] GOLDSUN FOCUS MEDIA TUYỂN DỤNG NHÂN VIÊN IT HÀNH CHÍNH - QUYỀN LỢI HẤP DẪN — Công ty đang tìm kiếm Nhân viên IT Support gia nhập đội ngũ** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: không ghi rõ số năm · Công ty đang tìm kiếm Nhân viên IT Support gi · TP.HCM
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: jd_image_attached.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/1001557246671612/posts/3529521767208468/) · [jds/fb-2026-11-27-fb_3529521767208468.md](../jds/fb-2026-11-27-fb_3529521767208468.md)
+- **`[FB-031]` [3.2/5] We’re looking for a SENIOR FULLSTACK ENGINEER! — Từ group: Việc làm IT Fullstack, Backend/Frontend/AI/Data/** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: không ghi rõ số năm · Salary range: Up to VND 85,000,000 gross · TP.HCM
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: fullstack, jd_image_attached.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/159256273713608/posts/964605933178634/) · [jds/fb-2026-11-27-fb_964605933178634.md](../jds/fb-2026-11-27-fb_964605933178634.md)
+- **`[FB-033]` [3.2/5] TUYỂN 01 KỸ SƯ IT NHÀ MÁY | MICROLOOPS HƯNG YÊN — Từ group: Việc làm IT: IT/Network/Security/System/HelpDesk** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: không ghi rõ số năm · 16–22 triệu đồng/tháng trước thuế • KCN Minh · TP.HCM
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: erp, jd_image_attached.
+  - **Liên hệ & File:** Email hr@anviet.net · Zalo/SĐT 0397943210 · [Link bài FB](https://www.facebook.com/groups/1183245906050658/posts/1851185909256651/) · [jds/fb-2026-11-27-fb_1851185909256651.md](../jds/fb-2026-11-27-fb_1851185909256651.md)
+- **`[FB-006]` [3.2/5] Junior Golang Backend (PostgreSQL / Redis / WebSocket) — Công ty CP Đầu tư và Xây dựng Thiên Sứ** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 6 tháng - 2 năm · 12–15 triệu · 15 Kinh Dương Vương, P. Phú Lâm, TP.HCM
+  - **Đánh giá nhanh:** Khớp PostgreSQL, Redis, WebSocket, Docker; gap: ngôn ngữ chính Golang + đi xa (~16km từ Q2) + 2 T7/tháng.
+  - **Liên hệ & File:** admin.hr@mail.thiensu.com.vn · Zalo 0981258400 (Katie) · [Link bài FB](https://www.facebook.com/search/posts/?q=%22C%C3%94NG%20TY%20C%E1%BB%94%20PH%E1%BA%A6N%20%C4%90%E1%BA%A6U%20T%C6%AF%20V%C3%80%20X%C3%82Y%20D%E1%BB%B0NG%20THI%C3%8AN%20S%E1%BB%A8%20TUY%E1%BB%82N%20JUNIOR%20GOLANG%20BACKEND%22) · [jds/fb-2026-11-26-fbhash_66f401979c42dd39.md](../jds/fb-2026-11-26-fbhash_66f401979c42dd39.md)
+- **`[FB-008]` [3.2/5] [Bài ứng viên tìm việc] Sinh viên tìm thực tập React/Node.js — Group Tuyển dụng Thực tập sinh IT (Bài ứng viên)** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: không ghi rõ số năm · TP.HCM
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: react, node.js, full-stack.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/327940020092140/posts/1145413541678113/) · [jds/fb-2026-11-26-fb_1145413541678113.md](../jds/fb-2026-11-26-fb_1145413541678113.md)
+  - **Trạng thái / Ghi chú:** Bài sinh viên tìm việc / xin review CV (không phải JD tuyển dụng)
+- **`[FB-011]` [3.2/5] Chương trình Tuyển dụng & Đào tạo (JavaScript / Java / Automated Testing · 1.5–3 tháng) — EPAM Systems Vietnam** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Không yêu cầu YoE (Đào tạo có cấu trúc) · TP.HCM · Đào tạo 1.5–3 tháng vào dự án quốc tế
+  - **Đánh giá nhanh:** Nhánh JavaScript khớp CV; lưu ý bài viết bị rút gọn ('Xem thêm') và EPAM thường đòi hỏi tiếng Anh giao tiếp cho dự án toàn cầu (CV TOEIC 475).
+  - **Liên hệ & File:** Nhấn link group TUYỂN DỤNG DEV, TESTER, QA, BA, QC để xem bài gốc Thanhh Châuu · [Link bài FB](https://www.facebook.com/groups/1523459548029885/) · [jds/fb-2026-11-26-fbhash_c46456988d001fb2.md](../jds/fb-2026-11-26-fbhash_c46456988d001fb2.md)
+  - **Trạng thái / Ghi chú:** Đợt quét 19:08 — bấm Link FB xem chi tiết điều kiện tiếng Anh & trợ cấp đào tạo
+- **`[FB-012]` [3.2/5] [Bài ứng viên tìm việc] Sinh viên KHTN tìm việc Frontend/QC — Group Việc Làm IT - CNTT (Bài ứng viên)** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: không ghi rõ số năm · TP.HCM
+  - **Đánh giá nhanh:** Tự động chấm từ đợt quét — Khớp stack: frontend.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/242476529812872/posts/2209316483128857/) · [jds/fb-2026-11-26-fb_2209316483128857.md](../jds/fb-2026-11-26-fb_2209316483128857.md)
+  - **Trạng thái / Ghi chú:** Bài sinh viên KHTN tìm việc Frontend/QC (không phải JD tuyển dụng)
+- **`[FB-039]` [2.6/5] Middle/Senior Python Backend Engineer & QC — GON TECH** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Middle / Senior · 669 Điện Biên Phủ, Bình Thạnh, TP.HCM
+  - **Đánh giá nhanh:** Gần nhà nhưng chỉ tuyển thuần Python Backend cấp Middle/Senior (AI/LLM/Cloud) & QC làm việc với khách hàng quốc tế.
+  - **Liên hệ & File:** https://itviec.com/companies/gon-tech/jobs, https://itviec.com/companies/gon-tech/jobs?utm_id=97758_v0_s00_e0_tv4 · [Link bài FB](https://www.facebook.com/groups/209584784443290/posts/1489325006469255/) · [jds/fb-2026-11-27-fb_1489325006469255.md](../jds/fb-2026-11-27-fb_1489325006469255.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Thuần Python Backend Mid/Senior (stack chính CV là TS/Node/React)
+- **`[FB-064]` [2.5/5] Fullstack Engineer (Golang + Postgres + React/TS) — Nguyễn Hằng HR (Dự án Dubai – Mã DTA1333)** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Middle / Senior · Remote 100% (12:00–21:00) · Up to 50M NET
+  - **Đánh giá nhanh:** Khớp Postgres + React/TypeScript nhưng yêu cầu cốt lõi thành thạo Backend Golang và làm việc trực tiếp cùng đội ngũ tại Dubai.
+  - **Liên hệ & File:** Zalo/SĐT 0987270372 · [Link bài FB](https://www.facebook.com/groups/tuyendung.it.leader.pm.cto/posts/1482617750749996/) · [jds/fb-2026-11-28-fb_1482617750749996.md](../jds/fb-2026-11-28-fb_1482617750749996.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Yêu cầu cốt lõi thành thạo Golang & làm việc trực tiếp team Dubai
+- **`[FB-022]` [2.5/5] Fullstack Engineer (Vue 3 / Nuxt + Python FastAPI) — Minimin (Đối tác HealthTech Singapore)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 2–5+ năm · Việt Nam (Linh hoạt) · Hợp đồng 6 tháng
+  - **Đánh giá nhanh:** Yêu cầu cứng Vue 3/Nuxt + Python FastAPI + Cloud (AWS/Azure/GCP), giao tiếp tiếng Anh dễ dàng với đối tác Singapore, hợp đồng 6 tháng.
+  - **Liên hệ & File:** Email anbui@minimin.vn · Zalo/SĐT 0973699904 · [Link bài FB](https://www.facebook.com/groups/1538500880761892/posts/1824336935511617/) · [jds/fb-2026-11-27-fb_1824336935511617.md](../jds/fb-2026-11-27-fb_1824336935511617.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch stack (Vue 3/Nuxt + FastAPI), HĐ 6 tháng & đòi hỏi tiếng Anh giao tiếp quốc tế
+- **`[FB-045]` [2.5/5] Chuyên viên IT – Chuyển đổi số & Ứng dụng AI — Cobi Group** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Từ 3 năm · Quận 7, TP.HCM (T2–T6) · 20–30 triệu Gross
+  - **Đánh giá nhanh:** Thiên về quản trị IT nội bộ (Google Workspace, quản lý vendor/báo giá/tài sản IT), yêu cầu từ 3 năm KN và giao tiếp tiếng Anh hoặc Hàn với sếp Hàn.
+  - **Liên hệ & File:** Email it.recruit@cobione.com · https://cobigroup.com.vn/ · [Link bài FB](https://www.facebook.com/groups/laptrinhvienit/posts/30871721719084659/) · [jds/fb-2026-11-27-fb_30871721719084659.md](../jds/fb-2026-11-27-fb_30871721719084659.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Thiên về IT quản trị/vendor, đòi 3+ năm & giao tiếp Anh/Hàn
+- **`[FB-007]` [2.5/5] Full-stack Developer (Maximum & CRM) — MTC Group (Vinhomes Grand Park Q.9)** _(2026-11-26)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 2–4 năm · 12–17 triệu · Vinhomes Grand Park Q.9 (T2–T7 + deploy sau 20h)
+  - **Đánh giá nhanh:** Stack khớp (React/Next.js + NestJS + PostgreSQL + n8n) nhưng kẹt đường Nguyễn Duy Trinh 16.4km, deploy đêm sau 20h & T7.
+  - **Liên hệ & File:** Anh Trần Thế Cường · 0868416097 · [Link bài FB](https://app.notion.com/p/JD-L-p-tr-nh-vi-n-Full-stack-Maximum-CRM-MTC-Group-41e2f8f92e608182a750cd0fdd1c232a) · [jds/mtc-group-fullstack-maximum-crm.md](../jds/mtc-group-fullstack-maximum-crm.md)
+  - **Trạng thái / Ghi chú:** Đã nhắn Zalo từ chối phỏng vấn ngày 26/11 (format gọi 5 ứng viên vào 1 room Meet)
+- **`[FB-024]` [2.4/5] Solution Engineer — TECHVIFY** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Tối thiểu 2 năm · TP.HCM · Up to 45 triệu
+  - **Đánh giá nhanh:** Vị trí Solution Engineer thiết kế giải pháp cho khách hàng quốc tế, bắt buộc Tiếng Anh thành thạo (CV hiện TOEIC 475).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/devAZ/posts/2215757782346921/) · [jds/fb-2026-11-27-fb_2215757782346921.md](../jds/fb-2026-11-27-fb_2215757782346921.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Vị trí Solution Engineer yêu cầu Tiếng Anh thành thạo
+- **`[FB-057]` [2.0/5] Senior Fullstack Engineer (ReactJS & NodeJS) — Australian LegalTech Product (Nguyễn Nga HR)** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Senior · Hybrid Quận 1, TP.HCM · Up to $5,000 USD
+  - **Đánh giá nhanh:** Khớp ReactJS & NodeJS nhưng tuyển cấp Senior cao cấp ($5,000) làm việc trực tiếp cùng team quốc tế tại Úc.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/3373239332736156/posts/29474214982211901/) · [jds/fb-2026-11-28-fb_29474214982211901.md](../jds/fb-2026-11-28-fb_29474214982211901.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Cấp bậc Senior quốc tế ($5,000)
+- **`[FB-058]` [2.0/5] Senior Fullstack Engineer — Australian LegalTech Product (Ly Truc HR)** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Senior · Hybrid Quận 1, TP.HCM · Up to $5,000 USD
+  - **Đánh giá nhanh:** Trùng vị trí Senior Fullstack Engineer ($5,000) cho công ty LegalTech Úc, vượt khung kinh nghiệm & ngoại ngữ hiện tại.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/268623039201252/posts/1165749256155288/) · [jds/fb-2026-11-28-fb_1165749256155288.md](../jds/fb-2026-11-28-fb_1165749256155288.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Cấp bậc Senior quốc tế ($5,000)
+- **`[FB-018]` [2.0/5] Full-stack Developer (JavaScript/TypeScript) — CAZOODLE (Saramin's Client)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 2 năm (Junior/Mid) · Hà Nội (Hybrid) · Yêu cầu Tiếng Anh giao tiếp tốt
+  - **Đánh giá nhanh:** Stack JS/TS khớp nhưng vị trí tuyển tại Hà Nội ([Saramin's Client - HN]) và bắt buộc Tiếng Anh giao tiếp tốt.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/2305193253333989/posts/2596913847495260/) · [jds/fb-2026-11-27-fb_2596913847495260.md](../jds/fb-2026-11-27-fb_2596913847495260.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Tuyển tại Hà Nội + yêu cầu tiếng Anh giao tiếp tốt
+- **`[FB-020]` [2.0/5] IT Support cum DevOps Engineer (Fresher) — Thiên Đức Apparel** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Fresher · KDC Trung Sơn, Bình Chánh, TP.HCM · Thỏa thuận
+  - **Đánh giá nhanh:** Vị trí hỗ trợ IT nội bộ (máy tính, máy in, mạng) kiêm quản trị Linux/Proxmox, không phải phát triển Web App.
+  - **Liên hệ & File:** Email leadertms2026@gmail.com, info@tms-s.vn · [Link bài FB](https://www.facebook.com/groups/159256273713608/posts/964433589862535/) · [jds/fb-2026-11-27-fb_964433589862535.md](../jds/fb-2026-11-27-fb_964433589862535.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch role sang IT Support / SysAdmin nội bộ
+- **`[FB-044]` [2.0/5] Fullstack Developer (NodeJS + ReactJS) — Nguyễn Thị Linh (HR)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 3–4 năm · Giảng Võ, Hà Nội ([Giảng Võ_HN])
+  - **Đánh giá nhanh:** Khớp NodeJS + ReactJS + Non-Eng nhưng làm việc tại Giảng Võ (Hà Nội) và yêu cầu 3–4 YoE.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/193772977058173/posts/922357167533080/) · [jds/fb-2026-11-27-fb_922357167533080.md](../jds/fb-2026-11-27-fb_922357167533080.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Tuyển tại Giảng Võ (Hà Nội) & 3–4 YoE
+- **`[FB-053]` [2.0/5] Senior Frontend Developer (React/TypeScript) — Duc Do (HR – Etown 2)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Senior · Etown 2, Tân Bình, TP.HCM · Up to 45M Gross
+  - **Đánh giá nhanh:** Tuyển cấp bậc Senior Frontend bằng tiếng Anh (bài đăng gốc từ 17/07/2026 được chia sẻ lại).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/FrontEndDevelopersVN/posts/28572046085729132/) · [jds/fb-2026-11-27-fb_28572046085729132.md](../jds/fb-2026-11-27-fb_28572046085729132.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Cấp bậc Senior + bài cũ tháng 07/2026
+- **`[FB-067]` [1.8/5] Senior Backend Developer — Thu Hằng HR (Mã Job 16328)** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Senior · Hybrid Quận 12, TP.HCM
+  - **Đánh giá nhanh:** Tuyển cấp bậc Senior Backend tại Quận 12.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/timviecbackend/posts/40797857226528039/) · [jds/fb-2026-11-28-fb_40797857226528039.md](../jds/fb-2026-11-28-fb_40797857226528039.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Cấp bậc Senior Backend & xa (Q.12)
+- **`[FB-017]` [1.8/5] Senior Backend Developer (Java – Microservice) — ITSOL** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Senior · TP.HCM · Dự án Corporate Banking
+  - **Đánh giá nhanh:** Lệch stack chính (Java Microservice) và cấp bậc Senior.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/853832470416634/posts/1020635550402991/) · [jds/fb-2026-11-27-fb_1020635550402991.md](../jds/fb-2026-11-27-fb_1020635550402991.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch ngôn ngữ Java & yêu cầu Senior
+- **`[FB-019]` [1.8/5] Frontend Developer (ReactJS) — Đỗ Vân Giang (HR)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 1+ năm · Hà Đông, Hà Nội · Up to 14 triệu
+  - **Đánh giá nhanh:** Khớp ReactJS + Non-Eng nhưng làm việc tại Hà Đông (Hà Nội).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/frontend.reactjs.vuejs.angular.itjob/posts/1505990301451327/) · [jds/fb-2026-11-27-fb_1505990301451327.md](../jds/fb-2026-11-27-fb_1505990301451327.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Địa điểm làm việc Hà Đông (Hà Nội)
+- **`[FB-021]` [1.8/5] Kỹ sư QA/QC – AI Agent & RAG Chatbot — Minimin** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 3–5 năm · Remote (thỉnh thoảng lên VP)
+  - **Đánh giá nhanh:** Tuyển Kỹ sư QA/QC có 3–5 năm kinh nghiệm kiểm thử phần mềm & Automation.
+  - **Liên hệ & File:** Email anbui@minimin.vn · Zalo/SĐT 0973699904 · [Link bài FB](https://www.facebook.com/groups/1538500880761892/posts/1824338132178164/) · [jds/fb-2026-11-27-fb_1824338132178164.md](../jds/fb-2026-11-27-fb_1824338132178164.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch role QA/QC (3–5 năm KN Testing)
+- **`[FB-036]` [1.8/5] Architect / Lead / Senior NodeJS, .NET, Python, Go (5–10+ YoE) — Nguyễn Đoàn Mỹ Hạnh (Headhunter)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 5+ đến 10+ năm · TP.HCM (Hybrid/Onsite) · Up to 90M / 5K USD
+  - **Đánh giá nhanh:** Đã đọc ảnh JD: cả 4 vị trí đều yêu cầu tối thiểu 5+ đến 10+ năm kinh nghiệm (Senior/Lead/Principal/Architect).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/nodejs.php.python/posts/2057845498255235/) · [jds/fb-2026-11-27-fb_2057845498255235.md](../jds/fb-2026-11-27-fb_2057845498255235.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Yêu cầu 5–10+ YoE (Senior/Principal)
+- **`[FB-040]` [1.8/5] Fresher SAP Functional Consultant — NGSC** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Fresher · TP.HCM
+  - **Đánh giá nhanh:** Tuyển tư vấn viên nghiệp vụ SAP (Tài chính - Kế toán, Mua hàng, Kho vận), không phải vị trí lập trình.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/927735715311334/posts/1621720769246155/) · [jds/fb-2026-11-27-fb_1621720769246155.md](../jds/fb-2026-11-27-fb_1621720769246155.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Vị trí SAP Functional Consultant (phi lập trình)
+- **`[FB-047]` [1.8/5] Backend Developer (Fresher/Junior) — JoyCraft Games** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Fresher / Junior · 88A Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội
+  - **Đánh giá nhanh:** Đã đọc ảnh JD (hiring@joycraftgames.net) và xác minh trụ sở JoyCraft Games đặt tại 88A Nguyễn Hữu Huân, Hà Nội.
+  - **Liên hệ & File:** Email hiring@joycraftgames.net · [Link bài FB](https://www.facebook.com/groups/nodejs.php.python/posts/2058003338239451/) · [jds/fb-2026-11-27-fb_2058003338239451.md](../jds/fb-2026-11-27-fb_2058003338239451.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Trụ sở làm việc tại Hà Nội
+- **`[FB-026]` [1.6/5] QA Engineer (Manual & Automation) — Hoàng Dung (HR)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Middle / Senior · TP.HCM (Hybrid) · Dự án Banking quốc tế
+  - **Đánh giá nhanh:** Tuyển QA/Tester (Selenium/Java/Python) cấp Middle/Senior làm việc môi trường tiếng Anh quốc tế.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/1217088580008310/posts/1453430413040791/) · [jds/fb-2026-11-27-fb_1453430413040791.md](../jds/fb-2026-11-27-fb_1453430413040791.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch role QA/Tester + yêu cầu tiếng Anh giao tiếp
+- **`[FB-042]` [1.6/5] IT Support Engineer L1 (Server & Infrastructure) — EEMONT** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: L1 · TP.HCM
+  - **Đánh giá nhanh:** Kỹ sư hỗ trợ hạ tầng IT cấp độ L1 (máy chủ & thiết bị phần cứng).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/927735715311334/posts/1621648032586762/) · [jds/fb-2026-11-27-fb_1621648032586762.md](../jds/fb-2026-11-27-fb_1621648032586762.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch role IT Support / Phần cứng
+- **`[FB-055]` [1.5/5] Thực tập sinh IT (Fullstack – Next.js & Nest.js) — Hupuna Group** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Sinh viên / Thực tập sinh · Thực tập sinh
+  - **Đánh giá nhanh:** Stack khớp (Next.js & Nest.js) nhưng tuyển Thực tập sinh sinh viên (không đúng mục tiêu Junior+/Middle 14–25M).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/1001557246671612/posts/3530593480434630/) · [jds/fb-2026-11-28-fb_3530593480434630.md](../jds/fb-2026-11-28-fb_3530593480434630.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Vị trí Thực tập sinh dành cho sinh viên
+- **`[FB-059]` [1.5/5] DevOps Engineer (Kubernetes 3–8 YoE) & Customer Support Ca Đêm — Hồng Nhân HR (Headhunter)** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 3–8 năm · TP.HCM / Remote · Up to $4,000 USD
+  - **Đánh giá nhanh:** Tuyển DevOps K8s/AWS/Terraform 3–8 năm KN và Customer Support làm ca đêm (21:00–06:00) bằng tiếng Anh.
+  - **Liên hệ & File:** Email nhanhr2410@gmail.com · Zalo/SĐT 0328857708 · [Link bài FB](https://www.facebook.com/groups/topviecit/posts/1779461479777876/) · [jds/fb-2026-11-28-fb_1779461479777876.md](../jds/fb-2026-11-28-fb_1779461479777876.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch role DevOps 3–8 năm / Support ca đêm tiếng Anh
+- **`[FB-063]` [1.5/5] Middle/Senior DevOps Engineer (Cloud Platform) — Enterprise Digital Asset Platform (Như HR)** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 3–8 năm · Hybrid Quận 1, TP.HCM
+  - **Đánh giá nhanh:** Bài đăng trùng với FB-063 (DevOps/SRE 3–8 năm KN, tiếng Anh trôi chảy).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/2305193253333989/posts/2598300140689964/) · [jds/fb-2026-11-28-fb_2598300140689964.md](../jds/fb-2026-11-28-fb_2598300140689964.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch role DevOps 3–8 năm & đòi tiếng Anh trôi chảy
+- **`[FB-027]` [1.5/5] Telecom Performance Testing Engineer — Xu Xu (HR)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Tối thiểu 2 năm · CVPM Quang Trung, Q.12, TP.HCM
+  - **Đánh giá nhanh:** Kiểm thử hiệu năng mạng viễn thông / VoIP / SIP / Robot Framework.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/133872503927279/posts/2151074468873729/) · [jds/fb-2026-11-27-fb_2151074468873729.md](../jds/fb-2026-11-27-fb_2151074468873729.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch role kiểm thử mạng viễn thông (Telecom Testing)
+- **`[FB-035]` [1.5/5] DevOps Engineer — JITS Innovation Labs** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Từ 2 năm · Phạm Văn Đồng, Hà Nội ([PVĐ-HN])
+  - **Đánh giá nhanh:** Tuyển thuần DevOps/SysAdmin (K8s, Cloud) tại Hà Nội.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/1001557246671612/posts/3529596753867636/) · [jds/fb-2026-11-27-fb_3529596753867636.md](../jds/fb-2026-11-27-fb_3529596753867636.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Tuyển tại Hà Nội & lệch role thuần DevOps
+- **`[FB-041]` [1.5/5] Thực tập sinh Linux System Engineer — Hanbiro HCM** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Intern / TTS · TP.HCM
+  - **Đánh giá nhanh:** Tuyển Thực tập sinh quản trị hệ thống Linux (System Engineer).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/927735715311334/posts/1621649785919920/) · [jds/fb-2026-11-27-fb_1621649785919920.md](../jds/fb-2026-11-27-fb_1621649785919920.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Thực tập sinh Linux System
+- **`[FB-048]` [1.5/5] Mid – Senior Backend Developer (Java) — Tiên Nè (HR Outsource)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Mid / Senior · Onsite Quận 1, TP.HCM · HĐ 6 tháng không BHXH
+  - **Đánh giá nhanh:** Lệch ngôn ngữ chính (Java), cấp bậc Mid/Senior và hợp đồng outsource 6 tháng không đóng BHXH.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/159256273713608/posts/964773369828557/) · [jds/fb-2026-11-27-fb_964773369828557.md](../jds/fb-2026-11-27-fb_964773369828557.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Java Mid/Senior & outsource 6 tháng không BHXH
+- **`[FB-054]` [1.5/5] DevOps Engineer – Cloud Platform (Kubernetes) — Hà Sunny (Headhunter)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 3–8 năm (Middle / Senior) · Quận 1, TP.HCM
+  - **Đánh giá nhanh:** Tuyển thuần DevOps/SRE (Kubernetes, Terraform, AWS) từ 3–8 năm KN và giao tiếp tiếng Anh tốt.
+  - **Liên hệ & File:** Zalo/SĐT 0853116568 · [Link bài FB](https://www.facebook.com/groups/timviecbackend/posts/40780080028305759/) · [jds/fb-2026-11-27-fb_40780080028305759.md](../jds/fb-2026-11-27-fb_40780080028305759.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Thuần DevOps/SRE 3–8 năm & đòi tiếng Anh giao tiếp
+- **`[FB-052]` [1.4/5] Thực tập sinh Network Automation — FPT Telecom** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Sinh viên năm 3–4 · TP.HCM
+  - **Đánh giá nhanh:** Tuyển sinh viên năm 3–4 thực tập tự động hóa mạng viễn thông (Network Automation).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/vieclamitnetwork/posts/1882872482866841/) · [jds/fb-2026-11-27-fb_1882872482866841.md](../jds/fb-2026-11-27-fb_1882872482866841.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Thực tập sinh mạng viễn thông
+- **`[FB-060]` [1.2/5] Nhân viên IT Helpdesk / Mạng nội bộ — Bình Minh Group (BMG)** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Trên 1 năm IT kỹ thuật · Số 10 Trương Đình Hội, Quận 8, TP.HCM
+  - **Đánh giá nhanh:** Đã đọc ảnh JD: vị trí IT Helpdesk bảo trì máy tính, LAN/Wifi, máy in, camera, tổng đài, máy chấm công.
+  - **Liên hệ & File:** Email tuyendung@binhminhfood.com.vn · SĐT 0949597229 · [Link bài FB](https://www.facebook.com/groups/1530537121603266/posts/1862891291701179/) · [jds/fb-2026-11-28-fb_1862891291701179.md](../jds/fb-2026-11-28-fb_1862891291701179.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch role IT Helpdesk / Phần cứng
+- **`[FB-061]` [1.2/5] Cộng sự Remote Vibecode + Fullstack (SEO, PO, DEV, MKT) — Maylua Studio** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: — · Remote · Lương cứng 3 triệu/tháng + 40% lợi nhuận
+  - **Đánh giá nhanh:** Yêu cầu mỗi ngày làm 1 app/web kiêm luôn Plan–Dev–MKT–SEO–Sale với lương cứng chỉ 3 triệu/tháng (dưới mức sàn 11M).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/268623039201252/posts/1166241646106049/) · [jds/fb-2026-11-28-fb_1166241646106049.md](../jds/fb-2026-11-28-fb_1166241646106049.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lương cứng 3 triệu/tháng (dưới ngưỡng tối thiểu)
+- **`[FB-029]` [1.2/5] Mid - Senior QA Data (Onsite Bank) — GAP Global HR** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Mid / Senior · 89 Láng Hạ, Hà Nội
+  - **Đánh giá nhanh:** Tuyển Mid/Senior QA Data onsite ngân hàng tại 89 Láng Hạ (Hà Nội).
+  - **Liên hệ & File:** Zalo/SĐT 0971358224 · [Link bài FB](https://www.facebook.com/groups/topitjobsvietnam/posts/2177280276207493/) · [jds/fb-2026-11-27-fb_2177280276207493.md](../jds/fb-2026-11-27-fb_2177280276207493.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Lệch role QA Data & onsite Hà Nội
+- **`[FB-037]` [1.2/5] BrSE (Japanese N2+ & AWS) — Hứa Quỳnh (Headhunter)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Middle / Senior · TP.HCM · Up to 65M Gross
+  - **Đánh giá nhanh:** Vị trí Kỹ sư cầu nối (BrSE) bắt buộc tiếng Nhật N2+.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/topviecit/posts/1778620749861949/) · [jds/fb-2026-11-27-fb_1778620749861949.md](../jds/fb-2026-11-27-fb_1778620749861949.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Yêu cầu tiếng Nhật N2+
+- **`[FB-050]` [1.2/5] [Chia sẻ nguồn việc] Remote AI Trainer / Song ngữ Việt–Anh — micro1 (Bài chia sẻ nền tảng freelance)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: — · Remote theo dự án · Phỏng vấn tiếng Anh với AI
+  - **Đánh giá nhanh:** Bài chia sẻ link giới thiệu nền tảng micro1, yêu cầu vững Tiếng Anh để phỏng vấn trực tiếp bằng tiếng Anh.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/268623039201252/posts/1165544549509092/) · [jds/fb-2026-11-27-fb_1165544549509092.md](../jds/fb-2026-11-27-fb_1165544549509092.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Bài chia sẻ nền tảng ref & đòi tiếng Anh phỏng vấn trực tiếp
+- **`[FB-023]` [1.0/5] Senior/Leader Design Verification Engineer — FPT IS (Saramin's Client)** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 5 năm · HN / TP.HCM · Thỏa thuận
+  - **Đánh giá nhanh:** Kỹ sư kiểm chứng thiết kế vi mạch phần cứng (SystemVerilog, 5+ năm KN).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/927735715311334/posts/1621506585934240/) · [jds/fb-2026-11-27-fb_1621506585934240.md](../jds/fb-2026-11-27-fb_1621506585934240.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Mảng vi mạch bán dẫn (SystemVerilog)
+- **`[FB-025]` [1.0/5] B2B SaaS Sales Executive — IRTECH Việt Nam** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: 6+ tháng Sales · Tân Bình, TP.HCM | Hà Đông · 8–15 triệu + HH
+  - **Đánh giá nhanh:** Tuyển nhân viên kinh doanh phần mềm B2B (Sales), không phải lập trình viên.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/870098677890601/posts/1698763088357485/) · [jds/fb-2026-11-27-fb_1698763088357485.md](../jds/fb-2026-11-27-fb_1698763088357485.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Vị trí Sales B2B
+- **`[FB-049]` [1.0/5] IT Infra Supervisor / Cybersecurity / System Admin — Amphenol HSIO Yên Phong 2C** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: — · KCN Yên Phong, Bắc Ninh ([BẮC NINH])
+  - **Đánh giá nhanh:** Tuyển IT hạ tầng nhà máy tại Bắc Ninh.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/1183245906050658/posts/1851440895897819/) · [jds/fb-2026-11-27-fb_1851440895897819.md](../jds/fb-2026-11-27-fb_1851440895897819.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Làm việc tại Bắc Ninh & mảng IT hạ tầng
+- **`[FB-028]` [0.5/5] [Không phải JD] Chương trình đồng hành NEXT STEP 2027 — Dự án cộng đồng NEXT STEP 2027** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: — · Online
+  - **Đánh giá nhanh:** Bài truyền thông chương trình định hướng cá nhân NEXT STEP 2027 (bộ lọc thô bắt nhầm từ khóa NEXT).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/timvieclamonlinevietnam/posts/2121969331769277/) · [jds/fb-2026-11-27-fb_2121969331769277.md](../jds/fb-2026-11-27-fb_2121969331769277.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Bài quảng bá sự kiện, không phải tin tuyển dụng
+- **`[FB-056]` [0.0/5] [Không phải JD] Bản đồ phát triển Frontend 2026 — Dev Miracle Onyia** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: — · —
+  - **Đánh giá nhanh:** Bài chia sẻ lộ trình học Frontend (không phải tin tuyển dụng).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/463665109636647/posts/1145863674750117/) · [jds/fb-2026-11-28-fb_1145863674750117.md](../jds/fb-2026-11-28-fb_1145863674750117.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Bài chia sẻ lộ trình học tập
+- **`[FB-062]` [0.0/5] [Không phải JD] Du học sinh Nhật JLPT N2 tìm việc IT — Ứng viên tìm việc** _(2026-11-28)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Fresher · TP.HCM
+  - **Đánh giá nhanh:** Bài ứng viên đăng tìm việc sử dụng tiếng Nhật N2 (không phải tin tuyển dụng).
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/jobsitvietnam/posts/2374957786649940/) · [jds/fb-2026-11-28-fb_2374957786649940.md](../jds/fb-2026-11-28-fb_2374957786649940.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Bài ứng viên tìm việc
+- **`[FB-034]` [0.0/5] [Không phải JD] Bài chào mừng thành viên mới — Quản trị viên Group** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: — · —
+  - **Đánh giá nhanh:** Bài tự động của Quản trị viên ('Chào mừng các thành viên mới!'), bộ lọc thô bắt nhầm tên trang 'Tuyển Dụng Lập Trình Viên'.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/1523459548029885/posts/3087147078327783/) · [jds/fb-2026-11-27-fb_3087147078327783.md](../jds/fb-2026-11-27-fb_3087147078327783.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Bài chào mừng thành viên mới của Admin group
+- **`[FB-043]` [0.0/5] [Không phải JD] Hỏi kinh nghiệm PV Intern GeoComply — Ứng viên ẩn danh** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: Intern · —
+  - **Đánh giá nhanh:** Bài sinh viên hỏi xin review phỏng vấn thực tập tại GeoComply, không phải tin tuyển dụng.
+  - **Liên hệ & File:** — · [Link bài FB](https://www.facebook.com/groups/327940020092140/posts/1146494998236634/) · [jds/fb-2026-11-27-fb_1146494998236634.md](../jds/fb-2026-11-27-fb_1146494998236634.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Bài ứng viên hỏi review phỏng vấn
+- **`[FB-051]` [0.0/5] [Không phải JD] Bài viết: Nghịch lý khi vẽ Diagram với AI — Tank Mentor** _(2026-11-27)_
+  - **Yêu cầu / Lương / Địa điểm:** YoE: — · —
+  - **Đánh giá nhanh:** Bài chia sẻ kiến thức phân tích nghiệp vụ & vẽ sơ đồ bằng AI (không phải tin tuyển dụng).
+  - **Liên hệ & File:** http://draw.io/ · [Link bài FB](https://www.facebook.com/groups/1523459548029885/posts/3087412101634614/) · [jds/fb-2026-11-27-fb_3087412101634614.md](../jds/fb-2026-11-27-fb_3087412101634614.md)
+  - **Trạng thái / Ghi chú:** Loại qua AI audit: Bài chia sẻ kiến thức chuyên môn
+
+---
+
+### Lệnh cập nhật trạng thái nhanh
+
+```powershell
+node local/fb-groups/fb-tracker.mjs apply FB-004 --note "Đã gửi CV qua email"
+node local/fb-groups/fb-tracker.mjs watch FB-005 --note "Đang nhắn Zalo HR hỏi JD"
+node local/fb-groups/fb-tracker.mjs skip FB-006 --reason "Lệch stack / xa" --block-contact
+```

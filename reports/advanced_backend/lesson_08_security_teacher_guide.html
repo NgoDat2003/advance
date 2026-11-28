@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay Security · Bài 08</title>
+<style>
+/* Shell 1 cột như Bài 12/14 (không có rail). Bản này cố ý nhẹ: không lab, không mô phỏng, chỉ đọc song song với video. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --surface-2: #eceff4; --fg: #1a1d24; --muted: #596172; --line: #d8dde6;
+  --accent: #1f5fa8; --accent-soft: #e5eefa;
+  --ok: #1d7a4c; --ok-soft: #e2f3e9; --bad: #b3261e; --bad-soft: #fbe8e6; --warn: #8f5407; --warn-soft: #fcf0da;
+  --code-bg: #1c1f26; --code-fg: #e9ecf2; --code-muted: #9aa3b2;
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111318; --surface: #191c22; --surface-2: #22262e; --fg: #e8ebf1; --muted: #a0a8b6; --line: #313641;
+    --accent: #8fb8f0; --accent-soft: #1e2a3d;
+    --ok: #5ccb93; --ok-soft: #15291f; --bad: #f2877c; --bad-soft: #351a1a; --warn: #e8ad55; --warn-soft: #302512;
+    --code-bg: #0d0f13; --code-fg: #e9ecf2; --code-muted: #8a93a3;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #191c22; --surface-2: #22262e; --fg: #e8ebf1; --muted: #a0a8b6; --line: #313641;
+  --accent: #8fb8f0; --accent-soft: #1e2a3d;
+  --ok: #5ccb93; --ok-soft: #15291f; --bad: #f2877c; --bad-soft: #351a1a; --warn: #e8ad55; --warn-soft: #302512;
+  --code-bg: #0d0f13; --code-fg: #e9ecf2; --code-muted: #8a93a3;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.7 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3, h4 { text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font: 800 clamp(2.4rem, 6vw, 3.6rem)/1.05 var(--font-display); letter-spacing: -0.02em; }
+h2 { font: 800 clamp(1.5rem, 3.4vw, 2rem)/1.15 var(--font-display); letter-spacing: -0.01em; }
+h3 { font: 700 1.15rem/1.35 var(--font-body); margin-top: 2.2rem; }
+p { margin: 0.75rem 0; }
+ul, ol { margin: 0.6rem 0; padding-left: 1.3rem; }
+li { margin: 0.3rem 0; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; font-variant-ligatures: none; }
+.eyebrow { font: 600 0.74rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+
+.shell { max-width: 860px; margin: 0 auto; }
+main { min-width: 0; padding-block: 28px; }
+
+.hero { padding: 24px 0 8px; display: grid; gap: 14px; }
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.theme-btn { font: 600 0.76rem/1 var(--font-mono); padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.theme-btn:hover { border-color: var(--accent); }
+.lead { font-size: 1.1rem; color: var(--muted); margin: 0; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 500 0.88rem/1.4 var(--font-mono); color: var(--muted); }
+.hero-meta b { color: var(--fg); }
+.epigraph { font-style: italic; color: var(--muted); border-left: 2px solid var(--line); padding-left: 14px; margin: 4px 0 0; font-size: 0.95rem; }
+
+.stage { margin-top: 64px; scroll-margin-top: 16px; }
+.stage-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.stage-no { font: 800 clamp(2.8rem, 8vw, 4.2rem)/0.85 var(--font-display); color: var(--accent); grid-row: span 2; }
+.stage-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 500 0.8rem/1.4 var(--font-mono); color: var(--muted); }
+.goal { margin: 14px 0 0; }
+.goal b { color: var(--accent); }
+.pg { font: 600 0.72rem/1 var(--font-mono); color: var(--muted); background: var(--surface-2); border-radius: 99px; padding: 4px 8px; vertical-align: middle; margin-left: 6px; white-space: nowrap; }
+
+/* Khối 3 dòng cho mỗi ý: Slide nói gì / Hiểu nôm na / Nói khi phỏng vấn */
+.idea { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 16px; margin: 12px 0; padding: 12px 0; border-block: 1px solid var(--line); }
+.idea dt { font: 600 0.75rem/1.8 var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; }
+.idea dd { margin: 0; }
+.idea dt.say { color: var(--ok); }
+
+.callout { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; margin: 16px 0; }
+.callout > .tag { display: inline-block; font: 600 0.7rem/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; margin-bottom: 4px; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout.warn { background: var(--warn-soft); border-color: transparent; }
+.callout.warn .tag { background: var(--surface); color: var(--warn); }
+.callout.key { background: var(--ok-soft); border-color: transparent; }
+.callout.key .tag { background: var(--surface); color: var(--ok); }
+.callout.link { background: var(--accent-soft); border-color: transparent; }
+.callout.link .tag { background: var(--surface); color: var(--accent); }
+
+.table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font: 600 0.76rem/1.4 var(--font-body); color: var(--muted); background: var(--surface-2); text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: 0; }
+.badx { color: var(--bad); font-weight: 600; }
+td.nw { white-space: nowrap; font-family: var(--font-mono); font-size: 0.84rem; }
+td input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+.code pre { margin: 12px 0; background: var(--code-bg); color: var(--code-fg); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; font: 400 0.82rem/1.6 var(--font-mono); font-variant-ligatures: none; }
+.code pre .c { color: var(--code-muted); }
+
+.slide-img { background: #ffffff; border-radius: 8px; padding: 10px; border: 1px solid var(--line); margin: 12px 0; }
+.slide-img img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; }
+.slide-img figcaption { font: 500 0.8rem/1.4 var(--font-mono); color: #4a5568; text-align: center; margin-top: 8px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.grid-2 .slide-img { margin: 0; }
+
+/* Sơ đồ tự vẽ thay cho ảnh slide bị nền đen khi convert PDF */
+.diag { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin: 12px 0; }
+.diag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
+.diag-row + .diag-row { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.diag-label { font: 600 0.74rem/1.3 var(--font-mono); color: var(--muted); width: 100%; }
+.box { border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--bg); font-size: 0.9rem; line-height: 1.35; }
+.box.in { border-color: var(--ok); background: var(--ok-soft); }
+.box.out { border-color: var(--bad); background: var(--bad-soft); font-family: var(--font-mono); font-size: 0.82rem; }
+.box.key { border-color: var(--warn); background: var(--warn-soft); }
+.box.svc { border-color: var(--accent); background: var(--accent-soft); }
+.arr { color: var(--muted); font-weight: 700; white-space: nowrap; font-size: 0.85rem; }
+.arr.no { color: var(--bad); }
+.diag figcaption { font: 500 0.8rem/1.4 var(--font-mono); color: var(--muted); margin-top: 10px; }
+details.fold { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 8px 0; }
+details.fold > summary { cursor: pointer; padding: 11px 14px; font-weight: 600; }
+details.fold[open] > summary { border-bottom: 1px solid var(--line); }
+details.fold > .fold-body { padding: 4px 14px 12px; }
+
+@media (max-width: 560px) {
+  body { font-size: 15.5px; }
+  .idea { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .idea dd { margin-bottom: 8px; }
+  .stage-head { grid-template-columns: minmax(0, 1fr); }
+  .stage-no { grid-row: auto; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<main>
+
+<header class="hero">
+  <div class="hero-top">
+    <p class="eyebrow">Advance Backend · Bài 8 / 16 · sau Bài 5 Networking</p>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">Sáng / Tối</button>
+  </div>
+  <h1>Security</h1>
+  <p class="lead">Bản đọc song song với video record. Mỗi ý chỉ có 3 dòng: slide nói gì, hiểu nôm na là sao, và câu nên nói khi đi phỏng vấn. Không có lab, không có mô phỏng.</p>
+  <div class="hero-meta"><span><b>44</b> trang</span><span><b>6</b> chặng</span><span><b>12</b> câu phỏng vấn</span><span>Nguồn: <code>Tài Liệu/advanced_backend/8. Security.md</code></span></div>
+  <p class="epigraph">“One day, you’ll leave this world behind, so live a life you will remember” · The Nights, Avicii (trang 1)</p>
+</header>
+
+<section id="cach-hoc" style="margin-top:36px">
+  <h2>Cách dùng trang này</h2>
+  <p>Video đang ở trang nào thì cuộn tới chặng có trang đó. Nhãn <span class="pg">Trang N</span> khớp với số trang trong PDF. Xem xong chặng nào thì tích ô ở bảng dưới, trình duyệt sẽ nhớ.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Xong</th><th>Chặng</th><th>Trang</th><th>Đọc xong phải nói được</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-store="l8-stage-1" aria-label="Xong chặng 1"></td><td><a href="#chang-1">1. Encoding, Hashing, Encryption</a></td><td class="nw">3–10</td><td>Ba thứ này khác nhau ở đâu</td></tr>
+        <tr><td><input type="checkbox" data-store="l8-stage-2" aria-label="Xong chặng 2"></td><td><a href="#chang-2">2. Chữ ký số, lưu mật khẩu, mã hóa dữ liệu</a></td><td class="nw">11–16</td><td>Vì sao lưu mật khẩu phải có salt</td></tr>
+        <tr><td><input type="checkbox" data-store="l8-stage-3" aria-label="Xong chặng 3"></td><td><a href="#chang-3">3. Năm kiểu tấn công</a></td><td class="nw">17–24</td><td>SQLi, XSS, CSRF khác nhau ra sao</td></tr>
+        <tr><td><input type="checkbox" data-store="l8-stage-4" aria-label="Xong chặng 4"></td><td><a href="#chang-4">4. Xác thực, Basic Auth, Session-Cookie</a></td><td class="nw">25–29</td><td>Authentication khác Authorization</td></tr>
+        <tr><td><input type="checkbox" data-store="l8-stage-5" aria-label="Xong chặng 5"></td><td><a href="#chang-5">5. Token và JWT</a></td><td class="nw">30–33</td><td>JWT gồm 3 phần gì, điểm yếu là gì</td></tr>
+        <tr><td><input type="checkbox" data-store="l8-stage-6" aria-label="Xong chặng 6"></td><td><a href="#chang-6">6. Phân quyền và SSO</a></td><td class="nw">34–44</td><td>Role khác Permission ở đâu</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout key">
+    <span class="tag">Vì sao bài này quan trọng với bạn</span>
+    <p>Câu <strong>JWT / JwtStrategy</strong> là một trong những câu bạn đã trượt khi phỏng vấn thật. Chặng 5 có riêng một khung nối JWT trên slide sang NestJS.</p>
+  </div>
+</section>
+
+<!-- ============ CHẶNG 1 ============ -->
+<section id="chang-1" class="stage">
+  <div class="stage-head">
+    <span class="stage-no">01</span>
+    <h2>Encoding, Hashing, Encryption</h2>
+    <div class="stage-meta"><span>Trang 3–10</span><span>Phần “1. Concepts” trong video</span></div>
+  </div>
+  <p class="goal"><b>Mục tiêu:</b> nghe 3 chữ này là biết ngay cái nào đảo ngược được, cái nào cần khóa, cái nào dùng để làm gì.</p>
+
+  <h3>1.1. Encoding <span class="pg">Trang 4</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Encoding là đổi dữ liệu sang định dạng khác để hệ thống khác đọc được. Đổi qua đổi lại thoải mái, không mất gì, và <strong>không có tác dụng bảo mật</strong>. Ví dụ: Base64, URL encoding, serialization object ↔ binary.</dd>
+    <dt>Hiểu nôm na</dt><dd>Giống ví dụ trên slide: “Pineapple” = “Dứa” = “Thơm”. Cùng một quả, chỉ đổi cách gọi. Ai biết cả hai cách gọi thì dịch ngược được ngay.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“Phần payload của JWT chỉ là Base64URL encode, không phải mã hóa. Ai cầm token cũng đọc được nội dung, nên không bao giờ để mật khẩu hay dữ liệu nhạy cảm trong payload.”</dd>
+  </dl>
+
+  <h3>1.2. Hashing <span class="pg">Trang 5</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Hash biến dữ liệu dài ngắn bất kỳ thành một chuỗi có độ dài cố định. <strong>Không đảo ngược được</strong>. Dùng để kiểm tra dữ liệu có bị sửa không. Hai đầu vào khác nhau mà ra cùng một hash gọi là <em>collision</em>; hàm hash tốt thì hiếm khi bị.</dd>
+    <dt>Hiểu nôm na</dt><dd>Máy xay sinh tố. Bỏ chuối vào thì ra ly sinh tố, nhưng không ai ráp ly sinh tố lại thành quả chuối được. Cùng một quả chuối thì xay lúc nào cũng ra đúng ly đó.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“Hash là một chiều, dùng để so khớp chứ không phải để giải ra. Lưu mật khẩu thì hash, khi đăng nhập hash lại mật khẩu người dùng gõ rồi so hai chuỗi hash.”</dd>
+  </dl>
+  <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_05_full.png" alt="Trang 5 - Hashing" loading="lazy"><figcaption>Trang 5 · Message 1 hash ra được, đi ngược bị ✗. Message 2 khác nhưng cũng trỏ vào cùng hash: đó là collision.</figcaption></figure>
+  <figure class="diag">
+    <div class="diag-row"><span class="diag-label">Đi xuôi được</span><span class="box in">"123456"</span><span class="arr">── hash ──▶</span><span class="box out">e10adc39…</span></div>
+    <div class="diag-row"><span class="diag-label">Nội dung dài cũng ra chuỗi dài đúng bằng vậy</span><span class="box in">cả một file 2 GB</span><span class="arr">── hash ──▶</span><span class="box out">9f86d081…</span></div>
+    <div class="diag-row"><span class="diag-label">Đi ngược thì không được</span><span class="box out">e10adc39…</span><span class="arr no">── ✗ ──▶</span><span class="box in">"123456" ?</span></div>
+    <figcaption>Sơ đồ giải thích thêm: từ message ra hash thì dễ, từ hash quay về message thì không thể. Các chuỗi hash chỉ để minh họa.</figcaption>
+  </figure>
+
+  <h3>1.3. Encryption <span class="pg">Trang 6–7</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Mã hóa biến dữ liệu đọc được (plaintext) thành dữ liệu đọc không được (ciphertext) bằng thuật toán và <strong>khóa</strong>. Đảo ngược được, nhưng chỉ người có khóa mới làm được. Có 2 họ:
+      <ul>
+        <li><strong>Đối xứng (Symmetric)</strong>: một khóa dùng cho cả khóa lẫn mở. Ví dụ AES. Nhanh.</li>
+        <li><strong>Bất đối xứng (Asymmetric)</strong>: khóa mã hóa và khóa giải mã khác nhau (public key và private key). Ví dụ RSA. An toàn hơn nhưng chậm hơn. Slide ghi “lower” nghĩa là “slower”.</li>
+      </ul></dd>
+    <dt>Hiểu nôm na</dt><dd>Đối xứng là cái két sắt, ai có chìa thì vừa khóa vừa mở được. Bất đối xứng là thùng thư trước nhà: ai cũng bỏ thư vào được (public key), nhưng chỉ chủ nhà có chìa mở thùng (private key).</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“HTTPS dùng cả hai: bất đối xứng để hai bên trao đổi khóa lúc bắt tay TLS, sau đó dùng khóa đối xứng để mã hóa dữ liệu vì nhanh hơn.” (Nối với Bài 5 phần TLS handshake.)</dd>
+  </dl>
+  <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_07_full.png" alt="Trang 7 - Symmetric vs Asymmetric" loading="lazy"><figcaption>Trang 7 · Slide gốc.</figcaption></figure>
+  <figure class="diag">
+    <div class="diag-row"><span class="diag-label">Đối xứng (AES): một chìa cho cả hai việc</span><span class="box in">thư gốc</span><span class="arr">─ khóa bằng <span class="box key">🔑 K</span> ─▶</span><span class="box out">x7#q…</span><span class="arr">─ mở bằng <span class="box key">🔑 K</span> ─▶</span><span class="box in">thư gốc</span></div>
+    <div class="diag-row"><span class="diag-label">Bất đối xứng (RSA): khóa bằng chìa công khai, mở bằng chìa riêng</span><span class="box in">thư gốc</span><span class="arr">─ khóa bằng <span class="box key">public key</span> ─▶</span><span class="box out">p9!z…</span><span class="arr">─ mở bằng <span class="box key">private key</span> ─▶</span><span class="box in">thư gốc</span></div>
+    <figcaption>Trang 7 · Public key ai cũng có. Private key chỉ chủ nhà giữ.</figcaption>
+  </figure>
+
+  <h3>1.4. Khi nào dùng Encryption, khi nào dùng Hashing <span class="pg">Trang 8–10</span></h3>
+  <p>Trang 8 đưa một tình huống: gửi yêu cầu thanh toán sang cổng thanh toán. Yêu cầu không chứa dữ liệu bí mật, nhưng cổng thanh toán cần chắc 2 điều: request không bị ai sửa giữa đường (<em>integrity</em>), và đúng là Ronin gửi chứ không phải ai khác (<em>authenticity</em>).</p>
+  <dl class="idea">
+    <dt>Lời giải slide</dt><dd><strong>Hash kèm khóa bí mật</strong>, ví dụ <code>HMAC-SHA512</code>. Hai bên cùng giữ một khóa bí mật. Bên gửi hash nội dung cùng khóa, gửi kèm kết quả. Bên nhận tự hash lại, khớp thì tin.</dd>
+    <dt>Hiểu nôm na</dt><dd>Đóng con dấu riêng lên phong bì. Ai sửa nội dung thì con dấu không khớp nữa, mà người ngoài không có con dấu để đóng lại.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“Cần giữ bí mật thì mã hóa. Cần chứng minh không bị sửa thì hash. Cần chứng minh cả không bị sửa lẫn đúng người gửi thì HMAC hoặc chữ ký số.” Bài 16 (tích hợp VNPay) dùng đúng cách này.</dd>
+  </dl>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Encryption</th><th>Hashing</th></tr></thead>
+      <tbody>
+        <tr><td>Mục đích</td><td>Giữ bí mật</td><td>Kiểm tra không bị sửa</td></tr>
+        <tr><td>Đảo ngược</td><td>Được (nếu có khóa)</td><td>Không</td></tr>
+        <tr><td>Cần khóa</td><td>Có</td><td>Không (HMAC thì có)</td></tr>
+        <tr><td>Độ dài kết quả</td><td>Thay đổi theo đầu vào</td><td>Cố định</td></tr>
+        <tr><td>Ví dụ dùng</td><td>Số thẻ, tin nhắn riêng (AES-256, RSA)</td><td>Lưu mật khẩu, hash index, chữ ký số (SHA-256, scrypt)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="fold"><summary>Câu hỏi nhanh: MD5 dùng làm gì còn được?</summary><div class="fold-body"><p>Trang 10 xếp MD5 và SHA-1 vào nhóm checksum (kiểm tra file tải về có bị lỗi không). Không dùng hai thuật toán này để lưu mật khẩu hay ký dữ liệu, vì chúng quá nhanh và đã bị tìm ra collision.</p></div></details>
+</section>
+
+<!-- ============ CHẶNG 2 ============ -->
+<section id="chang-2" class="stage">
+  <div class="stage-head">
+    <span class="stage-no">02</span>
+    <h2>Chữ ký số, lưu mật khẩu, mã hóa dữ liệu cá nhân</h2>
+    <div class="stage-meta"><span>Trang 11–16</span><span>Ba case study áp dụng chặng 1</span></div>
+  </div>
+  <p class="goal"><b>Mục tiêu:</b> trả lời trôi câu “lưu mật khẩu thế nào cho an toàn”.</p>
+
+  <h3>2.1. Chữ ký số <span class="pg">Trang 11</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Chữ ký số đảm bảo dữ liệu không bị sửa. Gói tin gửi đi gồm dữ liệu và chữ ký đi kèm.</dd>
+    <dt>Hiểu nôm na</dt><dd>Người gửi hash nội dung, rồi “ký” hash đó bằng private key của mình. Người nhận dùng public key của người gửi để kiểm. Chỉ chủ private key mới ký được, nhưng ai có public key cũng kiểm được. Khác HMAC ở chỗ hai bên không cần chung một khóa bí mật.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“JWT ký kiểu RS256 chính là chữ ký số: auth server ký bằng private key, các service khác chỉ cần public key để kiểm.”</dd>
+  </dl>
+  <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_11_full.png" alt="Trang 11 - Digital Signature" loading="lazy"><figcaption>Trang 11 · Slide gốc.</figcaption></figure>
+  <figure class="diag">
+    <div class="diag-row"><span class="diag-label">Bên gửi</span><span class="box in">dữ liệu</span><span class="arr">─ hash ─▶</span><span class="box out">a1b2…</span><span class="arr">─ ký bằng <span class="box key">private key</span> ─▶</span><span class="box svc">chữ ký</span></div>
+    <div class="diag-row"><span class="diag-label">Gửi đi cả hai</span><span class="box in">dữ liệu</span><span class="arr">+</span><span class="box svc">chữ ký</span></div>
+    <div class="diag-row"><span class="diag-label">Bên nhận</span><span class="box svc">chữ ký</span><span class="arr">─ kiểm bằng <span class="box key">public key</span> ─▶</span><span class="box out">a1b2…</span><span class="arr">so với hash tự tính từ dữ liệu: khớp thì tin</span></div>
+    <figcaption>Trang 11 · Message = Data + Digital Signature.</figcaption>
+  </figure>
+
+  <h3>2.2. Lưu mật khẩu <span class="pg">Trang 12–13</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Không lưu mật khẩu dạng chữ thường. Phải hash. MD5, SHA-1 nhanh nên dễ bị đoán thử hàng loạt, không nên dùng. Scrypt chậm có chủ đích nên an toàn. Vấn đề còn lại là <strong>Rainbow Table</strong>, giải bằng <strong>salt</strong>: thêm một chuỗi ngẫu nhiên riêng cho từng user trước khi hash.</dd>
+    <dt>Hiểu nôm na</dt><dd>Rainbow table là cuốn sổ tra sẵn “mật khẩu phổ biến → hash của nó”. Hacker lấy được bảng user là tra sổ ra ngay ai đặt <code>123456</code>. Salt giống mỗi người bỏ một loại gia vị riêng vào máy xay: hai người cùng đặt <code>123456</code> vẫn ra hai ly sinh tố khác nhau, nên cuốn sổ tra sẵn vô dụng.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“Hash mật khẩu bằng thuật toán chậm có salt riêng từng user, như bcrypt, scrypt hoặc Argon2. Salt không cần giữ bí mật, nó được lưu chung với hash.”</dd>
+  </dl>
+  <div class="grid-2">
+    <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_12_full.png" alt="Trang 12 - Password Storage" loading="lazy"><figcaption>Trang 12 · Slide gốc.</figcaption></figure>
+    <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_13_full.png" alt="Trang 13 - Salt" loading="lazy"><figcaption>Trang 13 · Slide gốc.</figcaption></figure>
+  </div>
+  <div class="grid-2">
+    <div class="table-wrap" style="margin:0">
+      <table>
+        <thead><tr><th colspan="2">Không có salt</th></tr><tr><th>User</th><th>Hash lưu trong DB</th></tr></thead>
+        <tbody>
+          <tr><td>An (pass 123456)</td><td class="nw">e10adc39…</td></tr>
+          <tr><td>Bình (pass 123456)</td><td class="nw badx">e10adc39…</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="padding:0 12px">Hai người trùng hash. Hacker tra sổ “123456 → e10adc39…” là ra cả hai.</p>
+    </div>
+    <div class="table-wrap" style="margin:0">
+      <table>
+        <thead><tr><th colspan="3">Có salt</th></tr><tr><th>User</th><th>Salt</th><th>hash(pass + salt)</th></tr></thead>
+        <tbody>
+          <tr><td>An</td><td class="nw">k9Qz</td><td class="nw">7c41f0…</td></tr>
+          <tr><td>Bình</td><td class="nw">P2mx</td><td class="nw">d03a9e…</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="padding:0 12px">Cùng mật khẩu nhưng hash khác nhau. Sổ tra sẵn hết tác dụng.</p>
+    </div>
+  </div>
+  <p class="muted">Bảng trên tóm lại ý của hình trang 12 và 13. Các chuỗi hash chỉ để minh họa.</p>
+  <div class="callout warn">
+    <span class="tag">Lưu ý slide</span>
+    <p>Trang 12 ghi “Bcrypt is legacy nowaday”. Nói vậy hơi mạnh. Hướng dẫn OWASP hiện xếp Argon2id ưu tiên nhất, sau đó scrypt, và bcrypt vẫn chấp nhận được. Dự án NestJS dùng <code>bcrypt</code> không bị coi là sai.</p>
+  </div>
+
+  <h3>2.3. Mã hóa dữ liệu cá nhân <span class="pg">Trang 14–16</span></h3>
+  <p>Ba câu hỏi slide đặt ra và lời giải:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Câu hỏi</th><th>Lời giải slide</th><th>Vì sao</th></tr></thead>
+      <tbody>
+        <tr><td>Mã hóa ở đâu: client, server hay DB? <span class="pg">Trang 14</span></td><td>Ở server, dùng AES-256</td><td>Linh hoạt, không bắt DB gánh thêm việc.</td></tr>
+        <tr><td>Lưu ciphertext dạng binary hay chuỗi Base64? <span class="pg">Trang 15</span></td><td>Binary</td><td>Base64 làm dữ liệu to thêm khoảng 33%. Binary gọn hơn.</td></tr>
+        <tr><td>Đã mã hóa rồi thì tìm kiếm kiểu gì? <span class="pg">Trang 16</span></td><td>Blind Index</td><td>Lưu thêm một cột hash (có khóa) của giá trị gốc. Muốn tìm số điện thoại nào thì hash số đó rồi so cột này. Chỉ tìm khớp chính xác được, không tìm kiểu <code>LIKE</code> hay full-text.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CHẶNG 3 ============ -->
+<section id="chang-3" class="stage">
+  <div class="stage-head">
+    <span class="stage-no">03</span>
+    <h2>Năm kiểu tấn công</h2>
+    <div class="stage-meta"><span>Trang 17–24</span><span>Phần “2. Attacks” trong video</span></div>
+  </div>
+  <p class="goal"><b>Mục tiêu:</b> mỗi kiểu tấn công nói được 1 câu “nó làm gì” và 1 câu “chống thế nào”.</p>
+
+  <h3>3.1. Man-in-the-Middle <span class="pg">Trang 18</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Kẻ tấn công đứng giữa hai bên, đọc trộm hoặc sửa nội dung mà hai bên không biết. Chống: dùng kết nối mã hóa TLS, kiểm tra chứng chỉ (client với server thì nhờ CA; giữa hai backend thì ký bằng private key vì “HTTPS chưa đủ an toàn”), và gắn <strong>request id</strong> để chống gửi lại request cũ (replay).</dd>
+    <dt>Hiểu nôm na</dt><dd>Người đưa thư bóc thư ra đọc rồi dán lại. TLS là bỏ thư vào hộp khóa. Request id là đánh số thư, thư số cũ gửi lại lần nữa thì bỏ.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“Giữa hai backend, ngoài HTTPS tôi còn ký request bằng HMAC hoặc chữ ký số và kèm request id hoặc timestamp để chống replay.”</dd>
+  </dl>
+
+  <h3>3.2. SQL Injection <span class="pg">Trang 19–20</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Kẻ tấn công nhét câu SQL vào ô nhập liệu để câu query của app làm việc khác. Chống: <strong>prepared statement</strong> (tách code SQL khỏi dữ liệu người dùng), kiểm tra đầu vào bằng whitelist, và cấp cho tài khoản DB của app quyền tối thiểu.</dd>
+    <dt>Hiểu nôm na</dt><dd>Mẫu đơn có ô “Họ tên”, kẻ gian ghi vào đó “… và cho tôi xem hết hồ sơ”. Prepared statement là quy định: nội dung trong ô chỉ được coi là chữ, không bao giờ được coi là mệnh lệnh.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“Prisma và TypeORM mặc định dùng tham số nên an toàn. Chỗ nguy hiểm là query thô nối chuỗi, ví dụ <code>$queryRawUnsafe</code> với chuỗi tự ghép.”</dd>
+  </dl>
+  <div class="code"><pre><span class="c">-- Trang 19: câu gốc</span>
+SELECT * FROM users WHERE username = '?' AND password = '?';
+<span class="c">-- Người dùng gõ vào ô username:  ' or 1=1; --</span>
+SELECT * FROM users WHERE username = '' or 1=1; --' AND password = '?';
+<span class="c">-- 1=1 luôn đúng, phần kiểm tra password bị "--" biến thành chú thích</span></pre></div>
+
+  <h3>3.3. XSS (Cross-Site Scripting) <span class="pg">Trang 21</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Kẻ tấn công cài một đoạn script vào trang web (ví dụ trong ô bình luận). Người khác mở trang thì script chạy trong trình duyệt của họ và lấy trộm dữ liệu. Chống: kiểm tra đầu vào, <strong>escape khi hiển thị</strong>, và đặt Content Security Policy (CSP) chỉ cho phép tải script từ nguồn đã khai báo.</dd>
+    <dt>Hiểu nôm na</dt><dd>Ai đó dán lên bảng tin chung một tờ giấy ghi “ai đọc dòng này thì đưa ví cho tôi”, và trình duyệt ngoan ngoãn làm theo.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“React tự escape khi render nên đã chặn phần lớn XSS. Chỗ cần cẩn thận là <code>dangerouslySetInnerHTML</code>. Token để trong localStorage thì script XSS đọc được, nên nhiều hệ thống để token trong cookie <code>httpOnly</code>.”</dd>
+  </dl>
+
+  <h3>3.4. CSRF (Cross-Site Request Forgery) <span class="pg">Trang 22–23</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Kẻ tấn công lừa người dùng thực hiện một hành động trên trang web mà họ không hề định làm. Chống: request <code>GET</code> không được thay đổi dữ liệu, hỏi lại mật khẩu khi làm việc quan trọng, và dùng <strong>CSRF token</strong>.</dd>
+    <dt>Hiểu nôm na</dt><dd>Bạn đang đăng nhập ngân hàng. Bạn mở một trang lạ, trang đó âm thầm gửi lệnh “chuyển tiền” sang ngân hàng. Trình duyệt tự gắn cookie đăng nhập của bạn vào, nên ngân hàng tưởng chính bạn bấm. CSRF token là mật mã chỉ trang thật của ngân hàng mới có, trang lạ không biết nên lệnh bị chặn.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“XSS là chạy script của kẻ xấu trong trang của mình. CSRF là mượn cookie của người dùng để gửi request từ trang khác. Chống CSRF bằng CSRF token và cookie <code>SameSite</code>.”</dd>
+  </dl>
+  <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_23_img_01.png" alt="Trang 23 - CSRF Token" loading="lazy"><figcaption>Trang 23 · Trái: trang thật nhận token rồi gửi kèm. Phải: link của hacker không có token nên bị chặn.</figcaption></figure>
+
+  <h3>3.5. DDoS <span class="pg">Trang 24</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Hàng loạt máy bị chiếm (máy tính, điện thoại, thiết bị IoT, gọi chung là botnet) cùng dội request vào server. Không chặn hẳn được, chỉ giảm nhẹ được: dịch vụ lọc băng thông, <strong>rate limiting</strong>, CDN, blackhole filtering.</dd>
+    <dt>Hiểu nôm na</dt><dd>Hàng nghìn người được thuê tới đứng chật cửa hàng, khách thật không vào được.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“Ở tầng app tôi dùng rate limit bằng Redis (đã học ở Bài 6). Tấn công lớn thì phải chặn từ CDN hoặc nhà cung cấp hạ tầng.”</dd>
+  </dl>
+</section>
+
+<!-- ============ CHẶNG 4 ============ -->
+<section id="chang-4" class="stage">
+  <div class="stage-head">
+    <span class="stage-no">04</span>
+    <h2>Xác thực, Basic Auth, Session-Cookie</h2>
+    <div class="stage-meta"><span>Trang 25–29</span><span>Phần “3. Authentication &amp; Authorization”</span></div>
+  </div>
+  <p class="goal"><b>Mục tiêu:</b> tách rõ “bạn là ai” với “bạn được làm gì”, và hiểu vì sao session khó scale.</p>
+
+  <h3>4.1. Authentication khác Authorization <span class="pg">Trang 26</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd><strong>Authentication</strong>: xác minh bạn là ai. <strong>Authorization</strong>: xác minh bạn được phép làm gì.</dd>
+    <dt>Hiểu nôm na</dt><dd>Ví dụ ngay trên slide: ở sân bay, cổng an ninh xem CCCD để biết bạn là ai (authentication). Cổng lên máy bay xem vé để biết bạn có được lên chuyến này không (authorization).</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“Sai hoặc thiếu token thì trả <code>401 Unauthorized</code> (chưa xác thực). Token đúng nhưng không đủ quyền thì trả <code>403 Forbidden</code>.”</dd>
+  </dl>
+
+  <h3>4.2. Basic Auth <span class="pg">Trang 27</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Mỗi request gửi kèm header <code>Authorization: Basic &lt;Base64(username:password)&gt;</code>. Giữa hai backend thì có thể thay bằng API key. Nhược điểm: Base64 giải ra được ngay, request nào cũng phải mang mật khẩu theo, và không theo dõi được trạng thái đăng nhập.</dd>
+    <dt>Hiểu nôm na</dt><dd>Mỗi lần vào cửa lại đọc to mật khẩu cho bảo vệ nghe. Base64 chỉ là encoding ở chặng 1, nên chẳng giấu được gì.</dd>
+  </dl>
+
+  <h3>4.3. Cookie, Session Storage, Local Storage <span class="pg">Trang 28</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Cookie</th><th>Session Storage</th><th>Local Storage</th></tr></thead>
+      <tbody>
+        <tr><td>Dùng cho</td><td>Phiên đăng nhập, theo dõi hành vi</td><td>Dữ liệu tạm của một tab</td><td>Cache, tùy chọn người dùng</td></tr>
+        <tr><td>Dung lượng</td><td>4 KB</td><td>5–10 MB</td><td>5–10 MB</td></tr>
+        <tr><td>Tồn tại tới khi</td><td>Server đặt hạn</td><td>Đóng tab hoặc trình duyệt</td><td>Xóa tay</td></tr>
+        <tr><td>Tự gửi lên server</td><td>Có, mỗi request</td><td>Không</td><td>Không</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">Dòng cuối không có trên slide, nhưng là lý do cookie dính CSRF còn localStorage thì không.</p>
+
+  <h3>4.4. Session-Cookie Auth <span class="pg">Trang 29</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Đăng nhập xong, server tạo một session id, lưu ở server (trong RAM hoặc một session server riêng) và gửi id đó về cookie của trình duyệt. Nhược điểm: dễ bị lộ trên mạng không mã hóa, dính XSS và CSRF, <strong>stateful nên khó scale</strong>, và không thân thiện với app mobile.</dd>
+    <dt>Hiểu nôm na</dt><dd>Phiếu gửi xe. Bãi xe giữ cuốn sổ (session), bạn giữ tờ phiếu (session id). Có 3 bãi xe (3 server) thì cả 3 phải xem chung một cuốn sổ, nếu không bạn đưa phiếu sang bãi khác sẽ bị từ chối.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“Chạy nhiều instance thì đưa session vào Redis dùng chung, hoặc chuyển sang token để server không phải giữ trạng thái.”</dd>
+  </dl>
+  <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_29_full.png" alt="Trang 29 - Session Cookie Auth" loading="lazy"><figcaption>Trang 29 · Slide gốc.</figcaption></figure>
+  <figure class="diag">
+    <div class="diag-row"><span class="diag-label">1. Đăng nhập</span><span class="box svc">Trình duyệt</span><span class="arr">─ user + pass ─▶</span><span class="box svc">Server</span><span class="arr">ghi vào sổ</span><span class="box key">session abc → user 42</span></div>
+    <div class="diag-row"><span class="diag-label">2. Server trả phiếu</span><span class="box svc">Server</span><span class="arr">─ Set-Cookie: sid=abc ─▶</span><span class="box svc">Trình duyệt cất vào cookie</span></div>
+    <div class="diag-row"><span class="diag-label">3. Các request sau</span><span class="box svc">Trình duyệt</span><span class="arr">─ tự gửi kèm cookie sid=abc ─▶</span><span class="box svc">Server</span><span class="arr">tra sổ: abc là user 42</span></div>
+    <figcaption>Trang 29 · Sổ nằm ở server nên server phải giữ trạng thái. Nhiều server thì phải chia sẻ chung sổ.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ CHẶNG 5 ============ -->
+<section id="chang-5" class="stage">
+  <div class="stage-head">
+    <span class="stage-no">05</span>
+    <h2>Token và JWT</h2>
+    <div class="stage-meta"><span>Trang 30–33</span><span>Phần quan trọng nhất của bài</span></div>
+  </div>
+  <p class="goal"><b>Mục tiêu:</b> vẽ được 3 phần của JWT, nói được 3 điểm yếu, và nối được sang <code>JwtStrategy</code> trong NestJS.</p>
+
+  <h3>5.1. Token-based Auth <span class="pg">Trang 30</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Server phát cho client một token, client tự giữ và gửi kèm mỗi request. Không phụ thuộc cookie nên dùng được cho cả web lẫn mobile. Token thường chứa user id, server không cần lưu gì, nên <strong>stateless và dễ scale</strong>.</dd>
+    <dt>Hiểu nôm na</dt><dd>Vé xem phim có tem chống giả. Người soát vé chỉ cần nhìn tem là biết vé thật, không cần gọi về quầy bán vé để hỏi. Rạp mở thêm bao nhiêu cửa soát vé cũng được.</dd>
+  </dl>
+
+  <h3>5.2. JWT gồm 3 phần <span class="pg">Trang 31–32</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>JWT là định dạng chuẩn để tạo và kiểm token, gồm 3 phần nối bằng dấu chấm:
+      <ul>
+        <li><strong>Header</strong>: loại token và thuật toán ký.</li>
+        <li><strong>Payload</strong>: các claim. Có 7 claim chuẩn (<code>iss</code>, <code>sub</code>, <code>aud</code>, <code>exp</code>, <code>nbf</code>, <code>iat</code>, <code>jti</code>), thêm claim công khai và claim riêng, ví dụ role và permission dùng để phân quyền.</li>
+        <li><strong>Signature</strong>: ký phần header và payload bằng khóa bí mật. Ai sửa payload thì chữ ký không khớp.</li>
+      </ul></dd>
+    <dt>Hiểu nôm na</dt><dd>Header và payload là nội dung vé, ai cũng đọc được. Signature là con tem chống giả: đọc được nhưng không sửa được.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“JWT bảo đảm <em>không bị sửa</em>, không bảo đảm <em>bí mật</em>. Server kiểm chữ ký và hạn <code>exp</code> là tin payload, không cần tra DB.”</dd>
+  </dl>
+  <div class="code"><pre><span class="c">// Một JWT trông như sau (3 phần, cách nhau bởi dấu chấm)</span>
+xxxxx.yyyyy.zzzzz
+<span class="c">// xxxxx = Base64URL(header)   ví dụ {"alg":"HS256","typ":"JWT"}</span>
+<span class="c">// yyyyy = Base64URL(payload)  ví dụ {"sub":"42","role":"admin","exp":1767225600}</span>
+<span class="c">// zzzzz = HMACSHA256(xxxxx + "." + yyyyy, secret)</span></pre></div>
+  <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_32_img_01.png" alt="Trang 32 - Ví dụ payload JWT" loading="lazy"><figcaption>Trang 32 · Ví dụ payload: claim chuẩn (iss, sub, iat, exp) cộng claim riêng. Mảng scope chứa permission dạng resource:action, dùng ở chặng 6.</figcaption></figure>
+  <div class="callout warn">
+    <span class="tag">Lưu ý slide</span>
+    <p>Trang 31 ghi phần Signature “Recommended: AES”. Chỗ này sai: AES là thuật toán <em>mã hóa</em>, còn chữ ký JWT dùng <code>HMAC-SHA256</code> (HS256, hai bên chung một secret) hoặc <code>RSA</code>/<code>ECDSA</code> (RS256/ES256, ký bằng private key). Trang 32 đã bỏ dòng này. Đi phỏng vấn đừng nói “JWT ký bằng AES”.</p>
+  </div>
+
+  <h3>5.3. Điểm yếu của JWT và cách khắc phục <span class="pg">Trang 33</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Điểm yếu (slide)</th><th>Nghĩa là</th><th>Cách xử lý thường gặp</th></tr></thead>
+      <tbody>
+        <tr><td>Revocation</td><td>Đã phát token rồi thì khó thu hồi trước hạn, ví dụ khi user đăng xuất hoặc bị khóa.</td><td>Cho access token sống ngắn (5–15 phút). Cần thu hồi gấp thì lưu <code>jti</code> vào danh sách chặn trong Redis.</td></tr>
+        <tr><td>Refresh</td><td>Token ngắn hạn thì hết hạn liên tục.</td><td>Thêm refresh token sống lâu, lưu ở server, dùng để xin access token mới.</td></tr>
+        <tr><td>Kích thước</td><td>Nhét nhiều claim thì token to, request nào cũng mang theo.</td><td>Chỉ để id và quyền cần thiết.</td></tr>
+        <tr><td>Khóa ký yếu, kết nối không an toàn</td><td>Secret dễ đoán thì bị giả chữ ký. Không có HTTPS thì token bị nghe lén.</td><td>Secret dài, ngẫu nhiên. Luôn dùng HTTPS.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout link">
+    <span class="tag">Nối sang NestJS · câu bạn từng trượt</span>
+    <p><code>JwtStrategy</code> là một “chiến lược” của thư viện Passport. Nó làm đúng 3 việc trên slide:</p>
+    <ol>
+      <li>Lấy token từ header <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+      <li>Kiểm chữ ký bằng secret và kiểm hạn <code>exp</code>. Sai thì trả <code>401</code>.</li>
+      <li>Gọi hàm <code>validate(payload)</code>. Giá trị hàm này trả về được gắn vào <code>req.user</code>.</li>
+    </ol>
+    <p>Route nào cần đăng nhập thì gắn <code>@UseGuards(AuthGuard('jwt'))</code>. Phân quyền (chặng 6) thì viết thêm một guard đọc role trong <code>req.user</code>, thiếu quyền trả <code>403</code>.</p>
+  </div>
+  <div class="code"><pre><span class="c">// jwt.strategy.ts: chỉ để nhận mặt, không cần gõ lúc này</span>
+@Injectable()
+export class JwtStrategy extends PassportStrategy(Strategy) {
+  constructor() {
+    super({
+      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(), <span class="c">// bước 1</span>
+      secretOrKey: process.env.JWT_SECRET,                      <span class="c">// bước 2: kiểm chữ ký + exp</span>
+    });
+  }
+  validate(payload: { sub: string; role: string }) {
+    return { userId: payload.sub, role: payload.role };         <span class="c">// bước 3: thành req.user</span>
+  }
+}</pre></div>
+</section>
+
+<!-- ============ CHẶNG 6 ============ -->
+<section id="chang-6" class="stage">
+  <div class="stage-head">
+    <span class="stage-no">06</span>
+    <h2>Phân quyền và SSO</h2>
+    <div class="stage-meta"><span>Trang 34–44</span><span>Case study, recap, homework</span></div>
+  </div>
+  <p class="goal"><b>Mục tiêu:</b> nói được vì sao chỉ dùng role thì về sau khó quản, và SSO là gì.</p>
+
+  <h3>6.1. RBAC: phân quyền theo role <span class="pg">Trang 34</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Mỗi API được gán sẵn danh sách role trong code. Nhược điểm: các role chồng chéo nhau, số role phình to dần, và muốn cho thêm một role gọi API thì phải sửa code rồi deploy lại.</dd>
+    <dt>Hiểu nôm na</dt><dd>Treo bảng “Phòng kho: chỉ Quản lý và Thủ kho được vào” lên từng cửa. Có thêm chức danh mới là phải đi sơn lại hết các bảng.</dd>
+  </dl>
+
+  <h3>6.2. Role + Permission <span class="pg">Trang 35</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd><strong>Permission = Resource + Action</strong>, ví dụ <code>order:read</code>, <code>order:refund</code>. <strong>Role = tập hợp permission</strong>. API chỉ khai báo cần permission nào. Cách này linh hoạt hơn. Nhược điểm: resource bị chia quá nhỏ thì khó quản lý, và phân quyền tới từng field trong resource là bài toán nâng cao.</dd>
+    <dt>Hiểu nôm na</dt><dd>Mỗi cửa chỉ ghi “cần chìa số 7”. Chức danh (role) chỉ là cái móc treo nhiều chìa. Thêm chức danh mới thì treo chìa vào móc, không phải sơn lại cửa nào. Bảng role và permission nằm trong DB nên đổi không cần deploy.</dd>
+    <dt class="say">Nói khi phỏng vấn</dt><dd>“Code chỉ kiểm permission, còn role nào có permission nào thì lưu trong DB. Thêm role mới không phải deploy lại.”</dd>
+  </dl>
+  <div class="grid-2">
+    <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_34_full.png" alt="Trang 34 - RBAC" loading="lazy"><figcaption>Trang 34 · Slide gốc.</figcaption></figure>
+    <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_35_full.png" alt="Trang 35 - Role + Permission" loading="lazy"><figcaption>Trang 35 · Slide gốc.</figcaption></figure>
+  </div>
+  <figure class="diag">
+    <div class="diag-row"><span class="diag-label">Trang 34 · RBAC: 3 bảng. API cần role nào thì viết cứng trong code.</span><span class="box">user</span><span class="arr">──▶</span><span class="box">role_binding<br><small>(user_id, role_id)</small></span><span class="arr">──▶</span><span class="box svc">role</span></div>
+    <div class="diag-row"><span class="diag-label">Trang 35 · Thêm 2 bảng. API chỉ hỏi permission, role nào có permission nào thì nằm trong DB.</span><span class="box">user</span><span class="arr">──▶</span><span class="box">role_binding</span><span class="arr">──▶</span><span class="box svc">role</span><span class="arr">──▶</span><span class="box">permission_binding<br><small>(role_id, permission_id)</small></span><span class="arr">──▶</span><span class="box key">permission<br><small>vd: order:read</small></span></div>
+  </figure>
+
+  <h3>6.3. Single Sign-On <span class="pg">Trang 36–39</span></h3>
+  <dl class="idea">
+    <dt>Slide nói gì</dt><dd>Bài toán: hai web app ở hai sub-domain của cùng domain cha, dùng chung một DB người dùng. Yêu cầu: (1) đăng nhập ở <code>sub1</code> thì sang <code>sub2</code> cũng đã đăng nhập; (2) cùng lúc user U1 dùng <code>sub1</code> và user U2 dùng <code>sub2</code> trên cùng máy mà không lẫn nhau.</dd>
+    <dt>Hiểu nôm na</dt><dd>Đăng nhập Gmail rồi mở YouTube thấy đã đăng nhập sẵn. Có một “quầy cấp thẻ” chung (Authentication Server). App nào cũng hỏi quầy này: “người này đăng nhập chưa?”. Rồi thì quầy trả lời luôn, không bắt gõ mật khẩu lại.</dd>
+    <dt>Đọc hình trang 38–39</dt><dd>Bảng cookie bên trái cho thấy cách làm: token được ghi vào cookie của <strong>domain cha</strong> <code>domain.com</code>, nên mọi sub-domain đều đọc được (trang 38, <code>sub2</code> chưa có token riêng vẫn lấy được <code>token1</code> từ domain cha). Khi U2 đăng nhập ở <code>sub2</code> (trang 39), cookie riêng của <code>sub2</code> giữ <code>token2_u2</code>, còn <code>sub1</code> vẫn giữ <code>token1_u1</code>, nên hai người không đè lên nhau.</dd>
+  </dl>
+  <figure class="slide-img"><img src="../../Tài Liệu/advanced_backend/assets/8_Security/page_37_img_01.png" alt="Trang 37 - How SSO works" loading="lazy"><figcaption>Trang 37 · Bước 1–7: đăng nhập Gmail qua SSO server. Bước 8–14: sang YouTube, SSO server báo “đã đăng nhập” (mũi tên đỏ).</figcaption></figure>
+  <p class="muted">Trang 41 gợi ý đọc thêm OAuth 2.0, OpenID Connect và SAML. Đây là các chuẩn để làm SSO, ví dụ nút “Đăng nhập bằng Google” dùng OpenID Connect. Hiện chưa cần đào sâu.</p>
+
+  <h3>6.4. Recap và Homework <span class="pg">Trang 40, 43</span></h3>
+  <p>Recap trang 40 chỉ có 3 ý: phân biệt rõ Encoding, Hashing, Encryption, Signing; luôn kiểm tra đầu vào; làm theo chuẩn có sẵn, đừng tự chế.</p>
+  <div class="callout">
+    <span class="tag" style="background:var(--surface-2);color:var(--muted)">Homework trang 43 · để sau, không làm ngay</span>
+    <p>Đề: đăng nhập bằng JWT, phân quyền theo role + permission. Hardcode một map <code>username → danh sách permission</code>. API login tạo JWT chứa <code>username</code>, <code>user_id</code>, <code>scope</code>. API khác khai báo permission cần có, rồi kiểm token và permission. Khi nào bạn muốn luyện tay câu JwtStrategy thì làm bài này.</p>
+  </div>
+</section>
+
+<!-- ============ PHỎNG VẤN ============ -->
+<section id="phong-van" class="stage">
+  <div class="stage-head">
+    <span class="stage-no">?</span>
+    <h2>12 câu phỏng vấn của bài này</h2>
+    <div class="stage-meta"><span>Tự trả lời to thành tiếng trước, rồi mới mở đáp án</span></div>
+  </div>
+  <details class="fold"><summary>1. Encoding, hashing, encryption khác nhau thế nào?</summary><div class="fold-body"><p>Encoding đổi định dạng, ai cũng đảo ngược được, không bảo mật (Base64). Hashing là một chiều, độ dài cố định, dùng kiểm tra không bị sửa (SHA-256). Encryption đảo ngược được nhưng cần khóa, dùng để giữ bí mật (AES, RSA).</p></div></details>
+  <details class="fold"><summary>2. Lưu mật khẩu người dùng thế nào?</summary><div class="fold-body"><p>Không lưu chữ thường, không dùng MD5/SHA-1. Dùng hàm hash chậm có salt riêng từng user: Argon2id, scrypt hoặc bcrypt. Salt lưu cùng hash. Mục đích là khiến việc đoán thử và rainbow table không khả thi.</p></div></details>
+  <details class="fold"><summary>3. JWT gồm những phần nào? Payload có bí mật không?</summary><div class="fold-body"><p>Header, payload, signature, nối bằng dấu chấm, header và payload là Base64URL. Payload ai cũng đọc được, nên không để dữ liệu nhạy cảm. Signature chỉ bảo đảm payload không bị sửa.</p></div></details>
+  <details class="fold"><summary>4. Session-cookie và JWT khác nhau, khi nào dùng cái nào?</summary><div class="fold-body"><p>Session: server giữ trạng thái, thu hồi dễ (xóa session là xong), nhưng nhiều server phải dùng chung kho session (Redis). JWT: server không giữ gì, dễ scale, hợp mobile và microservice, nhưng khó thu hồi trước hạn. Web truyền thống một backend thì session đủ dùng. Nhiều service hoặc có app mobile thì JWT.</p></div></details>
+  <details class="fold"><summary>5. User bấm đăng xuất thì JWT xử lý sao?</summary><div class="fold-body"><p>Token vẫn hợp lệ tới khi hết hạn, nên: access token sống ngắn, xóa refresh token ở server khi logout. Nếu phải chặn ngay thì đưa <code>jti</code> của token vào danh sách chặn trong Redis với TTL bằng thời gian còn lại của token.</p></div></details>
+  <details class="fold"><summary>6. Authentication khác authorization? 401 khác 403?</summary><div class="fold-body"><p>Authentication: bạn là ai. Authorization: bạn được làm gì. <code>401</code> là chưa xác thực hoặc token sai. <code>403</code> là đã biết bạn là ai nhưng bạn không có quyền.</p></div></details>
+  <details class="fold"><summary>7. JwtStrategy trong NestJS làm gì?</summary><div class="fold-body"><p>Là strategy của Passport: lấy token từ header Bearer, kiểm chữ ký và hạn, rồi gọi <code>validate(payload)</code>. Kết quả của <code>validate</code> được gắn vào <code>req.user</code>. Route được bảo vệ bằng <code>AuthGuard('jwt')</code>. Phân quyền thì viết thêm guard đọc role hoặc permission từ <code>req.user</code>.</p></div></details>
+  <details class="fold"><summary>8. Chống SQL injection thế nào? Dùng Prisma thì còn lo không?</summary><div class="fold-body"><p>Dùng prepared statement (tham số hóa), whitelist đầu vào, tài khoản DB quyền tối thiểu. Prisma mặc định tham số hóa, kể cả <code>$queryRaw</code> dạng template. Rủi ro còn ở <code>$queryRawUnsafe</code> với chuỗi tự nối, hoặc tên cột/sắp xếp lấy thẳng từ input mà không whitelist.</p></div></details>
+  <details class="fold"><summary>9. XSS khác CSRF thế nào?</summary><div class="fold-body"><p>XSS: script của kẻ xấu chạy ngay trong trang của mình, đọc được dữ liệu của người dùng. CSRF: trang khác lợi dụng việc trình duyệt tự gửi cookie để thực hiện hành động thay người dùng. Chống XSS bằng escape output và CSP. Chống CSRF bằng CSRF token và cookie <code>SameSite</code>.</p></div></details>
+  <details class="fold"><summary>10. Lưu token ở localStorage hay cookie?</summary><div class="fold-body"><p>localStorage: dễ dùng, không dính CSRF, nhưng script XSS đọc được. Cookie <code>httpOnly</code> + <code>Secure</code> + <code>SameSite</code>: JavaScript không đọc được nên an toàn hơn trước XSS, nhưng phải tính tới CSRF. Nhiều hệ thống để access token trong bộ nhớ và refresh token trong cookie <code>httpOnly</code>.</p></div></details>
+  <details class="fold"><summary>11. RBAC khác phân quyền theo permission thế nào?</summary><div class="fold-body"><p>RBAC gán thẳng role cho API trong code, thêm role là phải deploy lại. Permission-based: API chỉ khai báo permission (resource + action), role là tập permission lưu trong DB, đổi quyền không cần deploy.</p></div></details>
+  <details class="fold"><summary>12. HMAC dùng để làm gì? Khác chữ ký số ra sao?</summary><div class="fold-body"><p>HMAC là hash kèm khóa bí mật, chứng minh request không bị sửa và đúng người gửi. Hai bên phải chung một secret. Chữ ký số dùng cặp khóa: ký bằng private key, ai có public key cũng kiểm được, không cần chia sẻ bí mật. Tích hợp cổng thanh toán như VNPay (Bài 16) dùng HMAC.</p></div></details>
+</section>
+
+<!-- ============ TÓM TẮT ============ -->
+<section id="tom-tat" class="stage">
+  <div class="stage-head">
+    <span class="stage-no">1p</span>
+    <h2>Tóm tắt 1 trang trước giờ phỏng vấn</h2>
+    <div class="stage-meta"><span>Đọc lại 2 phút</span></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Chủ đề</th><th>Một câu để nhớ</th><th>Trang</th></tr></thead>
+      <tbody>
+        <tr><td>Encoding</td><td>Đổi cách viết, ai cũng đọc ngược được. JWT payload chỉ là encoding.</td><td class="nw">4</td></tr>
+        <tr><td>Hashing</td><td>Một chiều, độ dài cố định, để kiểm không bị sửa.</td><td class="nw">5</td></tr>
+        <tr><td>Encryption</td><td>Hai chiều, cần khóa. Đối xứng nhanh (AES), bất đối xứng chậm (RSA).</td><td class="nw">6–7</td></tr>
+        <tr><td>HMAC</td><td>Hash kèm secret: không bị sửa và đúng người gửi.</td><td class="nw">8</td></tr>
+        <tr><td>Mật khẩu</td><td>Hash chậm có salt riêng từng user. Salt phá rainbow table.</td><td class="nw">12–13</td></tr>
+        <tr><td>MITM</td><td>TLS, kiểm cert. Giữa backend thì ký thêm và gắn request id.</td><td class="nw">18</td></tr>
+        <tr><td>SQL Injection</td><td>Prepared statement, whitelist, quyền DB tối thiểu.</td><td class="nw">19–20</td></tr>
+        <tr><td>XSS</td><td>Script lạ chạy trong trang mình. Escape output, CSP.</td><td class="nw">21</td></tr>
+        <tr><td>CSRF</td><td>Mượn cookie gửi request từ trang khác. CSRF token, SameSite.</td><td class="nw">22–23</td></tr>
+        <tr><td>DDoS</td><td>Không chặn hẳn được. Rate limit, CDN.</td><td class="nw">24</td></tr>
+        <tr><td>AuthN / AuthZ</td><td>Bạn là ai (401) / bạn được làm gì (403).</td><td class="nw">26</td></tr>
+        <tr><td>Session</td><td>Server giữ sổ, khó scale, thu hồi dễ.</td><td class="nw">29</td></tr>
+        <tr><td>JWT</td><td>Header.Payload.Signature. Stateless, khó thu hồi. Ký bằng HMAC hoặc RSA, không phải AES.</td><td class="nw">30–33</td></tr>
+        <tr><td>Permission</td><td>Resource + Action. Role là tập permission, lưu DB.</td><td class="nw">35</td></tr>
+        <tr><td>SSO</td><td>Một nơi đăng nhập, nhiều app dùng chung. Cookie ở domain cha.</td><td class="nw">36–39</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* chế độ riêng tư: bỏ qua, trang vẫn chạy */ } }
+  };
+
+  // Giao diện sáng/tối (khóa l8-theme)
+  const theme = store.get('l8-theme');
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  document.getElementById('themeBtn')?.addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    store.set('l8-theme', next);
+  });
+
+  // Ô tích "đã xong chặng" (chỉ dùng khóa l8-*)
+  document.querySelectorAll('input[data-store^="l8-"]').forEach((el) => {
+    el.checked = store.get(el.dataset.store) === 'true';
+    el.addEventListener('change', () => store.set(el.dataset.store, String(el.checked)));
+  });
+})();
+</script>
+</body>
+</html>

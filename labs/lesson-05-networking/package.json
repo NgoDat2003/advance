@@ -1,0 +1,14 @@
+{
+  "name": "lesson-05-networking-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bài thực hành Bài 5 Networking (CIDR Slide 17 + DNS/Routing Slide 27-28 + Homework Nginx Reverse Proxy & gw-routing Slide 35)",
+  "scripts": {
+    "demo": "node --no-warnings --experimental-strip-types cidr-and-dns.demo.ts",
+    "start": "node --no-warnings --experimental-strip-types gateway-server.ts --with-backends",
+    "start:be": "node --no-warnings --experimental-strip-types be-server.ts",
+    "test": "node --no-warnings --experimental-strip-types check-lab.ts",
+    "test:strict": "node --no-warnings --experimental-strip-types check-lab.ts --strict"
+  }
+}

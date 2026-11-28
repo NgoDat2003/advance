@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo Cáo Chi Tiết Khóa 1: DevOps on Kubernetes (Cao Văn Thành · CodeStar Academy)</title>
+<style>
+:root {
+  --bg: #f5f7f9; --surface: #ffffff; --surface-2: #edf2f6; --fg: #17202a; --muted: #5b6876; --line: #d9e0e7;
+  --accent: #0b6e79; --accent-soft: #dff0f1; --ok: #1f7a3f; --ok-soft: #e1f3e7; --part: #9a6200; --part-soft: #fbefd8;
+  --no: #a3332b; --no-soft: #f8e3e1; --tc: #5a3fa8; --tc-soft: #ece6fa;
+  --f-body: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1116; --surface: #141b22; --surface-2: #1b242e; --fg: #e6edf3; --muted: #95a3b3; --line: #28333f;
+    --accent: #39c5cf; --accent-soft: #133136; --ok: #56d364; --ok-soft: #14301f; --part: #e3b341; --part-soft: #382a10;
+    --no: #f85149; --no-soft: #3a1a19; --tc: #bc8cff; --tc-soft: #291f3f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1116; --surface: #141b22; --surface-2: #1b242e; --fg: #e6edf3; --muted: #95a3b3; --line: #28333f;
+  --accent: #39c5cf; --accent-soft: #133136; --ok: #56d364; --ok-soft: #14301f; --part: #e3b341; --part-soft: #382a10;
+  --no: #f85149; --no-soft: #3a1a19; --tc: #bc8cff; --tc-soft: #291f3f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.65 var(--f-body); }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nav-links a { text-decoration: none; font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 7px; color: var(--muted); border: 1px solid transparent; }
+.nav-links a:hover { color: var(--fg); background: var(--surface-2); }
+.nav-links a.active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.theme-btn { cursor: pointer; background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px; font: 600 .82rem var(--f-body); }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 18px 72px; }
+h1 { font-size: 1.8rem; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 1.28rem; margin: 42px 0 14px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.03rem; margin: 22px 0 8px; }
+p, li { max-width: 82ch; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+code { font-family: var(--f-mono); font-size: .85em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.flags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.flag { font: 600 .78rem var(--f-mono); padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.flag.warn { background: var(--no-soft); color: var(--no); }
+.flag.ok { background: var(--ok-soft); color: var(--ok); }
+.flag.tc { background: var(--tc-soft); color: var(--tc); }
+.tldr { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--no); border-radius: 10px; padding: 18px 22px; margin-top: 22px; }
+.tldr p { margin: 8px 0; }
+.callout { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+.callout.warn { border-left-color: var(--no); }
+.callout.part { border-left-color: var(--part); }
+.callout.ok { border-left-color: var(--ok); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin: 20px 0; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.kpi .label { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+.kpi .val { font-size: 1.32rem; font-weight: 800; margin: 4px 0 2px; }
+.kpi .sub { font-size: .82rem; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .89rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 700; font-size: .77rem; text-transform: uppercase; letter-spacing: .03em; background: var(--surface-2); }
+tr:last-child td { border-bottom: 0; }
+.tag { display: inline-block; font-size: .74rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.ok-t { background: var(--ok-soft); color: var(--ok); }
+.part-t { background: var(--part-soft); color: var(--part); }
+.no-t { background: var(--no-soft); color: var(--no); }
+.tc-t { background: var(--tc-soft); color: var(--tc); }
+.muted-t { background: var(--surface-2); color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin: 14px 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+.card h3 { margin-top: 2px; }
+.card ul, .card ol { padding-left: 19px; margin: 8px 0; }
+.card li { margin: 5px 0; }
+.card.warn { border-left: 4px solid var(--no); }
+.card.okc { border-left: 4px solid var(--ok); }
+.card.partc { border-left: 4px solid var(--part); }
+.card.tcc { border-left: 4px solid var(--tc); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.toc a { font-size: .82rem; padding: 4px 10px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+summary { cursor: pointer; font-weight: 700; }
+.receipt { font: .82rem var(--f-mono); color: var(--muted); margin-top: 34px; padding-top: 14px; border-top: 1px dashed var(--line); }
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="nav-links">
+      <a class="active" href="./scout-261122-devops-k8s-cao-van-thanh-ultra.html">Khóa 1: Cao Văn Thành (K8s)</a>
+      <a href="./scout-261122-devops-backend-200lab-ultra.html">Khóa 2: 200Lab (DevOps BE)</a>
+      <a href="./scout-261122-devops-comparison-decision-ultra.html">So Sánh 1-1 &amp; Quyết Định</a>
+      <a href="./scout-261112-1111-study-acceleration-ultra.html">Lộ Trình 20 Buổi (12/11)</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Đổi Sáng / Tối</button>
+  </div>
+</nav>
+
+<main>
+<h1>Khóa 1: DevOps on Kubernetes (K8s) — Cao Văn Thành (CodeStar Academy)</h1>
+<p class="muted">Báo cáo kiểm toán chi tiết toàn bộ tài liệu thực tế tại <code>D:/study/advance-be/Tài Liệu/devops/Tai_lieu/</code>, đối chiếu với giáo trình gốc tại CodeStar Academy, tiến độ học hiện tại (22/11/2026), CV và dữ liệu 215 JD Việt Nam.</p>
+<div class="flags">
+  <span class="flag">/ak:scout</span>
+  <span class="flag">/ak:vibe (intake-only)</span>
+  <span class="flag">--ultra (Wave 1 · 5/5)</span>
+  <span class="flag tc">--advice (kongming)</span>
+  <span class="flag ok">--html</span>
+  <span class="flag warn">VERDICT: HARD SKIP FULL / SELECTIVE SKIM Q1 2027+</span>
+</div>
+
+<div class="toc">
+  <a href="#origin">1. Nguồn gốc &amp; Link gốc</a>
+  <a href="#audit">2. Giải phẫu 13 buổi &amp; 24 PDF</a>
+  <a href="#defects">3. Lỗi kỹ thuật &amp; Độ cũ (2022)</a>
+  <a href="#cross">4. Map với AB / K3 / K4 / OmniPOS</a>
+  <a href="#market">5. CV, Thị trường VN &amp; RAM</a>
+  <a href="#when">6. Khi nào học &amp; 3 phương án</a>
+  <a href="#ultra">7. Bằng chứng --ultra &amp; Kongming</a>
+</div>
+
+<div class="tldr">
+  <p><strong>Kết luận thẳng từ Kongming (<code>--advice</code>): KHÔNG NÊN HỌC FULL HANDS-ON KHÓA NÀY (đặc biệt KHÔNG học lúc này).</strong> Nếu muốn tận dụng bộ file đã tải, chỉ giới hạn <strong>4–6 giờ đọc lướt lấy tư duy</strong> các khái niệm K8s bất biến — và chỉ làm vào <strong>Q1 2027+</strong> sau khi xong trọn vẹn Lộ trình Tăng tốc 20 buổi (12/11) <em>và</em> đã tự deploy thật dự án NestJS + Postgres + Redis qua Docker Compose / GitHub Actions / VPS (Dokploy).</p>
+  <p><strong>4 lý do chí mạng đã xác minh trực tiếp trên file đĩa:</strong> (1) Bộ file trên máy <strong>thiếu trắng <code>Buoi5.pdf</code> &amp; <code>Lab5.pdf</code></strong> (K8s Networking: Service/Ingress — cầu nối quan trọng nhất cho Backend); (2) Biên soạn từ <strong>tháng 08–10/2022</strong> với nhiều chi tiết lỗi thời/nguy hiểm (EKS 1.22/1.23, Terraform v1.1.7, ELK 7.17.3, slide <code>Buoi8</code> p4 còn vẽ <strong>Helm v2 Tiller</strong> đã khai tử từ 2019, <code>Lab13</code> nhét <code>DB_PASSWORD</code> vào <code>ConfigMap</code> plaintext); (3) Bắt buộc chạy trên <strong>AWS trả phí thật</strong> (EC2, IAM Admin, ECR, EKS ~$73/tháng + NAT/ELB) và đồ án cuối khóa dùng <strong>PHP-FPM + Nginx + MySQL + Jenkins</strong> lệch hẳn stack NestJS/Next.js/PG của Đạt; (4) Trong <strong>215 JD Việt Nam</strong> tại <code>evidence_packet_recruitment_research.md</code>, chỉ <strong>3/215 (1.4%)</strong> nhắc K8s — ở dải Middle (22–38M), Docker/Compose + GitHub Actions + deploy thật + DB/Redis/Kafka ăn điểm cao hơn K8s Admin rất nhiều.</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="label">Tài liệu trên máy</div>
+    <div class="val">24 PDF · ~1.7 GB</div>
+    <div class="sub">12 buổi + 12 lab · 100% ảnh scan, 0 text</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Lỗ hổng file gốc</div>
+    <div class="val" style="color:var(--no)">Thiếu Buổi 5 &amp; Lab 5</div>
+    <div class="sub">Mất trọn phần K8s Service &amp; Ingress</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Thời điểm biên soạn</div>
+    <div class="val" style="color:var(--part)">08–10/2022 (~4 năm)</div>
+    <div class="sub">EKS 1.22/1.23 · TF 1.1.7 · ELK 7.17.3</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Chi phí thực hành</div>
+    <div class="val" style="color:var(--no)">AWS trả phí (USD)</div>
+    <div class="sub">EC2 + EKS + ECR + ELB · cần IAM Admin</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Tần suất K8s trên 215 JD</div>
+    <div class="val">3 / 215 (1.4%)</div>
+    <div class="sub">Chủ yếu ở band 4–7+ YOE / Bank</div>
+  </div>
+</div>
+
+<h2 id="origin">1. Thông Tin Khóa Học Gốc &amp; Link Tham Khảo</h2>
+<div class="panel">
+  <div class="tbl"><table>
+    <tr><th style="width:24%">Thuộc tính</th><th>Thông tin xác minh</th></tr>
+    <tr><td><strong>Tên khóa học gốc</strong></td><td><strong>Khóa học Kubernetes Administrator</strong> (thường được bán lại dưới tên <em>DevOps on Kubernetes (K8s)</em>)</td></tr>
+    <tr><td><strong>Đơn vị đào tạo gốc</strong></td><td><strong>CodeStar Academy</strong> (<code>codestar.vn</code>)</td></tr>
+    <tr><td><strong>Link khóa học gốc</strong></td><td>
+      • Trang khóa K8s chính thức: <a href="https://codestar.vn/course/khoa-hoc-kubernetes-administrator/" target="_blank" rel="noreferrer">https://codestar.vn/course/khoa-hoc-kubernetes-administrator/</a><br>
+      • Khóa mở rộng liên quan (DevOps Mastery): <a href="https://codestar.vn/course/khoa-hoc-devops-mastery/" target="_blank" rel="noreferrer">https://codestar.vn/course/khoa-hoc-devops-mastery/</a><br>
+      • Hồ sơ giảng viên: <a href="https://codestar.vn/teacher/cao-van-thanh/" target="_blank" rel="noreferrer">https://codestar.vn/teacher/cao-van-thanh/</a>
+    </td></tr>
+    <tr><td><strong>Link nguồn Đạt tìm thấy</strong></td><td><code>https://khoahocgiahoi.com/khoa-hoc/khoa-hoc-devops-on-kubernetes-k8s-cung-cao-van-thanh</code> <em>(nền tảng chia sẻ lại record/Drive — không có Q&amp;A, không có cập nhật slide mới, thiếu file Buổi 5)</em></td></tr>
+    <tr><td><strong>Giảng viên</strong></td><td><strong>Cao Văn Thành</strong> — CTO tại CodeStar Academy; cựu TechLead/DevOps tại Tradfit Ltd (Nhật Bản), cựu PM/TeamLead tại Kaopiz Holdings. Sở hữu bộ chứng chỉ quốc tế cao cấp: <strong>CKA, CKAD, AWS Solutions Architect Professional (SAP), AWS DevOps Engineer Professional (DOP)</strong>.</td></tr>
+    <tr><td><strong>Định vị &amp; đối tượng gốc</strong></td><td>Định vị cho <strong>DevOps Engineer / K8s Administrator / System Architect</strong> vận hành cụm K8s trên AWS Production (70% thực hành trên hạ tầng AWS thật). <strong>Không phải</strong> khóa "DevOps cơ bản cho Backend mới bắt đầu deploy".</td></tr>
+    <tr><td><strong>Hình thức &amp; quy mô gốc</strong></td><td>13 buổi online trực tiếp (sĩ số ~15 học viên), gồm 13 slide lý thuyết + 13 tài liệu Lab bám sát AWS; tại bản trên máy còn 12/13 buổi (164 trang slide + 63 trang lab, dung lượng ~1.7 GB).</td></tr>
+  </table></div>
+</div>
+
+<h2 id="audit">2. Giải Phẫu Chi Tiết Từng Buổi &amp; 24 File PDF Tại <code>Tài Liệu/devops/Tai_lieu/</code></h2>
+<p>Toàn bộ 24 file PDF đã được băm <code>SHA256</code> toàn file (xác nhận <strong>24/24 file độc lập, không bị trùng file</strong>) và trích xuất hình ảnh các trang slide/lab để xác minh tiêu đề, mục lục, phiên bản công cụ và câu lệnh thực tế (vì tất cả 24 file đều là ảnh scan 0 lớp text).</p>
+
+<div class="panel">
+  <div class="tbl"><table>
+    <tr>
+      <th>Buổi</th>
+      <th>File Slide &amp; Lab</th>
+      <th>Nội dung Slide thực tế</th>
+      <th>Nội dung Lab thực tế</th>
+      <th>Đánh giá cho Đạt</th>
+    </tr>
+    <tr>
+      <td><strong>01</strong></td>
+      <td><code>TongQuanK8S.pdf</code> (35p · 201 MB)<br><code>Lab1.pdf</code> (5p · 66 MB)</td>
+      <td>Tổng quan K8s, nhu cầu so với deploy truyền thống, kiến trúc Cluster/Node, giới thiệu công cụ (<code>kubeadm</code>, <code>kops</code>, <code>kind</code>, <code>k3s</code>, <code>minikube</code>).</td>
+      <td>Cài <strong>Terraform v1.1.7</strong> + <strong>AWS CLI v2</strong> + tạo <strong>IAM Admin User</strong> trên AWS để dựng cụm self-managed K8s trên AWS EC2.</td>
+      <td><span class="tag part-t">Slide ổn · Lab quá nặng</span><br>Lý thuyết tổng quan ổn, nhưng Lab 1 bắt đụng Terraform 1.1.7 + AWS EC2 + IAM Admin ngay buổi đầu trước cả Docker.</td>
+    </tr>
+    <tr>
+      <td><strong>02</strong></td>
+      <td><code>Buoi2.pdf</code> (28p · 161 MB)<br><code>Lab2.pdf</code> (4p · 53 MB)</td>
+      <td><strong>Pod - Spec Configuration</strong>: Resource (Control Plane, <code>etcd</code>, <code>api-server</code>, <code>kubelet</code>), Namespace, Object Spec YAML, Container-Pod.</td>
+      <td>Chạy <code>kubectl run mypod</code>, <code>kubectl describe</code>, viết YAML <code>testpod.yaml</code> (khai báo <code>requests</code>/<code>limits</code> CPU/RAM), <code>kubectl apply</code>.</td>
+      <td><span class="tag ok-t">Cốt lõi (nên biết sau)</span><br>Kiến thức nền bất biến của K8s; nên học <em>sau</em> <code>AB15 OS</code> (hiểu Virtual Memory/OOM trước khi đặt RAM limit).</td>
+    </tr>
+    <tr>
+      <td><strong>03</strong></td>
+      <td><code>Buoi3.pdf</code> (22p · 127 MB)<br><code>Lab3.pdf</code> (14p · 186 MB)</td>
+      <td><strong>Docker &amp; CRI</strong>: Giới thiệu Container Runtime Interface (CRI), thành phần CRI, quy trình deploy dùng CRI, Container Registry, lệnh <code>containerd</code>.</td>
+      <td>Tạo <strong>AWS EC2</strong> (User Data), mở SG port 80, chạy <code>docker run -p 80:80 docker/getting-started</code>, lệnh cơ bản (<code>ps</code>, <code>images</code>, <code>stop</code>, <code>rm</code>).</td>
+      <td><span class="tag part-t">Đảo thứ tự · Trùng</span><br>Học Docker cơ bản <em>sau</em> khi đã dựng K8s cluster ở Buổi 1! Đạt đã có sẵn trải nghiệm Docker local &amp; multi-stage Dockerfile trong <code>omnipos</code>; chỉ mới ở phần CRI/<code>containerd</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>04</strong></td>
+      <td><code>Buoi4.pdf</code> (19p · 109 MB)<br><code>Lab4.pdf</code> (5p · 66 MB)</td>
+      <td><strong>Workload Resource</strong>: Job, CronJob, Scheduler, ReplicaSet, Deployment, các kiểu Deploy (Rolling/Recreate...), Rollout.</td>
+      <td>Tạo <code>Job</code> YAML (<code>completions</code>, <code>parallelism</code>), theo dõi vòng đời Pod Completed.</td>
+      <td><span class="tag ok-t">Cốt lõi (nên biết sau)</span><br>Bổ trợ trực tiếp cho bài <code>master-software-architecture.md</code> Step 5 (Rolling/Blue-Green/Canary) và bài toán chạy đa Pod stateless.</td>
+    </tr>
+    <tr style="background: var(--no-soft);">
+      <td><strong>05</strong></td>
+      <td><strong>THIẾU HOÀN TOÀN</strong><br><code>Buoi5.pdf</code> (không có)<br><code>Lab5.pdf</code> (không có)</td>
+      <td><em>(Đối chiếu syllabus CodeStar)</em> <strong>Networking trong K8s</strong>: Mô hình mạng Cluster, <code>ClusterIP</code>, <code>NodePort</code>, <code>LoadBalancer</code>, <code>Headless Service</code>, <strong>Ingress Controller</strong>.</td>
+      <td><em>(Không có trên máy)</em> Cấu hình Service và Ingress định tuyến lưu lượng vào Cluster.</td>
+      <td><span class="tag no-t">LỖ HỔNG NGHIÊM TRỌNG</span><br>Cầu nối quan trọng nhất từ <code>AB5 Networking (Nginx)</code> sang K8s nhưng <strong>bị mất sạch file</strong>, làm đứt mạch sang Buổi 7, 10, 12, 13.</td>
+    </tr>
+    <tr>
+      <td><strong>06</strong></td>
+      <td><code>Buoi6.pdf</code> (11p · 63 MB)<br><code>Lab6.pdf</code> (7p · 93 MB)</td>
+      <td><strong>Security - Secret</strong>: Label/Selector, Taint &amp; Toleration, ConfigMap &amp; Secret, RBAC (<code>Role</code>, <code>ClusterRole</code>).</td>
+      <td>Chỉnh file Terraform nâng máy AWS (<code>t2.small</code>/<code>t2.medium</code>/<code>t3.small</code>), đánh <code>Taint</code> (<code>NoSchedule</code>/<code>NoExecute</code>), tạo <code>ConfigMap</code>/<code>RoleBinding</code>, test <code>kubectl auth can-i</code>.</td>
+      <td><span class="tag part-t">Mở rộng sau AB8</span><br>Rất hợp để nối tiếp sau <code>AB8 Security</code> (hiểu Base64 ≠ mã hóa cho Secret, hiểu RBAC). Phần Taint/Terraform thiên về Ops/CKA.</td>
+    </tr>
+    <tr>
+      <td><strong>07</strong></td>
+      <td><code>Buoi7.pdf</code> (6p · 35 MB)<br><code>Lab7.pdf</code> (4p · 53 MB)</td>
+      <td><strong>PV - PVC - etcd</strong>: Storage, Static/Dynamic PV &amp; PVC (RWO/ROX/RWX), StatefulSet, etcd. <em>(Slide rất mỏng: chỉ 6 trang tính cả bìa/mục lục!)</em></td>
+      <td>Tạo Pod 2 container chia sẻ volume <code>emptyDir</code> (dữ liệu tạm trên RAM/đĩa Pod, mất khi xóa Pod).</td>
+      <td><span class="tag part-t">Slide quá mỏng</span><br>Lý thuyết chỉ 4 trang nội dung; Lab mới dừng ở <code>emptyDir</code> tạm thời chứ chưa dạy backup/restore DB stateful thật.</td>
+    </tr>
+    <tr>
+      <td><strong>08</strong></td>
+      <td><code>Buoi8.pdf</code> (6p · 35 MB)<br><code>Lab8.pdf</code> (4p · 53 MB)</td>
+      <td><strong>Helm - Helm Chart</strong>: Giới thiệu Helm, thao tác Helm, đưa Helm lên AWS ECR. <strong style="color:var(--no)">Slide p4 vẫn vẽ kiến trúc Helm v2 có Tiller!</strong></td>
+      <td><code>helm create codestar-repo</code>, viết <code>Chart.yaml</code>/<code>values.yaml</code>, chuyển K8s YAML sang Helm chart (log trong ảnh ghi <strong>Aug 17, 2022</strong> &amp; <code>2022-10-15</code>).</td>
+      <td><span class="tag no-t">Slide lỗi thời (Tiller)</span><br>Helm v3 đã xóa Tiller từ 11/2019! Nếu học thuộc slide p4 đem đi phỏng vấn 2026 sẽ bị trừ điểm nặng.</td>
+    </tr>
+    <tr>
+      <td><strong>09</strong></td>
+      <td><code>Buoi9.pdf</code> (6p · 35 MB)<br><code>Lab9.pdf</code> (4p · 53 MB)</td>
+      <td><strong>Amazon EKS</strong>: Tổng quan EKS, kiến trúc Control Plane (AWS VPC) vs Worker Node (Customer VPC), <code>eksctl</code>. <em>(Chỉ 6 trang)</em></td>
+      <td>Tạo IAM Role &amp; EKS Cluster trên AWS Console — tài liệu ghi rõ lúc viết: <strong>EKS default 1.22, latest 1.23</strong> (đã EOL từ lâu).</td>
+      <td><span class="tag no-t">Cũ (2022) · Tốn tiền</span><br>EKS Control Plane tốn ~$0.10/giờ (~$73/tháng) + EC2 + NAT GW; UI/IAM Access Entries trên AWS 2026 đã đổi khác xa.</td>
+    </tr>
+    <tr>
+      <td><strong>10</strong></td>
+      <td><code>Buoi10.pdf</code> (6p · 35 MB)<br><code>Lab10.pdf</code> (4p · 53 MB)</td>
+      <td><strong>Prometheus &amp; Grafana</strong>: K8s Operator &amp; CRD (Custom Resource Definition), kiến trúc Prometheus pull metrics &amp; Alertmanager, Grafana.</td>
+      <td>Cài <code>kube-prometheus-stack</code> bằng Helm trên AWS EC2, mở Grafana qua AWS <code>LoadBalancer</code>, viết CRD <strong><code>ServiceMonitor</code></strong> (<code>monitoring.coreos.com/v1</code>).</td>
+      <td><span class="tag ok-t">Điểm sáng hiếm hoi</span><br>Thực hành <code>ServiceMonitor</code> CRD là kỹ năng Production xịn — đáng đọc lướt sau khi xong hệ thống đa service.</td>
+    </tr>
+    <tr>
+      <td><strong>11</strong></td>
+      <td><code>Buoi11.pdf</code> (13p · 75 MB)<br><code>Lab11.pdf</code> (3p · 40 MB)</td>
+      <td><strong>ELK Stack</strong>: Mô hình Elasticsearch + Logstash + Kibana, so sánh với EFK và PLG (Promtail/Loki/Grafana).</td>
+      <td>Pull Helm chart <strong><code>elastic/*:7.17.3</code></strong> (Logstash, Filebeat, ES, Kibana), cấu hình Logstash port 5044, tạo 3 static PV dùng <code>hostPath: /home/ubuntu/test1</code>.</td>
+      <td><span class="tag no-t">Nặng RAM · Phiên bản cũ</span><br>ELK 7.17.3 đã cũ và rất ngốn RAM; <code>hostPath</code> là anti-pattern cho StatefulSet ES. Hiện tại <strong>Grafana Loki (PLG)</strong> nhẹ hơn nhiều cho team vừa/nhỏ.</td>
+    </tr>
+    <tr>
+      <td><strong>12</strong></td>
+      <td><code>Buoi12.pdf</code> (6p · 35 MB)<br><code>Lab12.pdf</code> (4p · 53 MB)</td>
+      <td><strong>GitOps on K8s</strong>: Tổng quan CI/CD Pipeline, <strong>ArgoCD</strong> &amp; mô hình GitOps (kéo state từ Git), lưu ý triển khai. <em>(6 trang)</em></td>
+      <td>Cài ArgoCD trên control-plane, đổi Service thành <code>NodePort 32236</code>, đăng nhập ArgoCD CLI &amp; Web UI, tạo SSH key nối repo GitHub/CodeCommit.</td>
+      <td><span class="tag ok-t">Tư duy hiện đại</span><br>ArgoCD/GitOps là chuẩn rất hay cho bài toán Microservices lớn, nhưng chỉ có nghĩa khi đã nắm vững CI/CD cơ bản (GitHub Actions) trước.</td>
+    </tr>
+    <tr>
+      <td><strong>13</strong></td>
+      <td><code>Buoi13.pdf</code> (6p · 35 MB)<br><code>Lab13.pdf</code> (5p · 66 MB)</td>
+      <td><strong>Practice (Đồ án cuối khóa)</strong>: Containerize hệ thống mẫu <strong>PHP-FPM + Nginx + MySQL + Adminer</strong> (<code>github.com/kumcp/task-assign-app</code>), dựng luồng CD tự động.</td>
+      <td>Build 2 image <code>nginx</code> &amp; <code>php-fpm</code> đẩy lên <strong>AWS ECR</strong>, tạo ConfigMap/Deployment/Service, cài <strong>Jenkins</strong> tự build &amp; đẩy lên ECR kết hợp ArgoCD.</td>
+      <td><span class="tag no-t">Lệch stack · Anti-pattern</span><br>Lệch stack (PHP/MySQL/Jenkins vs NestJS/PG/GitHub Actions) và <strong>nhét <code>DB_PASSWORD: password</code> vào <code>ConfigMap</code> plaintext</strong> thay vì <code>Secret</code>!</td>
+    </tr>
+  </table></div>
+</div>
+
+<h2 id="defects">3. Tổng Hợp Các Lỗi Kỹ Thuật, Độ Cũ &amp; Rủi Ro Thực Tế Đã Xác Minh</h2>
+<div class="grid2">
+  <div class="card warn">
+    <h3>Lỗi kỹ thuật &amp; nội dung cũ (2022 → 2026)</h3>
+    <ul>
+      <li><strong>Helm v2 Tiller (<code>Buoi8.pdf</code> p4):</strong> Tiller đã bị khai tử từ Helm v3 (11/2019). Dẫn chứng kiến trúc Tiller khi phỏng vấn năm 2026 là điểm trừ ngay lập tức.</li>
+      <li><strong>EKS 1.22 / 1.23 (<code>Lab9.pdf</code> p1):</strong> Đã hết vòng đời hỗ trợ (EOL) trên AWS từ lâu; API K8s, Pod Security, AWS EKS Access Entries (thay <code>aws-auth</code> ConfigMap) và chuẩn Ingress → Gateway API đều đã thay đổi lớn.</li>
+      <li><strong>Terraform v1.1.7 (<code>Lab1.pdf</code>) &amp; ELK v7.17.3 (<code>Lab11.pdf</code>):</strong> Provider AWS Terraform và cú pháp Helm chart Elastic v7 dễ báo lỗi vỡ tương thích khi chạy lại năm 2026.</li>
+      <li><strong>Bad security/ops defaults trong Lab:</strong> Lưu <code>DB_PASSWORD</code> dạng plain text trong <code>ConfigMap</code> (<code>Lab13.pdf</code> p3) và gắn <code>hostPath</code> cứng cho cụm Elasticsearch (<code>Lab11.pdf</code> p3).</li>
+      <li><strong>Slide cuối khóa rất mỏng:</strong> 6 buổi (Buổi 7, 8, 9, 10, 12, 13) mỗi buổi chỉ có đúng <strong>6 trang slide</strong> (chỉ ~3–4 trang chữ), phụ thuộc nặng vào video giảng viên bấm tay.</li>
+    </ul>
+  </div>
+  <div class="card partc">
+    <h3>Rủi ro vận hành, chi phí &amp; học tập</h3>
+    <ul>
+      <li><strong>Thiếu hẳn Buổi 5 &amp; Lab 5 (K8s Networking):</strong> Mất đúng phần <code>Service</code> / <code>Ingress</code> — không có bài này thì không hiểu làm sao request từ ngoài đi vào Pod trong các Buổi 7–13.</li>
+      <li><strong>Rủi ro hóa đơn AWS (Bill Shock):</strong> 7/12 bài Lab bắt chạy trên AWS (EC2 multi-node, IAM Admin, ECR, EKS ~$0.10/h control plane + worker + EBS + ELB). Chỉ cần quên <code>terraform destroy</code> / xóa EKS vài ngày là mất vài chục đến trăm USD.</li>
+      <li><strong>1.7 GB ảnh scan không copy được chữ:</strong> Không thể <code>Ctrl+F</code>, không thể copy YAML/CLI từ PDF, không thể chạy <code>convert_pdf_to_md.py</code> (chỉ đọc PDF text ở Khóa 3 &amp; 4) nếu không OCR cực nặng.</li>
+      <li><strong>Ngược quy trình học DevOps:</strong> Dựng K8s cluster bằng Terraform ở Buổi 1 rồi mới dạy <code>docker run</code> ở Buổi 3 — đi ngược hẳn lộ trình nền tảng tại <code>BAO_CAO_LO_TRINH_DEVOPS_DOKPLOY.md</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="cross">4. Bản Đồ Phụ Thuộc &amp; Xung Đột Với Workspace <code>D:/study/advance-be</code></h2>
+<div class="panel">
+  <div class="tbl"><table>
+    <tr><th>Chủ đề K8s (Cao Văn Thành)</th><th>Liên kết trong Workspace hiện tại</th><th>Trạng thái hiện tại (22/11/2026)</th><th>Nhận định phụ thuộc</th></tr>
+    <tr>
+      <td><strong>Buổi 1–2</strong> (Node/Pod CPU/RAM limits, OOMKill, Linux EC2)</td>
+      <td><code>Tài Liệu/advanced_backend/15. Operating System.md</code> (Trang 10–31, 43–46; <strong>Slide 47 HW L605–618</strong> sửa <code>$IMAGE_TAG</code> trong <code>deployment.yaml</code> + <code>./container.sh</code>)</td>
+      <td><span class="tag part-t">Chưa học xong</span> (Đợt 1 lộ trình 12/11)</td>
+      <td><strong>Tiền đề cứng:</strong> Học <code>AB15 OS</code> trước giúp hiểu cgroups/Virtual Memory/OOM trước khi viết <code>resources.limits</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Buổi 3</strong> (Docker, CRI, Containerd)</td>
+      <td><code>BAO_CAO_LO_TRINH_DEVOPS_DOKPLOY.md</code> Tuần 2–3; <code>omnipos-finledger-hub/apps/api/Dockerfile</code> &amp; <code>apps/web/Dockerfile</code></td>
+      <td><span class="tag part-t">Chưa làm Dokploy</span> · <strong>Phát hiện bug thật:</strong> <code>apps/web/Dockerfile:12,39</code> đang pin <code>node:20-alpine</code> + <code>pnpm@11.2.2</code> (gây crash <code>node:sqlite</code>)</td>
+      <td><strong>Nên làm thực chiến trên app mình trước:</strong> Fix &amp; build multi-stage Dockerfile cho chính <code>omnipos</code> có giá trị hơn chạy <code>docker/getting-started</code> trên EC2.</td>
+    </tr>
+    <tr>
+      <td><strong>Buổi 4 &amp; Multi-Pod Stateless</strong> (Deployment, Rollout, HPA)</td>
+      <td><code>k2_lesson_04_caching_teacher_guide.html:3687,3753</code> (6 K8s pods làm vỡ <code>Map</code> in-memory); <code>omnipos/apps/api/src/main.ts:29,52</code> &amp; <code>app.module.ts:51-88</code></td>
+      <td><span class="tag ok-t">Đã có nền sẵn trong code</span>: <code>enableShutdownHooks()</code> + <code>GET /health</code> (<code>@nestjs/terminus</code>); <strong>chú ý bẫy:</strong> <code>HOST ?? '127.0.0.1'</code> &amp; <code>ThrottlerModule</code> in-memory</td>
+      <td>Rất khớp về mặt tư duy Backend chạy nhiều replica (cần <code>HOST=0.0.0.0</code> + Redis throttler/lock) — không cần học CKA mới sửa được những điểm này.</td>
+    </tr>
+    <tr>
+      <td><strong>[THIẾU] Buổi 5</strong> (K8s Networking, Service, Ingress)</td>
+      <td><code>summaries/05-networking.md:63</code> (CIDR, NAT, Nginx <code>gw-routing</code>, note <strong>AWS VPC trừ 5 IP</strong>); <code>K3/05. Communication.md:236-238</code> (<strong>bẫy K8s L4 Service phá cân bằng tải gRPC HTTP/2</strong>)</td>
+      <td><span class="tag part-t">AB5 có guide, 3 TODO lab chưa điền</span>; <code>K3-05</code> ở Đợt 2 lộ trình 12/11</td>
+      <td>Kiến thức Backend về Nginx + gRPC/HTTP2 giúp hiểu K8s Service/Ingress rất nhanh, nhưng file Buổi 5 lại thiếu trên đĩa.</td>
+    </tr>
+    <tr>
+      <td><strong>Buổi 6</strong> (ConfigMap, Secret, RBAC)</td>
+      <td><code>Tài Liệu/advanced_backend/8. Security.md:37-48</code> (<strong>Base64 Encoding ≠ Encryption</strong> — đúng bản chất K8s Secret!, AuthN/AuthZ, RBAC)</td>
+      <td><span class="tag part-t">Guide vừa tạo 12/11</span> (Đợt 1 lộ trình 12/11)</td>
+      <td>Học kỹ <code>AB8 Security</code> (JWT + RBAC + mã hóa) trước rồi mới sang K8s Secret/RBAC.</td>
+    </tr>
+    <tr>
+      <td><strong>Buổi 7–11</strong> (PV/PVC, Operator, Prometheus, ELK)</td>
+      <td><code>K3/03. Database.md:408-444</code> (ES/TSDB); <code>K3/06. Microservices.md:47-63</code> (nêu rõ <em>"Kubernetes support main components"</em>); <code>K4/Problems &amp; Patterns.md:761</code> (<strong>Strimzi K8s Operator</strong> cho Kafka/Debezium)</td>
+      <td><span class="tag muted-t">Chưa tới</span> (Đợt 2 &amp; Đợt 3 lộ trình 12/11)</td>
+      <td>Chỉ thật sự "vỡ òa" khi Đạt học tới <code>K3-06 Microservices</code> &amp; <code>K4 Kafka</code> — lúc đó mới thấy cần Operator, Service Discovery &amp; Observability tập trung.</td>
+    </tr>
+    <tr>
+      <td><strong>Toàn bộ khóa K8s</strong> vs Chính sách DevOps có sẵn</td>
+      <td><code>BAO_CAO_LO_TRINH_DEVOPS_DOKPLOY.md:41,224,234</code>; <code>master-software-architecture.md:436-453,4216-4264</code> (<em>"ran all my tiny applications in Kubernetes"</em>)</td>
+      <td><span class="tag no-t">Xung đột trực tiếp</span></td>
+      <td>Chính repo của Đạt đã cảnh báo 2 lần: <strong>cấm học K8s trước khi làm chủ Docker Compose + VPS + HTTPS + CI/CD + Dokploy</strong>.</td>
+    </tr>
+  </table></div>
+</div>
+
+<h2 id="market">5. Góc Nhìn CV, Thị Trường Tuyển Dụng VN 2026 &amp; Nút Thắt Phần Cứng</h2>
+<div class="grid2">
+  <div class="card tcc">
+    <h3>Hồ sơ Đạt vs Dữ liệu 215 JD Việt Nam</h3>
+    <ul>
+      <li><strong>Vị thế hiện tại (<code>CV_Ngo_Quoc_Dat_Fullstack_Developer.pdf</code>):</strong> Tốt nghiệp IUH 2025 (GPA 3.53), ~1.5 năm kinh nghiệm (TadaLabs FE → Thịnh Thế Vinh Hoa Fullstack: Next.js 15, NestJS 10, Prisma/Drizzle, PG, Azure AD SSO, n8n, <strong>Docker cơ bản</strong>, CI/CD).</li>
+      <li><strong>Phân khúc lương mục tiêu sát nhất (<code>evidence_packet_recruitment_research.md:267-270</code>):</strong> Junior → Middle (1–4 YOE: 12–38M VNĐ). Bộ kỹ năng <em>ăn điểm bứt phá</em> ở band này là: <strong>PostgreSQL Index/Lock/Tx, Redis, Clean Arch, Kafka/BullMQ, Docker + Docker Compose + GitHub Actions + deploy thật có HTTPS</strong>.</li>
+      <li><strong>Nhu cầu K8s thực tế:</strong> Chỉ <strong>3 / 215 JD (1.4%)</strong> nhắc Kubernetes (#16 Remote Senior, #169 DEK, #183 MB Bank) — K8s thực sự là tiêu chí phân hóa ở tầng Lead / Principal (7+ YOE, 60–110M+, dòng 270).</li>
+      <li><strong>Điểm loại CV (Deal-breaker, dòng 289):</strong> <em>"Không deploy thật"</em> &amp; hổng kiến thức lõi (Event loop, SQL, Test, Security) — <strong>không phải</strong> vì thiếu chứng chỉ K8s/Terraform/EKS.</li>
+    </ul>
+  </div>
+  <div class="card warn">
+    <h3>Nút thắt RAM &amp; Thời gian (Tháng 11/2026)</h3>
+    <ul>
+      <li><strong>Lịch học đang căng:</strong> Đạt vừa chốt <strong>Lộ trình Tăng tốc ~20 buổi (~4 tuần)</strong> ngày 12/11 (<code>scout-261112-1111-study-acceleration-ultra.html</code>) + Sprint NestJS e-commerce 13–16/11 + 8 lỗ hổng mock phỏng vấn mỗi chiều (Event loop, memory leak, JwtStrategy, AbortController, DI/DIP, BullMQ, API versioning, JS/TS &amp; SQL).</li>
+      <li><strong>Giới hạn phần cứng máy công ty (<code>architecture-evolution.md:239-266</code>):</strong> Tổng RAM 15.8 GB nhưng chỉ còn trống <strong>0.7 GB</strong> khi chạy Chrome/Node/Docker — ngay cả cụm Kafka/Debezium còn chật vật, tuyệt đối không đủ RAM gánh local K8s + ELK.</li>
+      <li><strong>Ngân sách hạ tầng <code>$0</code>:</strong> Khóa Cao Văn Thành đẩy hầu hết Lab lên AWS EC2/EKS/ELB, đi ngược nguyên tắc tối ưu chi phí <code>$0</code> đang áp dụng xuyên suốt workspace.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="when">6. Khi Nào Nên Học &amp; So Sánh 3 Phương Án Hành Động Cho Khóa 1</h2>
+<div class="panel">
+  <h3>Bản đồ 4 Cổng Thời Điểm (Gates) Gắn Với Lộ Trình 12/11/2026</h3>
+  <div class="tbl"><table>
+    <tr><th>Cổng (Gate)</th><th>Thời điểm &amp; Khối lượng</th><th>Nội dung học chính</th><th>Vị thế của Khóa Cao Văn Thành (K8s)</th></tr>
+    <tr>
+      <td><strong>Gate 0 &amp; Gate 1</strong><br><span class="tag ok-t">ƯU TIÊN SỐ 1</span></td>
+      <td><strong>Hiện tại (cuối 11 → cuối 12/2026)</strong><br>~20 buổi (~4 tuần)</td>
+      <td>Hoàn tất 100% Lộ trình Tăng tốc 12/11:<br>• Đợt 1 AB: <code>AB5 Networking</code> (nốt lab), <code>AB8 Security</code>, <code>AB15 OS</code>, <code>AB16 Integration</code><br>• Đợt 2 K3: <code>K3-01 → K3-06</code> (Estimation, DB, Token Bucket, gRPC, Microservices/Saga)<br>• Đợt 3 K3+K4: <code>K3-07/08/09</code> + <code>K4 Kafka</code> (Why Kafka → Core → Producer/Liveness → Outbox/EOS) + 8 lỗ hổng mock chiều</td>
+      <td><span class="tag no-t">CẤM ĐỤNG (0 giờ)</span><br>Chưa xong OS, Security, Microservices &amp; các lỗ hổng phỏng vấn lõi.</td>
+    </tr>
+    <tr>
+      <td><strong>Gate 2</strong><br><span class="tag tc-t">DEVOPS THỰC CHIẾN</span></td>
+      <td><strong>Sau khi xong Gate 1 (~2–3 tuần)</strong><br>Cuối 12/2026 – đầu 01/2027</td>
+      <td>Rút gọn <code>BAO_CAO_LO_TRINH_DEVOPS_DOKPLOY.md</code> lên chính app <code>omnipos-finledger-hub</code> (hoặc demo NestJS): fix <code>apps/web/Dockerfile</code> lên <code>node:22-alpine</code>, set <code>HOST=0.0.0.0</code>, viết Docker Compose + GitHub Actions CI + deploy 1 VPS có HTTPS/Traefik/Dokploy + backup/restore DB + rollback drill.</td>
+      <td><span class="tag no-t">VẪN CHƯA DÙNG</span><br>Phải có 1 hệ thống deploy HTTPS thật chạy được trước khi nghĩ tới Orchestration.</td>
+    </tr>
+    <tr>
+      <td><strong>Gate 3</strong><br><span class="tag part-t">CỬA SỔ K8S SỚM NHẤT</span></td>
+      <td><strong>Q1 2027+</strong><br>(Sau Gate 1 + Gate 2, hoặc khi có offer / gặp JD yêu cầu K8s)</td>
+      <td>Học Kubernetes ở mức <strong>Backend Developer tiêu chuẩn</strong>: Pod, Deployment, Rolling Update, Probes, ConfigMap/Secret, Service/Ingress, HPA, đọc log/metrics Prometheus, chạy trên local <code>kind</code>/<code>k3d</code> ($0 AWS).</td>
+      <td><span class="tag part-t">CHỈ XEM LƯỚT 4–6 GIỜ (HOẶC BỎ)</span><br>Lọc bỏ hoàn toàn lab AWS 2022, Helm v2 Tiller, ELK 7.17.3, PHP/Jenkins; đọc thẳng docs <code>kubernetes.io</code> mới (v1.31+) hoặc dùng Khóa 2 (200Lab) nhẹ nhàng hơn (xem trang So sánh).</td>
+    </tr>
+  </table></div>
+</div>
+
+<div class="panel">
+  <h3>Bảng Đánh Đổi 3 Phương Án Riêng Với Khóa 1 (Cao Văn Thành)</h3>
+  <div class="tbl"><table>
+    <tr><th>Phương án</th><th>Thời gian &amp; Chi phí</th><th>Điểm mạnh</th><th>Cái giá phải trả</th></tr>
+    <tr>
+      <td><strong>A. Bỏ hẳn Khóa 1; đi Gate 1 → Gate 2 (Dokploy) → học K8s v1.31+ Docs ở Gate 3</strong> <span class="tag ok-t">Khuyến nghị</span></td>
+      <td>0h cho Khóa 1<br>$0 AWS</td>
+      <td>Tối ưu 100% tỷ lệ đậu offer 22–38M; không nhiễm thói quen cũ 2022 (Helm v2, ConfigMap mật khẩu); có sản phẩm deploy HTTPS thật.</td>
+      <td>Không dùng tới 1.7 GB file PDF đã tải (chi phí chìm — nên bỏ qua).</td>
+    </tr>
+    <tr>
+      <td><strong>B. Xem lướt chọn lọc 4–6h ở Gate 3</strong> (chỉ xem slide Buổi 1, 2, 4, 6, 7, 10 <code>ServiceMonitor</code>, 12 GitOps)</td>
+      <td>4–6h đọc lướt<br>$0 AWS</td>
+      <td>Nắm nhanh từ vựng K8s tiếng Việt &amp; mô hình Operator/ArgoCD từ góc nhìn chuyên gia CKA.</td>
+      <td>Vẫn thiếu Buổi 5 (Service/Ingress), phải tự né các lỗi cũ trong slide/lab.</td>
+    </tr>
+    <tr>
+      <td><strong>C. Học Full Hands-on 13 buổi + dựng AWS</strong> <span class="tag no-t">Loại bỏ</span></td>
+      <td>40–60 giờ<br>$30–$100+ AWS</td>
+      <td>Rèn cơ bắp CKA / DevOps Admin trên AWS thật.</td>
+      <td>Làm vỡ lộ trình phỏng vấn Backend hiện tại 1+ tháng; lạc stack (PHP/Jenkins); đối mặt nhiều lỗi gãy version 2022.</td>
+    </tr>
+  </table></div>
+</div>
+
+<h2 id="ultra">7. Kiểm Định <code>--ultra</code> (Wave 1: 5 Candidates + Kongming Verifier)</h2>
+<div class="callout">
+  <strong>Minh bạch cấu hình thực thi (Model-tier note):</strong> Do runtime hiện tại không hỗ trợ pin model ID riêng (<code>fable</code> / <code>gpt-6-astra</code>) cho từng subagent, lượt <code>--ultra</code> và <code>--advice</code> này chạy theo chế độ <strong>same-tier best-of-5</strong> (5 mẫu <code>Explore</code> read-only độc lập song song + 1 lượt kiểm định/tư vấn <code>kongming</code> trên cùng tier mạnh nhất của phiên), kết hợp tự kiểm chứng trực tiếp file trên đĩa. Cờ <code>/ak:vibe</code> chỉ chạy Step 1 (Request Intake &amp; Scope Boundary), không tạo worktree/branch/issue/PR vì đây là tác vụ khảo sát &amp; tư vấn chỉ đọc.
+</div>
+
+<details open>
+  <summary>Bảng điểm Rubric 5 ứng viên ẩn danh (A–E) &amp; Tóm tắt Union Finalizer</summary>
+  <div class="tbl" style="margin-top:10px;"><table>
+    <tr><th>Ứng viên (ẩn danh)</th><th>Độ phủ (/20)</th><th>Bằng chứng (/20)</th><th>Tín hiệu &amp; Map (/20)</th><th>Trung thực Gap (/20)</th><th>Tổng (/80)</th><th>Điểm nổi bật duy nhất được cứu vào Union</th></tr>
+    <tr><td><strong>Candidate B</strong></td><td>17</td><td>17</td><td>19</td><td>17</td><td><strong>70 (#1)</strong></td><td>Phát hiện <code>05. Communication.md:236-238</code> (gRPC vs K8s L4), <code>Problems &amp; Patterns.md:761</code> (Strimzi), <code>8. Security.md:37-48</code> (Base64 ≠ encryption).</td></tr>
+    <tr><td><strong>Candidate D</strong></td><td>17</td><td>18</td><td>18</td><td>17</td><td><strong>70 (#1)</strong></td><td>Kiểm tra code hoàn thành thật ở <code>labs/lesson-04</code>, <code>lesson-06/my-solution.mjs</code>, và phát hiện <strong>lỗi build <code>apps/web/Dockerfile:12,39</code> (Node 20 + pnpm 11)</strong>.</td></tr>
+    <tr><td><strong>Candidate C</strong></td><td>16</td><td>16</td><td>17</td><td>18</td><td><strong>67 (#3)</strong></td><td>Phát hiện <code>main.ts:29</code> (<code>enableShutdownHooks</code>) &amp; <code>main.ts:52</code> (bẫy <code>HOST=127.0.0.1</code>), note AWS VPC <code>-5</code> IP ở <code>summaries/05-networking.md:63</code>.</td></tr>
+    <tr><td><strong>Candidate A</strong></td><td>16</td><td>17</td><td>16</td><td>17</td><td><strong>66 (#4)</strong></td><td>Kiểm tra <code>health.controller.ts</code> (<code>@nestjs/terminus</code>), <code>nestjs-pino</code> redaction &amp; <code>ThrottlerModule</code> in-memory; <code>master-software-architecture.md:4216-4264</code>.</td></tr>
+    <tr><td><strong>Candidate E</strong></td><td>16</td><td>16</td><td>16</td><td>16</td><td><strong>64 (#5)</strong></td><td>Bóc tách cảnh báo K8s ở Preface <code>master-software-architecture.md:436-453</code>, ngân sách <code>$0</code> (<code>candidate_a:47,53</code>) và đối chiếu <code>interview-bank/README.md</code>.</td></tr>
+  </table></div>
+  <p class="muted" style="margin-top:10px;"><strong>4 điểm bị Kongming loại bỏ/hiệu đính (Dropped 4/29):</strong> (D1) Lịch 6 cụm cũ hạn 14/12 đã bị thay thế bởi Lộ trình Tăng tốc 12/11; (D2) Gán nhầm target "Senior 35M–50M+" thay vì Junior→Mid ~1.5 YOE (12–38M) theo CV thật; (D3) 2 trích dẫn số trang chưa có số dòng ở Candidate C; (D4) Nhận định provenance chưa có bằng chứng văn bản trong workspace (đã bổ sung link chính thức CodeStar ở Mục 1).</p>
+</details>
+
+<p class="receipt">ultra: union=25/29 single_candidate_only=13 · wave=1 (Cao Văn Thành / CodeStar K8s) · verifier + advice: kongming · generated: 2026-11-22</p>
+</main>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const saved = localStorage.getItem('scout-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  document.getElementById('themeToggle').addEventListener('click', function(){
+    const cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('scout-theme', next);
+  });
+})();
+</script>
+</body>
+</html>

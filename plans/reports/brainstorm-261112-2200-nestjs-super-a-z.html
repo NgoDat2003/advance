@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lộ trình NestJS Super</title>
+<style>
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --surface-2: #eceff4; --fg: #1a1d24; --muted: #5d6576; --line: #d8dde6;
+  --accent: #1f5fa8; --accent-soft: #e5eefa;
+  --k: #1d7a4c; --k-soft: #e2f3e9;
+  --c: #6b3fb0; --c-soft: #efe7fb;
+  --w: #0b6e79; --w-soft: #dff0f1;
+  --x: #8f5407; --x-soft: #fcf0da;
+  --a: #4f5b6e; --a-soft: #e9edf2;
+  --b: #a3332b; --b-soft: #f8e3e1;
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111318; --surface: #191c22; --surface-2: #22262e; --fg: #e8ebf1; --muted: #a0a8b6; --line: #313641;
+    --accent: #8fb8f0; --accent-soft: #1e2a3d;
+    --k: #5ccb93; --k-soft: #15291f; --c: #c4a3f5; --c-soft: #2a1f3f; --w: #4fd1d9; --w-soft: #133136;
+    --x: #e8ad55; --x-soft: #302512; --a: #a8b3c4; --a-soft: #262b34; --b: #f2877c; --b-soft: #351a1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #191c22; --surface-2: #22262e; --fg: #e8ebf1; --muted: #a0a8b6; --line: #313641;
+  --accent: #8fb8f0; --accent-soft: #1e2a3d;
+  --k: #5ccb93; --k-soft: #15291f; --c: #c4a3f5; --c-soft: #2a1f3f; --w: #4fd1d9; --w-soft: #133136;
+  --x: #e8ad55; --x-soft: #302512; --a: #a8b3c4; --a-soft: #262b34; --b: #f2877c; --b-soft: #351a1a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15.5px/1.65 var(--font); padding: 0 16px 64px; }
+main { max-width: 980px; margin: 0 auto; padding-top: 28px; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: 1.35rem; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 22px 0 8px; }
+p, li { max-width: 74ch; }
+.muted { color: var(--muted); }
+code { font-family: var(--mono); font-size: .86em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+.theme-btn { font: 600 .76rem var(--mono); padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.tag { display: inline-block; font: 600 .74rem/1.3 var(--mono); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+.m-K { background: var(--k-soft); color: var(--k); }
+.m-C { background: var(--c-soft); color: var(--c); }
+.m-W { background: var(--w-soft); color: var(--w); }
+.m-X { background: var(--x-soft); color: var(--x); }
+.m-A { background: var(--a-soft); color: var(--a); }
+.m-B { background: var(--b-soft); color: var(--b); }
+.legend { display: grid; gap: 8px; }
+.legend div { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 10px; align-items: start; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stat .k { font-size: .78rem; color: var(--muted); }
+.stat .v { font: 700 1.15rem var(--mono); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); background: var(--surface-2); }
+tr.done td { opacity: .5; }
+tr.chap td { background: var(--surface-2); font-weight: 700; }
+td.n { font-family: var(--mono); font-size: .82rem; white-space: nowrap; }
+td input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.filters button { font: 600 .8rem var(--font); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.svg-wrap { overflow-x: auto; }
+svg text { font-family: var(--font); fill: var(--fg); }
+.slot { font: 600 .74rem var(--mono); color: var(--muted); white-space: nowrap; }
+.note { color: var(--muted); font-size: .86rem; }
+.hot { color: var(--c); font-weight: 600; }
+@media (max-width: 600px) { .legend div { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <p class="muted" style="margin:0;font:600 .78rem var(--mono)">BRAINSTORM · 12/11/2026 · Sprint 13–16/11</p>
+  <button class="theme-btn" id="themeBtn" type="button">Sáng / Tối</button>
+</div>
+<h1>Lộ trình NestJS Super từ bài 1 đến bài 186</h1>
+<p class="muted">Mỗi bài có một nhãn cho biết nên làm gì: xem rồi tự code, chỉ xem, để AI làm hay bỏ qua. Tích ô khi học xong, trình duyệt sẽ nhớ.</p>
+
+<div class="stats" id="stats"></div>
+
+<h2>1. Cách học một video</h2>
+<p>Học theo từng video, không xem hết cả chương rồi mới code. Mỗi video nhãn xanh lá hoặc tím đi qua 5 bước:</p>
+<div class="svg-wrap">
+<svg viewBox="0 0 900 150" width="100%" style="min-width:640px" role="img" aria-labelledby="flowT flowD">
+  <title id="flowT">Quy trình một video</title>
+  <desc id="flowD">Xem video ở tốc độ 1,75x, tự code lại, chạy thử bằng Postman, nhờ AI review, rồi commit và báo tiến độ.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+  <g style="color:var(--muted)">
+    <line x1="160" y1="60" x2="190" y2="60" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="340" y1="60" x2="370" y2="60" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="520" y1="60" x2="550" y2="60" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="700" y1="60" x2="730" y2="60" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+  </g>
+  <g>
+    <rect x="10" y="25" width="150" height="70" rx="10" style="fill:var(--w-soft);stroke:var(--w)"/>
+    <text x="85" y="55" text-anchor="middle" font-weight="700" font-size="15">1. Xem 1,75x</text>
+    <text x="85" y="76" text-anchor="middle" font-size="12">nắm ý, luồng xử lý</text>
+    <rect x="190" y="25" width="150" height="70" rx="10" style="fill:var(--k-soft);stroke:var(--k)"/>
+    <text x="265" y="55" text-anchor="middle" font-weight="700" font-size="15">2. Tự code</text>
+    <text x="265" y="76" text-anchor="middle" font-size="12">kẹt 20' → /thay hint</text>
+    <rect x="370" y="25" width="150" height="70" rx="10" style="fill:var(--x-soft);stroke:var(--x)"/>
+    <text x="445" y="55" text-anchor="middle" font-weight="700" font-size="15">3. Chạy thử</text>
+    <text x="445" y="76" text-anchor="middle" font-size="12">Postman / DBeaver</text>
+    <rect x="550" y="25" width="150" height="70" rx="10" style="fill:var(--c-soft);stroke:var(--c)"/>
+    <text x="625" y="55" text-anchor="middle" font-weight="700" font-size="15">4. AI review</text>
+    <text x="625" y="76" text-anchor="middle" font-size="12">3 nhận xét, sửa lại</text>
+    <rect x="730" y="25" width="160" height="70" rx="10" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+    <text x="810" y="55" text-anchor="middle" font-weight="700" font-size="15">5. Commit + báo</text>
+    <text x="810" y="76" text-anchor="middle" font-size="12">"xong bài N"</text>
+  </g>
+  <text x="450" y="130" text-anchor="middle" font-size="12" style="fill:var(--muted)">Code của Đạt không cần giống code của thầy. AI review theo ý tưởng và luồng xử lý.</text>
+</svg>
+</div>
+
+<h3>Ý nghĩa 6 nhãn</h3>
+<div class="card legend">
+  <div><span class="tag m-K">K · Tự code hết</span><span>Xem 1,75x rồi Đạt tự gõ lại toàn bộ bài. AI chỉ gợi ý từng bước. Dùng cho chương 3 (dự án demo cá nhân) và các bài setup quan trọng.</span></div>
+  <div><span class="tag m-C">C · Tự gõ khối lõi</span><span>Xem 1,75x. AI dựng phần khung (module, DTO, repo). Đạt tự gõ khối cốt lõi 10–25 dòng, là phần hay bị hỏi khi phỏng vấn.</span></div>
+  <div><span class="tag m-W">W · Xem kỹ, không code</span><span>Bài tư duy hoặc giải thích. Xem 1,75x, ghi lại 1 câu để trả lời phỏng vấn.</span></div>
+  <div><span class="tag m-X">X · Xem 2x</span><span>Xem nhanh để biết luồng xử lý, không code. Phần code (nếu có) AI làm luôn.</span></div>
+  <div><span class="tag m-A">A · AI làm</span><span>Bỏ video. AI viết code (CRUD, seed, schema) để dự án không thiếu phần đó. Đạt chỉ dán vào và chạy.</span></div>
+  <div><span class="tag m-B">B · Bỏ</span><span>Không cần cho mục tiêu hiện tại. Để sau nếu còn thời gian.</span></div>
+</div>
+
+<h2>2. Lịch 4 ngày</h2>
+<p class="muted">Khung giờ mỗi ngày: 8:30–11:00 · 13:00–15:00 · 16:00–18:00 · 20:00–22:00 (8,5 tiếng).</p>
+<div class="svg-wrap">
+<svg viewBox="0 0 900 190" width="100%" style="min-width:640px" role="img" aria-labelledby="tlT tlD">
+  <title id="tlT">Lịch 4 ngày</title>
+  <desc id="tlD">Thứ Sáu học chương 3 tự code, thứ Bảy dựng dự án e-commerce, Auth và phân quyền, Chủ nhật Order và thanh toán BullMQ, thứ Hai cache và lock.</desc>
+  <g font-size="13">
+    <rect x="10" y="20" width="210" height="150" rx="12" style="fill:var(--k-soft);stroke:var(--k)"/>
+    <text x="115" y="48" text-anchor="middle" font-weight="700" font-size="16">Thứ Sáu 13</text>
+    <text x="115" y="75" text-anchor="middle">Ch3: nền NestJS</text>
+    <text x="115" y="97" text-anchor="middle">DI · Pipe · Interceptor</text>
+    <text x="115" y="119" text-anchor="middle">JWT · Guard · Decorator</text>
+    <text x="115" y="150" text-anchor="middle" style="fill:var(--muted)">Demo SQLite, tự code hết</text>
+    <rect x="235" y="20" width="210" height="150" rx="12" style="fill:var(--c-soft);stroke:var(--c)"/>
+    <text x="340" y="48" text-anchor="middle" font-weight="700" font-size="16">Thứ Bảy 14</text>
+    <text x="340" y="75" text-anchor="middle">Prisma 7 + Postgres</text>
+    <text x="340" y="97" text-anchor="middle">Auth: login · refresh</text>
+    <text x="340" y="119" text-anchor="middle">Migrate · Permission</text>
+    <text x="340" y="150" text-anchor="middle" style="fill:var(--muted)">Bật Docker Desktop</text>
+    <rect x="460" y="20" width="210" height="150" rx="12" style="fill:var(--x-soft);stroke:var(--x)"/>
+    <text x="565" y="48" text-anchor="middle" font-weight="700" font-size="16">Chủ nhật 15</text>
+    <text x="565" y="75" text-anchor="middle">Product · Cart (AI)</text>
+    <text x="565" y="97" text-anchor="middle">Order trong transaction</text>
+    <text x="565" y="119" text-anchor="middle">Webhook · BullMQ</text>
+    <text x="565" y="150" text-anchor="middle" style="fill:var(--muted)">Ngày nặng nhất</text>
+    <rect x="685" y="20" width="205" height="150" rx="12" style="fill:var(--w-soft);stroke:var(--w)"/>
+    <text x="787" y="48" text-anchor="middle" font-weight="700" font-size="16">Thứ Hai 16</text>
+    <text x="787" y="75" text-anchor="middle">Rate limit · cache role</text>
+    <text x="787" y="97" text-anchor="middle">Race condition</text>
+    <text x="787" y="119" text-anchor="middle">Pessimistic · Optimistic · Redlock</text>
+    <text x="787" y="141" text-anchor="middle" style="fill:var(--muted)">Tối: WebSocket, Logger, Swagger</text>
+    <text x="787" y="160" text-anchor="middle" style="fill:var(--muted)">(xem 2x, không code)</text>
+  </g>
+</svg>
+</div>
+
+<h2>3. Danh sách 186 bài</h2>
+<div class="filters" id="dayFilter" aria-label="Lọc theo ngày"></div>
+<div class="filters" id="modeFilter" aria-label="Lọc theo nhãn"></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Xong</th><th>Bài</th><th>Tên bài</th><th>Dài</th><th>Nhãn</th><th>Khi nào</th><th>Làm gì</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table></div>
+
+<h2>4. Hợp đồng brainstorm</h2>
+<div class="grid">
+  <div class="card"><h3 style="margin-top:0">Mục tiêu</h3><p>Trong 4 ngày (13–16/11) có một dự án NestJS e-commerce chạy được: auth, phân quyền, đặt hàng chống bán trùng, thanh toán qua webhook + BullMQ. Đạt tự gõ phần cốt lõi và giải thích được khi phỏng vấn.</p></div>
+  <div class="card"><h3 style="margin-top:0">Ràng buộc</h3><ul><li>8,5 tiếng/ngày theo 4 khung giờ.</li><li>Chỉ có record và tài liệu, không có mentor. AI đóng vai người review.</li><li>Prisma 7, Postgres và Redis chạy bằng Docker.</li></ul></div>
+  <div class="card"><h3 style="margin-top:0">Không làm</h3><ul><li>OTP email, Google login, 2FA, upload S3, Sepay thật. WebSocket chỉ xem 2x, không code.</li><li>Không bắt code giống y code của thầy.</li><li>Không dựng frontend.</li></ul></div>
+  <div class="card"><h3 style="margin-top:0">Tiêu chí hoàn thành</h3><ul><li>Hết thứ Sáu: demo login, refresh và guard chạy trên Postman.</li><li>Hết thứ Bảy: thiếu token trả 401, sai quyền trả 403.</li><li>Hết Chủ nhật: order chưa thanh toán tự hủy (rút ngắn 24 giờ còn 1 phút để test).</li><li>Hết thứ Hai: 2 request mua cùng lúc không bị bán trùng, giải thích được 3 cách lock.</li></ul></div>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">So sánh các cách học</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Cách</th><th>Dựa vào giả định nào nhất</th><th>Hỏng đầu tiên khi</th></tr></thead>
+    <tbody>
+      <tr><td>Xem hết 41 giờ rồi mới code</td><td>Nhớ được nội dung sau nhiều giờ xem</td><td>Tới lúc code đã quên hết phần đầu. Lại thành học lý thuyết.</td></tr>
+      <tr><td>Học tiếp System Design / Kafka</td><td>Phỏng vấn mid hỏi sâu system design</td><td>Vẫn bị hỏi DI, JWT, BullMQ như 2 lần trượt trước.</td></tr>
+      <tr><td><strong>Chọn theo từng bài, xem rồi code ngay (đã chọn)</strong></td><td>Các bài bị bỏ không bị bài sau dùng tới</td><td>Một bài bị bỏ mà bài sau lại cần. Cách xử lý: AI viết bù phần code của bài đó (nhãn A).</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Cách khác tốt hơn:</strong> không có. Hướng đã chọn đúng là hướng Đạt đề xuất (học theo từng video, tự code). Bằng chứng: danh sách bài cho thấy 70% là CRUD, setup hoặc dịch vụ bên ngoài, còn phần đáng học đều nằm rải rác trong các bài lẻ.</p>
+</div>
+
+<h2>5. Câu hỏi còn mở</h2>
+<ul>
+  <li>Video có tốc độ 1,75x không? Nếu chỉ có 1,5x thì mỗi ngày thêm khoảng 40 phút.</li>
+  <li>Thầy làm auth bằng guard tự viết. Sau bài 97 dành 15 phút so sánh với Passport <code>JwtStrategy</code>, vì đây là câu Đạt từng trượt.</li>
+  <li>Chủ nhật là ngày nặng nhất. Nếu tối Chủ nhật chưa xong bài 156 thì đẩy phần còn lại sang sáng thứ Hai, trước chuỗi lock.</li>
+</ul>
+
+</main>
+
+<script>
+// [số bài, tên, thời lượng, nhãn, ngày, khung giờ, việc cần làm]
+const CH = {1:'Chương 1: Github và Group',2:'Chương 2: Ôn JS và TS',3:'Chương 3: Nest.js cơ bản (demo cá nhân, Đạt tự code)',4:'Chương 4: Zod & Prisma 7',5:'Chương 5: Phân tích CSDL e-commerce',6:'Chương 6: User Auth',7:'Chương 7: Language',8:'Chương 8: Prisma Migrate',9:'Chương 9: Role-Permission',10:'Chương 10: Profile',11:'Chương 11: Quản lý user',12:'Chương 12: Media',13:'Chương 13: Product',14:'Chương 14: Cart và Order',15:'Chương 15: Thanh toán online',16:'Chương 16: Websocket',17:'Chương 17: Nâng cao',18:'Chương 18: Cập nhật version'};
+const START = {1:1,2:2,3:7,4:32,5:35,6:43,7:80,8:83,9:88,10:102,11:105,12:110,13:120,14:137,15:149,16:159,17:167,18:186};
+const T6='Thứ Sáu', T7='Thứ Bảy', CN='Chủ nhật', T2='Thứ Hai';
+const S1='8:30–11', S2='13–15', S3='16–18', S4='20–22';
+const L = [
+[1,'Hướng dẫn','0:00','B','','',''],
+[2,'JavaScript Class','14:05','B','','',''],
+[3,'Chạy TS trên Bun, Deno, Node','17:55','B','','',''],
+[4,'TypeScript Class','0:00','B','','',''],
+[5,'Higher Order Function và Dependency Injection','10:04','X',T6,S1,'Nền ý tưởng DI, câu phỏng vấn từng trượt'],
+[6,'TypeScript Decorator','0:00','B','','',''],
+[7,'Giới thiệu Nest Framework','6:39','X',T6,S1,''],
+[8,'Khám phá bên trong một Nest Application','10:47','K',T6,S1,'npx @nestjs/cli new. Hiểu Module, Controller, Provider'],
+[9,'Làm quen GET POST PUT DELETE','13:08','X',T6,S1,''],
+[10,'Chỉnh Prettier và Postman','8:48','B','','',''],
+[11,'Phân tích CSDL CRUD bằng DBML','39:53','A',T6,S1,'AI đưa schema User/Post/RefreshToken'],
+[12,'Khởi tạo database SQLite với Prisma','10:35','K',T6,S1,'Đạt tự dựng Prisma cho demo'],
+[13,'Tích hợp PrismaService vào Shared Module','15:15','K',T6,S1,'DI: provider dùng chung giữa các module'],
+[14,'Câu lệnh Prisma CLI hay dùng','13:03','B','','',''],
+[15,'Validate file .env','30:42','B','','','AI thêm cho dự án e-commerce'],
+[16,'Hashing service và register','15:49','K',T6,S2,'Hash mật khẩu (nhớ AB8 chặng 2)'],
+[17,'Validation với DTO','13:41','K',T6,S2,'Pipe chạy trước controller'],
+[18,'Serialization: chuẩn hóa dữ liệu trả về','11:08','K',T6,S2,'Ẩn password khỏi response'],
+[19,'Nest Interceptor','16:37','K',T6,S2,'Vòng đời request: Guard → Interceptor → Pipe → Handler'],
+[20,'JWT và Login','25:39','K',T6,S3,'Câu phỏng vấn từng trượt'],
+[21,'Refresh Token','11:04','K',T6,S3,''],
+[22,'Custom match decorator','6:04','B','','',''],
+[23,'Type Predicate','5:30','B','','',''],
+[24,'Lưu Postman environment bằng script','6:20','B','','',''],
+[25,'Bảo vệ route với Guard','12:20','K',T6,S3,'401 khi thiếu token'],
+[26,'Bảo vệ route với api-key','6:05','X',T6,S3,'Ch15 dùng lại để bảo vệ webhook'],
+[27,'Authentication Guard nâng cao với điều kiện','33:41','K',T6,S4,'Bài dài nhất ngày, quan trọng'],
+[28,'Chức năng logout','5:32','X',T6,S4,''],
+[29,'Active User Decorator','13:25','K',T6,S4,'Custom param decorator lấy user từ request'],
+[30,'Hoàn thiện Get Posts','12:07','A',T6,S4,''],
+[31,'Hoàn thiện Create Update Delete Post','18:08','A',T6,S4,''],
+[32,'Thông báo zod v4 và nestjs-zod v5','6:02','B','','',''],
+[33,'Setup Prisma 7 vào dự án NestJS','19:38','K',T7,S1,'Tạo dự án e-commerce, Postgres qua Docker'],
+[34,'Upgrade lên Prisma ORM 7','21:50','B','','','Dự án mới làm thẳng Prisma 7 nên không cần'],
+[35,'Giới thiệu dự án','12:07','X',T7,S1,''],
+[36,'Cấu trúc table đa ngôn ngữ','2:28','X',T7,S1,'Bảng X + X_translation'],
+[37,'Cấu trúc table Product Variant','5:24','X',T7,S1,'Product → Variant → SKU'],
+[38,'Phân tích sơ bộ các đối tượng','0:00','B','','',''],
+[39,'Mô tả CSDL bằng DBML','12:33','X',T7,S1,''],
+[40,'Lưu ý Postgresql trước khi cài','10:37','X',T7,S1,''],
+[41,'Lưu ý về Prisma model','7:02','X',T7,S1,''],
+[42,'Tạo Prisma Model','14:52','A',T7,S1,'AI viết schema.prisma, Đạt đọc qua'],
+[43,'Tránh một số lỗi TypeScript','0:00','B','','',''],
+[44,'Tạo Shared Module','14:47','X',T7,S1,'Giống bài 13, AI dựng'],
+[45,'Script tạo seed data','21:51','A',T7,S1,''],
+[46,'Cache clientRoleId khi đăng ký','4:00','X',T7,S1,''],
+[47,'Tích hợp Zod Validation và Serialization','23:30','C',T7,S2,'Đạt gõ ZodValidationPipe'],
+[48,'Hạn chế try-catch với CatchEverythingFilter','9:56','C',T7,S2,'Exception filter dùng chung'],
+[49,'Áp dụng Repository Pattern','25:20','C',T7,S2,'Tách truy cập DB khỏi service'],
+[50,'Phân tích flow OTP và end point','14:31','B','','','Bỏ OTP, đăng ký thẳng'],
+[51,'Logic tạo OTP khi đăng ký','23:35','B','','',''],
+[52,'Xác thực OTP cho đăng ký','9:39','B','','',''],
+[53,'Gửi OTP qua email bằng Resend','20:10','B','','',''],
+[54,'Xác thực domain trên Resend','9:35','B','','',''],
+[55,'Gửi email bằng template html','12:15','B','','',''],
+[56,'Giới thiệu React Email','10:27','B','','',''],
+[57,'React Email làm Email Template','21:11','B','','',''],
+[58,'Tư duy thiết kế Authentication & Authorization','16:29','W',T7,S2,'Rất đáng xem, ghi 1 câu phỏng vấn'],
+[59,'Thêm model Device và migrate','16:03','C',T7,S3,'Mỗi thiết bị một refresh token'],
+[60,'Logic cơ bản Login [Part 1]','25:08','C',T7,S3,'Đạt gõ tạo access + refresh token'],
+[61,'Lấy IP và UserAgent [Part 2]','13:45','X',T7,S3,''],
+[62,'Một số cập nhật nhỏ','12:58','B','','',''],
+[63,'Refresh Token','21:40','C',T7,S3,'Xoay vòng refresh token'],
+[64,'Logout','5:44','C',T7,S3,''],
+[65,'Return message Send OTP và decorator @IsPublic','5:14','X',T7,S3,''],
+[66,'Bài tập OAuth 2.0 với Google','0:59','B','','',''],
+[67,'Tạo dự án Google Cloud Console','10:04','B','','',''],
+[68,'Tạo Google Authorized Url','18:40','B','','',''],
+[69,'Source FrontEnd test Google login','5:09','B','','',''],
+[70,'Route Google Callback','30:24','B','','',''],
+[71,'Publish Production Google Cloud','3:32','B','','',''],
+[72,'Refactor Error và đa ngôn ngữ','9:53','B','','',''],
+[73,'Fix bug truyền sai roleName','0:00','B','','',''],
+[74,'Chức năng quên mật khẩu','21:58','B','','','Cần OTP nên bỏ'],
+[75,'Phân tích chức năng 2FA','9:35','B','','',''],
+[76,'Schema Model DTO cho 2FA','20:02','B','','',''],
+[77,'Tạo mã 2FA','27:51','B','','',''],
+[78,'Xác thực 2 lớp cho login','12:49','B','','',''],
+[79,'Tắt mã 2FA','8:47','B','','',''],
+[80,'Tối ưu Language Schema và index deletedAt','5:11','X',T7,S4,''],
+[81,'Bài tập CRUD Language','0:00','A',T7,S4,''],
+[82,'Hướng dẫn làm Language','11:08','A',T7,S4,'AI làm CRUD Language'],
+[83,'Vấn đề của prisma db push','4:03','X',T7,S4,''],
+[84,'Chuyển db push sang prisma migrate','7:06','X',T7,S4,'Từ đây dùng migrate'],
+[85,'Partial Unique Index bằng prisma migrate','11:58','C',T7,S4,'Đạt gõ SQL partial unique index'],
+[86,'Custom Migration','15:57','X',T7,S4,''],
+[87,'Fix lỗi migration modified + deletedById','9:30','B','','',''],
+[88,'Bài tập CRUD Permission','3:17','B','','',''],
+[89,'Hướng dẫn CRUD Permission','10:19','A',T7,S4,''],
+[90,'Script tạo Permissions hàng loạt','12:10','A',T7,S4,''],
+[91,'Script xóa/tạo permission theo endpoint','0:00','B','','',''],
+[92,'Down migration và bài tập CRUD Roles','11:28','X',T7,S4,''],
+[93,'queryRaw và CRUD Roles','17:02','X',T7,S4,'AI làm CRUD Roles'],
+[94,'Zod schema Permission Role và vì sao query không dùng index','10:53','W',T7,S4,'Câu SQL/index hay hỏi'],
+[95,'Fix bug Permission xóa mềm vẫn còn trong Role','10:22','B','','',''],
+[96,'Script add permissions vào Admin Role','6:35','A',T7,S4,''],
+[97,'Kiểm tra Role Permission khi request','21:11','C',T7,S4,'Đạt gõ guard kiểm permission. Sau đó 15\' so với Passport JwtStrategy'],
+[98,'Refactor Authentication Guard','10:05','C',T7,S4,''],
+[99,'Ngăn user thao tác trên base role','6:54','X',T7,S4,''],
+[100,'Thêm cột module vào Permission','12:50','B','','',''],
+[101,'Fix bug Role bị vô hiệu hóa','0:00','B','','',''],
+[102,'Bài tập Profile','2:00','B','','',''],
+[103,'Hướng dẫn làm Profile','22:35','B','','',''],
+[104,'Fix bug error message api role','8:35','B','','',''],
+[105,'Refactor RolesService trong auth','6:57','B','','',''],
+[106,'Bài tập CRUD User','3:31','B','','',''],
+[107,'Hướng dẫn CRUD User','29:53','B','','',''],
+[108,'Migrate unique email và totpSecret','3:38','B','','',''],
+[109,'Fix lỗi Prisma unique Email','8:19','B','','',''],
+[110,'Upload single file','13:26','B','','',''],
+[111,'File validation','9:00','B','','',''],
+[112,'Upload Array of Files và Serve static','21:23','B','','',''],
+[113,'Tạo và kết nối AWS S3','12:40','B','','',''],
+[114,'Upload file lên S3','26:46','B','','',''],
+[115,'Fix bug upload không xóa file','7:12','B','','',''],
+[116,'Upload File với Presigned Url','18:40','B','','',''],
+[117,'React upload với presigned url','6:43','B','','',''],
+[118,'Validate file khi dùng presign url','9:09','B','','',''],
+[119,'S3 Storage của VN Data','0:00','B','','',''],
+[120,'CRUD Brand và Brand Translation','13:39','A',CN,S1,'Product cần Brand'],
+[121,'Đa ngôn ngữ với Nestjs i18n','24:49','B','','',''],
+[122,'CRUD Category và Category Translation','11:28','A',CN,S1,'Product cần Category'],
+[123,'Migrate Product','20:29','X',CN,S1,''],
+[124,'Thuật toán generate SKU','8:59','X',CN,S1,''],
+[125,'Tạo model liên quan product','13:56','X',CN,S1,''],
+[126,'Khai báo type cho JSON trong Prisma','13:49','A',CN,S1,''],
+[127,'findById và delete trong ProductRepo','8:12','A',CN,S1,''],
+[128,'Method create trong ProductRepo','8:50','A',CN,S1,''],
+[129,'Method update trong ProductRepo','26:06','A',CN,S1,''],
+[130,'Test CRUD API Product','20:12','A',CN,S1,''],
+[131,'create-permissions cho seller','11:25','A',CN,S1,''],
+[132,'[P1] Refactor Product repo','8:40','A',CN,S1,''],
+[133,'[P2] Tách product và manage product','32:53','A',CN,S1,''],
+[134,'Test API Product, fix bug isPublic','20:32','A',CN,S1,''],
+[135,'Filter Product','11:31','B','','',''],
+[136,'orderBy và sortBy Product','22:27','B','','',''],
+[137,'Migrate CartItem và cart zod schema','15:00','X',CN,S1,''],
+[138,'Repo Service Controller cho Cart','19:26','A',CN,S1,''],
+[139,'Gom nhóm cartItem theo shop','21:04','X',CN,S1,''],
+[140,'🛑 Cập nhật createdById của SKU','7:21','X',CN,S1,'Đừng bỏ, bài sau cần'],
+[141,'Function Postgresql gom nhóm cartItem','14:27','C',CN,S2,'Đạt gõ câu SQL gom nhóm'],
+[142,'Migrate Order và ProductSKUSnapshot','14:21','C',CN,S2,'Vì sao snapshot giá lúc đặt hàng'],
+[143,'Fix bug cùng sản phẩm trong cart','11:07','A',CN,S2,''],
+[144,'Model dto error Order','11:20','X',CN,S2,''],
+[145,'List order','14:17','X',CN,S2,''],
+[146,'Tạo Order','34:11','C',CN,S2,'Đạt gõ transaction tạo order + trừ tồn kho'],
+[147,'Detail và Cancel Order','11:06','X',CN,S2,''],
+[148,'Validate quantity vượt stock','10:04','C',CN,S2,''],
+[149,'Flow thanh toán và Model Payment','16:39','W',CN,S3,''],
+[150,'Webhook API Payment Receiver','33:41','C',CN,S3,'Đạt gõ xử lý webhook idempotent'],
+[151,'Bảo vệ webhook bằng API Key','6:43','X',CN,S3,''],
+[152,'Setup Redis và BullMQ','8:34','C',CN,S3,'Câu phỏng vấn từng trượt'],
+[153,'Producer và Consumer cho Queue','26:31','C',CN,S4,'Đạt gõ producer + consumer'],
+[154,'Tự cancel payment sau 24h','18:05','C',CN,S4,'Delayed job (test bằng 1 phút)'],
+[155,'Xóa job cancel khi thanh toán thành công','10:43','C',CN,S4,''],
+[156,'Rollback update khi queue lỗi','8:55','C',CN,S4,''],
+[157,'Đăng ký Sepay và liên kết bank','9:43','B','','','Giả lập webhook bằng Postman'],
+[158,'Cài đặt Webhook Sepay','14:54','B','','',''],
+[159,'Implement Websocket','12:31','X',T2,S4,'Xem 2x, không code'],
+[160,'Namespace trong Websocket','5:30','X',T2,S4,''],
+[161,'Custom Websocket Adapter','5:57','X',T2,S4,''],
+[162,'Lifecycle và middleware Websocket','13:43','X',T2,S4,''],
+[163,'Lưu Socket Id vào database','17:44','X',T2,S4,''],
+[164,'Emit sự kiện khi thanh toán thành công','18:21','X',T2,S4,'Emit khi thanh toán thành công'],
+[165,'Emit nhiều client bằng Room','7:47','X',T2,S4,''],
+[166,'Redis Adapter cho multiple server','6:56','X',T2,S4,'Redis Adapter: điểm cộng khi hỏi scale realtime'],
+[167,'Swagger','17:30','X',T2,S1,'Tài liệu API, hay được hỏi'],
+[168,'Rate Limit','11:45','X',T2,S1,'Nối AB6 Redis'],
+[169,'Migrate Review','7:04','B','','',''],
+[170,'Logic Review','24:52','B','','',''],
+[171,'Cronjob xóa refresh token hết hạn','11:36','X',T2,S4,'Cronjob dọn token hết hạn'],
+[172,'Fix lỗi unique email code type','5:19','B','','',''],
+[173,'Cache role khi validate permissions','17:47','C',T2,S1,'Đạt gõ cache-aside cho role'],
+[174,'Xóa cache khi sửa role permission','9:32','C',T2,S1,'Cache invalidation'],
+[175,'Redis Caching','4:14','X',T2,S1,''],
+[176,'Postgresql trên Digitalocean','17:58','B','','',''],
+[177,'Helmet','4:00','X',T2,S4,'Header bảo mật (nối AB8)'],
+[178,'Logger','13:35','X',T2,S4,'Production: log có cấu trúc'],
+[179,'Logger với Pino','17:52','X',T2,S4,''],
+[180,'Giả lập lỗi race condition','14:52','W',T2,S2,'Tận mắt thấy bán trùng'],
+[181,'Pessimistic lock trên terminal','14:49','C',T2,S2,'2 cửa sổ psql, nối AB14'],
+[182,'Pessimistic lock trên mã nguồn','17:23','C',T2,S2,'Đạt gõ SELECT … FOR UPDATE trong $transaction'],
+[183,'Optimistic Lock trên mã nguồn','31:25','C',T2,S3,'Đạt gõ cột version + retry'],
+[184,'Sử dụng Redlock','18:44','C',T2,S3,'Nối AB6 distributed lock'],
+[185,'So sánh 3 kỹ thuật lock','10:46','W',T2,S4,'Ghi bảng so sánh để trả lời phỏng vấn'],
+[186,'Cập nhật nestjs-zod v5 và zod v4','26:01','B','','','']
+];
+const MODE = {K:'K · Tự code hết',C:'C · Tự gõ khối lõi',W:'W · Xem kỹ',X:'X · Xem 2x',A:'A · AI làm',B:'B · Bỏ'};
+const sec = (d) => { const [m, s] = d.split(':').map(Number); return m * 60 + (s || 0); };
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+
+// Thống kê
+const sum = (f) => L.filter(f).reduce((t, x) => t + sec(x[2]), 0);
+const hm = (s) => `${Math.floor(s / 3600)}h${String(Math.round(s % 3600 / 60)).padStart(2, '0')}`;
+const watch = L.reduce((t, x) => t + ({K:1/1.75,C:1/1.75,W:1/1.75,X:.5}[x[3]] || 0) * sec(x[2]), 0);
+document.getElementById('stats').innerHTML = [
+  ['Tổng video', hm(sum(() => true))],
+  ['Giữ lại để xem', hm(sum((x) => 'KCWX'.includes(x[3])))],
+  ['Thời gian xem thật', hm(watch)],
+  ['Bài tự code (K + C)', L.filter((x) => 'KC'.includes(x[3])).length + ' bài'],
+  ['Bài AI làm', L.filter((x) => x[3] === 'A').length + ' bài'],
+  ['Bài bỏ', L.filter((x) => x[3] === 'B').length + ' bài'],
+  ['Đã xong', '<span id="doneCount">0</span>/' + L.filter((x) => x[3] !== 'B').length]
+].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+// Bộ lọc
+let fDay = 'all', fMode = 'all';
+const mkBtns = (id, items, set) => {
+  const box = document.getElementById(id);
+  box.innerHTML = items.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === 'all'}">${t}</button>`).join('');
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    set(b.dataset.v); render();
+  });
+};
+mkBtns('dayFilter', [['all','Mọi ngày'],[T6,T6],[T7,T7],[CN,CN],[T2,T2]], (v) => { fDay = v; });
+mkBtns('modeFilter', [['all','Mọi nhãn'], ...Object.entries(MODE)], (v) => { fMode = v; });
+
+function render() {
+  const rows = [];
+  for (const x of L) {
+    const [n, t, d, m, day, slot, note] = x;
+    if (fDay !== 'all' && day !== fDay) continue;
+    if (fMode !== 'all' && m !== fMode) continue;
+    const ch = Object.keys(START).find((c) => START[c] === n);
+    if (ch && fDay === 'all' && fMode === 'all') rows.push(`<tr class="chap"><td colspan="7">${CH[ch]}</td></tr>`);
+    const done = store.get('nsp-' + n) === '1';
+    rows.push(`<tr class="${done ? 'done' : ''}">
+      <td>${m === 'B' ? '' : `<input type="checkbox" data-n="${n}" ${done ? 'checked' : ''} aria-label="Xong bài ${n}">`}</td>
+      <td class="n">${n}</td><td>${t}</td><td class="n">${d}</td>
+      <td><span class="tag m-${m}">${MODE[m]}</span></td>
+      <td>${day ? `${day}<br><span class="slot">${slot}</span>` : '<span class="note">—</span>'}</td>
+      <td class="note${m === 'C' ? ' hot' : ''}">${note}</td></tr>`);
+  }
+  document.getElementById('rows').innerHTML = rows.join('');
+  document.getElementById('doneCount').textContent = L.filter((x) => store.get('nsp-' + x[0]) === '1').length;
+}
+document.getElementById('rows').addEventListener('change', (e) => {
+  const el = e.target; if (!el.dataset.n) return;
+  store.set('nsp-' + el.dataset.n, el.checked ? '1' : '0'); render();
+});
+render();
+
+// Sáng / tối
+const th = store.get('nsp-theme'); if (th) document.documentElement.dataset.theme = th;
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next; store.set('nsp-theme', next);
+});
+</script>
+</body>
+</html>

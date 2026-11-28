@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo Cáo Chi Tiết Khóa 2: DevOps for Backend Developer (200Lab)</title>
+<style>
+:root {
+  --bg: #f5f7f9; --surface: #ffffff; --surface-2: #edf2f6; --fg: #17202a; --muted: #5b6876; --line: #d9e0e7;
+  --accent: #0b6e79; --accent-soft: #dff0f1; --ok: #1f7a3f; --ok-soft: #e1f3e7; --part: #9a6200; --part-soft: #fbefd8;
+  --no: #a3332b; --no-soft: #f8e3e1; --tc: #5a3fa8; --tc-soft: #ece6fa;
+  --f-body: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1116; --surface: #141b22; --surface-2: #1b242e; --fg: #e6edf3; --muted: #95a3b3; --line: #28333f;
+    --accent: #39c5cf; --accent-soft: #133136; --ok: #56d364; --ok-soft: #14301f; --part: #e3b341; --part-soft: #382a10;
+    --no: #f85149; --no-soft: #3a1a19; --tc: #bc8cff; --tc-soft: #291f3f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1116; --surface: #141b22; --surface-2: #1b242e; --fg: #e6edf3; --muted: #95a3b3; --line: #28333f;
+  --accent: #39c5cf; --accent-soft: #133136; --ok: #56d364; --ok-soft: #14301f; --part: #e3b341; --part-soft: #382a10;
+  --no: #f85149; --no-soft: #3a1a19; --tc: #bc8cff; --tc-soft: #291f3f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.65 var(--f-body); }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nav-links a { text-decoration: none; font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 7px; color: var(--muted); border: 1px solid transparent; }
+.nav-links a:hover { color: var(--fg); background: var(--surface-2); }
+.nav-links a.active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.theme-btn { cursor: pointer; background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px; font: 600 .82rem var(--f-body); }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 18px 72px; }
+h1 { font-size: 1.8rem; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 1.28rem; margin: 42px 0 14px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.03rem; margin: 22px 0 8px; }
+p, li { max-width: 82ch; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+code { font-family: var(--f-mono); font-size: .85em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.flags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.flag { font: 600 .78rem var(--f-mono); padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.flag.warn { background: var(--no-soft); color: var(--no); }
+.flag.ok { background: var(--ok-soft); color: var(--ok); }
+.flag.part { background: var(--part-soft); color: var(--part); }
+.flag.tc { background: var(--tc-soft); color: var(--tc); }
+.tldr { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--part); border-radius: 10px; padding: 18px 22px; margin-top: 22px; }
+.tldr p { margin: 8px 0; }
+.callout { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+.callout.warn { border-left-color: var(--no); }
+.callout.ok { border-left-color: var(--ok); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin: 20px 0; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.kpi .label { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+.kpi .val { font-size: 1.32rem; font-weight: 800; margin: 4px 0 2px; }
+.kpi .sub { font-size: .82rem; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .89rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 700; font-size: .77rem; text-transform: uppercase; letter-spacing: .03em; background: var(--surface-2); }
+tr:last-child td { border-bottom: 0; }
+.tag { display: inline-block; font-size: .74rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.ok-t { background: var(--ok-soft); color: var(--ok); }
+.part-t { background: var(--part-soft); color: var(--part); }
+.no-t { background: var(--no-soft); color: var(--no); }
+.tc-t { background: var(--tc-soft); color: var(--tc); }
+.muted-t { background: var(--surface-2); color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin: 14px 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+.card h3 { margin-top: 2px; }
+.card ul, .card ol { padding-left: 19px; margin: 8px 0; }
+.card li { margin: 5px 0; }
+.card.warn { border-left: 4px solid var(--no); }
+.card.okc { border-left: 4px solid var(--ok); }
+.card.partc { border-left: 4px solid var(--part); }
+.card.tcc { border-left: 4px solid var(--tc); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.toc a { font-size: .82rem; padding: 4px 10px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+summary { cursor: pointer; font-weight: 700; }
+.receipt { font: .82rem var(--f-mono); color: var(--muted); margin-top: 34px; padding-top: 14px; border-top: 1px dashed var(--line); }
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="nav-links">
+      <a href="./scout-261122-devops-k8s-cao-van-thanh-ultra.html">Khóa 1: Cao Văn Thành (K8s)</a>
+      <a class="active" href="./scout-261122-devops-backend-200lab-ultra.html">Khóa 2: 200Lab (DevOps BE)</a>
+      <a href="./scout-261122-devops-comparison-decision-ultra.html">So Sánh 1-1 &amp; Quyết Định</a>
+      <a href="./scout-261112-1111-study-acceleration-ultra.html">Lộ Trình 20 Buổi (12/11)</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Đổi Sáng / Tối</button>
+  </div>
+</nav>
+
+<main>
+<h1>Khóa 2: DevOps for Backend Developer — 200Lab</h1>
+<p class="muted">Báo cáo kiểm toán chi tiết toàn bộ 3 gói ZIP tải về (<code>Tài Liệu*.zip</code> · ~268 MB), đề cương gốc <code>DevOps for Backend Developer.xlsx</code> (18 buổi), 13 bộ slide PDF tiếng Việt, 2 cheat sheet chính chủ 200Lab và ~15 ebook tiếng Anh, đối chiếu với workspace <code>D:/study/advance-be</code> và <code>omnipos-finledger-hub</code>.</p>
+<div class="flags">
+  <span class="flag">/ak:scout</span>
+  <span class="flag">--ultra (Wave 2 · 5/5)</span>
+  <span class="flag tc">--advice (kongming)</span>
+  <span class="flag ok">--html</span>
+  <span class="flag part">VERDICT: CHERRY-PICK ~20% (6–8h) Ở GATE 2 · K8S ĐỂ GATE 3A</span>
+</div>
+
+<div class="toc">
+  <a href="#origin">1. Nguồn gốc &amp; Độ lệch phiên bản</a>
+  <a href="#zips">2. Giải phẫu 3 file ZIP</a>
+  <a href="#syllabus">3. Bảng chi tiết 18 buổi &amp; Slide</a>
+  <a href="#defects">4. Điểm sáng &amp; Lỗ hổng của bộ ZIP</a>
+  <a href="#omnipos">5. Đối chiếu với OmniPOS &amp; Dokploy</a>
+  <a href="#cherry">6. Bảng lọc KEEP / DEFER / DROP</a>
+  <a href="#ultra">7. Bằng chứng --ultra &amp; Kongming</a>
+</div>
+
+<div class="tldr">
+  <p><strong>Kết luận thẳng từ Kongming (<code>--advice</code>): KHÓA 2 (200LAB) VƯỢT TRỘI HẲN KHÓA 1 (CAO VĂN THÀNH) VỀ ĐỘ HỢP VỚI BACKEND DEVELOPER 1.5 YOE, NHƯNG KHÔNG NÊN HỌC FULL 18–20 BUỔI (~27–41 GIỜ) LÚC NÀY.</strong> Chỉ nên <strong>nhặt đúng ~20% lõi giá trị cao nhất (6–8 giờ)</strong> để ghép vào Gate 2 (sau khi xong Lộ trình 12/11), và <strong>giữ phần K8s (Buổi 7–12)</strong> làm bước đệm hậu-offer (Gate 3A).</p>
+  <p><strong>3 điểm ăn tiền lớn nhất của 200Lab:</strong> (1) <strong>Buổi 13–14 (Prometheus + Grafana + thư viện <code>prom-client</code> cho Node.js/Go)</strong> chạy ngay trên Docker Compose (<code>$0</code> cloud, ~500 MB–1 GB RAM) — mảnh ghép duy nhất mà cả AB/K3/K4 lẫn Dokploy chưa dạy; (2) <strong>13 slide PDF tiếng Việt (5.1 MB) + 2 Cheat Sheet (54 trang) 100% có lớp text</strong> (Ctrl+F, copy lệnh, convert Markdown được ngay — trái ngược 1.7 GB ảnh scan của CodeStar); (3) <strong>Có trọn vẹn <code>lession_12.pdf</code> (K8s Service + Ingress)</strong> bù thẳng vào chỗ mất <code>Buoi5.pdf</code> của CodeStar, và chạy local <code>$0</code> AWS (AWS đánh dấu <em>Optional</em>).</p>
+  <p><strong>3 giới hạn chí mạng khiến 200Lab KHÔNG thay thế được <code>BAO_CAO_LO_TRINH_DEVOPS_DOKPLOY.md</code>:</strong> (1) <code>omnipos-finledger-hub/apps/api/src/config/env.schema.ts:71-75</code> <strong>cấm boot ở <code>NODE_ENV=production</code> nếu thiếu <code>AUTH_COOKIE_SECURE=true</code> (HTTPS bắt buộc)</strong> — cả 200Lab lẫn CodeStar đều không dạy Traefik/Caddy + Let's Encrypt auto-TLS trên VPS, chỉ Dokploy Tuần 4/6 dạy; (2) Zip 3 <strong>thiếu trắng slide CI/CD (Buổi 5–6), Nginx, AWS (Buổi 17–18) và 0 có file Lab PDF</strong>, đồng thời lệch phiên bản nội bộ giữa Excel cũ (<strong>Jenkins + Blue Ocean</strong>) và Cheat Sheet mới (<strong>GitHub Actions</strong>); (3) Chạy Minikube + EFK (Elasticsearch + Fluentd + Kibana) sẽ ngốn 4–8+ GB RAM — vượt xa mức <strong>0.7 GB RAM trống</strong> trên máy công ty.</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="label">Slide tiếng Việt (Zip 3)</div>
+    <div class="val" style="color:var(--ok)">13 PDF · 237 trang</div>
+    <div class="sub">Chỉ 5.1 MB · 100% copy/search được text</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Cheat Sheet + Đề cương</div>
+    <div class="val">54 trang + Excel 18b</div>
+    <div class="sub">Docker 25p · K8s 29p · .xlsx gốc</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Thiếu slide trong Zip 3</div>
+    <div class="val" style="color:var(--no)">CI/CD · Nginx · AWS</div>
+    <div class="sub">0 file Lab PDF · lệch Jenkins vs GH Actions</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Chi phí chạy Lab</div>
+    <div class="val" style="color:var(--ok)">$0 Cloud (B1–B16)</div>
+    <div class="sub">Docker + Minikube local · AWS Optional</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Viên ngọc #1 cho OmniPOS</div>
+    <div class="val" style="color:var(--accent)">B13–14 Prometheus</div>
+    <div class="sub">Node <code>prom-client</code> + PromQL + Grafana</div>
+  </div>
+</div>
+
+<h2 id="origin">1. Thông Tin Khóa Học Gốc, Link Tham Khảo &amp; Độ Lệch Phiên Bản Nội Bộ</h2>
+<div class="panel">
+  <div class="tbl"><table>
+    <tr><th style="width:24%">Thuộc tính</th><th>Thông tin xác minh</th></tr>
+    <tr><td><strong>Tên khóa học gốc</strong></td><td><strong>DevOps for Backend Developer</strong></td></tr>
+    <tr><td><strong>Đơn vị đào tạo gốc</strong></td><td><strong>200Lab</strong> (Học viện Kỹ sư Phần mềm &amp; Hệ thống — trụ sở TP.HCM)</td></tr>
+    <tr><td><strong>Link gốc &amp; nguồn chính thức</strong></td><td>
+      • Trang chủ &amp; danh mục khóa học 200Lab: <a href="https://200lab.io" target="_blank" rel="noreferrer">https://200lab.io</a> (email hỗ trợ: <code>edu@200lab.io</code>)<br>
+      • Chuyên mục Blog DevOps miễn phí của 200Lab: <a href="https://200lab.io/blog" target="_blank" rel="noreferrer">https://200lab.io/blog</a> <em>(có nhiều bài thực chiến về Nginx, Docker Best Practices, GitHub Actions, Loki vs ELK, MinIO, Cloudflare Tunnel)</em><br>
+      • <em>Lưu ý xác minh URL slug:</em> Các kết quả tìm kiếm trực tiếp trên <code>200lab.io</code> dẫn về trang chủ/blog (200Lab thay đổi cơ cấu trang khóa học/learning path qua từng giai đoạn); không có link trang thanh toán riêng cố định được index công khai ngoài trang chủ <code>200lab.io</code>.
+    </td></tr>
+    <tr><td><strong>Link nguồn Đạt tìm thấy</strong></td><td><code>https://khoahocgiahoi.com/khoa-hoc/khoa-hoc-devops-for-backend-developer-cung-200lab</code></td></tr>
+    <tr><td><strong>Đội ngũ giảng viên / mentor</strong></td><td><strong>Việt Trần</strong> (Founder &amp; AI/Solution Architect tại 200Lab), <strong>Tín Phạm</strong>, <strong>Thịnh Lê</strong> cùng đội ngũ Senior Backend/DevOps Engineer của 200Lab.</td></tr>
+    <tr><td><strong>Định vị &amp; Stack giảng dạy</strong></td><td>Thiết kế riêng cho <strong>Backend Developer</strong> (dùng mẫu ứng dụng <strong>Go + Node.js + ReactJS</strong>, review bài tập qua GitHub PR, 16–20 buổi x 1.5–2h/buổi). Yêu cầu chạy local bằng <strong>Docker + Minikube</strong>; tài khoản <strong>AWS là Optional</strong> (<code>introducing.pdf</code> p12).</td></tr>
+    <tr><td><strong>Phát hiện lệch 2 đời giáo trình ngay trong ZIP!</strong></td><td>
+      • <strong>Đời cũ (18 buổi — trong <code>DevOps for Backend Developer.xlsx</code> &amp; <code>introducing.pdf</code>):</strong> Docker (B2–4) → <strong>CI/CD Jenkins + GitHooks + Blue Ocean (B5–6)</strong> → K8s Minikube (B7–12) → Prometheus/Grafana (B13–14) → EFK (B15–16) → AWS (B17–18).<br>
+      • <strong>Đời mới (20 buổi — in ở trang cuối <code>Docker Cheatsheet.pdf</code> p25 &amp; <code>K8S CHEAT SHEET.pdf</code> p29):</strong> Topic 1 Định hướng → Topic 2 Docker → Topic 3 Docker Compose → Topic 4 Prometheus &amp; Grafana → Topic 5 Fluentd → <strong>Topic 6 CI/CD GitHub Actions (đã thay Jenkins!)</strong> → Topic 7 "KUBERNESTES" <em>[lỗi chính tả gốc]</em> → Topic 8 "KUBERNESTES ON AWS".<br>
+      <em>→ Phải kiểm tra danh sách video thực tế xem bản record là Jenkins hay GitHub Actions trước khi tốn giờ mở phần CI/CD.</em>
+    </td></tr>
+  </table></div>
+</div>
+
+<h2 id="zips">2. Kiểm Toán Toàn Bộ 3 File ZIP Đã Tải Về (<code>C:\Users\DAT\Downloads\</code>)</h2>
+<div class="panel">
+  <div class="tbl"><table>
+    <tr><th>File ZIP</th><th>Dung lượng</th><th>Nội dung thực tế bên trong</th><th>Khuyến nghị xử lý (Archive Hygiene)</th></tr>
+    <tr>
+      <td><code>Tài Liệu-20261122T063905Z-1-001.zip</code></td>
+      <td><strong>116 MB</strong></td>
+      <td><strong>100% Ebook tiếng Anh — và bị nhân đôi 2 lần (<code>file.pdf</code> + <code>file(1).pdf</code>)!</strong><br>
+      Gồm 7 đầu sách: <em>I Heart Logs</em> (Jay Kreps, 59p), <em>Designing Event-Driven Systems</em> (Ben Stopford, 166p), <em>Making Sense of Stream Processing</em> (Martin Kleppmann, 183p), <em>Kafka: The Definitive Guide</em> (<strong>2017</strong>, 322p — thời ZooKeeper cũ!), <em>CKAD Study Guide</em> (2021, 289p), <em>CKA Study Guide</em> (204p), <em>AWS in Action</em> (<strong>2015</strong>, 426p — quá cũ).</td>
+      <td><span class="tag no-t">KHÔNG GIẢI NÉN VÀO REPO</span><br>Toàn bộ 7 cuốn này đều trùng lại trong Zip 2; 4 sách Kafka 2017–2019 cũ hơn Khóa 4 Kafka KRaft 2025 hiện có; sách AWS 2015 đã lỗi thời 11 năm.</td>
+    </tr>
+    <tr>
+      <td><code>Tài Liệu 2-20261122T063905Z-1-001.zip</code></td>
+      <td><strong>147 MB</strong></td>
+      <td>• <strong><code>DevOps for Backend Developer.xlsx</code></strong> (15 KB): Đề cương chính thức 18 buổi.<br>
+      • <strong><code>Docker Cheatsheet.pdf</code></strong> (25p, 3 MB) &amp; <strong><code>K8S CHEAT SHEET.pdf</code></strong> (29p, 7 MB) — do 200Lab biên soạn, copy được text (bị duplicate 2 bản trong Zip 2).<br>
+      • ~15 ebook Manning/O'Reilly: trùng 6 cuốn Zip 1 + bổ sung <em>Docker in Action</em>, <em>Core Kubernetes</em>, <em>GitOps and Kubernetes</em>, <em>Securing DevOps</em>, <em>Istio in Action</em>, <em>Terraform in Action (2021)</em>, <em>Distributed Tracing in Practice</em>, <em>Observability Engineering</em> (ảnh scan 321p), <em>Think Like a CTO</em>.</td>
+      <td><span class="tag ok-t">CHỈ LẤY 3 FILE (~10 MB)</span><br>Giữ đúng <code>DevOps for Backend Developer.xlsx</code>, <code>Docker Cheatsheet.pdf</code>, <code>K8S CHEAT SHEET.pdf</code>. Để bộ ebook nặng ~135 MB ngoài repo (chỉ mở <em>Observability Engineering</em> / <em>Docker in Action</em> sau khi có offer).</td>
+    </tr>
+    <tr>
+      <td><code>Tài Liệu 3-20261122T063905Z-1-001.zip</code></td>
+      <td><strong>5.1 MB</strong></td>
+      <td><strong>13 file Slide PDF tiếng Việt chính thức của khóa học (237 trang tổng cộng, 100% text-selectable):</strong><br>
+      <code>introducing.pdf</code> (20p), <code>lession_2.pdf</code> (25p), <code>lession_3.pdf</code> (31p), <code>lession_7.pdf</code> (16p — đặt nhầm tên, thực ra là Lesson 4 Docker Compose!), <code>lession_7-1.pdf</code> (15p), <code>lession_10.pdf</code> (8p), <code>lession_12.pdf</code> (16p), <code>lession_16.pdf</code> (21p), <code>lession_18.pdf</code> (9p), <code>lession_18_1.pdf</code> (13p), <code>lession_19.pdf</code> (13p — <strong>trùng lặp y hệt <code>18_1</code>!</strong>), <code>lession_20.pdf</code> (10p), <code>lession_22.pdf</code> (31p).</td>
+      <td><span class="tag ok-t">GIẢI NÉN GỌN (5 MB)</span><br>Khi sẵn sàng tới Gate 2, có thể giải nén vào <code>Tài Liệu/devops/200lab/</code>, đổi tên <code>lession_7.pdf → lesson_04_docker_compose.pdf</code>, xóa bản trùng <code>lession_19.pdf</code>. Có thể chạy <code>convert_pdf_to_md.py</code> (nếu thêm glob) vì 100% có lớp text!</td>
+    </tr>
+  </table></div>
+</div>
+
+<h2 id="syllabus">3. Bảng Giải Phẫu Chi Tiết 18 Buổi (<code>DevOps for Backend Developer.xlsx</code>) &amp; Map Slide Zip 3</h2>
+<div class="panel">
+  <div class="tbl"><table>
+    <tr>
+      <th>Buổi</th>
+      <th>Nhóm</th>
+      <th>Nội dung theo Đề cương Excel gốc</th>
+      <th>File Slide tương ứng trong Zip 3</th>
+      <th>Giá trị &amp; Khuyến nghị cho Đạt</th>
+    </tr>
+    <tr>
+      <td><strong>01</strong></td>
+      <td>Intro</td>
+      <td>Khai giảng, cách học tại 200Lab, định hướng &amp; chia sẻ về DevOps cho Backend.</td>
+      <td><code>introducing.pdf</code> (20p)</td>
+      <td><span class="tag muted-t">LƯỚT 10 PHÚT</span><br>Xác nhận stack Go/Node/React, chạy local Docker+Minikube, AWS Optional.</td>
+    </tr>
+    <tr>
+      <td><strong>02</strong></td>
+      <td>Docker</td>
+      <td>Lịch sử Docker, tại sao dùng Docker, Docker Architecture, Docker vs VMware, Linux FS (<code>/root,/bin,/sbin,/mnt,/tmp,/var,/proc</code>), Vagrant/VMware, SSH, chạy image có sẵn.</td>
+      <td><code>lession_2.pdf</code> (25p)<br><em>(typo: "Visualization" thay vì "Virtualization")</em></td>
+      <td><span class="tag muted-t">BỎ / LƯỚT NHANH</span><br>Trùng <code>AB15 OS</code> &amp; Dokploy Tuần 1; bỏ qua Vagrant/VMware vì Đạt đã chạy WSL2 + Docker Desktop.</td>
+    </tr>
+    <tr>
+      <td><strong>03</strong></td>
+      <td>Docker</td>
+      <td>Container, Network (<code>Host</code>/<code>Bridge</code>/<code>Overlay</code>), Volume (<code>Bind</code>/<code>Volume</code>/<code>tmpfs</code>), Dockerfile chi tiết (<code>FROM</code>/<code>ARG</code>/<code>ENV</code>/<code>RUN</code>/<code>CMD</code> vs <code>ENTRYPOINT</code>/<code>ADD</code> vs <code>COPY</code>/<code>USER</code>/<strong>Multi-Stage</strong>), Docker Hub.</td>
+      <td><code>lession_3.pdf</code> (31p)<br>+ <code>Docker Cheatsheet.pdf</code> (25p)</td>
+      <td><span class="tag tc-t">TRA CỨU (GATE 2)</span><br><code>omnipos/apps/api/Dockerfile</code> (4 khối <code>FROM</code>, BuildKit cache, non-root) đã vượt tầm Buổi 3; chỉ dùng <code>Docker Cheatsheet.pdf</code> để vá <code>apps/web/Dockerfile</code> (Node 20 → 22) và rà Network/Volume.</td>
+    </tr>
+    <tr>
+      <td><strong>04</strong></td>
+      <td>Docker</td>
+      <td>Tối ưu Layer Cache Dockerfile, Private Docker Registry, <strong>Docker Compose</strong> (FE + BE + DB), <code>env_file</code>, <code>restart</code>, <strong>Healthcheck</strong>.</td>
+      <td><code>lession_7.pdf</code> (16p)<br><em>(đặt nhầm tên file — tiêu đề trong slide là Lesson 4!)</em></td>
+      <td><span class="tag ok-t">DÙNG Ở GATE 2</span><br>Giúp nâng <code>omnipos/docker-compose.yaml</code> (hiện chỉ có Postgres) thành full stack <code>api + web + pg + redis</code>. <em>Bù bằng Dokploy W3 để học backup/restore DB!</em></td>
+    </tr>
+    <tr style="background: var(--no-soft);">
+      <td><strong>05–06</strong></td>
+      <td>CI/CD</td>
+      <td><strong>Trong Excel cũ:</strong> GitHooks + <strong>Jenkins</strong> + Docker Agent + Pipeline Multi-stage + Build/Unit Test/Deploy + <strong>Blue Ocean UI</strong>.<br><strong>Trong Cheat Sheet/Web mới:</strong> đổi sang <strong>GitHub Actions (Topic 6)</strong>.</td>
+      <td><strong>THIẾU HOÀN TOÀN</strong><br><em>(0 file slide PDF trong Zip 3)</em></td>
+      <td><span class="tag part-t">CÓ ĐIỀU KIỆN</span><br><strong>Bỏ 100% nếu video dạy Jenkins/Blue Ocean</strong> (0/215 JD yêu cầu Jenkins!). Chỉ xem nếu video thực tế là <strong>GitHub Actions</strong>; còn không thì đi thẳng Dokploy Tuần 5 viết <code>.github/workflows/ci.yml</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>07</strong></td>
+      <td>K8s</td>
+      <td>K8s là gì, mục đích, kiến trúc Master (API Server, Controller Manager, Scheduler, etcd) &amp; Worker (CRI, Kubelet, Kube-proxy), cài đặt <strong>Minikube local</strong>.</td>
+      <td><code>lession_7-1.pdf</code> (15p)</td>
+      <td><span class="tag muted-t">HOÃN → GATE 3A</span><br>Tài liệu nhập môn K8s tiếng Việt sạch, gọn, $0 cloud — để dành sau khi có offer (khuyên dùng <code>k3d</code>/<code>kind</code> nhẹ RAM hơn Minikube).</td>
+    </tr>
+    <tr>
+      <td><strong>08</strong></td>
+      <td>K8s</td>
+      <td>Lệnh <code>kubectl</code>, cấu trúc YAML, Pod, Namespace, Label, <strong>đủ 6 khái niệm mạng K8s</strong>: <code>ClusterIP</code>, <code>NodePort</code> (30000–32767), <code>LoadBalancer</code>, <code>Headless Service</code>, <code>ExternalName</code>, <strong>Ingress</strong>.</td>
+      <td><code>lession_10.pdf</code> (8p)<br><code>lession_12.pdf</code> (16p)<br>+ <code>K8S CHEAT SHEET.pdf</code> (29p)</td>
+      <td><span class="tag ok-t">HOÃN → GATE 3A (RẤT QUÝ)</span><br><strong>Bù trực tiếp lỗi mất Buổi 5 của Khóa Cao Văn Thành!</strong> <em>Lưu ý đính chính p13:</em> Headless Service vẫn có DNS (trả trực tiếp IP của từng Pod), không phải "không có DNS".</td>
+    </tr>
+    <tr>
+      <td><strong>09</strong></td>
+      <td>K8s</td>
+      <td>Workload Resources: <code>Replication Controller</code> <em>(cũ)</em>, <code>ReplicaSet</code>, <code>Deployment</code> (Rolling Update, Recreate, Canary), <code>StatefulSet</code>, <code>DaemonSet</code>, <code>Job</code>, <code>CronJob</code>.</td>
+      <td><code>lession_16.pdf</code> (21p)<br><code>lession_18.pdf</code> (9p)</td>
+      <td><span class="tag muted-t">HOÃN → GATE 3A</span><br>Đọc lướt bỏ qua <code>ReplicationController</code> (deprecated) và typo mục lục p2 của <code>lession_16</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>10–12</strong></td>
+      <td>K8s</td>
+      <td>RBAC (vs ABAC/Node Authorizer, Role/ClusterRole/Bindings/ServiceAccount), ConfigMap, Secret (Generic/TLS), Volume (<code>emptyDir</code>), PV/PVC (<code>RWO/ROX/RWX</code>), <strong>HPA Auto Scale</strong>.</td>
+      <td><code>lession_18_1.pdf</code> (13p)<br><code>lession_19.pdf</code> <em>(trùng!)</em><br><code>lession_20.pdf</code> (10p)</td>
+      <td><span class="tag muted-t">HOÃN → GATE 3A</span><br>Khái niệm chuẩn sạch hơn CodeStar ở chỗ không trộn lẫn Secret vào ConfigMap. Xóa file trùng <code>lession_19.pdf</code>.</td>
+    </tr>
+    <tr style="background: var(--ok-soft);">
+      <td><strong>13–14</strong></td>
+      <td>Monitoring</td>
+      <td><strong>Prometheus &amp; Grafana bằng Docker</strong>: gắn thư viện Prometheus vào service <strong>Go hoặc Node.js</strong> sinh Metrics (<code>Counter</code>, <code>Gauge</code>, <code>Histogram</code>, <code>Summary</code>), Database Exporter (MySQL → đổi sang <code>postgres_exporter</code>), Node Exporter, <strong>PromQL</strong>, build Dashboard Grafana, Push Gateway, Thanos.</td>
+      <td><code>lession_22.pdf</code> (p1–24 / 31p)</td>
+      <td><span class="tag ok-t">VIÊN NGỌC #1 · NHẶT NGAY Ở GATE 2</span><br><strong>Giá trị độc tôn cho Backend!</strong> Gắn <code>prom-client</code> lộ <code>/metrics</code> vào <code>omnipos/apps/api</code> + chạy Prometheus/Grafana bằng Docker Compose profile <code>--profile obs</code> (~500 MB–1 GB RAM, $0 cloud) → nâng tầm CV/demo phỏng vấn vượt bậc.</td>
+    </tr>
+    <tr>
+      <td><strong>15–16</strong></td>
+      <td>Logging</td>
+      <td>Kiến trúc Logging <strong>EFK</strong> (Elasticsearch StatefulSet + Fluentd DaemonSet + Kibana Deployment) bằng Docker và K8s.</td>
+      <td><code>lession_22.pdf</code> (p25–31 / 31p)</td>
+      <td><span class="tag no-t">BỎ CHẠY LOCAL (CHỈ ĐỌC Ý)</span><br>Elasticsearch JVM + Kibana quá nặng RAM cho máy 15.8 GB / 0.7 GB trống &amp; VPS 2 GB. <code>omnipos</code> đã có <code>nestjs-pino</code> JSON logs → dùng <code>docker logs</code> hoặc <strong>Grafana Loki</strong> nhẹ hơn nhiều.</td>
+    </tr>
+    <tr style="background: var(--no-soft);">
+      <td><strong>17–18</strong></td>
+      <td>AWS Cloud</td>
+      <td>AWS cơ bản, phân quyền IAM, dựng Kubernetes trên AWS qua AWS CLI, AWS Monitoring Dashboard. <em>(Ghi rõ <strong>Optional</strong> trong <code>introducing.pdf</code> p12.)</em></td>
+      <td><strong>THIẾU HOÀN TOÀN</strong><br><em>(0 file slide PDF trong Zip 3)</em></td>
+      <td><span class="tag no-t">BỎ</span><br>Không có slide, tốn phí AWS, 0/215 JD yêu cầu EKS.</td>
+    </tr>
+  </table></div>
+</div>
+
+<h2 id="defects">4. Tổng Hợp Điểm Mạnh Độc Đáo &amp; Lỗ Hổng Thực Tế Của Bộ 200Lab</h2>
+<div class="grid2">
+  <div class="card okc">
+    <h3>5 Điểm Mạnh Nổi Bật (Vì sao hợp Backend hơn CodeStar)</h3>
+    <ul>
+      <li><strong>Viết đúng ngôn ngữ của Backend Dev:</strong> Dùng app mẫu <strong>Node.js + Go + ReactJS</strong>, nhấn mạnh đo đạc hiệu năng từ bên trong app (<code>prom-client</code>, PromQL <code>quantile</code>, HTTP latency/error rate) thay vì chỉ quản trị hạ tầng cụm.</li>
+      <li><strong>Slide nhẹ, sạch, 100% copy/search được:</strong> Toàn bộ 13 slide chỉ nặng <strong>5.1 MB</strong> (nhẹ hơn CodeStar 330 lần!), dễ mở, dễ copy lệnh, có thể nối thẳng vào <code>convert_pdf_to_md.py</code>.</li>
+      <li><strong>Đủ mạch Networking K8s (<code>lession_12.pdf</code>):</strong> Giải thích gọn ClusterIP, NodePort, LoadBalancer, Headless, ExternalName, Ingress — lấp trọn lỗ hổng mất Buổi 5 của CodeStar.</li>
+      <li><strong>2 Cheat Sheet 200Lab cực tiện tra cứu:</strong> <code>Docker Cheatsheet.pdf</code> (25p) và <code>K8S CHEAT SHEET.pdf</code> (29p) tổng hợp đủ lệnh CLI, Dockerfile, docker-compose, kubectl.</li>
+      <li><strong>$0 chi phí cloud cho 16/18 buổi:</strong> Chạy local hoàn toàn bằng Docker + Minikube; AWS là tùy chọn (Optional).</li>
+    </ul>
+  </div>
+  <div class="card warn">
+    <h3>5 Hạn Chế &amp; Lỗi Trong Bộ 3 File ZIP</h3>
+    <ul>
+      <li><strong>Thiếu 3 nhóm slide quan trọng &amp; 0 có Lab PDF:</strong> Không có slide cho <strong>CI/CD (B5–6)</strong>, <strong>Nginx Reverse Proxy</strong>, <strong>AWS (B17–18)</strong> và không có tài liệu hướng dẫn Lab từng bước như CodeStar.</li>
+      <li><strong>Lệch đời Jenkins vs GitHub Actions:</strong> Excel cũ dạy Jenkins + Blue Ocean (0/215 JD), Cheat Sheet mới ghi GitHub Actions — phải kiểm tra lại file video thực tế.</li>
+      <li><strong>Thiếu hẳn mảng Production VPS &amp; GitOps:</strong> Không dạy DNS, <strong>HTTPS/TLS tự động (Let's Encrypt / Traefik / Caddy)</strong>, UFW firewall, backup/restore Postgres; cũng không có <strong>Helm, ArgoCD, Terraform</strong>.</li>
+      <li><strong>Lỗi chính tả / kỹ thuật nhỏ trong slide:</strong> <code>lession_12.pdf</code> p13 nói sai Headless Service "không có DNS"; <code>lession_16.pdf</code> còn dạy <code>ReplicationController</code> đã lỗi thời + typo mục lục; <code>lession_2.pdf</code> gõ nhầm "Visualization".</li>
+      <li><strong>Đóng gói ZIP cẩu thả &amp; ebook cũ:</strong> Nhân đôi toàn bộ sách trong Zip 1 (<code>(1).pdf</code>), lặp lại trong Zip 2, trùng <code>lession_18_1</code>/<code>lession_19</code>, đặt sai tên <code>lession_7.pdf</code>, sách <em>AWS in Action</em> từ 2015 và <em>Kafka</em> từ 2017 (thời ZooKeeper cũ).</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="omnipos">5. Soi Chiếu Trực Tiếp Vào <code>omnipos-finledger-hub</code> &amp; Chốt Chặn Production</h2>
+<div class="callout warn">
+  <strong>Phát hiện quyết định từ Wave 2 (<code>S03</code> — <code>env.schema.ts:45-75</code>):</strong><br>
+  Trong <code>omnipos-finledger-hub/apps/api/src/config/env.schema.ts</code> (dòng 45–75), backend của Đạt có rào chắn bảo mật cực chuẩn: khi chạy <code>NODE_ENV=production</code>, app sẽ <strong>TỪ CHỐI KHỞI ĐỘNG (crash-loop)</strong> nếu dùng JWT secret mặc định, 2 secret access/refresh trùng nhau, hoặc <strong><code>AUTH_COOKIE_SECURE !== true</code> (bắt buộc HTTPS thật!)</strong>.<br>
+  → <strong>Hệ quả:</strong> Cả 200Lab lẫn Cao Văn Thành đều KHÔNG dạy cách trỏ DNS + dựng Reverse Proxy tự cấp chứng chỉ TLS (Traefik/Caddy + Let's Encrypt) trên 1 VPS. <strong>Chỉ có <code>BAO_CAO_LO_TRINH_DEVOPS_DOKPLOY.md</code> Tuần 4 &amp; Tuần 6 mới mở khóa được cửa deploy production thật cho <code>omnipos-finledger-hub</code>!</strong>
+</div>
+
+<div class="panel">
+  <div class="tbl"><table>
+    <tr><th>Hạng mục trong <code>omnipos-finledger-hub</code></th><th>Trạng thái xác minh hiện tại trên đĩa</th><th>Nguồn giải quyết tốt nhất</th></tr>
+    <tr>
+      <td><code>apps/api/Dockerfile</code></td>
+      <td><span class="tag ok-t">ĐÃ TỐT HƠN BUỔI 3 200LAB</span><br>4 khối <code>FROM</code> (<code>base</code> + 3 stage <code>deps</code>/<code>build</code>/<code>runner</code>), <code>node:22-alpine</code>, BuildKit cache mount, musl toolchain cho <code>argon2</code>, non-root <code>USER nestjs</code>, đã verify <code>docker build</code>.</td>
+      <td>Giữ nguyên; chỉ cần nhớ inject <code>HOST=0.0.0.0</code> lúc chạy container (vì <code>main.ts:52</code> mặc định <code>127.0.0.1</code>).</td>
+    </tr>
+    <tr>
+      <td><code>apps/web/Dockerfile</code></td>
+      <td><span class="tag no-t">LỖI TIỀM ẨN · CHƯA VERIFY</span><br>Dòng 12 &amp; 39 vẫn ghim <code>FROM node:20-alpine</code> đi với <code>pnpm@11.2.2</code> — chắc chắn văng <code>ERR_UNKNOWN_BUILTIN_MODULE (node:sqlite)</code> như <code>apps/api/Dockerfile:8-11</code> đã cảnh báo!</td>
+      <td>Đổi sang <code>node:22-alpine</code> &amp; build test (15 phút, dùng 200Lab <code>Docker Cheatsheet.pdf</code> tra cứu nếu cần).</td>
+    </tr>
+    <tr>
+      <td><code>docker-compose.yaml</code></td>
+      <td><span class="tag part-t">MỚI CÓ POSTGRES (384m)</span><br>Chưa ghép <code>api</code>, <code>web</code>, <code>redis (128m)</code> và chưa có quy trình <code>pg_dump</code>/restore kiểm chứng.</td>
+      <td><strong>Dokploy Tuần 3 + 200Lab Buổi 4</strong> (<code>lession_7.pdf</code>).</td>
+    </tr>
+    <tr>
+      <td>CI/CD (<code>.github/workflows/</code>)</td>
+      <td><span class="tag no-t">CHƯA CÓ</span> (thư mục <code>.github</code> không tồn tại trong hub).</td>
+      <td><strong>Dokploy Tuần 5</strong> (GitHub Actions: lint/test + docker build + commit-SHA tag) · Chỉ xem 200Lab B5–6 nếu video là GitHub Actions.</td>
+    </tr>
+    <tr>
+      <td>Observability (Health, Logs, Metrics)</td>
+      <td><span class="tag part-t">CÓ HEALTH &amp; LOGS · THIẾU METRICS</span><br>Đã có <code>GET /health</code> (<code>@nestjs/terminus</code>) &amp; <code>nestjs-pino</code> redact auth/cookie; <strong>chưa có <code>/metrics</code></strong>.</td>
+      <td><strong>200Lab Buổi 13–14</strong>: gắn <code>prom-client</code> vào <code>apps/api</code> + profile <code>--profile obs</code> chạy Prometheus + Grafana + <code>postgres_exporter</code>.</td>
+    </tr>
+    <tr>
+      <td>HTTPS / Firewall / Live Demo URL</td>
+      <td><span class="tag no-t">CHƯA DEPLOY THẬT</span> (bị dính deal-breaker <code>evidence_packet:289</code> &amp; khóa bởi <code>env.schema.ts:71-75</code>).</td>
+      <td><strong>Dokploy Tuần 4 &amp; Tuần 6</strong> trên 1 VPS ≥ 2 GB RAM (~$4–6/tháng).</td>
+    </tr>
+  </table></div>
+</div>
+
+<h2 id="cherry">6. Bảng Lọc Hành Động Riêng Cho 200Lab (Chỉ Dùng ~20%, Cắt Gọn ~80%)</h2>
+<div class="panel">
+  <div class="tbl"><table>
+    <tr><th>Phân nhóm</th><th>Nội dung 200Lab</th><th>Thời lượng</th><th>Khi nào làm &amp; Lưu ý thực thi</th></tr>
+    <tr>
+      <td><span class="tag ok-t">KEEP (NHẶT NGAY Ở GATE 2)</span></td>
+      <td><strong>Buổi 13–14: Prometheus &amp; Grafana (Docker mode)</strong> + <code>lession_22.pdf</code> p1–24</td>
+      <td>4–6 giờ</td>
+      <td>Sau khi xong <code>K4 Problems &amp; Patterns</code>. Gắn <code>prom-client</code> vào <code>omnipos/apps/api</code>, đổi <code>mysqld_exporter</code> → <code>postgres_exporter</code>, đặt trong Compose profile <code>--profile obs</code> để tắt khi không test (giữ RAM an toàn).</td>
+    </tr>
+    <tr>
+      <td><span class="tag tc-t">REFERENCE (TRA CỨU Ở GATE 2)</span></td>
+      <td><strong><code>Docker Cheatsheet.pdf</code> (25p)</strong> + lướt nhanh <strong>Buổi 3–4</strong> (<code>lession_3.pdf</code>, <code>lession_7.pdf</code>)</td>
+      <td>1–2 giờ</td>
+      <td>Không xem video dài từ đầu vì <code>apps/api/Dockerfile</code> đã vượt chuẩn Buổi 3. Dùng để sửa <code>apps/web/Dockerfile</code> và hoàn thiện <code>compose.yaml</code>.</td>
+    </tr>
+    <tr>
+      <td><span class="tag part-t">CONDITIONAL (KIỂM TRA VIDEO)</span></td>
+      <td><strong>Buổi 5–6: CI/CD</strong></td>
+      <td>0h hoặc 2–3h</td>
+      <td>Mở folder video kiểm tra: <strong>nếu là Jenkins/Blue Ocean → BỎ 100%</strong>; nếu là bản mới <strong>GitHub Actions</strong> → xem 1.75x để viết <code>.github/workflows/ci.yml</code> song song Dokploy Tuần 5.</td>
+    </tr>
+    <tr>
+      <td><span class="tag part-t">DEFER → GATE 3A (HẬU-OFFER)</span></td>
+      <td><strong>Buổi 7–12: Kubernetes Core + Networking</strong> (<code>lession_7-1, 10, 12, 16, 18, 18_1, 20</code> + <code>K8S CHEAT SHEET.pdf</code>)</td>
+      <td>~2–3 tuần (sau offer)</td>
+      <td>Chạy bằng <strong><code>k3d</code> hoặc <code>kind</code></strong> thay vì Minikube nặng RAM (và chỉ chạy trên máy ≥ 24–32 GB RAM hoặc tắt hết app khác). Bỏ <code>ReplicationController</code>, sửa hiểu nhầm Headless DNS p13.</td>
+    </tr>
+    <tr>
+      <td><span class="tag no-t">DROP VĨNH VIỄN</span></td>
+      <td><strong>Buổi 1–2</strong> (Vagrant/VMware), <strong>Buổi 15–16</strong> (EFK local), <strong>Buổi 17–18</strong> (AWS EKS), <strong>~250 MB ebook trùng/cũ</strong></td>
+      <td>0 giờ</td>
+      <td>Trùng <code>AB15</code>/<code>K4 KRaft</code>, ngốn 4–8+ GB RAM hoặc tốn tiền AWS với 0/215 JD yêu cầu EKS/EFK.</td>
+    </tr>
+  </table></div>
+</div>
+
+<h2 id="ultra">7. Kiểm Định <code>--ultra</code> (Wave 2: 5 Candidates + Kongming Verifier)</h2>
+<div class="callout">
+  <strong>Minh bạch cấu hình thực thi (Model-tier note):</strong> Do runtime không hỗ trợ pin model ID riêng (<code>fable</code> / <code>gpt-6-astra</code>), Wave 2 chạy theo chế độ <strong>same-tier best-of-5</strong> (5 mẫu <code>Explore</code> độc lập song song + 1 lượt kiểm định &amp; tư vấn <code>kongming</code> trên cùng tier mạnh nhất của phiên), kết hợp tự kiểm chứng trực tiếp 3 file ZIP, file mã nguồn workspace và <code>200lab.io</code>.
+</div>
+
+<details open>
+  <summary>Bảng điểm Rubric 5 ứng viên ẩn danh Wave 2 (A–E) &amp; Union Finalizer (28/32 kept · 12 single-candidate gems)</summary>
+  <div class="tbl" style="margin-top:10px;"><table>
+    <tr><th>Ứng viên (ẩn danh)</th><th>Độ phủ (/20)</th><th>Bằng chứng (/20)</th><th>Phân tích 1-1 (/20)</th><th>Trung thực Gap (/20)</th><th>Tổng (/80)</th><th>Phát hiện độc nhất được cứu vào Union</th></tr>
+    <tr><td><strong>Candidate B</strong></td><td>19</td><td>19</td><td>19</td><td>18</td><td><strong>75 (#1)</strong></td><td>Chốt chặn <code>env.schema.ts:71-75</code> (bắt buộc HTTPS → chỉ Dokploy mở khóa được); khả năng mở rộng <code>convert_pdf_to_md.py:19</code> cho PDF text của 200Lab.</td></tr>
+    <tr><td><strong>Candidate A</strong></td><td>18</td><td>16</td><td>19</td><td>18</td><td><strong>71 (#2)</strong></td><td>Chỉ ra 200Lab B8 (<code>lession_12.pdf</code>) lấp đúng lỗ hổng mất Buổi 5 của CodeStar + đề xuất chỉ giải nén ~10 MB lõi thay vì 250 MB ebook trùng.</td></tr>
+    <tr><td><strong>Candidate D</strong></td><td>19</td><td>14</td><td>19</td><td>18</td><td><strong>70 (#3)</strong></td><td>Chứng minh <code>apps/api/Dockerfile</code> vượt Buổi 3, phát hiện NestJS sprint đã bỏ <code>#176</code>/<code>#113–119</code>, sách Kafka 2017 lỗi thời ZooKeeper, gợi ý đổi Minikube → <code>k3d</code>/<code>kind</code>.</td></tr>
+    <tr><td><strong>Candidate C</strong></td><td>17</td><td>17</td><td>18</td><td>17</td><td><strong>69 (#4)</strong></td><td>Xác minh máy WSL2 có <code>8 cores</code> (<code>k2_lesson_04:479</code> → khoanh vùng nghẽn ở RAM chứ không phải CPU) và đúng 6/215 JD kết hợp Node + Go.</td></tr>
+    <tr><td><strong>Candidate E</strong></td><td>18</td><td>17</td><td>16</td><td>17</td><td><strong>68 (#5)</strong></td><td>Liên kết deal-breaker <code>evidence_packet:289</code> (<em>"không deploy thật"</em>), <code>interview-bank/README.md</code> chưa có mục DevOps, phát hiện 4 khối <code>FROM</code> ở <code>apps/api/Dockerfile</code> &amp; file stub gốc <code>package.json</code>.</td></tr>
+  </table></div>
+  <p class="muted" style="margin-top:10px;"><strong>4 điểm bị Kongming loại bỏ/hiệu đính (Dropped 4/32):</strong> (D01–D02) Các mức học phí ước đoán từ trang trung gian (~10M / ~1.89M VNĐ) chưa xác minh được trên checkout chính thức của <code>200lab.io</code> và không còn ảnh hưởng vì Đạt đã có sẵn 3 file ZIP; (D03–D04) Hai nhận định chưa kiểm chứng được trong sandbox chỉ đọc của ứng viên D (<code>advance-be/.github/workflows/</code> &amp; git remote drift). Số liệu 215 JD cũng được Kongming đếm lại chính xác: <strong>AWS = 18/215 (8.4%), Cloud+AWS = 20/215 (9.3%, 0 EKS), Docker = 10/215, CI/CD = 7/215 (0 Jenkins), K8s = 3/215 (1.4%), Terraform = 1/215</strong>.</p>
+</details>
+
+<p class="receipt">ultra: union=28/32 single_candidate_only=12 · wave=2 (200Lab DevOps for Backend Developer) · verifier + advice: kongming · generated: 2026-11-22</p>
+</main>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const saved = localStorage.getItem('scout-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  document.getElementById('themeToggle').addEventListener('click', function(){
+    const cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('scout-theme', next);
+  });
+})();
+</script>
+</body>
+</html>

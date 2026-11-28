@@ -1,0 +1,26 @@
+# report	pdf	html	format	date	kind - written by generate-pdf.mjs, do not edit
+	output/cv-ngo-quoc-dat.pdf	output/cv-ngo-quoc-dat.html	a4	2026-10-22	cv
+	output/test-jake.pdf	output/test-jake.html	a4	2026-10-23	cv
+	output/CV_Ngo_Quoc_Dat_Fullstack_VOIP24H.pdf	output/cv-ngo-quoc-dat-voip24h-vi.html	a4	2026-11-02	cv
+	output/CV_Ngo_Quoc_Dat_Fullstack_VOIP24H_EN.pdf	output/cv-ngo-quoc-dat-voip24h-en.html	a4	2026-11-02	cv
+	output/CV_Ngo_Quoc_Dat_Fullstack_Developer_v2.pdf	output/cv-ngo-quoc-dat-master-vi.html	a4	2026-11-03	cv
+	output/CV_Ngo_Quoc_Dat_Frontend_Onnuri_Innotec.pdf	output/cv-ngo-quoc-dat-onnuri-innotec-vi.html	a4	2026-11-04	cv
+	output/CV_Ngo_Quoc_Dat_Frontend_Onnuri_Innotec_EN.pdf	output/cv-ngo-quoc-dat-onnuri-innotec-en.html	a4	2026-11-04	cv
+	output/cv-ngo-quoc-dat-002-fiducia-2026-11-09.pdf	output/cv-ngo-quoc-dat-002-fiducia.html	a4	2026-11-09	cv
+002	output/CV_Ngo_Quoc_Dat_Frontend_Fiducia.pdf	output/cv-ngo-quoc-dat-fiducia-vi.html	a4	2026-11-09	cv
+	output/CV_Ngo_Quoc_Dat_Frontend_Fiducia_EN.pdf	output/cv-ngo-quoc-dat-fiducia-en.html	a4	2026-11-09	cv
+	output/CV_Ngo_Quoc_Dat_Fullstack_TAT.pdf	output/cv-ngo-quoc-dat-tat-vi.html	a4	2026-11-11	cv
+	output/CV_Ngo_Quoc_Dat_Fullstack_TAT_EN.pdf	output/cv-ngo-quoc-dat-tat-en.html	a4	2026-11-11	cv
+	output/CV_Ngo_Quoc_Dat_FullStack_InnovexAI_EN.pdf	output/cv-ngo-quoc-dat-innovexai-en.html	a4	2026-11-11	cv
+	output/CV_Ngo_Quoc_Dat_Fullstack_TON.pdf	output/cv-ngo-quoc-dat-toncorp-vi.html	a4	2026-11-12	cv
+	output/CV_Ngo_Quoc_Dat_Frontend_Vietry.pdf	output/cv-ngo-quoc-dat-vietry-vi.html	a4	2026-11-12	cv
+	output/cv-ngo-quoc-dat-lien-a.pdf	output/cv-ngo-quoc-dat-lien-a.html	a4	2026-11-13	cv
+	output/cv-ngo-quoc-dat-sea-english.pdf	output/cv-ngo-quoc-dat-sea-english.html	a4	2026-11-13	cv
+	output/cv-ngo-quoc-dat-etp-tesol-2026-11-16.pdf	output/cv-ngo-quoc-dat-etp-tesol.html	a4	2026-11-16	cv
+003	output/cv-ngo-quoc-dat-003-rfid-iot-quan9.pdf	output/cv-ngo-quoc-dat-003-rfid-iot-quan9.html	a4	2026-11-18	cv
+	output/cv-ngo-quoc-dat-mtc-group-2026-11-23.pdf	output/cv-ngo-quoc-dat-mtc-group.html	a4	2026-11-23	cv
+	output/CV_Ngo_Quoc_Dat_Fullstack_MTC_Group.pdf	output/cv-ngo-quoc-dat-mtc-group-1page.html	a4	2026-11-23	cv
+	output/cv-ngo-quoc-dat-hemidi-2026-11-23.pdf	output/cv-ngo-quoc-dat-hemidi.html	a4	2026-11-23	cv
+	output/cv-ngo-quoc-dat-sofin-2026-11-24.pdf	output/cv-ngo-quoc-dat-sofin.html	a4	2026-11-24	cv
+	output/CV_Ngo_Quoc_Dat_Fullstack_JavaScript_Developer.pdf	output/cv-ngo-quoc-dat-sofin.html	a4	2026-11-24	cv
+004	output/cv-ngo-quoc-dat-004-marketenterprise-vietnam-2026-11-27.pdf	output/cv-ngo-quoc-dat-004-marketenterprise-vietnam.html	a4	2026-11-27	cv

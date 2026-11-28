@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hợp Đồng Hành Động Ngay (22/11/2026) — Brainstorm --ultra --advice</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #edf1f6;
+  --fg: #171c26;
+  --muted: #586274;
+  --line: #d6dde7;
+  --accent: #1c5ba6;
+  --accent-soft: #e5effb;
+  --ok: #177546;
+  --ok-soft: #e1f3ea;
+  --warn: #935507;
+  --warn-soft: #fdf1dc;
+  --danger: #a8322a;
+  --danger-soft: #fae5e3;
+  --violet: #623ba8;
+  --violet-soft: #efe7fa;
+  --teal: #0b6d78;
+  --teal-soft: #dff1f3;
+  --shadow: 0 2px 10px rgba(23, 28, 38, 0.05);
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101319;
+    --surface: #181c24;
+    --surface-2: #212632;
+    --fg: #e8ecf3;
+    --muted: #9da7b8;
+    --line: #303847;
+    --accent: #82b2f5;
+    --accent-soft: #1c2a40;
+    --ok: #59cc92;
+    --ok-soft: #152b20;
+    --warn: #ebb059;
+    --warn-soft: #312512;
+    --danger: #f2887d;
+    --danger-soft: #361b1a;
+    --violet: #c1a0f7;
+    --violet-soft: #281e3d;
+    --teal: #51d0d9;
+    --teal-soft: #133136;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101319;
+  --surface: #181c24;
+  --surface-2: #212632;
+  --fg: #e8ecf3;
+  --muted: #9da7b8;
+  --line: #303847;
+  --accent: #82b2f5;
+  --accent-soft: #1c2a40;
+  --ok: #59cc92;
+  --ok-soft: #152b20;
+  --warn: #ebb059;
+  --warn-soft: #312512;
+  --danger: #f2887d;
+  --danger-soft: #361b1a;
+  --violet: #c1a0f7;
+  --violet-soft: #281e3d;
+  --teal: #51d0d9;
+  --teal-soft: #133136;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 15px/1.62 var(--font);
+  padding: 0 16px 72px;
+}
+main { max-width: 1060px; margin: 0 auto; padding-top: 22px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+h1 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); line-height: 1.18; margin: 8px 0; letter-spacing: -0.015em; }
+h2 {
+  font-size: 1.24rem;
+  margin: 38px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 1rem; margin: 16px 0 8px; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 20px; }
+li { margin: 5px 0; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.meta-line { font: 600 0.75rem/1.4 var(--mono); color: var(--muted); }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  font: 600 0.76rem var(--mono);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 18px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
+  backdrop-filter: blur(6px);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.nav-pills a {
+  font: 600 0.78rem var(--font);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+}
+.nav-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ok);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.alert-stop {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--fg);
+  font-size: 0.92rem;
+}
+.alert-stop strong { color: var(--danger); }
+.disclosure {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  font: 600 0.72rem/1.35 var(--mono);
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.t-ok { background: var(--ok-soft); color: var(--ok); }
+.t-accent { background: var(--accent-soft); color: var(--accent); }
+.t-warn { background: var(--warn-soft); color: var(--warn); }
+.t-danger { background: var(--danger-soft); color: var(--danger); }
+.t-violet { background: var(--violet-soft); color: var(--violet); }
+.t-teal { background: var(--teal-soft); color: var(--teal); }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+.kpi .label { font-size: 0.74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.kpi .val { font: 700 1.18rem/1.3 var(--mono); margin: 4px 0 2px; }
+.kpi .sub { font-size: 0.8rem; color: var(--muted); }
+.kpi.ok { border-top: 3px solid var(--ok); }
+.kpi.accent { border-top: 3px solid var(--accent); }
+.kpi.warn { border-top: 3px solid var(--warn); }
+.kpi.violet { border-top: 3px solid var(--violet); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 12px 0;
+  box-shadow: var(--shadow);
+}
+.card.ok-tint { border-left: 4px solid var(--ok); }
+.card.accent-tint { border-left: 4px solid var(--accent); }
+.card.warn-tint { border-left: 4px solid var(--warn); }
+.card.danger-tint { border-left: 4px solid var(--danger); }
+.card.violet-tint { border-left: 4px solid var(--violet); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  margin: 12px 0;
+  box-shadow: var(--shadow);
+}
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 11px; border-bottom: 1px solid var(--line); }
+th {
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+tr:last-child td { border-bottom: none; }
+tr.highlight-row td { background: color-mix(in srgb, var(--ok-soft) 55%, var(--surface)); }
+td.mono { font-family: var(--mono); font-size: 0.82rem; }
+
+.svg-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 14px 0;
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+.svg-box svg { display: block; width: 100%; height: auto; min-width: 720px; }
+svg text { font-family: var(--font); fill: var(--fg); }
+svg .mono-svg { font-family: var(--mono); }
+svg .muted-svg { fill: var(--muted); }
+
+/* Interactive Action Checklists */
+.head-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.progress-pill {
+  font: 700 0.76rem var(--mono);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.chk-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+.chk-item:last-child { border-bottom: none; }
+.chk-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ok);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.chk-item.done { opacity: 0.56; text-decoration: line-through; }
+
+.cmd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 6px 0;
+  font: 500 0.81rem/1.45 var(--mono);
+  overflow-x: auto;
+}
+.copy-btn {
+  flex: 0 0 auto;
+  font: 600 0.72rem var(--mono);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+}
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.receipt {
+  margin-top: 26px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px dashed var(--line);
+  background: var(--surface-2);
+  font: 600 0.83rem/1.5 var(--mono);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.related-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.related-links a {
+  font: 600 0.76rem var(--mono);
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="topbar">
+  <div class="meta-line">AK:BRAINSTORM · --ULTRA · --ADVICE · --HTML · 22/11/2026 · WINNER: CANDIDATE B (1/5)</div>
+  <div class="top-actions">
+    <button class="btn" id="resetBtn" type="button">Reset Checklist</button>
+    <button class="btn" id="themeBtn" type="button">Sáng / Tối</button>
+  </div>
+</div>
+
+<section class="hero">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <span class="tag t-ok">HÀNH ĐỘNG NGAY TỐI NAY (30 PHÚT)</span>
+    <span class="tag t-accent">TUẦN 1 BẤT BIẾN: ĐÓNG 100% COURSE 1</span>
+    <span class="tag t-violet">KONGMING ADVICE: GO</span>
+    <span class="tag t-teal">RAM MÁY NHÀ: 16.72 GB TRỐNG</span>
+  </div>
+  <h1>Hợp Đồng Hành Động Ngay — 22/11/2026 (<code>advance-be</code> + <code>omnipos-finledger-hub</code>)</h1>
+  <p style="color:var(--muted);margin:0;">
+    <strong>Phản biện thẳng kiểu CTO:</strong> (1) Course 1 đã xong <strong>~85%</strong> (<code>AB1–AB7</code>, <code>AB12</code>, <code>AB14</code> đều đã xong — chỉ còn đúng <strong>3.5 buổi</strong>: <code>AB15</code> + <code>AB16</code>) và PC nhà đang trống <strong>16.72 GB / 31.84 GB RAM</strong>; (2) <strong>KHÔNG cần chờ trả lời 3 ẩn số mới bắt đầu</strong> — cả 5 buổi Tuần 1 hoàn toàn bất biến dù lịch PV là 2 tuần hay 6 tuần.
+  </p>
+  <div class="alert-stop">
+    <strong>Lời nhắc chống "Report-Hell" từ <code>kongming</code> (<code>--advice</code>):</strong> Đã 11 ngày (từ 11/11) chưa sửa dòng lab nào vì đọc kế hoạch — tối nay đóng tab này sau 2 phút, xóa dấu <code>}</code> ở <code>my-solution.mjs:47</code>, nói miệng 20 phút <code>NestJS DI</code>, rồi đi ngủ để mai đánh thẳng Buổi 1. <strong>Đóng băng mọi brainstorm chiến lược mới trong 7 ngày tới.</strong>
+  </div>
+  <div class="disclosure">
+    <strong>Minh bạch <code>--ultra</code> &amp; <code>--advice</code>:</strong> Lượt <code>--ultra</code> là <em>same-tier best-of-5</em> (5 ứng viên đọc-chỉ độc lập + chấm ẩn danh theo rubric 5 tiêu chí trên cùng tầng model), xuất nguyên bản thắng duy nhất (<strong>Candidate B / Slot 1 of 5</strong>), không trộn; cố vấn <code>--advice</code> (Checkpoint 1 &amp; 2 qua <code>kongming</code>) chạy trên cùng model khả dụng của runtime (không ghim được Fable/Astra).
+  </div>
+  <div class="related-links">
+    <a href="brainstorm-261122-devops-200lab-timing-ultra.html">↗ Hợp đồng chiến lược 200Lab đã chốt</a>
+    <a href="scout-261112-1111-study-acceleration-ultra.html">↗ Lộ trình tăng tốc 12/11</a>
+    <a href="../../interview-bank/index.html">↗ Mở Interview Bank Local</a>
+  </div>
+</section>
+
+<nav class="nav-pills" aria-label="Mục lục nhanh">
+  <a href="#sec-tonight">1. Tối nay làm đúng 3 việc</a>
+  <a href="#sec-disk">2. Sự thật trên đĩa</a>
+  <a href="#sec-flow">Sơ đồ 5 tuần</a>
+  <a href="#sec-contract">3. Contract &amp; Gates</a>
+  <a href="#sec-tradeoffs">4. So sánh PA-A/B/C</a>
+  <a href="#sec-schedule">5. Lịch từng buổi</a>
+  <a href="#sec-u123">6. Trả lời 1 dòng (U1–U3)</a>
+  <a href="#sec-appendix">Phụ lục A–E &amp; Advice</a>
+</nav>
+
+<div class="kpi-grid">
+  <div class="kpi ok">
+    <div class="label">Tối nay (CN 22/11)</div>
+    <div class="val">30 phút gọn</div>
+    <div class="sub">0 nhánh rẽ · 0 setup · làm xong đi ngủ</div>
+  </div>
+  <div class="kpi accent">
+    <div class="label">Đuôi Course 1 thật sự</div>
+    <div class="val">3.5 buổi</div>
+    <div class="sub">AB15 (1.5b) + AB16 (2b) + rà AB8</div>
+  </div>
+  <div class="kpi violet">
+    <div class="label">RAM PC nhà (Live 22/11)</div>
+    <div class="val">16.72 GB free</div>
+    <div class="sub">Tổng 31.84 GB (DESKTOP-GGTJL2T)</div>
+  </div>
+  <div class="kpi warn">
+    <div class="label">Làn PV cố định / ngày</div>
+    <div class="val">20 phút/ngày</div>
+    <div class="sub">Vá thẳng DI · JwtStrategy · BullMQ</div>
+  </div>
+</div>
+
+<!-- SECTION 1: TONIGHT -->
+<h2 id="sec-tonight">1. TL;DR 10 giây: Tối nay (CN 22/11) làm đúng 3 việc này — KHÔNG cần nghĩ thêm!</h2>
+<div class="card ok-tint">
+  <div class="head-row">
+    <strong>Checklist Chặng 0 Tối Nay (30 phút · tích xong là đóng máy đi ngủ)</strong>
+    <span class="progress-pill" id="tonightProgress">0 / 4 xong</span>
+  </div>
+  <ul class="chk-list">
+    <li class="chk-item">
+      <input type="checkbox" data-chk="t-1">
+      <div><strong>2 phút — Đóng sổ 100% Bài 06 Redis:</strong> Mở <a href="../../labs/lesson-06-redis/my-solution.mjs">my-solution.mjs</a> (<code>#L47</code>), xóa đúng 1 dấu <code>}</code> thừa ở chuỗi <code>`A34_S012C} ${token}`</code> → Lưu file.</div>
+    </li>
+    <li class="chk-item">
+      <input type="checkbox" data-chk="t-2">
+      <div><strong>5–10 phút — Chốt sổ AB13 + giữ đúng luật Video-first:</strong> Đọc đúng <strong>8 dòng SOLID/DIP</strong> ở <a href="../../Tài%20Liệu/advanced_backend/13.%20Clean%20Code.md">13. Clean Code.md</a> (<code>#L140-L147</code>). <em>(Mở xem qua <a href="../../labs/k2-lesson-04-caching/hw/token-bucket.lua">token-bucket.lua</a> chỉ nếu đã xem video K3-04; chưa xem video thì để sang Buổi 1 Thứ 2 23/11 theo đúng Chặng 0 &amp; lời khuyên <code>kongming</code>).</em></div>
+    </li>
+    <li class="chk-item">
+      <input type="checkbox" data-chk="t-3">
+      <div><strong>20 phút — Bật Luồng Phỏng Vấn cố định mỗi ngày (#1):</strong> Mở <a href="../../interview-bank/index.html">interview-bank/index.html</a> → chọn cụm vừa rớt Mid <strong><code>NestJS DI</code></strong> (Provider, Scope, Circular Dependency, Custom Token) → tự nói thành tiếng lời giải trong 2 phút/câu.</div>
+    </li>
+    <li class="chk-item">
+      <input type="checkbox" data-chk="t-4">
+      <div><strong>3 phút cuối tối — Giải luôn U3:</strong> Mở thư mục video 200Lab <code>B5–B6</code> (trong ổ video của Đạt, <em>không phải Zip 3</em>), liếc tên bài xem là <strong>GitHub Actions</strong> hay <strong>Jenkins</strong>.</div>
+    </li>
+  </ul>
+</div>
+
+<!-- SECTION 2: DISK TRUTH -->
+<h2 id="sec-disk">2. Trạng thái thật trên đĩa (Đã tự kiểm chứng 22/11 — cắt gọn ẩn số cũ)</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Hạng mục</th>
+        <th style="width:54%;">Thực tế đã xác minh trên máy (22/11/2026)</th>
+        <th style="width:24%;">Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Chiến lược DevOps đã chốt</strong></td>
+        <td>Dokploy &amp; CodeStar K8s = <strong>BỎ</strong>. <strong>200Lab</strong> = <strong>KHÓA</strong>, tách <strong>Block 1</strong> (<code>B1–B4</code>, <code>B5–B6</code> [bỏ nếu Jenkins → viết GH Actions], <code>B13–B14</code> + HTTPS &amp; <code>pg_dump</code>) và <strong>Block 2</strong> (<code>B7–B12</code> K8s, <code>B15–B16</code> EFK, <code>B17–B18</code> EKS = <strong>sau khi có offer</strong>) — <a href="brainstorm-261122-devops-200lab-timing-ultra.html">brainstorm-261122-devops-200lab-timing-ultra.html</a>.</td>
+        <td><span class="tag t-ok">Không tranh luận lại</span></td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>RAM máy nhà (<code>DESKTOP-GGTJL2T</code>)</strong></td>
+        <td><strong><code>31.84 GB</code> tổng / <code>16.72 GB</code> TRỐNG (47% tải)</strong>. Số <code>15.8 GB / 0.7 GB free</code> ở <a href="../../docs/omnipos-finledger-hub/architecture-evolution.md">architecture-evolution.md</a> (<code>#L239-L266</code>) chỉ là laptop công ty.</td>
+        <td><span class="tag t-ok">Hết nút thắt RAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>Course 1 — ĐÃ XONG 100%</strong></td>
+        <td><code>AB1–AB3</code>, <code>AB4</code> (<code>labs/lesson-04-codebase-structure/</code>), <code>AB5</code> (<code>labs/lesson-05-networking/</code>, <a href="vibe-261111-lesson-05-networking.html">vibe-261111-lesson-05-networking.html</a>), <code>AB6</code> (5/5 H1–H5, <a href="../handoffs/lesson-06-redis-practice-done-next-k3-l04-20261110-1720.md">handoff L06</a>), <code>AB7</code>, <strong><code>AB12</code> Transaction</strong>, <strong><code>AB14</code> Locking</strong> (Stages 0–8 + 5/5 Prisma, <a href="../handoffs/lesson-14-completed-start-lesson-07-20261030-1130.md">handoff L14</a>).</td>
+        <td><span class="tag t-danger">Cấm học lại</span></td>
+      </tr>
+      <tr>
+        <td><strong>Course 1 — CẮT / HOÃN</strong></td>
+        <td><code>AB9</code> (trống), <code>AB10</code> (86 B), <code>AB11</code> Regex (hoãn), <code>AB13</code> Clean Code (chỉ đọc dòng <code>140–147</code> SOLID/DIP) — <a href="scout-261112-1111-study-acceleration-ultra.html">scout-261112</a>.</td>
+        <td>Bỏ qua toàn bộ phần còn lại</td>
+      </tr>
+      <tr>
+        <td><strong>Course 1 — ĐANG MỞ / CÒN ĐUÔI</strong></td>
+        <td><code>AB8 Security</code> (đã có sổ tay đọc kèm video <a href="../../reports/advanced_backend/lesson_08_security_teacher_guide.html">lesson_08_security_teacher_guide.html</a>, chưa có lab — khớp lỗi rớt <code>JwtStrategy</code>); <strong><code>AB15 OS</code></strong> (1.5 buổi, <a href="../../Tài%20Liệu/advanced_backend/15.%20Operating%20System.md">15. Operating System.md</a>); <strong><code>AB16 Integration</code></strong> (2 buổi, <a href="../../Tài%20Liệu/advanced_backend/16.%20Integration.md">16. Integration.md</a>).</td>
+        <td><span class="tag t-accent">Dọn sạch trong Tuần 1</span></td>
+      </tr>
+      <tr>
+        <td><strong>Artifact chờ chạy sẵn</strong></td>
+        <td><a href="../../labs/lesson-06-redis/my-solution.mjs">my-solution.mjs</a> (<code>#L47</code> thừa <code>}</code>), <a href="../../labs/k2-lesson-04-caching/hw/token-bucket.lua">token-bucket.lua</a> (<code>__1__..__8__</code> chưa điền, chấm bằng <a href="../../labs/k2-lesson-04-caching/hw-check.sh">hw-check.sh</a>), <a href="../../interview-bank/index.html">interview-bank/index.html</a> (sẵn sàng).</td>
+        <td>Chốt tối nay &amp; Buổi 1</td>
+      </tr>
+      <tr>
+        <td><strong>Nợ kỹ thuật <code>omnipos-finledger-hub</code></strong></td>
+        <td>Bug <code>node:20-alpine</code> + <code>pnpm@11.2.2</code> tại <a href="../../omnipos-finledger-hub/apps/web/Dockerfile">apps/web/Dockerfile</a> (<code>#L12, L39</code>); <a href="../../omnipos-finledger-hub/docker-compose.yaml">docker-compose.yaml</a> (<code>#L1-L13</code>) mới có PG <code>384m</code>; chưa có <code>.github/</code> &amp; <code>/metrics</code>; <a href="../../omnipos-finledger-hub/apps/api/src/config/env.schema.ts">env.schema.ts</a> (<code>#L71-L75</code>) ép <code>AUTH_COOKIE_SECURE=true</code> ở production.</td>
+        <td>Làm ở 200Lab Block 1 (sau Tuần 1)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- INLINE SVG #1: EXECUTION WORKFLOW DIAGRAM -->
+<h2 id="sec-flow">Sơ đồ thực thi 5 tuần: Tối nay → Tuần 1 Bất Biến → Ngã rẽ Ngày 5</h2>
+<div class="svg-box">
+  <svg viewBox="0 0 980 375" role="img" aria-labelledby="execTitle execDesc">
+    <title id="execTitle">Luồng thực thi 5 tuần PA-A: Chặng 0 tối nay, Chặng 1 Tuần 1 bất biến, Ngã rẽ Ngày 5 chọn PA2 hoặc PA3</title>
+    <desc id="execDesc">Bắt đầu từ Chặng 0 tối 22/11 (30 phút không cần chờ ẩn số), đi vào Chặng 1 Tuần 1 (5 buổi đóng sạch AB8 Security, token-bucket.lua, AB15 OS, AB16 Integration). Tối Ngày 5 (28/11) rẽ 1 lần duy nhất theo U1 sang Nhánh PA2 nếu phỏng vấn trong 3 tuần hoặc Nhánh PA3 nếu còn 4 đến 6 tuần. Làn song song 20 phút mỗi ngày trên interview-bank chạy xuyên suốt để vá NestJS DI, JwtStrategy, BullMQ và 5 lỗ hổng ngoài slide.</desc>
+    <defs>
+      <marker id="arOk" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#177546" />
+      </marker>
+      <marker id="arAc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c5ba6" />
+      </marker>
+      <marker id="arVi" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#623ba8" />
+      </marker>
+    </defs>
+
+    <!-- Chặng 0 -->
+    <rect x="14" y="42" width="192" height="170" rx="12" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+    <text x="26" y="64" font-size="11" font-weight="700" class="mono-svg" fill="var(--ok)">CHẶNG 0 · TỐI NAY 22/11</text>
+    <text x="26" y="84" font-size="14" font-weight="700">30 phút khởi động</text>
+    <text x="26" y="106" font-size="11.5">1. Sửa } my-solution.mjs:47</text>
+    <text x="26" y="124" font-size="11.5">2. Đọc 8 dòng DIP (AB13)</text>
+    <text x="26" y="142" font-size="11.5">3. 20p nói miệng NestJS DI</text>
+    <text x="26" y="160" font-size="11.5">4. 3p liếc video 200Lab B5-6</text>
+    <text x="26" y="196" font-size="10.5" class="mono-svg" fill="var(--ok)">0 NHÁNH RẼ · 0 SETUP</text>
+
+    <line x1="206" y1="127" x2="238" y2="127" stroke="#177546" stroke-width="2.2" marker-end="url(#arOk)"/>
+
+    <!-- Chặng 1 -->
+    <rect x="242" y="42" width="248" height="170" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="254" y="64" font-size="11" font-weight="700" class="mono-svg" fill="var(--accent)">CHẶNG 1 · TUẦN 1 (23–28/11)</text>
+    <text x="254" y="84" font-size="14" font-weight="700">Đóng 100% Course 1 (5 buổi)</text>
+    <text x="254" y="106" font-size="11.5">• B1: Rà AB8 + xanh token-bucket.lua</text>
+    <text x="254" y="124" font-size="11.5">• B2: AB15 OS Tr.10–31 (OOM/IO)</text>
+    <text x="254" y="142" font-size="11.5">• B3: AB15 Tr.43–46 + Slide 47 HW</text>
+    <text x="254" y="160" font-size="11.5">• B4–B5: AB16 HMAC + IPN Idempotent</text>
+    <text x="254" y="196" font-size="10.5" class="mono-svg" fill="var(--accent)">BẤT BIẾN · 0 CÔNG THỪA</text>
+
+    <line x1="490" y1="127" x2="522" y2="127" stroke="#1c5ba6" stroke-width="2.2" marker-end="url(#arAc)"/>
+
+    <!-- Decision Diamond -->
+    <polygon points="574,77 624,127 574,177 524,127" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"/>
+    <text x="574" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">NGÀY 5</text>
+    <text x="574" y="138" text-anchor="middle" font-size="10.5" font-weight="700">Check U1</text>
+
+    <!-- Branch PA2 -->
+    <path d="M 624 127 L 650 127 L 650 74 L 680 74" fill="none" stroke="#1c5ba6" stroke-width="2" marker-end="url(#arAc)"/>
+    <rect x="684" y="20" width="282" height="106" rx="10" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.6"/>
+    <text x="696" y="40" font-size="11" font-weight="700" class="mono-svg" fill="var(--accent)">NHÁNH PA2 · PV TRONG ≤ 3 TUẦN</text>
+    <text x="696" y="60" font-size="11.5">• T2: K3 lõi (01, 02/03, 05, 06, 08 + 07*)</text>
+    <text x="696" y="78" font-size="11.5">• T3: 2.5b K4 lõi + 2.5b Block 1 tinh gọn</text>
+    <text x="696" y="96" font-size="11.5">• T4+: PV + bổ sung Prom/Grafana &amp; pg_dump</text>
+    <text x="696" y="116" font-size="10" class="mono-svg muted-svg">*Advice: giữ 0.5b K3-07 sau K3-06</text>
+
+    <!-- Branch PA3 -->
+    <path d="M 624 127 L 650 127 L 650 184 L 680 184" fill="none" stroke="#623ba8" stroke-width="2" marker-end="url(#arVi)"/>
+    <rect x="684" y="136" width="282" height="106" rx="10" fill="var(--violet-soft)" stroke="var(--violet)" stroke-width="1.6"/>
+    <text x="696" y="156" font-size="11" font-weight="700" class="mono-svg" fill="var(--violet)">NHÁNH PA3 · CÒN ≥ 4–6 TUẦN</text>
+    <text x="696" y="176" font-size="11.5">• Bản thắng B: K3 (T2–3) → K4 (T3–4) → Block 1 (T4–5)</text>
+    <text x="696" y="194" font-size="11.5">• Hoặc đảo Block 1 lên T2* (đo Grafana K3/K4)</text>
+    <text x="696" y="212" font-size="11.5">• Post-Offer: 200Lab Block 2 (K8s/EFK/EKS)</text>
+    <text x="696" y="232" font-size="10" class="mono-svg muted-svg">*Xem lưu ý Advice Checkpoint 2 bên dưới</text>
+
+    <!-- Parallel Daily Lane -->
+    <rect x="14" y="268" width="952" height="86" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="28" y="292" font-size="12" font-weight="700" fill="var(--ok)">LUỒNG PHỎNG VẤN CỐ ĐỊNH MỖI NGÀY (20 phút/buổi · interview-bank/index.html · KHÔNG BỎ)</text>
+    <text x="28" y="316" font-size="12">• Tối nay: <tspan font-weight="700">NestJS DI</tspan>  →  B1: <tspan font-weight="700">JwtStrategy</tspan>  →  B2: <tspan font-weight="700">BullMQ</tspan>  →  B3–B4: <tspan font-weight="700">5 lỗ hổng ngoài slide</tspan>  →  B5: <tspan font-weight="700">Mock tổng 10 phút liên hoàn</tspan></text>
+    <text x="28" y="339" font-size="11.5" class="muted-svg">Luật học Đạt: Video trước — hỏi khi cần · Khái niệm trước — lệnh sau · 1 bước nhỏ mỗi lượt · Bí cú pháp vào thẳng Nấc 2 (70/30).</text>
+  </svg>
+</div>
+
+<!-- SECTION 3: CONTRACT -->
+<h2 id="sec-contract">3. Brainstorm Contract (Bản thắng Candidate B — Nguyên văn)</h2>
+<div class="grid-2">
+  <div class="card accent-tint">
+    <h3 style="margin-top:0;">Outcome</h3>
+    <p>Biến mớ đầu việc rời rạc (Course 1 + K3 + K4 + 200Lab Block 1 + ôn rớt Mid) thành <strong>1 lịch thực thi duy nhất chạy ngay tối nay 22/11</strong>, chốt dứt điểm Course 1 + bài tập mở dở trong Tuần 1, vá 3 lỗ hổng phỏng vấn mỗi ngày 20 phút, và rẽ đúng nhánh ở Ngày 5 để đạt trạng thái <strong>đủ lực pass phỏng vấn Mid-Level + có <code>omnipos-finledger-hub</code> chạy Docker/CI/HTTPS thật</strong>.</p>
+  </div>
+  <div class="card warn-tint">
+    <h3 style="margin-top:0;">Non-goals</h3>
+    <ul>
+      <li>Không tranh luận lại Dokploy vs CodeStar vs 200Lab; không đụng <strong>200Lab Block 2</strong> (<code>B7–B12</code> K8s, <code>B15–B16</code> EFK, <code>B17–B18</code> EKS) trước khi có offer.</li>
+      <li>Không học lại <code>AB1–AB7</code>, <code>AB12</code>, <code>AB14</code>; không đụng <code>AB9–AB11</code>, <code>AB13</code> (ngoài dòng <code>140–147</code>).</li>
+      <li>Không tự chế thêm lab nặng cho <code>AB8 Security</code> (sổ tay <a href="../../reports/advanced_backend/lesson_08_security_teacher_guide.html">lesson_08_security_teacher_guide.html</a> cố ý thiết kế gọn để đọc song song video).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Constraints</h3>
+  <ul>
+    <li>Nhịp học cố định <strong>5 buổi/tuần</strong> (~1.5–2h/buổi); áp dụng luật cá nhân của Đạt trong <a href="../handoffs/lesson-06-redis-practice-done-next-k3-l04-20261110-1720.md">handoff Bài 06</a>: <strong>xem video trước — hỏi khi cần</strong>, <strong>khái niệm trước — lệnh sau</strong>, <strong>mỗi lượt 1 bước nhỏ</strong>, vào thẳng <strong>Nấc 2 (khung 70/30)</strong> cho phần code khi bí cú pháp.</li>
+    <li>Máy nhà <code>31.84 GB</code> (<code>16.72 GB</code> free) đủ chạy local stack + monitoring; chi phí cloud giữ mức <strong>$0</strong> (trừ khi Đạt tự chọn mua VPS sau).</li>
+    <li>Bảo toàn cổng <code>6380</code> cho OmniPOS Hub; repo public cấm commit secret; mọi file sinh ra chỉ nằm trong workspace.</li>
+  </ul>
+</div>
+
+<div class="card ok-tint">
+  <div class="head-row">
+    <h3 style="margin:0;">Acceptance Criteria — Cổng đo hoàn thành (Tích chọn, trình duyệt tự nhớ)</h3>
+    <span class="progress-pill" id="weekProgress">0 / 7 cổng chính</span>
+  </div>
+  <ul class="chk-list">
+    <li class="chk-item"><input type="checkbox" data-chk="w-1"><span><strong>Cổng Tối nay (22/11):</strong> Sửa xong dấu <code>}</code> ở <code>my-solution.mjs:47</code>; đọc xong 8 dòng DIP ở <code>13. Clean Code.md:140-147</code>; trả lời miệng xong cụm <code>NestJS DI</code> trong <code>interview-bank/index.html</code>.</span></li>
+    <li class="chk-item"><input type="checkbox" data-chk="w-2"><span><strong>Cổng Tuần 1 #1 (Buổi 1):</strong> <code>HW_LUA=labs/k2-lesson-04-caching/hw/token-bucket.lua bash labs/k2-lesson-04-caching/hw-check.sh</code> xanh toàn bộ <code>H0–H8</code>.</span></li>
+    <li class="chk-item"><input type="checkbox" data-chk="w-3"><span><strong>Cổng Tuần 1 #2 (Buổi 2–3):</strong> Hoàn tất Slide 47 HW của <code>AB15</code> (<code>sed</code>/<code>awk</code> thay <code>$IMAGE_TAG</code> trong <code>deployment.yaml</code> + chạy được <code>./container.sh</code>).</span></li>
+    <li class="chk-item"><input type="checkbox" data-chk="w-4"><span><strong>Cổng Tuần 1 #3 (Buổi 4–5):</strong> Tự giải thích mạch lạc (không nhìn slide) 3 cơ chế của <code>AB16</code> Trang 31–39: <strong>xác thực HMAC</strong>, <strong>IPN retry</strong>, <strong>idempotent handler</strong> chống double-charge.</span></li>
+    <li class="chk-item"><input type="checkbox" data-chk="w-5"><span><strong>Cổng Tuần 1 #4 (Buổi 5):</strong> Mock miệng qua đủ 3 chủ đề từng rớt Mid (<code>NestJS DI</code>, <code>JwtStrategy</code>, <code>BullMQ</code>) trong 10 phút liên tục.</span></li>
+    <li class="chk-item"><input type="checkbox" data-chk="w-6"><span><strong>Cổng Đầu Ra Nhánh #1 (K3+K4):</strong> Trình bày trơn tru bài toán System Design (K3) + Outbox/EOS/Consumer Group/Zero-copy (K4) bằng ngôn ngữ thực chiến.</span></li>
+    <li class="chk-item"><input type="checkbox" data-chk="w-7"><span><strong>Cổng Đầu Ra Nhánh #2 (200Lab Block 1):</strong> <code>omnipos-finledger-hub</code> build pass image web sau khi sửa <code>apps/web/Dockerfile:12,39</code>, <code>docker compose up</code> lên đủ stack khỏe mạnh, GitHub Actions CI chạy xanh, login qua HTTPS không bị crash bởi rule <code>AUTH_COOKIE_SECURE=true</code> ở <code>env.schema.ts:71-75</code> <em>(+ Prometheus/Grafana <code>/metrics</code> &amp; <code>pg_dump</code> nếu đi PA3)</em>.</span></li>
+  </ul>
+</div>
+
+<!-- SECTION 4: TRADE-OFFS + QUADRANT SVG -->
+<h2 id="sec-tradeoffs">4. So sánh 3 hướng bắt đầu ngay (<code>Trade-offs</code>) &amp; Better Approaches</h2>
+
+<div class="svg-box">
+  <svg viewBox="0 0 860 300" role="img" aria-labelledby="qTitle qDesc">
+    <title id="qTitle">Ma trận Quadrant: 3 phương án bắt đầu ngay tối nay (PA-A, PA-B, PA-C)</title>
+    <desc id="qDesc">So sánh PA-A (Dứt điểm Tuần 1 + 20m PV/ngày + Rẽ nhánh Ngày 5), PA-B (Nhảy thẳng 200Lab Block 1 tối nay), và PA-C (Cắt AB15 cày 14 ngày sống còn PV) theo trục ngang là ma sát chuyển ngữ cảnh và rủi ro gãy nhịp, trục dọc là tốc độ khóa nợ và bảo vệ vòng phỏng vấn Mid.</desc>
+    <rect x="68" y="22" width="764" height="236" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+    <line x1="450" y1="22" x2="450" y2="258" stroke="var(--line)" stroke-dasharray="5 4"/>
+    <line x1="68" y1="140" x2="832" y2="140" stroke="var(--line)" stroke-dasharray="5 4"/>
+    <rect x="68" y="22" width="382" height="118" fill="var(--ok-soft)" opacity="0.48"/>
+    <rect x="450" y="140" width="382" height="118" fill="var(--danger-soft)" opacity="0.45"/>
+
+    <text x="84" y="42" font-size="11" font-weight="700" fill="var(--ok)">VÙNG TỐI ƯU · Ít ma sát · Chi phí quay xe = 0</text>
+    <text x="466" y="246" font-size="11" font-weight="700" fill="var(--danger)">VÙNG RỦI RO · Dễ kẹt debug infra &amp; treo nợ cũ</text>
+    <text x="450" y="286" text-anchor="middle" font-size="12" font-weight="700">← Ma sát thấp · Bắt đầu ngay 30p ··· Ma sát chuyển ngữ cảnh &amp; Rủi ro kẹt tăng dần →</text>
+    <text x="24" y="140" text-anchor="middle" font-size="12" font-weight="700" transform="rotate(-90 24 140)">Khóa nợ + Bảo vệ PV Mid ↑</text>
+
+    <!-- PA-A -->
+    <circle cx="170" cy="76" r="14" fill="var(--ok)" opacity="0.22"/>
+    <circle cx="170" cy="76" r="7" fill="var(--ok)"/>
+    <text x="188" y="73" font-size="13" font-weight="700" fill="var(--ok)">PA-A ★: Tuần 1 Đóng C1 + 20m PV → Rẽ Ngày 5</text>
+    <text x="188" y="90" font-size="11" class="muted-svg">Simplest Viable Option · 0 ẩn số chặn tối nay · 0 công thừa</text>
+
+    <!-- PA-C -->
+    <circle cx="380" cy="128" r="11" fill="var(--warn)" opacity="0.22"/>
+    <circle cx="380" cy="128" r="6" fill="var(--warn)"/>
+    <text x="398" y="125" font-size="12" font-weight="700" fill="var(--warn)">PA-C: Interview-Cram (Cắt AB15, gác DevOps)</text>
+    <text x="398" y="141" font-size="10.5" class="muted-svg">Chỉ hợp nếu PV ≤14 ngày; dễ để nợ dang dở ở C1 &amp; Hub</text>
+
+    <!-- PA-B -->
+    <circle cx="678" cy="194" r="13" fill="var(--danger)" opacity="0.22"/>
+    <circle cx="678" cy="194" r="7" fill="var(--danger)"/>
+    <text x="660" y="189" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--danger)">PA-B: Nhảy thẳng 200Lab lên OmniPOS tối nay</text>
+    <text x="660" y="206" text-anchor="end" font-size="10.5" class="muted-svg">Dính ngay pnpm@11.2.2 + TLS + U3; để nguội token-bucket &amp; PV</text>
+  </svg>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:17%;">Tiêu chí</th>
+        <th style="width:28%;">PA-A: Dứt điểm Tuần 1 + 20m PV/ngày + Rẽ Ngày 5 ★</th>
+        <th style="width:28%;">PA-B: Nhảy thẳng 200Lab Block 1 tối nay</th>
+        <th style="width:27%;">PA-C: Cắt AB15 &amp; gác DevOps, cày 14 ngày PV</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cách chạy ngay tối nay</strong></td>
+        <td>Đóng <code>my-solution.mjs:47</code> + <code>token-bucket.lua</code> + chốt 3.5b cuối C1 (<code>AB15</code>, <code>AB16</code>) + <strong>20m/ngày</strong> <code>interview-bank</code>. Ngày 5 rẽ PA2/PA3 theo U1.</td>
+        <td>Dừng Course 1/K3/K4. Sửa <code>apps/web/Dockerfile</code>, mở rộng <code>docker-compose.yaml</code>, dựng CI + Prom/Grafana + HTTPS ngay Tuần 1.</td>
+        <td>Bỏ <code>AB15</code>, gác 200Lab. Đánh 100% <code>AB8 JwtStrategy</code> + <code>interview-bank</code> + <code>token-bucket.lua</code> + lõi <code>K3/K4</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Độ phức tạp &amp; Ma sát</strong></td>
+        <td><span class="tag t-ok">Thấp nhất</span> Đứng sẵn trong <code>advance-be</code>, 0 công cụ mới Tuần 1.</td>
+        <td><span class="tag t-danger">Cao</span> Dính ngay bug <code>pnpm@11.2.2</code>, cookie HTTPS &amp; ẩn số U3.</td>
+        <td><span class="tag t-warn">Trung bình</span> Cắt ngang mạch C1, trạng thái hoàn thành lơ lửng.</td>
+      </tr>
+      <tr>
+        <td><strong>Giả định sống còn #1</strong></td>
+        <td>Giữ nhịp <strong>5 buổi/tuần</strong> và khóa chặt <code>AB15+AB16</code> trong 3.5 buổi, không tự bày lab ngoài slide.</td>
+        <td>Cần <strong>URL demo live trong 7–10 ngày</strong> để qua lọc CV, chấp nhận đóng băng kiến thức PV.</td>
+        <td>Lịch PV rơi vào <strong>≤2–3 tuần</strong> VÀ nhà tuyển dụng không chấm nặng hạ tầng deploy/webhook.</td>
+      </tr>
+      <tr>
+        <td><strong>Điều kiện gãy đầu tiên (worst-case)</strong></td>
+        <td>Bị gọi PV đột xuất trong <strong>7 ngày tới</strong> khi vẫn hổng sâu <code>NestJS DI</code>/<code>BullMQ</code> → 1.5b <code>AB15</code> thành chi phí cơ hội.</td>
+        <td>Video <code>B5–B6</code> dạy Jenkins + bug <code>pnpm@11.2.2</code> kéo &gt;10 ngày → vừa chưa có demo gọn, vừa rớt lại vòng tech Mid.</td>
+        <td>Lịch PV còn <strong>≥4–6 tuần</strong> hoặc gặp câu thực chiến Payment IPN/HMAC (<code>AB16</code>) &amp; Deploy → lộ trần ngay vòng System/Practical.</td>
+      </tr>
+      <tr>
+        <td><strong>Hệ quả bậc 2</strong></td>
+        <td>(1) Giải phóng tâm lý đóng 100% C1; (2) <code>AB15+AB16</code> lát nền thẳng cho CI/CD &amp; OmniPOS; (3) URL live đến muộn hơn PA-B ~1–2 tuần.</td>
+        <td>(1) Có bằng chứng deploy sớm; (2) Rò rỉ trí nhớ khi quay lại <code>token-bucket.lua</code> &amp; C1 sau 2 tuần; (3) Mất đà học K3/K4.</td>
+        <td>(1) Giảm nguy cơ rớt 3 câu Mid nhanh nhất; (2) Để lại nợ dang dở ở C1 &amp; OmniPOS; (3) Dễ tái phát vòng lặp làm dở.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card ok-tint">
+  <h3 style="margin-top:0;">Better Approaches: PA-A dạng Song Tuyến (80% Dứt điểm Tuần 1 + 20 phút/ngày <code>interview-bank</code> + Cổng rẽ Ngày 5)</h3>
+  <ul>
+    <li><strong>Bằng chứng cụ thể:</strong> Course 1 chỉ còn 3.5 buổi (<code>AB15+AB16</code>); <code>my-solution.mjs:47</code>, <code>token-bucket.lua</code> và <code>interview-bank/index.html</code> đã sẵn trên đĩa; máy nhà trống <strong>16.72 GB RAM</strong>.</li>
+    <li><strong>Chênh lệch vận hành:</strong> Vá đồng thời <strong>3 lỗ hổng vừa rớt Mid ngay từ Ngày 1</strong> (100 phút ôn tập trung trong Tuần 1) trong khi vẫn <strong>chốt sổ 100% Course 1 + <code>token-bucket.lua</code> vào Ngày 5</strong>.</li>
+    <li><strong>Chi phí chuyển đổi:</strong> <strong>~0</strong> — dùng nguyên repo hiện tại, 0 cài đặt mới Tuần 1, Ngày 5 rẽ mượt sang PA2 hoặc PA3 không bỏ phí 1 buổi nào.</li>
+  </ul>
+</div>
+
+<!-- SECTION 5: SCHEDULE -->
+<h2 id="sec-schedule">5. Lịch thực chiến từng buổi: Tuần 1 (Chốt Course 1) → Ngã rẽ Ngày 5 → Tuần 2–5</h2>
+<p><strong>Quy tắc cứng mỗi buổi:</strong> <strong>70–100 phút Luồng chính</strong> (Video trước → Khái niệm trước → Code/Lệnh sau) + <strong>20 phút cuối buổi Luồng PV</strong> trên <a href="../../interview-bank/index.html">interview-bank/index.html</a>.</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:13%;">Buổi</th>
+        <th style="width:37%;">Luồng chính (70–100 phút)</th>
+        <th style="width:30%;">Cổng qua buổi (Pass Gate)</th>
+        <th style="width:20%;">Luồng PV cố định (20p)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Buổi 1</strong><br><span class="mono">T2 23/11</span></td>
+        <td><strong>1.</strong> Rà nhanh <code>AB8 Security</code> qua <a href="../../reports/advanced_backend/lesson_08_security_teacher_guide.html">guide AB8</a> (nếu U2 = chưa code <code>JwtStrategy</code> → rà cơ chế Passport/Cookie trên OmniPOS).<br><strong>2.</strong> Điền 8 ô <code>__1__..__8__</code> trong <a href="../../labs/k2-lesson-04-caching/hw/token-bucket.lua">token-bucket.lua</a> (xem video K3-04 trước nếu chưa xem; bí cú pháp vào thẳng Nấc 2).</td>
+        <td>
+          Xanh toàn bộ <code>H0–H8</code> (Redis lab cổng <code>6381</code>, không đụng <code>6380</code> Hub):
+          <div class="cmd-row"><span>bash labs/k2-lesson-04-caching/00-containers.sh up main</span><button class="copy-btn" type="button" data-copy="bash labs/k2-lesson-04-caching/00-containers.sh up main">Copy</button></div>
+          <div class="cmd-row"><span>HW_LUA=labs/k2-lesson-04-caching/hw/token-bucket.lua bash labs/k2-lesson-04-caching/hw-check.sh</span><button class="copy-btn" type="button" data-copy="HW_LUA=labs/k2-lesson-04-caching/hw/token-bucket.lua bash labs/k2-lesson-04-caching/hw-check.sh">Copy</button></div>
+        </td>
+        <td>Cụm <strong><code>JwtStrategy</code></strong> (Access vs Refresh, Cookie <code>HttpOnly</code>/<code>Secure</code>, rotation)</td>
+      </tr>
+      <tr>
+        <td><strong>Buổi 2</strong><br><span class="mono">T3 24/11</span></td>
+        <td><strong><code>AB15 Operating System</code> (1/1.5):</strong> Xem video trước → bám <a href="../../Tài%20Liệu/advanced_backend/15.%20Operating%20System.md">15. Operating System.md</a> <strong>Trang 10–31</strong> (Process/Thread, Context Switch, Memory/OOM, I/O).</td>
+        <td>Nêu được vì sao Node.js single-thread vẫn chịu tải I/O cao và vì sao container dính <code>OOMKilled</code> (<code>Exit 137</code>).</td>
+        <td>Cụm <strong><code>BullMQ</code></strong> (Redis-backed queue, job state, retry/backoff, worker concurrency)</td>
+      </tr>
+      <tr>
+        <td><strong>Buổi 3</strong><br><span class="mono">T4 25/11</span></td>
+        <td><strong><code>AB15 Operating System</code> (2/1.5):</strong> Xem tiếp <strong>Trang 43–46</strong> → làm <strong>Slide 47 HW</strong> (<code>sed</code>/<code>awk</code> thay <code>$IMAGE_TAG</code> trong <code>deployment.yaml</code> &amp; script <code>./container.sh</code>).</td>
+        <td>Script chạy thay đúng <code>$IMAGE_TAG</code> không làm hỏng YAML → <strong>Đóng sổ 100% AB15</strong>.</td>
+        <td><strong>5 lỗ hổng ngoài slide</strong> (Nửa đầu — tự ghi 3 bullet/chủ đề)</td>
+      </tr>
+      <tr>
+        <td><strong>Buổi 4</strong><br><span class="mono">T5 26/11</span></td>
+        <td><strong><code>AB16 Integration</code> (1/2):</strong> Xem video trước → bám <a href="../../Tài%20Liệu/advanced_backend/16.%20Integration.md">16. Integration.md</a> phần Phân tích yêu cầu &amp; Thiết kế tích hợp bên thứ 3 (Trang 1–30).</td>
+        <td>Vẽ/liệt kê được luồng request–callback giữa Merchant ↔ Payment Gateway và các điểm dễ timeout.</td>
+        <td><strong>5 lỗ hổng ngoài slide</strong> (Nửa sau)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>Buổi 5</strong><br><span class="mono">T6/T7 27–28/11</span></td>
+        <td><strong><code>AB16 Integration</code> (2/2):</strong> Trọng tâm <strong>Trang 31–39</strong>: chữ ký <strong>HMAC</strong>, <strong>IPN retry</strong> (backoff + chống bão retry), <strong>idempotent handler</strong> (khóa idempotency key + DB unique/transaction).</td>
+        <td>Trả lời miệng không nhìn slide: <em>"Gateway gửi IPN 3 lần cùng 1 đơn hàng, xử lý sao không cộng tiền 2 lần?"</em> → <strong>Đóng sổ 100% Course 1!</strong></td>
+        <td><strong>Mock tổng 10 phút:</strong> Liên hoàn <code>NestJS DI</code> + <code>JwtStrategy</code> + <code>BullMQ</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Ngã rẽ Cuối Tuần 1 (Ngày 5 · 28/11) — Chọn ĐÚNG 1 nhánh theo U1</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:15%;">Nhánh</th>
+        <th style="width:15%;">Khi nào chọn</th>
+        <th style="width:23%;">Tuần 2 (5 buổi)</th>
+        <th style="width:24%;">Tuần 3 (5 buổi)</th>
+        <th style="width:23%;">Tuần 4–5 (10 buổi)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Nhánh PA2</strong><br><span class="tag t-accent">Tăng tốc PV</span></td>
+        <td>Rải CV / PV trong <strong><code>≤3 tuần</code></strong></td>
+        <td><strong>K3 lõi (5 buổi):</strong> <code>K3-01</code> (0.5) + <code>K3-02/03</code> (1.5) + <code>K3-05</code> HTTP/2-gRPC &amp; K8s L4 trap (1) + <code>K3-06</code> Microservices/Saga (1) + <code>K3-08</code> URL Shortener (1). <em>(Bỏ <code>K3-07</code>, <code>K3-09</code> sau offer — xem ghi chú Advice bên dưới)</em>.</td>
+        <td><strong>2.5 buổi K4 lõi:</strong> <code>Why Kafka</code> (tr. 6–7 DB/Redis queue vs BullMQ + zero-copy), Consumer Group, §4/§6 Outbox/§7 EOS.<br><strong>2.5 buổi 200Lab Block 1 Tinh Gọn</strong> trên <code>omnipos-finledger-hub</code>: sửa <code>apps/web/Dockerfile:12,39</code>, full stack <code>docker-compose.yaml</code>, GitHub Actions CI, HTTPS URL thỏa <code>env.schema.ts:71-75</code>.</td>
+        <td>Đi phỏng vấn + bổ sung Prometheus/Grafana &amp; <code>pg_dump</code> song song trong thời gian đợi vòng sau.</td>
+      </tr>
+      <tr>
+        <td><strong>Nhánh PA3</strong><br><span class="tag t-violet">Trọn bộ nền móng</span></td>
+        <td>Còn <strong><code>≥4–6 tuần</code></strong></td>
+        <td><strong>K3 Phần 1 (5 buổi):</strong> <code>K3-01</code> (0.5) + <code>K3-02 → K3-03</code> (2) + <code>K3-05</code> HTTP/2-gRPC &amp; K8s L4 trap (1) + <code>K3-06</code> Microservices/Saga (1.5). <em>(<code>K3-04</code> đã xong Tuần 1)</em>.</td>
+        <td><strong>Chốt K3 (2.5 buổi):</strong> <code>K3-07</code> DSA Timer (1) + <code>K3-08</code> URL Shortener (1) + <code>K3-09</code> Threads (0.5).<br><strong>K4 Phần 1 (2.5 buổi):</strong> <code>Why Kafka</code> (tr. 6–7 + zero-copy) + Broker/Core.</td>
+        <td><strong>Tuần 4:</strong> Chốt K4 Phần 2 (<code>Liveness/Group/Producer</code> + <code>§4/§6 Outbox/§7 EOS</code>, <strong>3b</strong>) + <strong>200Lab <code>B1–B4</code></strong> sửa Dockerfile &amp; Compose (<strong>2b</strong>).<br><strong>Tuần 5:</strong> <strong><code>B5–B6</code></strong> GitHub Actions (<strong>1.5b</strong>, bỏ nếu video là Jenkins) + <strong><code>B13–B14</code></strong> Prom/Grafana/<code>postgres_exporter</code>/<code>/metrics</code> (<strong>2b</strong>) + <strong>HTTPS TLS</strong> &amp; <strong><code>pg_dump</code></strong> (<strong>1.5b</strong>).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p style="color:var(--muted);font-size:.88rem;"><strong>Chốt cứng sau offer (Post-Offer):</strong> 200Lab <strong>Block 2</strong> (<code>B7–B12</code> K8s, <code>B15–B16</code> EFK, <code>B17–B18</code> AWS EKS). Máy nhà 32 GB RAM chạy <code>k3d</code>/<code>kind</code> rất nhẹ, nhưng tuyệt đối không mở trước khi có offer (K8s chỉ xuất hiện <code>3/215 = 1.4%</code> JD ở nhóm Lead 7+ YOE).</p>
+
+<!-- SECTION 6: 3 ONE-LINE QUESTIONS -->
+<h2 id="sec-u123">6. Chỉ còn 3 việc Đạt trả lời 1 dòng để khóa nhánh Tuần 2 (KHÔNG chặn tối nay)</h2>
+<div class="card accent-tint">
+  <p style="margin-top:0;">Nhắn lại đúng 3 chữ ngắn sau khi làm xong Việc 1 tối nay:</p>
+  <ol>
+    <li><strong>(U1) Thời điểm dự kiến rải CV / phỏng vấn:</strong> <code>≤3 tuần</code> (chọn <strong>PA2</strong>) hay <code>≥4–6 tuần</code> (chọn <strong>PA3</strong>)?</li>
+    <li><strong>(U2) <code>AB8 Security</code> (<code>JwtStrategy</code>):</strong> Trong đợt code NestJS 13–16/11 Đạt đã tự tay code <code>JwtStrategy</code> chưa (<code>Rồi</code> / <code>Chưa</code>)? <em>(Chỉ ảnh hưởng 15 phút đầu Buổi 1.)</em></li>
+    <li><strong>(U3) Video 200Lab <code>B5–B6</code> + đích deploy HTTPS:</strong> Video <code>B5–B6</code> dạy <strong>GitHub Actions</strong> hay <strong>Jenkins</strong>? Và đích mở URL HTTPS cho OmniPOS Đạt muốn <strong>$0 PaaS / Cloudflare Tunnel</strong> hay <strong>VPS</strong>?</li>
+  </ol>
+</div>
+
+<!-- RANKING APPENDIX + ADVICE CHECKPOINT 2 -->
+<h2 id="sec-appendix">Phụ lục Xếp hạng A–E &amp; Lưu ý Giám sát <code>kongming</code> (<code>--advice</code> Checkpoint 2)</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:9%;">Hạng</th>
+        <th style="width:15%;">Ứng viên</th>
+        <th style="width:10%;">Tổng</th>
+        <th style="width:16%;">C1·C2·C3·C4·C5</th>
+        <th style="width:50%;">Kiểm chứng trực tiếp trên đĩa bởi <code>kongming</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-row">
+        <td class="mono"><strong>#1 ★</strong></td>
+        <td><strong>Candidate B</strong><br><span class="tag t-ok">Slot 1/5 · Chọn</span></td>
+        <td class="mono"><strong>90/100</strong></td>
+        <td class="mono">17·18·18·18·19</td>
+        <td><strong>0 lỗi đường dẫn/sự thật trên đĩa</strong>; duy nhất giữ đúng luật <em>video-first</em> &amp; tải tối nay gọn 30 phút (không ép nhảy vào <code>token-bucket.lua</code> khi chưa xem video K3-04); giữ đúng <code>AB8</code> không bày lab &amp; đặt trước <code>AB16</code>; 3 phương án Trade-offs sắc nhất (<code>PA-A/B/C</code>).</td>
+      </tr>
+      <tr>
+        <td class="mono">#2</td>
+        <td>Candidate E<br><span class="muted" style="font-size:.78rem;">Slot 3/5</span></td>
+        <td class="mono">82/100</td>
+        <td class="mono">14·15·18·17·18</td>
+        <td>Trade-offs &amp; AC tốt, chi tiết dòng tốt (<code>#L8</code>, <code>#L18-L50</code>), nhưng <strong>đảo ngược nhãn <code>PA2 ↔ PA3</code></strong> so với báo cáo đã chốt và trích dòng <code>16. Integration.md#L350-L416</code> bị cụt ở Trang 34 (thiếu Retry/Idempotency <code>#L450-L486</code>).</td>
+      </tr>
+      <tr>
+        <td class="mono">#3 (tie)</td>
+        <td>Candidate A<br><span class="muted" style="font-size:.78rem;">Slot 5/5</span></td>
+        <td class="mono">79/100</td>
+        <td class="mono">12·16·16·17·18</td>
+        <td>Link/dòng chuẩn xác, nhưng <strong>đảo ngược nhãn <code>PA2 ↔ PA3</code></strong> và dồn tối Chủ Nhật ~75 phút (ép 45–50p <code>token-bucket.lua</code> ngay tối nay).</td>
+      </tr>
+      <tr>
+        <td class="mono">#3 (tie)</td>
+        <td>Candidate C<br><span class="muted" style="font-size:.78rem;">Slot 4/5</span></td>
+        <td class="mono">79/100</td>
+        <td class="mono">15·13·16·17·18</td>
+        <td>Duy nhất khớp nguyên văn nhãn &amp; thứ tự <code>PA2</code>/<code>PA3</code> đã chốt, nhưng mắc <strong>2 lỗi sự thật trên đĩa</strong> (bảo viết <code>apps/api/Dockerfile</code> dù file 68 dòng multi-stage đã có &amp; build pass; chỉ sang <code>Zip 3</code> kiểm tra <code>B5–B6</code> dù Zip 3 có 0 file) và ép code <code>token-bucket.lua</code> tối nay không nhắc xem video trước.</td>
+      </tr>
+      <tr>
+        <td class="mono">#5</td>
+        <td>Candidate D<br><span class="muted" style="font-size:.78rem;">Slot 2/5</span></td>
+        <td class="mono">76/100</td>
+        <td class="mono">12·15·15·17·17</td>
+        <td>Link chuẩn, nhưng <strong>đảo ngược <code>PA2 ↔ PA3</code></strong>, chạy <code>labs/lesson-06-redis/hw-check.sh</code> tối nay thiếu bước bật container <code>advance-be-redis</code> (thoát mã <code>9</code>) và thiếu cổng nghiệm thu K3+K4 riêng.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card warn-tint">
+  <h3 style="margin-top:0;">2 Lưu ý nhỏ từ Giám sát độc lập (<code>--advice</code> Checkpoint 2 — giữ nguyên bản thắng Candidate B, đối chiếu vào Tối Ngày 5)</h3>
+  <ol>
+    <li><strong>Nhất quán nhãn <code>PA3</code> với báo cáo đã chốt (<a href="brainstorm-261122-devops-200lab-timing-ultra.html">brainstorm-261122-devops-200lab-timing-ultra.html</a>):</strong> Bản thắng Candidate B xếp <code>K3+K4</code> trước <code>200Lab Block 1</code> ở cả hai nhánh (và ở <code>PA2</code> cắt <code>K3-07</code>). Đến <strong>Ngã rẽ Ngày 5 (28/11)</strong>, nếu Đạt chọn quỹ <code>≥4–6 tuần</code> và muốn giữ đúng thứ tự <strong>PA3 Split-Track</strong> (dựng <strong>200Lab Block 1 ở Tuần 2</strong> để lấy link deploy sớm + dùng Grafana làm bệ đo cho <code>K3+K4</code> ở Tuần 3–5), chỉ cần <strong>đổi khối Tuần 4–5 (Block 1) lên Tuần 2</strong> — không ảnh hưởng 1 phút nào của Tối nay &amp; Tuần 1; nếu chọn <strong>PA2 (<code>≤3 tuần</code>)</strong>, nên giữ thêm <code>0.5</code> buổi <code>K3-07</code> (Trang 7–15) ngay sau <code>K3-06</code> để không đứt mạch lời giải bài Liveness.</li>
+    <li><strong>Tối nay (22/11):</strong> Bám thẳng <strong>4 bước 30 phút của Chặng 0</strong> (<code>my-solution.mjs:47</code> → 8 dòng DIP → 20p <code>NestJS DI</code> → 3p liếc thư mục video <code>B5–B6</code>) và để <code>token-bucket.lua</code> sang <strong>Buổi 1 (T2 23/11)</strong> sau khi xem video K3-04.</li>
+  </ol>
+</div>
+
+<div class="receipt">
+  <span>ultra: picked=1/5 margin=low unanimous=no rejected_all=no</span>
+  <span style="font-weight:400;color:var(--muted);">Self-contained offline action brief · D:/study/advance-be/plans/reports/brainstorm-261122-action-now-ultra.html</span>
+</div>
+
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var savedTheme = localStorage.getItem('ak-action-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') root.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('ak-action-theme', next);
+  });
+
+  var KEY = 'ak-action-now-261122-checks-v1';
+  var checks = Array.prototype.slice.call(document.querySelectorAll('input[data-chk]'));
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+
+  function renderCounts() {
+    var tDone = 0, tTot = 0, wDone = 0, wTot = 0;
+    checks.forEach(function (el) {
+      var k = el.getAttribute('data-chk');
+      var li = el.closest('.chk-item');
+      if (li) li.classList.toggle('done', el.checked);
+      if (k.indexOf('t-') === 0) { tTot++; if (el.checked) tDone++; }
+      else { wTot++; if (el.checked) wDone++; }
+    });
+    document.getElementById('tonightProgress').textContent = tDone + ' / ' + tTot + ' xong';
+    document.getElementById('weekProgress').textContent = wDone + ' / ' + wTot + ' cổng chính';
+  }
+
+  checks.forEach(function (el) {
+    var k = el.getAttribute('data-chk');
+    if (state[k]) el.checked = true;
+    el.addEventListener('change', function () {
+      state[k] = el.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      renderCounts();
+    });
+  });
+  renderCounts();
+
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    state = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    checks.forEach(function (el) { el.checked = false; });
+    renderCounts();
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('button[data-copy]')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var txt = btn.getAttribute('data-copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = prev; }, 1200);
+        });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

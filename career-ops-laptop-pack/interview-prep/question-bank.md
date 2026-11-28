@@ -1,0 +1,37 @@
+# Question Bank
+
+Trạng thái: ✅ Strong, 🟡 Solid, 🔴 Gap. Cập nhật từ phỏng vấn thật.
+
+| Trạng thái | Chủ đề | Gặp ở | Ghi chú |
+|---|---|---|---|
+| 🔴 | JWT (Encode/Sign vs Encrypt) và thư viện jsonwebtoken | VOIP24H 04/11; HEMIDI 26/11 | PV 04/11: báo đã quên. Luyện 25/11: nắm 3 phần. PV thật HEMIDI 26/11: trả lời được 3 phần + verify secret key, nhưng bị gài câu `"JWT có mã hóa không?"` → đáp `"Có anh"` (SAI — JWT chuẩn JWS chỉ encode Base64URL + ký chữ ký, KHÔNG mã hóa). |
+| 🟡 | Event loop trong Node.js | VOIP24H, 04/11/2026 | PV thật 04/11: báo đã quên. Luyện HEMIDI 25/11: đã giải thích được đơn main thread + I/O ở OS/libuv dẫn đến Race Condition; cần giữ nhớ 3 pha `timers → poll → check` và `nextTick` trước `Promise`. |
+| 🔴 | Đổi API từ v1 sang v2 có cập nhật DB mà v1 vẫn chạy | VOIP24H, 04/11/2026 | Báo là đã quên. Hướng trả lời: expand, migrate, contract. |
+| 🟡 | Xử lý memory leak | VOIP24H, 04/11/2026 | PV thật 04/11: báo đã quên. Luyện HEMIDI 25/11: đã định nghĩa chuẩn + nêu được 2 thủ phạm (cache không TTL, quên gỡ listener); nhớ đổi chữ "cache không dọn được" → "GC không thu hồi được" và nhớ 1 câu nguyên lý debug: chụp 3 Heap Snapshot trên staging để so sánh. |
+| 🔴 | Cancel request | VOIP24H, 04/11/2026 | Báo là đã quên. Hướng trả lời: AbortController và signal của TanStack Query. |
+| 🟡 | React: memo, useCallback | VOIP24H, 04/11/2026 | Ứng viên tự đánh giá là trả lời được, chưa có chi tiết câu trả lời. |
+| 🟡 | Tình huống thực tế | VOIP24H, 04/11/2026 | Ứng viên tự đánh giá là trả lời được, chưa rõ nội dung câu hỏi. |
+| 🟡 | Ứng dụng AI trong công việc | VOIP24H, 04/11/2026 | Ứng viên tự đánh giá là trả lời được, chưa có chi tiết câu trả lời. |
+| 🟡 | Luồng đối soát iPOS → DB trung gian → SAP: lịch chạy, chạy lại phần lỗi | Minh Trí, 09/11/2026 | Nắm chắc mốc giờ (1h kéo, 4h đối soát; 12h kéo lại, 15h kiểm lại phần lỗi). Thiếu: chạy bù theo tham số ngày (backfill) và cảnh báo tự động thay vì "xử lý tay". |
+| 🟡 | Nghiệp vụ chấm điểm QC: cửa hàng tự quản lý và nhượng quyền | Minh Trí, 09/11/2026 | Hiểu sâu 3 tầng điểm (tiêu chí thường, lỗi nhóm về 0, lỗi risk về 0 cả bài; nhượng quyền trừ 90 điểm). Mở đầu ngập ngừng. |
+| ✅ | Thanh toán bị timeout, bấm lại không trừ tiền 2 lần | Minh Trí, 09/11/2026 | Nói ra ngay idempotency key. Thêm: lưu key ở đâu (unique ở DB), trạng thái đang xử lý khi request đầu chưa xong. |
+| 🟡 | Debug đơn tính sai khuyến mãi trên production | Minh Trí, 09/11/2026 | Đúng quy trình log, payload, tái hiện. Thêm: tra theo request id, xem cấu hình khuyến mãi tại thời điểm đặt đơn. |
+| 🟡 | Batch job 10.000 bản ghi bị timeout, tràn RAM | Minh Trí, 09/11/2026 | Đúng hướng chia lô. Tránh câu "em đặt timeout 3–5 phút nên chưa gặp". Thêm: phân trang theo cursor, checkpoint để chạy tiếp. |
+| 🟡 | Nhiều người cùng mua món hàng cuối cùng (concurrency, flash sale) | Minh Trí, 09/11/2026 | PV thật 09/11: sai hướng rate limit 50 người. Luyện HEMIDI 25/11: đã tiến bộ lớn (Rate Limit chặn bot, Atomic SQL vs FOR UPDATE, Deadlock Lock Ordering ✅); nhớ sửa dấu `stock >= qty` (không phải `>`) và dùng Redis Lua Script trừ trước khi đẩy BullMQ. |
+| ✅ | Xử lý file 1 triệu dòng (hàng trăm MB) trong Node.js | Minh Trí, 09/11/2026 | PV thật 09/11: hụt đáp án. Luyện HEMIDI 25/11: trả lời chắc (Stream + chia lô + BullMQ chạy nền báo % lên UI); nhớ bổ sung từ khóa `stream.pipeline` (backpressure) và bulk insert ~1.000 dòng/lô. |
+| 🟡 | Node.js dùng cho những tác vụ gì; tích hợp bên thứ ba (GHN, Shopee, Grab, Lalamove) | Minh Trí, 09/11/2026 | Khựng khoảng 2 phút vì không hiểu chữ "tác vụ". Thêm: retry và webhook khi gọi API đối tác lỗi. Kiểm lại các claim backend ở TADALABS cho khớp CV. |
+| ✅ | Câu hỏi ngược | Minh Trí, 09/11/2026 | Outsource hay product, quy mô team, ai giữ nhánh main và review PR của vendor, số vòng còn lại. |
+| 🟡 | Phân loại lỗi API đối tác (`429/503` vs `400`), BullMQ & Idempotency khi kéo lại dữ liệu | Luyện 25/11; HEMIDI 26/11 | PV thật HEMIDI 26/11: ở OmniChat biết phân biệt lỗi data (báo lỗi, không chạy) vs many requests (retry 5 lần); ở BullMQ nêu được `idempotency key` Redis khi kéo lại sau 15 phút. Còn thiếu: `exponential backoff + jitter`, `Retry-After`, `UnrecoverableError`, và `UPSERT` dưới DB + HMAC Webhook. |
+| 🔴 | Cấu trúc file SQL Migration, Format CLI & TypeORM vs Prisma | Luyện 25/11; HEMIDI 26/11 | PV thật HEMIDI 26/11: thừa nhận chưa dùng TypeORM, nhưng khi hỏi cấu trúc file migration nói "dùng AI làm nên không nhớ", không hiểu câu hỏi format CLI mà đáp `"Dạ đúng ạ"` khiến interviewer lắc đầu. Cần nắm chắc `up()` / `down()`, timestamp format CLI và bảng lịch sử migration. |
+| 🔴 | Outbox Design Pattern & Saga Pattern | Luyện 25/11; HEMIDI 26/11 | PV thật HEMIDI 26/11: trả lời thẳng `"Outbox... không ạ"` khi được hỏi `Saga và Outbox`. Cần thuộc bản chất Transactional Outbox và Saga (Compensating Transaction). |
+| 🔴 | Các phép JOIN trong SQL (`INNER`, `LEFT/RIGHT/FULL OUTER`, `CROSS`) | HEMIDI, 26/11/2026 | Nói ngược hoàn toàn trong PV: `"INNER sinh ra bảng B là NULL, OUTER bỏ NULL luôn"` và kể thiếu phép JOIN. Cần ôn dứt điểm để tránh rớt kỹ thuật vị trí làm dữ liệu. |
+| 🔴 | `NULL = NULL` trong SQL & Logic 3 giá trị | HEMIDI, 26/11/2026 | Đoán đúng kết quả là `không`, nhưng giải thích sai nguyên nhân (`"do nhiều kiểu dữ liệu"`). Đúng: `NULL` là `UNKNOWN` → `NULL = NULL` ra `UNKNOWN` → dùng `IS NULL`. |
+| 🔴 | WebSocket vs Server-Sent Events (SSE) trong hệ thống chat realtime | HEMIDI, 26/11/2026 | Trả lời `"stack của tech lead quyết định"` và `"không ạ"` khi hỏi bản chất khác nhau. Cần nắm 2 chiều (WS) vs 1 chiều qua HTTP (SSE). |
+| 🔴 | Luồng OAuth2 / OIDC / Microsoft Azure SSO & Refresh Token | HEMIDI, 26/11/2026 | Nhầm lẫn vai trò token Azure với access/refresh token nội bộ và nói `"dùng refresh token đăng nhập lại Azure"`. Cần nắm chuẩn Authorization Code Flow + `grant_type=refresh_token`. |
+| 🔴 | Bảo mật Web cơ bản: CSRF & XSS | HEMIDI, 26/11/2026 | Quên hoàn toàn khi được hỏi trong phòng PV (`"không nhớ luôn"`). Cần thuộc định nghĩa + cách chống chuẩn (`HttpOnly`, `SameSite`, escape/CSP, CSRF token). |
+| 🟡 | SQL Transaction (`BEGIN`, `COMMIT`, `ROLLBACK`, ACID, Isolation) | HEMIDI, 26/11/2026 | Khựng lúc đầu, đợi anh Vương gợi ý `begin` mới nhớ ra `rollback` và `commit`. Cần trình bày trôi chảy cả `ACID` & `FOR UPDATE`. |
+| 🟡 | Tối ưu SQL bảng triệu dòng/ngày & AI Gen SQL + `EXPLAIN ANALYZE` | HEMIDI, 26/11/2026 | Tốt phần không đưa data thật cho AI, chạy `ANALYZE` check index/buffer và đối chiếu số liệu Finance. Cần bổ sung Composite Index, Partitioning, Cursor Pagination. |
+| 🟡 | So sánh Harness AI (`Claude Code` vs `Oh My Pi` vs `Pi`) & Tuân thủ tài khoản | HEMIDI, 26/11/2026 | Ngập ngừng >2 phút, quên tên role/slot trong OMP và kể chuyện bị quét ban tài khoản. Cần chuẩn hóa câu trả lời 45s mạch lạc & chuyên nghiệp. |
+| 🟡 | Debug lỗi AI trên Production, Docker & Đọc Log hệ thống | HEMIDI, 26/11/2026 | Nói `"nhờ anh lead gửi log qua"` (bị động). Cần nêu chủ động `docker logs`, structured logging với `request_id`, tái hiện trên staging/local. |
+| 🟡 | Đọc tài liệu kỹ thuật tiếng Anh (TOEIC 475) & Tự viết Spec | HEMIDI, 26/11/2026 | Thiếu tự tin và nói ở TADA có người khác viết doc cho team. Cần tự tin cam kết đọc API docs gốc + AI hỗ trợ dịch + tự kiểm chứng & viết spec. |
+| ✅ | Chống trùng xuất bút toán SAP B1 & Phụ lục sửa giá kỳ đã xuất | HEMIDI, 26/11/2026 | Trả lời mạnh nhất buổi PV: cờ trạng thái DB + Redis chặn song song + `UNIQUE KEY` DB, phân biệt với `FOR UPDATE` flash sale, khóa sửa giá kỳ đã xuất và bù trừ chu kỳ sau. |

@@ -1,0 +1,446 @@
+# local/fb-groups/groups.yml — Cấu hình quét Facebook Groups cho Ngô Quốc Đạt
+# File này nằm trong `local/` (User Layer), KHÔNG bao giờ bị ghi đè khi update career-ops.
+#
+# BƯỚC 1: Đăng nhập acc FB phụ 1 lần duy nhất (mở Chrome profile riêng):
+#   node local/fb-groups/scan-fb-groups.mjs --login
+#
+# BƯỚC 2: Tự động lấy toàn bộ danh sách ~30 group acc phụ đã tham gia điền vào đây:
+#   node local/fb-groups/scan-fb-groups.mjs --discover-groups
+#   (Sau đó bạn có thể chuyển `enabled: false` ở những group không phải tuyển dụng IT)
+
+scanner:
+  # Số group quét mỗi đợt chạy nếu không truyền `--all`.
+  batch_size: 10
+
+  # Số tab trình duyệt chạy song song trong cùng 1 Chrome profile (`--concurrency N`).
+  concurrency: 3
+
+  # Chế độ trình duyệt: false = hiện cửa sổ Chrome (an toàn nhất với FB), true = chạy ẩn nền.
+  headless: false
+
+  # Số lần cuộn tối đa trên mỗi group (vì đã sort CHRONOLOGICAL bài mới nhất lên đầu,
+  # cuộn sâu hơn để vượt qua cụm bài ghim / bài đầu trang khi chạy quét định kỳ).
+  max_scrolls_per_group: 6
+
+  # Dừng cuộn group ngay khi gặp liên tiếp N bài CŨ HƠN CỬA SỔ THỜI GIAN (không tính bài ghim).
+  stop_after_older_streak: 4
+
+  # Dừng cuộn group ngay khi gặp liên tiếp N bài ĐÃ QUÉT TRƯỚC ĐÓ (chỉ áp dụng từ scroll >= 1).
+  stop_after_seen_streak: 6
+
+  # Ngưỡng lọc trùng nội dung JD đăng chéo giữa nhiều group (0.70 = giống >= 70% cụm từ là loại).
+  jaccard_dedup_threshold: 0.70
+
+  # Độ trễ ngẫu nhiên (ms) giữa các group trên mỗi worker tab
+  min_group_delay_ms: 1500
+  max_group_delay_ms: 3000
+
+  # Truy vấn tìm kiếm bài viết mới trên toàn Facebook theo tên stack (chạy với cờ `--search`),
+  # giúp né bài spam Senior 4-5+ năm của Headhunter khi gõ "fullstack tuyển dụng"
+  search_queries:
+    - '"tuyển dụng" "nestjs" hcm'
+    - '"tuyển dụng" "nextjs" hcm'
+    - '"tuyển" "reactjs" "nodejs" hcm'
+    - '"tuyển" "junior" "nodejs" hcm'
+    - '"tuyển" "junior" "reactjs" hcm'
+    - '"lập trình viên" "nodejs" hcm'
+    - '"lập trình viên" "reactjs" hcm'
+
+filter:
+  min_chars: 70
+  reject_senior_4plus_only: true
+  target_keywords:
+    - typescript
+    - javascript
+    - react
+    - reactjs
+    - react.js
+    - next
+    - nextjs
+    - next.js
+    - nest
+    - nestjs
+    - nest.js
+    - node
+    - nodejs
+    - node.js
+    - express
+    - expressjs
+    - fullstack
+    - full-stack
+    - full stack
+    - frontend
+    - front-end
+    - front end
+    - backend
+    - back-end
+    - back end
+    - web developer
+    - software engineer
+    - lập trình viên
+    - postgresql
+    - postgres
+    - mysql
+    - sql server
+    - mongodb
+    - redis
+    - prisma
+    - drizzle
+    - rest api
+    - restful api
+    - graphql
+    - socket.io
+    - zustand
+    - tailwind
+    - python
+    - erp
+    - erpnext
+    - sap
+    - sap b1
+    - turborepo
+    - docker
+    - n8n
+  allowed_locations:
+    - hcm
+    - hồ chí minh
+    - ho chi minh
+    - sài gòn
+    - saigon
+    - tp.hcm
+    - tphcm
+    - thủ đức
+    - thu duc
+    - tân bình
+    - bình thạnh
+    - phú nhuận
+    - quận 1
+    - quận 2
+    - quận 3
+    - quận 7
+    - quận 10
+    - gò vấp
+    - remote
+    - work from home
+    - wfh
+
+# Danh sách group (sẽ được điền tự động khi chạy `--discover-groups`, hoặc bạn tự thêm tay):
+# Ví dụ:
+#   - name: "Tuyển dụng ReactJS / NodeJS Việt Nam"
+#     url: "https://www.facebook.com/groups/reactjs.vietnam"
+#     enabled: true
+groups:
+  - name: "Tuyển dụng Thực tập sinh IT"
+    url: "https://www.facebook.com/groups/327940020092140/"
+    enabled: true
+  - name: "Remote JOBS Việt Nam – Chợ Tìm Việc & Tuyển Dụng (Sale - CSKH - IT)"
+    url: "https://www.facebook.com/groups/timvieclamonlinevietnam/"
+    enabled: true
+  - name: "Việc làm IT - Tuyển dụng Backend/ Frontend developer"
+    url: "https://www.facebook.com/groups/268623039201252/"
+    enabled: true
+  - name: "Việc Làm & Thực Tập Ngành IT (Developer/Tester)"
+    url: "https://www.facebook.com/groups/1001557246671612/"
+    enabled: true
+  - name: "TUYỂN DỤNG DEV, TESTER, QA, BA, QC ✅✅✅"
+    url: "https://www.facebook.com/groups/1523459548029885/"
+    enabled: true
+  - name: "REMOTE, FREELANCE, HYBRID VIỆT NAM JOBS"
+    url: "https://www.facebook.com/groups/1407233107478986/"
+    enabled: true
+  - name: "Tuyển dụng - Tìm việc IT"
+    url: "https://www.facebook.com/groups/laptrinhvienit/"
+    enabled: true
+  - name: "Backend & Frontend Developer Vietnam (Jobs)"
+    url: "https://www.facebook.com/groups/jobsitvietnam/"
+    enabled: true
+  - name: "Việc Làm IT Netwwork- System"
+    url: "https://www.facebook.com/groups/vieclamitnetwork/"
+    enabled: true
+  - name: "Việc làm IT - Tuyển dụng C/C++,Java, HMTL, CSS, PHP, .Net, Android, IOS, AI"
+    url: "https://www.facebook.com/groups/vieclam.itvnn/"
+    enabled: true
+  - name: "Tuyển Dụng Developer Việt Nam (Fulltime/Remote/Freelancer)"
+    url: "https://www.facebook.com/groups/621609403395278/"
+    enabled: true
+  - name: "❤️Việc Làm [ IT - Phần Mềm - Lập Trình - CNTT | IT jobs] Việt Nam"
+    url: "https://www.facebook.com/groups/242476529812872/"
+    enabled: true
+  - name: "IT NETWORK & SYSTEM JOB (Vietnam)"
+    url: "https://www.facebook.com/groups/133872503927279/"
+    enabled: true
+  - name: "IT Remote/Freelancer/Parttime Jobs in Vietnam"
+    url: "https://www.facebook.com/groups/5097678227028214/"
+    enabled: true
+  - name: "NodeJS-Golang-Jobs"
+    url: "https://www.facebook.com/groups/324510375696370/"
+    enabled: true
+  - name: "Top IT Jobs Vietnam | Java, .NET, Fullstack, AI, DevOps, QA, BA, PM"
+    url: "https://www.facebook.com/groups/topitjobsvietnam/"
+    enabled: true
+  - name: "Fullstack Jobs Viet Nam"
+    url: "https://www.facebook.com/groups/591182565205067/"
+    enabled: true
+  - name: "Tuyển Dụng Back-End (Python, Java, .NET, NodoJS, GO)"
+    url: "https://www.facebook.com/groups/1404148797869774/"
+    enabled: true
+  - name: "Việc làm IT: Backend (.NET, Java, ...), AI, Data, DevOps, Tester ..."
+    url: "https://www.facebook.com/groups/1130861384768677/"
+    enabled: true
+  - name: "Web developers (Front-end + Back-end)"
+    url: "https://www.facebook.com/groups/482084803205038/"
+    enabled: true
+  - name: "Job- IT(Mobile, Frontend, Backend, Blockchain, AI, System Engineer, BA,QA)"
+    url: "https://www.facebook.com/groups/1002966570241776/"
+    enabled: true
+  - name: "Tuyển Dụng Backend (Java, .NET, Python, Go,...)"
+    url: "https://www.facebook.com/groups/1331678328785444/"
+    enabled: true
+  - name: "Backend Developer Vietnam"
+    url: "https://www.facebook.com/groups/Backend.Developer.Vietnam/"
+    enabled: true
+  - name: "Tìm việc Backend, Devops"
+    url: "https://www.facebook.com/groups/timviecbackend/"
+    enabled: true
+  - name: "Front-end Việt Nam (css-vn)"
+    url: "https://www.facebook.com/groups/fedvn/"
+    enabled: true
+  - name: "Học lập trình Web Frontend & Backend"
+    url: "https://www.facebook.com/groups/1283666168335006/"
+    enabled: true
+  - name: "Cộng đồng Lập Trình Web • Front-end & Back-end Việt Nam"
+    url: "https://www.facebook.com/groups/laptrinhwebvietnam/"
+    enabled: true
+  - name: "Web-Designer / Front-end Developer"
+    url: "https://www.facebook.com/groups/959545557455415/"
+    enabled: true
+  - name: "Front-End Developers Vietnam"
+    url: "https://www.facebook.com/groups/FrontEndDevelopersVN/"
+    enabled: true
+  - name: "Evondev Frontend Community"
+    url: "https://www.facebook.com/groups/2565163230401512/"
+    enabled: true
+  - name: "FrontEnd Job remote/onsite/Hybrid"
+    url: "https://www.facebook.com/groups/1332534591926612/"
+    enabled: true
+  - name: "Việc làm IT - Tuyển dụng Backend/ Frontend developer"
+    url: "https://www.facebook.com/groups/2160333854508038/"
+    enabled: true
+  - name: "Học Lập Trình Frontend (HTML-CSS-JS) - Backend (Java/.Net...)"
+    url: "https://www.facebook.com/groups/2189010017830217/"
+    enabled: true
+  - name: "Tuyển dụng Node.js, Vue, Angular, React, Javascript, FrontEnd, Fullstack"
+    url: "https://www.facebook.com/groups/tuyendung.nodejs.react.angular.frontend/"
+    enabled: true
+  - name: "Cộng đồng FrontEnd Vuejs, Angular, React - Việt Nam"
+    url: "https://www.facebook.com/groups/condong.angular.vietnam/"
+    enabled: true
+  - name: "Frontend Developer - VietNam"
+    url: "https://www.facebook.com/groups/frontend.developer.vn/"
+    enabled: true
+  - name: "Lập trình HTML, CSS, Javascript, jQuery, React, Vue - Front End Developer"
+    url: "https://www.facebook.com/groups/322299328392674/"
+    enabled: true
+  - name: "Cộng Đồng Front-end(HTML/CSS/JS) Việt Nam"
+    url: "https://www.facebook.com/groups/936545385721810/"
+    enabled: true
+  - name: "Tuyển dụng Frontend Developer (HTML/CSS/Javascript) VietNam"
+    url: "https://www.facebook.com/groups/6669206469832199/"
+    enabled: true
+  - name: "Tuyển Dụng Front-End (React, Angular, Next, VueJS)"
+    url: "https://www.facebook.com/groups/1174848451530421/"
+    enabled: true
+  - name: "Tuyển dụng/Việc làm IT(BackEnd, FrontEnd, Mobile, QC, BA, PO)"
+    url: "https://www.facebook.com/groups/1603643183813520/"
+    enabled: true
+  - name: "Hiring Backend & Frontend Developers in Vietnam (All Levels)"
+    url: "https://www.facebook.com/groups/backendandfrontend/"
+    enabled: true
+  - name: "Angular - Nodejs - React Native - FrontEnd - BackEnd Việt Nam ✅"
+    url: "https://www.facebook.com/groups/developer.com.vn/"
+    enabled: true
+  - name: "frontend backend html javascript reactjs angular vuejs nodejs java python"
+    url: "https://www.facebook.com/groups/1864761100341327/"
+    enabled: true
+  - name: "Tuyển dụng Front-end ReactJS, VueJS, Angular, NextJs, NestJs, React Native"
+    url: "https://www.facebook.com/groups/976129910262051/"
+    enabled: true
+  - name: "Việc Làm Backend (Java, .NET, NodeJS, Python, Golang,...)"
+    url: "https://www.facebook.com/groups/1492596289264058/"
+    enabled: true
+  - name: "Backend Developer Jobs"
+    url: "https://www.facebook.com/groups/3774297172872260/"
+    enabled: true
+  - name: "Frontend Developers"
+    url: "https://www.facebook.com/groups/594651940978961/"
+    enabled: true
+  - name: "VIỆC LÀM IT, JAVA, PHP, CC+, FRONTEND DEV,..."
+    url: "https://www.facebook.com/groups/vieclam.it.java.php.dev/"
+    enabled: true
+  - name: "IT JOBS ( Backend - Frontend - Mobile - BrSE - PM,... )"
+    url: "https://www.facebook.com/groups/2320727138336852/"
+    enabled: true
+  - name: "Frontend Developer Jobs"
+    url: "https://www.facebook.com/groups/frontend.devv/"
+    enabled: true
+  - name: "Frontend Web developer Internship , Jobs , Freelance Portal"
+    url: "https://www.facebook.com/groups/463665109636647/"
+    enabled: true
+  - name: "Lập Trình Fullstack, Frontend, Java, C#, Php, Reactjs, Android, IOS"
+    url: "https://www.facebook.com/groups/laptrinh.fullstack.88/"
+    enabled: true
+  - name: "Tuyển dụng Backend, Frontend (Java, Python, Golang, React, Javascript,...)"
+    url: "https://www.facebook.com/groups/853832470416634/"
+    enabled: true
+  - name: "Tìm Việc IT - Backend, FrontEnd, Tester, QA, BA, PM tại Việt Nam"
+    url: "https://www.facebook.com/groups/2305193253333989/"
+    enabled: true
+  - name: "Tuyển dụng Front-end ReactJS, VueJS, Angular"
+    url: "https://www.facebook.com/groups/frontend.reactjs.vuejs.angular.itjob/"
+    enabled: true
+  - name: "Việc làm IT Fullstack, Backend/Frontend/AI/Data/BA/PM/PO/QA ..."
+    url: "https://www.facebook.com/groups/159256273713608/"
+    enabled: true
+  - name: "Top Việc làm IT (Frontend, Backend, DevOps, PM, BrSE, AI)"
+    url: "https://www.facebook.com/groups/topviecit/"
+    enabled: true
+  - name: "Tuyển Dụng Front-End Developer - Angular, React, Vue, JS,.."
+    url: "https://www.facebook.com/groups/1293175695909431/"
+    enabled: true
+  - name: "Backend Developer Vietnam (NodeJS, Python, Golang)"
+    url: "https://www.facebook.com/groups/nodejs.php.python/"
+    enabled: true
+  - name: "Frontend Developers (Angular, Vue, React)"
+    url: "https://www.facebook.com/groups/we.frontend.developers/"
+    enabled: true
+  - name: "Tuyển Dụng Frontend Việt Nam"
+    url: "https://www.facebook.com/groups/910466716491873/"
+    enabled: true
+  - name: "Cộng đồng ReactJS - Việt Nam"
+    url: "https://www.facebook.com/groups/reactjs.vietnam/"
+    enabled: true
+  - name: "Việc làm IT - Back-end, Front-end, Tester, BA"
+    url: "https://www.facebook.com/groups/1538500880761892/"
+    enabled: true
+  - name: "Việc làm IT: Fullstack, backend, frontend (Java, .NET, Python, Golang, ...)"
+    url: "https://www.facebook.com/groups/1873596913264732/"
+    enabled: true
+  - name: "Tuyển dụng FrontEnd Developer"
+    url: "https://www.facebook.com/groups/tuyendungfrontend/"
+    enabled: true
+  - name: "Tuyển Dụng IT HCM"
+    url: "https://www.facebook.com/groups/2639977222894499/"
+    enabled: true
+  - name: "TUYỂN DỤNG BACKEND (Golang, Python, Java,...)"
+    url: "https://www.facebook.com/groups/297400623986084/"
+    enabled: true
+  - name: "Tuyển Dụng IT - Dev, Tester, BA, PM,..."
+    url: "https://www.facebook.com/groups/904886902105795/"
+    enabled: true
+  - name: "Việc làm IT Gen Z Fullstack, Backend, Frontend HCM"
+    url: "https://www.facebook.com/groups/1268967657294677/"
+    enabled: true
+  - name: "Việc làm IT, PHP, NodeJS, Python, Vue, React"
+    url: "https://www.facebook.com/groups/624474154299436/"
+    enabled: true
+  - name: "Tuyển dụng Developer, AI Engineer, DevOps, BA, Tester"
+    url: "https://www.facebook.com/groups/620500868561367/"
+    enabled: true
+  - name: "Tuyển dụng - Lập trình viên Asp.net C#, PHP, Angular, Type Script, NodeJS"
+    url: "https://www.facebook.com/groups/tuyendunglaptrinhvienaspnet/"
+    enabled: true
+  - name: "Vietnam IT Jobs (Java, PHP, Ruby, Golang, Python, Javascript,...)"
+    url: "https://www.facebook.com/groups/209584784443290/"
+    enabled: true
+  - name: "IT Jobs - Tuyển Dụng IT - Việc làm CNTT - AI engineer"
+    url: "https://www.facebook.com/groups/1530537121603266/"
+    enabled: true
+  - name: "TUYỂN DỤNG IT (Backend, Frontend, DevOps, DE, DA...)"
+    url: "https://www.facebook.com/groups/cntthanoi/"
+    enabled: true
+  - name: "Tuyển Dụng Lập Trình PHP"
+    url: "https://www.facebook.com/groups/566537116853394/"
+    enabled: true
+  - name: "Tuyển dụng - tìm việc làm: AWS, Cloud, Solution Architect...."
+    url: "https://www.facebook.com/groups/1253084131735937/"
+    enabled: true
+  - name: "Việc làm IT (Python, PHP, Java, ReactJS, Tester, PM,..) có Tiếng Anh"
+    url: "https://www.facebook.com/groups/1425863914849513/"
+    enabled: true
+  - name: "Việc làm IT tiếng Hàn (BrSE, Dev, Tester, Comtor, Sales,...)"
+    url: "https://www.facebook.com/groups/vieclamittienghan/"
+    enabled: true
+  - name: "Tuyển dụng IT Việt Nam"
+    url: "https://www.facebook.com/groups/2127650934214416/"
+    enabled: true
+  - name: "IT Jobs - Tuyển dụng IT"
+    url: "https://www.facebook.com/groups/927735715311334/"
+    enabled: true
+  - name: "Việc làm IT - Tuyển dụng IoT, C/C++, Embedded, Autosar, Automotive"
+    url: "https://www.facebook.com/groups/tuyendungtimviecit/"
+    enabled: true
+  - name: "Tìm việc • Tuyển dụng IT Comtor Dev Test - BrSE - PM"
+    url: "https://www.facebook.com/groups/182236883212319/"
+    enabled: true
+  - name: "Tuyển dụng IT Leader, PM & CTO (Java, .NET, Python, PHP, JS, Golang,....)"
+    url: "https://www.facebook.com/groups/tuyendung.it.leader.pm.cto/"
+    enabled: true
+  - name: "Tuyển dụng IT - Việc làm PHP, Java, NET, Tester, BA,...."
+    url: "https://www.facebook.com/groups/1511694375646015/"
+    enabled: true
+  - name: "Tuyển dụng IT : Dev, QA, PM, BA, UI/UX, Tester"
+    url: "https://www.facebook.com/groups/tuyendungit.dev/"
+    enabled: true
+  - name: "Việc làm ngành Game/ Mobile App (UA Marketing, Monet, PO, Design,...)"
+    url: "https://www.facebook.com/groups/vieclammobileapp/"
+    enabled: true
+  - name: "Tuyển dụng PHP"
+    url: "https://www.facebook.com/groups/laptrinhvienphp/"
+    enabled: true
+  - name: "Tuyển dụng Java, C#, dotNET"
+    url: "https://www.facebook.com/groups/java.dotnet.itjob/"
+    enabled: true
+  - name: "Sales IT Job - Việc làm Business Development/ Account Manager có Tiếng Anh"
+    url: "https://www.facebook.com/groups/870098677890601/"
+    enabled: true
+  - name: "Tuyển dụng Javascript-Typescript Dev / NodeJS - VueJS - ReactJS - Angular"
+    url: "https://www.facebook.com/groups/3373239332736156/"
+    enabled: true
+  - name: "Tuyển Dụng IT - Việc Làm IT - C/C++, PHP/Laravel, Java, Android"
+    url: "https://www.facebook.com/groups/devAZ/"
+    enabled: true
+  - name: "Tuyển Dụng IT (Developer, Tester, BA, PM) tại Sài Gòn"
+    url: "https://www.facebook.com/groups/1415552149954128/"
+    enabled: true
+  - name: "HEADHUNTER VIỆT NAM - TÌM VIỆC LÀM, TÌM ỨNG VIÊN"
+    url: "https://www.facebook.com/groups/593688789298635/"
+    enabled: true
+  - name: "Tuyển dụng việc làm - HR freelancer"
+    url: "https://www.facebook.com/groups/817489212533758/"
+    enabled: true
+  - name: "Việc làm IT: IT/Network/Security/System/HelpDesk/Database/DevOps/Admin ..."
+    url: "https://www.facebook.com/groups/1183245906050658/"
+    enabled: true
+  - name: "Tuyển dụng việc làm IT - CNTT"
+    url: "https://www.facebook.com/groups/timvieclamcntt/"
+    enabled: true
+  - name: "IT Jobs Freelance - Tuyển Dụng IT - Fullstack - SusuDev -Tester Remote"
+    url: "https://www.facebook.com/groups/193772977058173/"
+    enabled: true
+  - name: "Việc làm R&D (Research & Development)"
+    url: "https://www.facebook.com/groups/602540254024637/"
+    enabled: true
+  - name: "[HCM] Tuyển dụng Frontend, Backend, Mobile, Tester, BA"
+    url: "https://www.facebook.com/groups/2069056006590117/"
+    enabled: true
+  - name: "Việc Làm Developer - Java, .NET, Golang, Python, NodeJS,.."
+    url: "https://www.facebook.com/groups/4292968374313614/"
+    enabled: true
+  - name: "TUYỂN DỤNG IT - TUYỂN DỤNG DEV, TESTER, QA, BA, QC"
+    url: "https://www.facebook.com/groups/1217088580008310/"
+    enabled: true
+  - name: "Tuyển dụng-Headhunt/Outsource IT (Fullstack, ReactJS, Java, NodeJS, PHP...)"
+    url: "https://www.facebook.com/groups/1270622383398741/"
+    enabled: true
+  - name: "Tuyển Dụng Backend (Java, .NET, NodeJS, Python, Golang,...)"
+    url: "https://www.facebook.com/groups/1556846738967719/"
+    enabled: true

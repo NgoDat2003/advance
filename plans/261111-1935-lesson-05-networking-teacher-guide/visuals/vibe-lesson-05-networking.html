@@ -1,0 +1,2914 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo Cáo /ak:vibe (--html --ak-render) · Bài 05 Computer Network</title>
+<style>
+:root {
+  --bg: #f4f7fa;
+  --surface: #ffffff;
+  --surface-2: #eaf0f6;
+  --fg: #141d26;
+  --muted: #526273;
+  --line: #d4dee8;
+  --accent: #0969da;
+  --accent-soft: #ddf4ff;
+  --signal: #0b7a75;
+  --signal-soft: #daf5f0;
+  --ok: #1a7f37;
+  --ok-soft: #dafbe1;
+  --warn: #9a6700;
+  --warn-soft: #fff8c5;
+  --bad: #cf222e;
+  --bad-soft: #ffebe9;
+  --f-display: "Be Vietnam Pro", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-body: "Be Vietnam Pro", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --radius: 10px;
+}
+:root[data-theme="dark"] {
+  --bg: #0b1017;
+  --surface: #121a24;
+  --surface-2: #192432;
+  --fg: #e6edf3;
+  --muted: #91a1b5;
+  --line: #263445;
+  --accent: #58a6ff;
+  --accent-soft: #132842;
+  --signal: #39d2c0;
+  --signal-soft: #102f2e;
+  --ok: #3fb950;
+  --ok-soft: #122d1d;
+  --warn: #d29922;
+  --warn-soft: #33270f;
+  --bad: #f85149;
+  --bad-soft: #36181a;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.65 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+code {
+  font-family: var(--f-mono);
+  font-size: 0.86em;
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 13px var(--f-mono);
+  color: var(--signal);
+}
+.brand .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: var(--ok);
+  box-shadow: 0 0 0 4px var(--ok-soft);
+}
+.topbar-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.topbar-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font: 600 12.5px var(--f-mono);
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+.topbar-nav a:hover {
+  color: var(--fg);
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+.theme-btn {
+  background: var(--surface-2);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  padding: 7px 13px;
+  border-radius: 99px;
+  font: 600 12px var(--f-mono);
+  cursor: pointer;
+  min-height: 36px;
+}
+.theme-btn:hover { border-color: var(--accent); }
+.wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 36px 22px 92px;
+  display: grid;
+  gap: 44px;
+}
+.hero {
+  background: linear-gradient(145deg, var(--surface), var(--surface-2));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px 30px;
+  display: grid;
+  gap: 18px;
+}
+.flag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font: 600 11.5px var(--f-mono);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+.pill.ok { background: var(--ok-soft); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.pill.sig { background: var(--signal-soft); color: var(--signal); border-color: color-mix(in srgb, var(--signal) 35%, transparent); }
+.pill.acc { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+h1 {
+  margin: 0;
+  font: 800 clamp(1.85rem, 3.8vw, 2.65rem)/1.15 var(--f-display);
+  letter-spacing: -0.02em;
+}
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.03rem;
+  max-width: 920px;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 4px;
+}
+.kpi .k { font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .v { font: 800 1.45rem/1.2 var(--f-mono); color: var(--fg); }
+.kpi.ok .v { color: var(--ok); }
+.kpi.sig .v { color: var(--signal); }
+.kpi .s { font-size: 12.5px; color: var(--muted); }
+section { scroll-margin-top: 72px; display: grid; gap: 16px; }
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.sec-head h2 {
+  margin: 0;
+  font: 800 1.38rem/1.25 var(--f-display);
+}
+.sec-head .eyebrow {
+  font: 600 11.5px var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--signal);
+}
+.launch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 14px;
+}
+.launch-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+  align-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.launch-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.launch-card.primary {
+  border: 2px solid var(--signal);
+  background: linear-gradient(160deg, var(--surface), var(--signal-soft));
+}
+.launch-card h3 { margin: 0; font: 700 1.05rem/1.3 var(--f-display); color: var(--fg); }
+.launch-card p { margin: 0; font-size: 13.6px; color: var(--muted); }
+.launch-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 12.5px var(--f-mono);
+  color: var(--accent);
+}
+.launch-card.primary .launch-cta { color: var(--signal); }
+.diagram-frame {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  overflow-x: auto;
+}
+.diagram-hint {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tbl {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+table { border-collapse: collapse; width: 100%; font-size: 13.8px; }
+th, td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  font: 600 11px var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr.hl td { background: color-mix(in srgb, var(--ok-soft) 45%, transparent); }
+.details-stack { display: grid; gap: 10px; }
+details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+summary {
+  cursor: pointer;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] summary {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.details-body { padding: 14px 16px; display: grid; gap: 10px; font-size: 14px; }
+.cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+}
+.cmd-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+}
+.cmd-box header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.cmd-box h3 { margin: 0; font: 700 14px var(--f-display); }
+.copy-btn {
+  background: var(--surface-2);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font: 600 11.5px var(--f-mono);
+  cursor: pointer;
+}
+.copy-btn:hover { border-color: var(--accent); }
+pre {
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 13px;
+  overflow-x: auto;
+  font: 12.8px/1.55 var(--f-mono);
+}
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--signal);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.callout h3 { margin: 0 0 6px; font: 700 14.5px var(--f-display); }
+.callout ul { margin: 6px 0 0; padding-left: 18px; }
+.callout li { margin: 4px 0; }
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font: 500 12.5px var(--f-mono);
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .topbar { padding: 10px 14px; }
+  .wrap { padding: 20px 14px 64px; gap: 32px; }
+  .hero { padding: 18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <span>/ak:vibe · Lesson 05 Networking</span>
+  </div>
+  <nav class="topbar-nav" aria-label="Điều hướng báo cáo">
+    <a href="#hero">Tổng quan</a>
+    <a href="#launch">Mở Học Liệu</a>
+    <a href="#pipeline">Sơ đồ Vibe</a>
+    <a href="#topology">Bản đồ Mạng</a>
+    <a href="#gates">5 Cổng TDD</a>
+    <a href="#review">Code Review</a>
+    <a href="#next">Bắt đầu học</a>
+  </nav>
+  <button type="button" class="theme-btn" id="pageThemeBtn" aria-label="Đổi giao diện Sáng hoặc Tối">☀️ / 🌙 Sáng · Tối</button>
+</header>
+
+<main class="wrap">
+
+  <section id="hero" class="hero">
+    <div class="flag-bar" aria-label="Cấu hình tham số CLI đã áp dụng">
+      <span class="pill ok">VERDICT: APPROVED (0C / 0I / 0M)</span>
+      <span class="pill sig">--html: Self-Contained Offline HTML</span>
+      <span class="pill sig">--ak-render: 2× ak:diagram v3.0.0 Interactive Maps</span>
+      <span class="pill acc">Mode: Local Official (Node 22 + Nginx 1.27)</span>
+      <span class="pill">Plan Status: completed</span>
+    </div>
+    <h1>Báo Cáo Bàn Giao Trực Quan — Khóa 1 · Bài 05: Computer Network</h1>
+    <p class="lead">Tổng hợp kết quả thực thi pipeline <code>/ak:vibe --html --ak-render</code> cho bộ học liệu đồng bộ video record <strong>36 slides Computer Network</strong> (OSI 7 tầng, CIDR 32-bit, NAT/PAT, TCP 3-Way &amp; TLS Handshake, DNS 4 cấp, Kernel Routing Table &amp; Homework Slide 35 Nginx Reverse Proxy + <code>gw-routing</code>).</p>
+
+    <div class="kpi-grid">
+      <div class="kpi sig">
+        <span class="k">Độ phủ bài giảng</span>
+        <span class="v">36 / 36</span>
+        <span class="s">6 chặng + 17 sơ đồ gốc nền trắng</span>
+      </div>
+      <div class="kpi sig">
+        <span class="k">Tương tác thực hành</span>
+        <span class="v">4 Widgets + 2 Maps</span>
+        <span class="s">24 câu Quiz + 10 câu Phỏng vấn</span>
+      </div>
+      <div class="kpi ok">
+        <span class="k">Kiểm định Lab TDD</span>
+        <span class="v">5 / 5 PASS</span>
+        <span class="s">Starter: 1 PASS + 4 TODO (exit 0)</span>
+      </div>
+      <div class="kpi ok">
+        <span class="k">Code Review Độc lập</span>
+        <span class="v">0 / 0 / 0</span>
+        <span class="s">Đã vá trọn vẹn 8/8 điểm Vòng 1</span>
+      </div>
+      <div class="kpi">
+        <span class="k">Thư viện ngoài</span>
+        <span class="v">0 npm deps</span>
+        <span class="s">Chạy thẳng Node 22 + Docker Nginx</span>
+      </div>
+      <div class="kpi ok">
+        <span class="k">An toàn &amp; Ranh giới</span>
+        <span class="v">127.0.0.1</span>
+        <span class="s">Khóa Loopback · Giữ nguyên 3 TODO(Đạt)</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="launch">
+    <div class="sec-head">
+      <h2>1. Trung Tâm Mở Nhanh Học Liệu Bài 05</h2>
+      <span class="eyebrow">Project-Local Artifacts</span>
+    </div>
+    <div class="launch-grid">
+      <a class="launch-card primary" href="../../../reports/advanced_backend/lesson_05_networking_teacher_guide.html">
+        <div>
+          <span class="pill sig" style="margin-bottom:8px">Sổ tay chính học kèm Record</span>
+          <h3>📘 Sổ Tay Tương Tác Bài 05: Computer Network</h3>
+          <p>Giao diện 2 cột đồng bộ Bài 04: thanh tiến độ 6 chặng, 4 bộ mô phỏng sống (MTU, CIDR, RTT TLS, Nginx gw-routing), nhúng sẵn bản đồ <code>ak:diagram</code>, 24 câu trắc nghiệm &amp; Map 36 slides.</p>
+        </div>
+        <span class="launch-cta">Mở ngay Sổ tay HTML Bài 05 &#8594;</span>
+      </a>
+
+      <a class="launch-card" href="../../../summaries/05-networking.md">
+        <div>
+          <span class="pill acc" style="margin-bottom:8px">Ôn thi &amp; Phỏng vấn 5 phút</span>
+          <h3>📝 Cheat Sheet: 05-networking.md</h3>
+          <p>Bảng tổng hợp OSI 7 tầng, 5-Tuple Socket, công thức <code>2^(32-x) - 2</code>, Asymmetric vs Session Key, soi chiếu <code>omnipos-finledger-hub</code> &amp; bảng lệnh PowerShell/Linux.</p>
+        </div>
+        <span class="launch-cta">Xem Cheat Sheet Markdown &#8594;</span>
+      </a>
+
+      <a class="launch-card" href="../../../labs/lesson-05-networking/README.md">
+        <div>
+          <span class="pill ok" style="margin-bottom:8px">Homework Slide 35 (Gói Kép)</span>
+          <h3>🧪 Lab: CIDR + L7 Gateway + Docker Nginx</h3>
+          <p>Gồm bản Làm mẫu (<code>cidr-and-dns.demo.ts</code>), 3 thử thách <code>TODO(Đạt)</code> lót phao Nấc 0 (<code>subnet-calc.ts</code>, <code>gw-router.ts</code>, <code>nginx.conf</code>) &amp; bộ chấm 5 cổng <code>check-lab.ts</code>.</p>
+        </div>
+        <span class="launch-cta">Mở Hướng dẫn Lab &#8594;</span>
+      </a>
+
+      <a class="launch-card" href="../../../reports/advanced_backend/lesson_04_codebase_structure_teacher_guide.html">
+        <div>
+          <span class="pill" style="margin-bottom:8px">Liên kết cuốn chiếu</span>
+          <h3>🏛️ Sổ Tay Bài 04: Codebase Structure</h3>
+          <p>Đối chiếu cách gói tin đi qua Nginx Reverse Proxy (Bài 05) rồi bước vào <code>Driving Adapter ➔ Use Case ➔ Domain</code> (Bài 04 Clean Architecture &amp; DDD).</p>
+        </div>
+        <span class="launch-cta">Mở lại Sổ tay Bài 04 &#8594;</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <div class="sec-head">
+      <h2>2. Sơ Đồ Thực Thi Pipeline <code>/ak:vibe</code> (<code>ak:diagram</code> Workflow)</h2>
+      <span class="eyebrow">Typed IR · Blueprint Preset</span>
+    </div>
+    <div class="diagram-frame">
+      <p class="diagram-hint">💡 <strong>Tương tác trực tiếp:</strong> Bấm nút <code>&#8249;</code> / <code>&#8250;</code> trên thanh công cụ sơ đồ để đi qua <strong>3 chặng câu chuyện</strong>, click vào từng bước để xem chi tiết cổng kiểm soát, hoặc nhấn <code>&#9654; Replay</code> (phím <code>M</code>) để xem lại luồng chạy.</p>
+      <div class="ak-diagram-root" data-instance-id="ffbdbdc6" data-preset="blueprint" data-theme="dark" data-animation="trace">
+    <style>/* AgentKit Diagram Reader Styles & Presets (Archify-informed) */
+
+.ak-diagram-root {
+  --ak-bg: #ffffff;
+  --ak-surface: #f8fafc;
+  --ak-surface-border: #e2e8f0;
+  --ak-text-primary: #0f172a;
+  --ak-text-secondary: #475569;
+  --ak-text-muted: #94a3b8;
+  --ak-accent: #2563eb;
+  --ak-accent-light: #dbeafe;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #cbd5e1;
+  --ak-edge-stroke: #64748b;
+  --ak-edge-active: #2563eb;
+  --ak-badge-bg: #f1f5f9;
+  --ak-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ak-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ak-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  font-family: var(--ak-font-sans);
+  background-color: var(--ak-bg);
+  color: var(--ak-text-primary);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ak-surface-border);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Preset: Classic (Light / Dark) */
+.ak-diagram-root[data-preset="classic"][data-theme="light"],
+.ak-diagram-root[data-preset="classic"]:not([data-theme="dark"]) {
+  --ak-bg: #ffffff;
+  --ak-surface: #f8fafc;
+  --ak-surface-border: #e2e8f0;
+  --ak-text-primary: #0f172a;
+  --ak-text-secondary: #475569;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #cbd5e1;
+  --ak-edge-stroke: #64748b;
+  --ak-edge-active: #2563eb;
+}
+.ak-diagram-root[data-preset="classic"][data-theme="dark"] {
+  --ak-bg: #090d16;
+  --ak-surface: #0f172a;
+  --ak-surface-border: #1e293b;
+  --ak-text-primary: #f8fafc;
+  --ak-text-secondary: #94a3b8;
+  --ak-node-bg: #0f172a;
+  --ak-node-border: #334155;
+  --ak-edge-stroke: #475569;
+  --ak-edge-active: #38bdf8;
+}
+
+/* Preset: Signal Flow (Light / Dark) */
+.ak-diagram-root[data-preset="signal-flow"][data-theme="light"],
+.ak-diagram-root[data-preset="signal-flow"]:not([data-theme="dark"]) {
+  --ak-bg: #f0fdf4;
+  --ak-surface: #dcfce7;
+  --ak-surface-border: #86efac;
+  --ak-text-primary: #14532d;
+  --ak-text-secondary: #166534;
+  --ak-accent: #059669;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #10b981;
+  --ak-edge-stroke: #059669;
+  --ak-edge-active: #047857;
+}
+.ak-diagram-root[data-preset="signal-flow"][data-theme="dark"] {
+  --ak-bg: #031c18;
+  --ak-surface: #064e3b;
+  --ak-surface-border: #047857;
+  --ak-text-primary: #ecfdf5;
+  --ak-text-secondary: #a7f3d0;
+  --ak-accent: #34d399;
+  --ak-node-bg: #064e3b;
+  --ak-node-border: #10b981;
+  --ak-edge-stroke: #34d399;
+  --ak-edge-active: #6ee7b7;
+}
+
+/* Preset: Blueprint (Light / Dark) */
+.ak-diagram-root[data-preset="blueprint"][data-theme="light"],
+.ak-diagram-root[data-preset="blueprint"]:not([data-theme="dark"]) {
+  --ak-bg: #f0f9ff;
+  --ak-surface: #e0f2fe;
+  --ak-surface-border: #7dd3fc;
+  --ak-text-primary: #0369a1;
+  --ak-text-secondary: #0284c7;
+  --ak-accent: #0284c7;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #0ea5e9;
+  --ak-edge-stroke: #0284c7;
+  --ak-edge-active: #0369a1;
+  --ak-font-sans: var(--ak-font-mono);
+}
+.ak-diagram-root[data-preset="blueprint"][data-theme="dark"] {
+  --ak-bg: #081d33;
+  --ak-surface: #0c2a4a;
+  --ak-surface-border: #1e4976;
+  --ak-text-primary: #e0f2fe;
+  --ak-text-secondary: #bae6fd;
+  --ak-accent: #38bdf8;
+  --ak-node-bg: #0c213a;
+  --ak-node-border: #38bdf8;
+  --ak-edge-stroke: #7dd3fc;
+  --ak-edge-active: #38bdf8;
+  --ak-font-sans: var(--ak-font-mono);
+}
+
+/* Preset: Editorial (Light / Dark) */
+.ak-diagram-root[data-preset="editorial"][data-theme="light"],
+.ak-diagram-root[data-preset="editorial"]:not([data-theme="dark"]) {
+  --ak-bg: #faf8f5;
+  --ak-surface: #f3efe6;
+  --ak-surface-border: #e2dacb;
+  --ak-text-primary: #1c1917;
+  --ak-text-secondary: #57534e;
+  --ak-accent: #991b1b;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #d6cfc4;
+  --ak-edge-stroke: #78716c;
+  --ak-edge-active: #991b1b;
+}
+.ak-diagram-root[data-preset="editorial"][data-theme="dark"] {
+  --ak-bg: #1c1917;
+  --ak-surface: #292524;
+  --ak-surface-border: #44403c;
+  --ak-text-primary: #fafaf9;
+  --ak-text-secondary: #d6d3d1;
+  --ak-accent: #ef4444;
+  --ak-node-bg: #292524;
+  --ak-node-border: #78716c;
+  --ak-edge-stroke: #a8a29e;
+  --ak-edge-active: #f87171;
+}
+
+/* Toolbar & Reader Controls */
+.ak-diagram-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: var(--ak-surface);
+  border-bottom: 1px solid var(--ak-surface-border);
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ak-diagram-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ak-text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ak-diagram-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ak-chapter-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.ak-chapter-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ak-text-secondary);
+}
+
+.ak-diagram-btn {
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  color: var(--ak-text-primary);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+.ak-diagram-btn:hover {
+  background-color: var(--ak-surface);
+  border-color: var(--ak-accent);
+}
+.ak-diagram-btn:focus-visible {
+  outline: 2px solid var(--ak-accent);
+  outline-offset: 1px;
+}
+
+.ak-diagram-search-input {
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  color: var(--ak-text-primary);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  width: 140px;
+}
+.ak-diagram-search-input:focus {
+  outline: 2px solid var(--ak-accent);
+  border-color: transparent;
+}
+
+/* Main Viewport */
+.ak-diagram-viewport {
+  position: relative;
+  overflow: auto;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--ak-bg);
+}
+
+.ak-diagram-svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Node, Boundary & Edge Styling */
+.ak-node {
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.ak-node:hover {
+  transform: translateY(-2px);
+}
+.ak-node.is-dimmed {
+  opacity: 0.25;
+}
+.ak-node.is-focused rect,
+.ak-node.is-focused circle {
+  stroke: var(--ak-accent) !important;
+  stroke-width: 3px !important;
+}
+
+.ak-edge path,
+.ak-edge line,
+.ak-edge polyline {
+  transition: stroke 0.2s ease, opacity 0.2s ease;
+}
+.ak-edge.is-dimmed {
+  opacity: 0.15;
+}
+.ak-edge.is-highlighted path,
+.ak-edge.is-highlighted line,
+.ak-edge.is-highlighted polyline {
+  stroke: var(--ak-edge-active) !important;
+  stroke-width: 2.5px !important;
+}
+.ak-edge text {
+  stroke: none !important;
+  stroke-width: 0 !important;
+  stroke-dasharray: none !important;
+  animation: none !important;
+  fill: var(--ak-text-secondary);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Trace Motion Animation (Finite, <= 8s) */
+@keyframes ak-trace-stroke {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace path,
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace line,
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace polyline {
+  stroke-dasharray: 6 4;
+  animation: ak-trace-stroke 2.5s ease-in-out forwards;
+}
+
+/* Presentation Stage (F) */
+.ak-diagram-root.is-presentation {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  border-radius: 0;
+  border: none;
+  height: 100vh;
+  width: 100vw;
+}
+.ak-diagram-root.is-presentation .ak-diagram-viewport {
+  height: calc(100vh - 48px);
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .ak-node, .ak-edge, .ak-diagram-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.ak-diagram-root,svg.ak-diagram-svg{--ak-role-client-stroke:#0e7490;--ak-role-client-fill:rgba(14,116,144,0.1);--ak-role-service-stroke:#4f46e5;--ak-role-service-fill:rgba(79,70,229,0.1);--ak-role-data-stroke:#b45309;--ak-role-data-fill:rgba(180,83,9,0.1);--ak-role-queue-stroke:#7c3aed;--ak-role-queue-fill:rgba(124,58,237,0.1);--ak-role-cache-stroke:#c2410c;--ak-role-cache-fill:rgba(194,65,12,0.1);--ak-role-gateway-stroke:#0369a1;--ak-role-gateway-fill:rgba(3,105,161,0.1);--ak-role-security-stroke:#be123c;--ak-role-security-fill:rgba(190,18,60,0.1);--ak-role-external-stroke:#475569;--ak-role-external-fill:rgba(71,85,105,0.1);--ak-role-worker-stroke:#0f766e;--ak-role-worker-fill:rgba(15,118,110,0.1);--ak-role-start-stroke:#047857;--ak-role-start-fill:rgba(4,120,87,0.1);--ak-role-success-stroke:#059669;--ak-role-success-fill:rgba(5,150,105,0.1);--ak-role-failure-stroke:#b91c1c;--ak-role-failure-fill:rgba(185,28,28,0.1);--ak-role-waiting-stroke:#a16207;--ak-role-waiting-fill:rgba(161,98,7,0.1);--ak-role-decision-stroke:#a21caf;--ak-role-decision-fill:rgba(162,28,175,0.1);--ak-role-process-stroke:#1d4ed8;--ak-role-process-fill:rgba(29,78,216,0.1);--ak-role-governance-stroke:#6d28d9;--ak-role-governance-fill:rgba(109,40,217,0.1);--ak-role-transform-stroke:#4338ca;--ak-role-transform-fill:rgba(67,56,202,0.1);--ak-role-filter-stroke:#4d7c0f;--ak-role-filter-fill:rgba(77,124,15,0.1);}
+.ak-diagram-root[data-theme="dark"],svg.ak-diagram-svg[data-theme="dark"]{--ak-role-client-stroke:#22d3ee;--ak-role-client-fill:rgba(34,211,238,0.16);--ak-role-service-stroke:#818cf8;--ak-role-service-fill:rgba(129,140,248,0.16);--ak-role-data-stroke:#fbbf24;--ak-role-data-fill:rgba(251,191,36,0.16);--ak-role-queue-stroke:#a78bfa;--ak-role-queue-fill:rgba(167,139,250,0.16);--ak-role-cache-stroke:#fb923c;--ak-role-cache-fill:rgba(251,146,60,0.16);--ak-role-gateway-stroke:#38bdf8;--ak-role-gateway-fill:rgba(56,189,248,0.16);--ak-role-security-stroke:#fb7185;--ak-role-security-fill:rgba(251,113,133,0.16);--ak-role-external-stroke:#94a3b8;--ak-role-external-fill:rgba(148,163,184,0.16);--ak-role-worker-stroke:#2dd4bf;--ak-role-worker-fill:rgba(45,212,191,0.16);--ak-role-start-stroke:#34d399;--ak-role-start-fill:rgba(52,211,153,0.16);--ak-role-success-stroke:#34d399;--ak-role-success-fill:rgba(52,211,153,0.16);--ak-role-failure-stroke:#f87171;--ak-role-failure-fill:rgba(248,113,113,0.16);--ak-role-waiting-stroke:#facc15;--ak-role-waiting-fill:rgba(250,204,21,0.16);--ak-role-decision-stroke:#e879f9;--ak-role-decision-fill:rgba(232,121,249,0.16);--ak-role-process-stroke:#60a5fa;--ak-role-process-fill:rgba(96,165,250,0.16);--ak-role-governance-stroke:#c4b5fd;--ak-role-governance-fill:rgba(196,181,253,0.16);--ak-role-transform-stroke:#a5b4fc;--ak-role-transform-fill:rgba(165,180,252,0.16);--ak-role-filter-stroke:#a3e635;--ak-role-filter-fill:rgba(163,230,53,0.16);}
+.ak-node[data-family="client"]{--ak-node-stroke:var(--ak-role-client-stroke);--ak-node-fill:var(--ak-role-client-fill);}.ak-legend-item[data-family="client"] .ak-legend-swatch{fill:var(--ak-role-client-fill);stroke:var(--ak-role-client-stroke);}
+.ak-node[data-family="service"]{--ak-node-stroke:var(--ak-role-service-stroke);--ak-node-fill:var(--ak-role-service-fill);}.ak-legend-item[data-family="service"] .ak-legend-swatch{fill:var(--ak-role-service-fill);stroke:var(--ak-role-service-stroke);}
+.ak-node[data-family="data"]{--ak-node-stroke:var(--ak-role-data-stroke);--ak-node-fill:var(--ak-role-data-fill);}.ak-legend-item[data-family="data"] .ak-legend-swatch{fill:var(--ak-role-data-fill);stroke:var(--ak-role-data-stroke);}
+.ak-node[data-family="queue"]{--ak-node-stroke:var(--ak-role-queue-stroke);--ak-node-fill:var(--ak-role-queue-fill);}.ak-legend-item[data-family="queue"] .ak-legend-swatch{fill:var(--ak-role-queue-fill);stroke:var(--ak-role-queue-stroke);}
+.ak-node[data-family="cache"]{--ak-node-stroke:var(--ak-role-cache-stroke);--ak-node-fill:var(--ak-role-cache-fill);}.ak-legend-item[data-family="cache"] .ak-legend-swatch{fill:var(--ak-role-cache-fill);stroke:var(--ak-role-cache-stroke);}
+.ak-node[data-family="gateway"]{--ak-node-stroke:var(--ak-role-gateway-stroke);--ak-node-fill:var(--ak-role-gateway-fill);}.ak-legend-item[data-family="gateway"] .ak-legend-swatch{fill:var(--ak-role-gateway-fill);stroke:var(--ak-role-gateway-stroke);}
+.ak-node[data-family="security"]{--ak-node-stroke:var(--ak-role-security-stroke);--ak-node-fill:var(--ak-role-security-fill);}.ak-legend-item[data-family="security"] .ak-legend-swatch{fill:var(--ak-role-security-fill);stroke:var(--ak-role-security-stroke);}
+.ak-node[data-family="external"]{--ak-node-stroke:var(--ak-role-external-stroke);--ak-node-fill:var(--ak-role-external-fill);}.ak-legend-item[data-family="external"] .ak-legend-swatch{fill:var(--ak-role-external-fill);stroke:var(--ak-role-external-stroke);}
+.ak-node[data-family="worker"]{--ak-node-stroke:var(--ak-role-worker-stroke);--ak-node-fill:var(--ak-role-worker-fill);}.ak-legend-item[data-family="worker"] .ak-legend-swatch{fill:var(--ak-role-worker-fill);stroke:var(--ak-role-worker-stroke);}
+.ak-node[data-family="start"]{--ak-node-stroke:var(--ak-role-start-stroke);--ak-node-fill:var(--ak-role-start-fill);}.ak-legend-item[data-family="start"] .ak-legend-swatch{fill:var(--ak-role-start-fill);stroke:var(--ak-role-start-stroke);}
+.ak-node[data-family="success"]{--ak-node-stroke:var(--ak-role-success-stroke);--ak-node-fill:var(--ak-role-success-fill);}.ak-legend-item[data-family="success"] .ak-legend-swatch{fill:var(--ak-role-success-fill);stroke:var(--ak-role-success-stroke);}
+.ak-node[data-family="failure"]{--ak-node-stroke:var(--ak-role-failure-stroke);--ak-node-fill:var(--ak-role-failure-fill);}.ak-legend-item[data-family="failure"] .ak-legend-swatch{fill:var(--ak-role-failure-fill);stroke:var(--ak-role-failure-stroke);}
+.ak-node[data-family="waiting"]{--ak-node-stroke:var(--ak-role-waiting-stroke);--ak-node-fill:var(--ak-role-waiting-fill);}.ak-legend-item[data-family="waiting"] .ak-legend-swatch{fill:var(--ak-role-waiting-fill);stroke:var(--ak-role-waiting-stroke);}
+.ak-node[data-family="decision"]{--ak-node-stroke:var(--ak-role-decision-stroke);--ak-node-fill:var(--ak-role-decision-fill);}.ak-legend-item[data-family="decision"] .ak-legend-swatch{fill:var(--ak-role-decision-fill);stroke:var(--ak-role-decision-stroke);}
+.ak-node[data-family="process"]{--ak-node-stroke:var(--ak-role-process-stroke);--ak-node-fill:var(--ak-role-process-fill);}.ak-legend-item[data-family="process"] .ak-legend-swatch{fill:var(--ak-role-process-fill);stroke:var(--ak-role-process-stroke);}
+.ak-node[data-family="governance"]{--ak-node-stroke:var(--ak-role-governance-stroke);--ak-node-fill:var(--ak-role-governance-fill);}.ak-legend-item[data-family="governance"] .ak-legend-swatch{fill:var(--ak-role-governance-fill);stroke:var(--ak-role-governance-stroke);}
+.ak-node[data-family="transform"]{--ak-node-stroke:var(--ak-role-transform-stroke);--ak-node-fill:var(--ak-role-transform-fill);}.ak-legend-item[data-family="transform"] .ak-legend-swatch{fill:var(--ak-role-transform-fill);stroke:var(--ak-role-transform-stroke);}
+.ak-node[data-family="filter"]{--ak-node-stroke:var(--ak-role-filter-stroke);--ak-node-fill:var(--ak-role-filter-fill);}.ak-legend-item[data-family="filter"] .ak-legend-swatch{fill:var(--ak-role-filter-fill);stroke:var(--ak-role-filter-stroke);}
+/* ak:diagram core SVG styles: shared by the reader fragment and standalone SVG.
+   Colour comes from --ak-* palette variables and --ak-role-* family tokens. */
+
+.ak-diagram-svg { font-family: var(--ak-font-sans); display: block; }
+.ak-diagram-svg text { user-select: none; }
+
+.ak-canvas { fill: var(--ak-bg); }
+.ak-grid-dot { fill: var(--ak-text-muted); opacity: 0.28; }
+
+.ak-title { font-size: 16px; font-weight: 700; fill: var(--ak-text-primary); letter-spacing: -0.01em; }
+.ak-subtitle { font-size: 11px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Frames: boundaries, lanes, stages */
+.ak-frame { fill: var(--ak-surface); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-frame-boundary { fill: transparent; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.ak-frame-stage { stroke-dasharray: 4 3; }
+.ak-frame-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-secondary); }
+.ak-frame-role { font-size: 10px; fill: var(--ak-text-muted); }
+
+/* Nodes */
+.ak-node { cursor: pointer; }
+.ak-node-mask { fill: var(--ak-node-bg); }
+.ak-node-card { fill: var(--ak-node-fill, var(--ak-node-bg)); stroke: var(--ak-node-stroke, var(--ak-node-border)); stroke-width: 1.5; transition: stroke-width 160ms ease; }
+.ak-node[data-shape="notch"] .ak-node-card { stroke-width: 2; }
+.ak-node-accent { fill: var(--ak-node-stroke, var(--ak-accent)); }
+.ak-sigil path { fill: none; stroke: var(--ak-node-stroke, var(--ak-accent)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-node-label { font-size: 13px; font-weight: 600; fill: var(--ak-text-primary); }
+.ak-node-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-muted); }
+.ak-node:hover .ak-node-card, .ak-node:focus-visible .ak-node-card { stroke-width: 2.5; }
+.ak-node:focus-visible { outline: none; }
+
+/* Edges */
+.ak-edge-path { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, stroke-width 160ms ease; }
+.ak-edge-dashed { stroke-dasharray: 5 4; }
+.ak-edge[data-tone="failure"] .ak-edge-path { stroke: var(--ak-role-failure-stroke); }
+.ak-edge[data-tone="decision"] .ak-edge-path { stroke: var(--ak-role-decision-stroke); }
+.ak-edge-flow { fill: none; stroke: var(--ak-edge-active); stroke-width: 2.25; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.ak-edge-label-mask { fill: var(--ak-bg); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-edge-label text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+.ak-arrowhead { fill: var(--ak-edge-stroke); }
+.ak-arrowhead-open { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.25; }
+
+/* Sequence extras */
+.ak-lifeline { stroke: var(--ak-edge-stroke); stroke-width: 1.25; stroke-dasharray: 4 4; opacity: 0.55; }
+.ak-activation { fill: var(--ak-accent-light); stroke: var(--ak-accent); stroke-width: 1; }
+
+/* Legend */
+.ak-legend-swatch { stroke-width: 1.5; }
+.ak-legend-item text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Motion: staggered entrance, edge draw, optional finite trace pass.
+   Total budget stays under 8 s because --step is capped at 40 by the compiler. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="play"] [data-animate="node"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ak-node-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--step, 0) * 110ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: ak-edge-draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 140ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-dashed {
+    animation-name: ak-edge-draw-dashed;
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-label {
+    opacity: 0;
+    animation: ak-fade-in 0.4s ease forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 520ms);
+  }
+  [data-motion="play"] [data-animate="frame"] {
+    opacity: 0;
+    animation: ak-fade-in 0.5s ease forwards;
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="edge"] .ak-edge-flow,
+  [data-motion="play"] [data-animation="trace"] [data-animate="edge"] .ak-edge-flow {
+    stroke-dasharray: 5 9;
+    animation: ak-edge-flow 1.3s linear 3;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="node"] .ak-node-card,
+  [data-motion="play"] [data-animation="trace"] [data-animate="node"] .ak-node-card {
+    animation: ak-node-pulse 1.6s ease-in-out 1;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-diagram-svg *, .ak-diagram-svg { animation: none !important; transition: none !important; }
+}
+
+@keyframes ak-node-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ak-edge-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-edge-draw-dashed {
+  to { stroke-dashoffset: 0; stroke-dasharray: 5 4; }
+}
+@keyframes ak-fade-in {
+  to { opacity: 1; }
+}
+@keyframes ak-edge-flow {
+  0% { stroke-dashoffset: 28; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ak-node-pulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 3; }
+}
+</style>
+    <div class="ak-diagram-toolbar">
+      <h4 class="ak-diagram-title"><span>&#128202;</span> Quy Trình /ak:vibe (--html --ak-render) — Bài 05 Computer Network<span class="ak-diagram-subtitle"> - Local Pipeline · 5-Gate Strict TDD · 2 Vòng Code Review Độc Lập</span></h4>
+      <div class="ak-diagram-controls">
+        <input type="text" class="ak-diagram-search-input" placeholder="Search (/) ..." aria-label="Search diagram nodes and descriptions" />
+        <button type="button" class="ak-diagram-btn ak-btn-reach-down" title="Downstream Reach">&#8595; Reach</button>
+        <button type="button" class="ak-diagram-btn ak-btn-reach-up" title="Upstream Reach">&#8593; Reach</button>
+        <button type="button" class="ak-diagram-btn ak-btn-route" title="Route Inspection (R)">&#128205; Route</button>
+        <button type="button" class="ak-diagram-btn ak-btn-lens" title="Role Lens (L)">&#128269; Lens</button>
+        <div class="ak-chapter-controls">
+    <button type="button" class="ak-diagram-btn ak-btn-prev-chapter" title="Previous Chapter ([)">&#8249;</button>
+    <span class="ak-chapter-label">1/3</span>
+    <button type="button" class="ak-diagram-btn ak-btn-next-chapter" title="Next Chapter (])">&#8250;</button>
+  </div>
+        <button type="button" class="ak-diagram-btn ak-btn-motion" title="Replay motion (M)">&#9654; Replay</button>
+        <button type="button" class="ak-diagram-btn ak-btn-theme" title="Toggle Light/Dark">&#9728;&#65039;</button>
+        <button type="button" class="ak-diagram-btn ak-btn-present" title="Presentation Stage (F)">&#9974;</button>
+        <button type="button" class="ak-diagram-btn ak-btn-share" title="Export 1200x630 Share Card">&#128228; Card</button>
+      </div>
+    </div>
+    <div class="ak-diagram-viewport">
+      <svg class="ak-diagram-svg" viewBox="0 0 2710.6 534" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy Trình /ak:vibe (--html --ak-render) — Bài 05 Computer Network" data-diagram-type="workflow" data-preset="blueprint" data-theme="dark" data-animation="trace" data-motion="play"><title>Quy Trình /ak:vibe (--html --ak-render) — Bài 05 Computer Network</title><defs><marker id="ak-arrowhead-ffbdbdc6" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead" d="M0 0L9 3.5L0 7z"/></marker><marker id="ak-arrowhead-open-ffbdbdc6" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead-open" d="M0 0L8 3.5L0 7"/></marker><pattern id="ak-grid-ffbdbdc6" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="ak-grid-dot" cx="1" cy="1" r="1"/></pattern></defs><rect class="ak-canvas" x="0" y="0" width="2710.6" height="534"/><rect class="ak-canvas-grid" x="0" y="0" width="2710.6" height="534" fill="url(#ak-grid-ffbdbdc6)"/><g class="ak-header"><text class="ak-title" x="40" y="34">Quy Trình /ak:vibe (--html --ak-render) — Bài 05 Computer Network</text><text class="ak-subtitle" x="40" y="52">Local Pipeline · 5-Gate Strict TDD · 2 Vòng Code Review Độc Lập</text></g><g class="ak-lane" data-lane-id="lane-ctrl" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="92" width="2652.6" height="110" rx="12"/><text class="ak-frame-label" x="32" y="113">Vibe Orchestrator &amp; Render</text><text class="ak-frame-role" x="241.5" y="113">orchestrator</text></g><g class="ak-lane" data-lane-id="lane-cook" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="212" width="2652.6" height="110" rx="12"/><text class="ak-frame-label" x="32" y="233">Cook &amp; 5-Gate TDD Engine</text><text class="ak-frame-role" x="218.6" y="233">worker</text></g><g class="ak-lane" data-lane-id="lane-rev" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="332" width="2652.6" height="110" rx="12"/><text class="ak-frame-label" x="32" y="353">Independent code-reviewer</text><text class="ak-frame-role" x="239.5" y="353">approver</text></g><g class="ak-edge" data-from="intake" data-to="scout-slides" data-edge-id="e0" data-kind="forward" data-animate="edge" data-route="201.3,153 293.3,153" style="--step:1"><path class="ak-edge-path" d="M201.3 153 L293.3 153" pathLength="100" marker-end="url(#ak-arrowhead-ffbdbdc6)"/><path class="ak-edge-flow" d="M201.3 153 L293.3 153" pathLength="100"/></g><g class="ak-edge" data-from="scout-slides" data-to="plan-rt" data-edge-id="e1" data-kind="forward" data-animate="edge" data-route="503.9,153 595.9,153" style="--step:2"><path class="ak-edge-path" d="M503.9 153 L595.9 153" pathLength="100" marker-end="url(#ak-arrowhead-ffbdbdc6)"/><path class="ak-edge-flow" d="M503.9 153 L595.9 153" pathLength="100"/></g><g class="ak-edge" data-from="plan-rt" data-to="cook-bundle" data-edge-id="e2" data-kind="forward" data-animate="edge" data-route="845.9,153 891.9,153 891.9,273 937.9,273" style="--step:3"><path class="ak-edge-path" d="M845.9 153 L881.9 153 Q891.9 153 891.9 163 L891.9 263 Q891.9 273 901.9 273 L937.9 273" pathLength="100" marker-end="url(#ak-arrowhead-ffbdbdc6)"/><path class="ak-edge-flow" d="M845.9 153 L881.9 153 Q891.9 153 891.9 163 L891.9 263 Q891.9 273 901.9 273 L937.9 273" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="842.7" y="132" width="52.4" height="18" rx="9"/><text x="868.9" y="144.5" text-anchor="middle">Plan OK</text></g></g><g class="ak-edge" data-from="cook-bundle" data-to="tdd-gates" data-edge-id="e3" data-kind="forward" data-animate="edge" data-route="1187.9,273 1279.9,273" style="--step:4"><path class="ak-edge-path" d="M1187.9 273 L1279.9 273" pathLength="100" marker-end="url(#ak-arrowhead-ffbdbdc6)"/><path class="ak-edge-flow" d="M1187.9 273 L1279.9 273" pathLength="100"/></g><g class="ak-edge" data-from="tdd-gates" data-to="review-r1" data-edge-id="e4" data-kind="forward" data-animate="edge" data-route="1467.1,273 1513.1,273 1513.1,393 1559.1,393" style="--step:5"><path class="ak-edge-path" d="M1467.1 273 L1503.1 273 Q1513.1 273 1513.1 283 L1513.1 383 Q1513.1 393 1523.1 393 L1559.1 393" pathLength="100" marker-end="url(#ak-arrowhead-ffbdbdc6)"/><path class="ak-edge-flow" d="M1467.1 273 L1503.1 273 Q1513.1 273 1513.1 283 L1513.1 383 Q1513.1 393 1523.1 393 L1559.1 393" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1460.2" y="252" width="59.8" height="18" rx="9"/><text x="1490.1" y="264.5" text-anchor="middle">5/5 Strict</text></g></g><g class="ak-edge" data-from="review-r1" data-to="fix-8" data-edge-id="e5" data-kind="forward" data-animate="edge" data-route="1761.4,393 1807.4,393 1807.4,273 1853.4,273" style="--step:6"><path class="ak-edge-path" d="M1761.4 393 L1797.4 393 Q1807.4 393 1807.4 383 L1807.4 283 Q1807.4 273 1817.4 273 L1853.4 273" pathLength="100" marker-end="url(#ak-arrowhead-ffbdbdc6)"/><path class="ak-edge-flow" d="M1761.4 393 L1797.4 393 Q1807.4 393 1807.4 383 L1807.4 283 Q1807.4 273 1817.4 273 L1853.4 273" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1747.1" y="372" width="74.7" height="18" rx="9"/><text x="1784.4" y="384.5" text-anchor="middle">1C / 3I / 4M</text></g></g><g class="ak-edge" data-from="fix-8" data-to="review-r2" data-edge-id="e6" data-kind="forward" data-animate="edge" data-route="2034.3,273 2080.3,273 2080.3,393 2126.3,393" style="--step:7"><path class="ak-edge-path" d="M2034.3 273 L2070.3 273 Q2080.3 273 2080.3 283 L2080.3 383 Q2080.3 393 2090.3 393 L2126.3 393" pathLength="100" marker-end="url(#ak-arrowhead-ffbdbdc6)"/><path class="ak-edge-flow" d="M2034.3 273 L2070.3 273 Q2080.3 273 2080.3 283 L2080.3 383 Q2080.3 393 2090.3 393 L2126.3 393" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="2073.3" y="372" width="60" height="18" rx="9"/><text x="2103.3" y="384.5" text-anchor="middle">Re-Verify</text></g></g><g class="ak-edge" data-from="review-r2" data-to="ak-render-html" data-edge-id="e7" data-kind="forward" data-animate="edge" data-route="2328.6,393 2374.6,393 2374.6,153 2420.6,153" style="--step:8"><path class="ak-edge-path" d="M2328.6 393 L2364.6 393 Q2374.6 393 2374.6 383 L2374.6 163 Q2374.6 153 2384.6 153 L2420.6 153" pathLength="100" marker-end="url(#ak-arrowhead-ffbdbdc6)"/><path class="ak-edge-flow" d="M2328.6 393 L2364.6 393 Q2374.6 393 2374.6 383 L2374.6 163 Q2374.6 153 2384.6 153 L2420.6 153" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="2316.9" y="372" width="69.4" height="18" rx="9"/><text x="2351.6" y="384.5" text-anchor="middle">APPROVED</text></g></g><g class="ak-node" data-node-id="intake" data-label="1. Intake &amp; Flags" data-role="start" data-desc="Nhận lệnh /ak:vibe --html --ak-render, chốt Local Pipeline &amp; Lab Gói Kép cùng Đạt." data-family="start" data-shape="pill" tabindex="0" data-animate="node" style="--step:0"><rect class="ak-node-mask" x="40" y="132" width="161.3" height="42" rx="21"/><rect class="ak-node-card" x="40" y="132" width="161.3" height="42" rx="21"/><g class="ak-sigil" transform="translate(54 145)"><path d="M5 3l8 5-8 5z"/></g><text class="ak-node-label" x="80" y="157.5">1. Intake &amp; Flags</text></g><g class="ak-node" data-node-id="scout-slides" data-label="2. Scout 36 Slides &amp; Hub" data-role="action" data-desc="Đối chiếu 5. Networking.md, 17 file PNG và cấu hình thực tế omnipos-finledger-hub." data-family="process" data-shape="card" tabindex="0" data-animate="node" style="--step:1"><rect class="ak-node-mask" x="293.3" y="126" width="210.6" height="54" rx="10"/><rect class="ak-node-card" x="293.3" y="126" width="210.6" height="54" rx="10"/><rect class="ak-node-accent" x="294.3" y="136" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(307.3 145)"><path d="M3 4h10M3 8h10M3 12h6"/></g><text class="ak-node-label" x="333.3" y="151">2. Scout 36 Slides &amp; Hub</text><text class="ak-node-sub" x="333.3" y="166">Process</text></g><g class="ak-node" data-node-id="plan-rt" data-label="3. Plan &amp; Red-Team (RT-01..05)" data-role="action" data-desc="Chặn tràn dấu 32-bit (&gt;&gt;&gt; 0), bẫy /api/orders-legacy, nền trắng PNG và khóa 127.0.0.1." data-family="process" data-shape="card" tabindex="0" data-animate="node" style="--step:2"><rect class="ak-node-mask" x="595.9" y="126" width="250" height="54" rx="10"/><rect class="ak-node-card" x="595.9" y="126" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="596.9" y="136" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(609.9 145)"><path d="M3 4h10M3 8h10M3 12h6"/></g><text class="ak-node-label" x="635.9" y="151">3. Plan &amp; Red-Team (RT-01..…</text><text class="ak-node-sub" x="635.9" y="166">Process</text></g><g class="ak-node" data-node-id="cook-bundle" data-label="4. Cook HTML + Summary + Lab" data-role="subprocess" data-desc="Tạo lesson_05_networking_teacher_guide.html, summaries/05-networking.md &amp; 9 file Lab." data-family="service" data-shape="card" tabindex="0" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="937.9" y="246" width="250" height="54" rx="10"/><rect class="ak-node-card" x="937.9" y="246" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="938.9" y="256" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(951.9 265)"><path d="M3 3h10v10H3zM6 6h4M6 8h4M6 10h2"/></g><text class="ak-node-label" x="977.9" y="271">4. Cook HTML + Summary + L…</text><text class="ak-node-sub" x="977.9" y="286">Service</text></g><g class="ak-node" data-node-id="tdd-gates" data-label="5. Verify 5-Gate TDD" data-role="decision" data-desc="Starter 1/5 PASS + 4 TODO (exit 0); bản chuẩn Nấc 0 vượt 5/5 PASS (--strict)." data-family="decision" data-shape="notch" tabindex="0" data-animate="node" style="--step:4"><rect class="ak-node-mask" x="1279.9" y="246" width="187.2" height="54" rx="4"/><rect class="ak-node-card" x="1279.9" y="246" width="187.2" height="54" rx="4"/><g class="ak-sigil" transform="translate(1293.9 265)"><path d="M8 2l6 6-6 6-6-6z"/></g><text class="ak-node-label" x="1319.9" y="271">5. Verify 5-Gate TDD</text><text class="ak-node-sub" x="1319.9" y="286">Decision</text></g><g class="ak-node" data-node-id="review-r1" data-label="6. Code Review Vòng 1" data-role="decision" data-desc="Phát hiện 1 Critical (POSIX isMain), 3 Important (Nginx parser, Gateway URL, main.ts), 4 Minor." data-family="decision" data-shape="notch" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1559.1" y="366" width="202.3" height="54" rx="4"/><rect class="ak-node-card" x="1559.1" y="366" width="202.3" height="54" rx="4"/><g class="ak-sigil" transform="translate(1573.1 385)"><path d="M8 2l6 6-6 6-6-6z"/></g><text class="ak-node-label" x="1599.1" y="391">6. Code Review Vòng 1</text><text class="ak-node-sub" x="1599.1" y="406">Decision</text></g><g class="ak-node" data-node-id="fix-8" data-label="7. Hardening 8 Điểm" data-role="action" data-desc="Vá path.resolve(argv[1]), extractBalancedBlock Nginx, try/catch 400/502, NestExpressApplication." data-family="process" data-shape="card" tabindex="0" data-animate="node" style="--step:6"><rect class="ak-node-mask" x="1853.4" y="246" width="180.8" height="54" rx="10"/><rect class="ak-node-card" x="1853.4" y="246" width="180.8" height="54" rx="10"/><rect class="ak-node-accent" x="1854.4" y="256" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1867.4 265)"><path d="M3 4h10M3 8h10M3 12h6"/></g><text class="ak-node-label" x="1893.4" y="271">7. Hardening 8 Điểm</text><text class="ak-node-sub" x="1893.4" y="286">Process</text></g><g class="ak-node" data-node-id="review-r2" data-label="8. Code Review Vòng 2" data-role="decision" data-desc="Đóng dấu APPROVED (0 Critical / 0 Important / 0 Minor), bảo toàn 3 khối TODO(Đạt)." data-family="decision" data-shape="notch" tabindex="0" data-animate="node" style="--step:7"><rect class="ak-node-mask" x="2126.3" y="366" width="202.3" height="54" rx="4"/><rect class="ak-node-card" x="2126.3" y="366" width="202.3" height="54" rx="4"/><g class="ak-sigil" transform="translate(2140.3 385)"><path d="M8 2l6 6-6 6-6-6z"/></g><text class="ak-node-label" x="2166.3" y="391">8. Code Review Vòng 2</text><text class="ak-node-sub" x="2166.3" y="406">Decision</text></g><g class="ak-node" data-node-id="ak-render-html" data-label="9. Render HTML Showcase" data-role="terminal-success" data-desc="Biên dịch JSON IR sang .ak-diagram-root offline, nhúng báo cáo HTML và mở trình duyệt." data-family="success" data-shape="pill" tabindex="0" data-animate="node" style="--step:8"><rect class="ak-node-mask" x="2420.6" y="132" width="228" height="42" rx="21"/><rect class="ak-node-card" x="2420.6" y="132" width="228" height="42" rx="21"/><g class="ak-sigil" transform="translate(2434.6 145)"><path d="M3 8l3 3 7-7"/></g><text class="ak-node-label" x="2460.6" y="157.5">9. Render HTML Showcase</text></g><g class="ak-legend"><g class="ak-legend-item" data-family="service"><rect class="ak-legend-swatch" x="40" y="488" width="12" height="12" rx="3"/><text x="58" y="498">Service</text></g><g class="ak-legend-item" data-family="start"><rect class="ak-legend-swatch" x="115.9" y="488" width="12" height="12" rx="3"/><text x="133.9" y="498">Start</text></g><g class="ak-legend-item" data-family="success"><rect class="ak-legend-swatch" x="178" y="488" width="12" height="12" rx="3"/><text x="196" y="498">Success</text></g><g class="ak-legend-item" data-family="decision"><rect class="ak-legend-swatch" x="258.9" y="488" width="12" height="12" rx="3"/><text x="276.9" y="498">Decision</text></g><g class="ak-legend-item" data-family="process"><rect class="ak-legend-swatch" x="340.5" y="488" width="12" height="12" rx="3"/><text x="358.5" y="498">Process</text></g></g></svg>
+    </div>
+    <script type="application/json" class="ak-diagram-data">{"schema_version":1,"diagram_type":"workflow","meta":{"title":"Quy Trình /ak:vibe (--html --ak-render) — Bài 05 Computer Network","subtitle":"Local Pipeline · 5-Gate Strict TDD · 2 Vòng Code Review Độc Lập","visual_preset":"blueprint","theme":"dark","animation":"trace","locale":"vi","views":[{"id":"v1","title":"Chặng 1: Khảo sát 36 Slides \u0026 Khoá Rủi Ro Red-Team","narrative":"Đọc trọn vẹn 5. Networking.md, kiểm tra độ tương phản 17 ảnh PNG gốc, đối chiếu omnipos-finledger-hub và khóa 5 chốt chặn RT-01..RT-05.","focus_nodes":["intake","scout-slides","plan-rt"],"highlight_route":["intake","scout-slides","plan-rt"]},{"id":"v2","title":"Chặng 2: Cook Gói Học Liệu Kép \u0026 Kiểm Định TDD 5 Cổng","narrative":"Xây dựng Sổ tay HTML 6 chặng (4 widgets, 24 câu quiz), Cheat Sheet Markdown và Lab Node 22 + Docker Nginx 1.27 vượt 5/5 cổng kiểm định --strict.","focus_nodes":["cook-bundle","tdd-gates"],"highlight_route":["cook-bundle","tdd-gates"]},{"id":"v3","title":"Chặng 3: Phản Biện 2 Vòng Độc Lập \u0026 Xuất Bản HTML (--ak-render)","narrative":"Subagent code-reviewer bắt 1 Critical + 3 Important + 4 Minor ở Vòng 1 -\u003e vá dứt điểm và đạt APPROVED (0/0/0) ở Vòng 2 trước khi biên dịch ak:diagram ra HTML.","focus_nodes":["review-r1","fix-8","review-r2","ak-render-html"],"highlight_route":["review-r1","fix-8","review-r2","ak-render-html"]}]},"lanes":[{"id":"lane-ctrl","label":"Vibe Orchestrator \u0026 Render","role":"orchestrator"},{"id":"lane-cook","label":"Cook \u0026 5-Gate TDD Engine","role":"worker"},{"id":"lane-rev","label":"Independent code-reviewer","role":"approver"}],"steps":[{"id":"intake","kind":"start","lane":"lane-ctrl","label":"1. Intake \u0026 Flags","description":"Nhận lệnh /ak:vibe --html --ak-render, chốt Local Pipeline \u0026 Lab Gói Kép cùng Đạt."},{"id":"scout-slides","kind":"action","lane":"lane-ctrl","label":"2. Scout 36 Slides \u0026 Hub","description":"Đối chiếu 5. Networking.md, 17 file PNG và cấu hình thực tế omnipos-finledger-hub."},{"id":"plan-rt","kind":"action","lane":"lane-ctrl","label":"3. Plan \u0026 Red-Team (RT-01..05)","description":"Chặn tràn dấu 32-bit (\u003e\u003e\u003e 0), bẫy /api/orders-legacy, nền trắng PNG và khóa 127.0.0.1."},{"id":"cook-bundle","kind":"subprocess","lane":"lane-cook","label":"4. Cook HTML + Summary + Lab","description":"Tạo lesson_05_networking_teacher_guide.html, summaries/05-networking.md \u0026 9 file Lab."},{"id":"tdd-gates","kind":"decision","lane":"lane-cook","label":"5. Verify 5-Gate TDD","description":"Starter 1/5 PASS + 4 TODO (exit 0); bản chuẩn Nấc 0 vượt 5/5 PASS (--strict)."},{"id":"review-r1","kind":"decision","lane":"lane-rev","label":"6. Code Review Vòng 1","description":"Phát hiện 1 Critical (POSIX isMain), 3 Important (Nginx parser, Gateway URL, main.ts), 4 Minor."},{"id":"fix-8","kind":"action","lane":"lane-cook","label":"7. Hardening 8 Điểm","description":"Vá path.resolve(argv[1]), extractBalancedBlock Nginx, try/catch 400/502, NestExpressApplication."},{"id":"review-r2","kind":"decision","lane":"lane-rev","label":"8. Code Review Vòng 2","description":"Đóng dấu APPROVED (0 Critical / 0 Important / 0 Minor), bảo toàn 3 khối TODO(Đạt)."},{"id":"ak-render-html","kind":"terminal-success","lane":"lane-ctrl","label":"9. Render HTML Showcase","description":"Biên dịch JSON IR sang .ak-diagram-root offline, nhúng báo cáo HTML và mở trình duyệt."}],"transitions":[{"from":"intake","to":"scout-slides","kind":"normal"},{"from":"scout-slides","to":"plan-rt","kind":"normal"},{"from":"plan-rt","to":"cook-bundle","kind":"normal","label":"Plan OK"},{"from":"cook-bundle","to":"tdd-gates","kind":"normal"},{"from":"tdd-gates","to":"review-r1","kind":"branch-true","label":"5/5 Strict"},{"from":"review-r1","to":"fix-8","kind":"retry","label":"1C / 3I / 4M"},{"from":"fix-8","to":"review-r2","kind":"normal","label":"Re-Verify"},{"from":"review-r2","to":"ak-render-html","kind":"branch-true","label":"APPROVED"}]}</script>
+    <script>/**
+ * AgentKit Diagram Reader Runtime (Archify-informed)
+ * Pure vanilla JavaScript, zero runtime dependencies.
+ */
+(function() {
+  function escapeXml(unsafe) {
+    if (typeof unsafe !== 'string') return '';
+    return unsafe
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function initDiagram(container) {
+    if (!container || container.__ak_initialized) return;
+    container.__ak_initialized = true;
+
+    const dataEl = container.querySelector('script[type="application/json"].ak-diagram-data');
+    if (!dataEl) return;
+
+    let irData;
+    try {
+      irData = JSON.parse(dataEl.textContent);
+    } catch (e) {
+      console.error('Failed to parse diagram data:', e);
+      return;
+    }
+
+    const state = {
+      focusedNodeId: null,
+      activeReach: null, // 'upstream' | 'downstream'
+      activeRoute: null,
+      activeLensIndex: -1,
+      currentChapterIndex: 0,
+      isPresentation: false
+    };
+
+    // DOM Elements
+    const root = container;
+    const searchInput = container.querySelector('.ak-diagram-search-input');
+    const nodes = Array.from(container.querySelectorAll('.ak-node'));
+    const edges = Array.from(container.querySelectorAll('.ak-edge'));
+    const themeBtn = container.querySelector('.ak-btn-theme');
+    const presentBtn = container.querySelector('.ak-btn-present');
+    const shareBtn = container.querySelector('.ak-btn-share');
+    const reachDownBtn = container.querySelector('.ak-btn-reach-down');
+    const reachUpBtn = container.querySelector('.ak-btn-reach-up');
+    const routeBtn = container.querySelector('.ak-btn-route');
+    const lensBtn = container.querySelector('.ak-btn-lens');
+    const chapterPrevBtn = container.querySelector('.ak-btn-prev-chapter');
+    const chapterNextBtn = container.querySelector('.ak-btn-next-chapter');
+    const chapterLabel = container.querySelector('.ak-chapter-label');
+    const motionBtn = container.querySelector('.ak-btn-motion');
+    const svgEl = container.querySelector('.ak-diagram-svg');
+
+    // Replay the finite entrance/trace motion by re-arming data-motion on the svg.
+    function replayMotion() {
+      if (!svgEl) return;
+      svgEl.removeAttribute('data-motion');
+      void svgEl.getBoundingClientRect();
+      svgEl.setAttribute('data-motion', 'play');
+    }
+    if (motionBtn) motionBtn.addEventListener('click', replayMotion);
+
+    // Build Graph Adjacency & Distinct Roles
+    const outgoing = new Map();
+    const incoming = new Map();
+    const allRoles = new Set();
+
+    nodes.forEach(n => {
+      const role = n.getAttribute('data-role');
+      if (role) allRoles.add(role);
+    });
+    const rolesList = Array.from(allRoles).sort();
+
+    edges.forEach(edgeEl => {
+      const from = edgeEl.getAttribute('data-from');
+      const to = edgeEl.getAttribute('data-to');
+      const edgeId = edgeEl.getAttribute('data-edge-id') || `${from}->${to}`;
+      if (from && to) {
+        if (!outgoing.has(from)) outgoing.set(from, []);
+        outgoing.get(from).push({ to, edgeEl, edgeId });
+
+        if (!incoming.has(to)) incoming.set(to, []);
+        incoming.get(to).push({ from, edgeEl, edgeId });
+      }
+    });
+
+    function clearHighlights() {
+      nodes.forEach(n => {
+        n.classList.remove('is-focused', 'is-dimmed');
+      });
+      edges.forEach(e => {
+        e.classList.remove('is-highlighted', 'is-dimmed', 'is-active-trace');
+      });
+      state.focusedNodeId = null;
+      state.activeReach = null;
+      state.activeRoute = null;
+    }
+
+    function focusNodes(nodeIds) {
+      const ids = (nodeIds || []).filter(Boolean);
+      clearHighlights();
+      if (ids.length === 0) {
+        state.focusedNodeId = null;
+        return;
+      }
+      state.focusedNodeId = ids[0];
+
+      const focusSet = new Set(ids);
+      const connectedNodeIds = new Set(ids);
+      ids.forEach(id => {
+        (outgoing.get(id) || []).forEach(e => connectedNodeIds.add(e.to));
+        (incoming.get(id) || []).forEach(e => connectedNodeIds.add(e.from));
+      });
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (focusSet.has(id)) {
+          n.classList.add('is-focused');
+        } else if (!connectedNodeIds.has(id)) {
+          n.classList.add('is-dimmed');
+        }
+      });
+
+      edges.forEach(e => {
+        const from = e.getAttribute('data-from');
+        const to = e.getAttribute('data-to');
+        if (focusSet.has(from) || focusSet.has(to)) {
+          e.classList.add('is-highlighted');
+        } else {
+          e.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    function focusNode(nodeId) {
+      focusNodes(nodeId ? [nodeId] : []);
+    }
+
+    function traceReach(nodeId, direction) {
+      const targetId = nodeId || state.focusedNodeId || (nodes[0] ? nodes[0].getAttribute('data-node-id') : null);
+      if (!targetId) return;
+      clearHighlights();
+      state.focusedNodeId = targetId;
+      state.activeReach = direction;
+
+      const reachedNodes = new Set([targetId]);
+      const reachedEdges = new Set();
+      const queue = [targetId];
+
+      while (queue.length > 0) {
+        const current = queue.shift();
+        const neighbors = (direction === 'downstream') ? (outgoing.get(current) || []) : (incoming.get(current) || []);
+        neighbors.forEach(item => {
+          const nextNode = (direction === 'downstream') ? item.to : item.from;
+          reachedEdges.add(item.edgeEl);
+          if (!reachedNodes.has(nextNode)) {
+            reachedNodes.add(nextNode);
+            queue.push(nextNode);
+          }
+        });
+      }
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (id === targetId) {
+          n.classList.add('is-focused');
+        } else if (!reachedNodes.has(id)) {
+          n.classList.add('is-dimmed');
+        }
+      });
+
+      edges.forEach(e => {
+        if (reachedEdges.has(e)) {
+          e.classList.add('is-highlighted', 'is-active-trace');
+        } else {
+          e.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    function traceShortestRoute(sourceId, targetId) {
+      if (!sourceId || !targetId || sourceId === targetId) return;
+      clearHighlights();
+
+      const queue = [[sourceId]];
+      const visited = new Set([sourceId]);
+      let shortestPath = null;
+
+      while (queue.length > 0) {
+        const path = queue.shift();
+        const current = path[path.length - 1];
+        if (current === targetId) {
+          shortestPath = path;
+          break;
+        }
+        const neighbors = outgoing.get(current) || [];
+        const sorted = [...neighbors].sort((a, b) => a.to.localeCompare(b.to));
+        for (const item of sorted) {
+          if (!visited.has(item.to)) {
+            visited.add(item.to);
+            queue.push([...path, item.to]);
+          }
+        }
+      }
+
+      if (!shortestPath) return;
+
+      const pathNodes = new Set(shortestPath);
+      const pathEdges = new Set();
+
+      for (let i = 0; i < shortestPath.length - 1; i++) {
+        const u = shortestPath[i];
+        const v = shortestPath[i + 1];
+        const edgeObj = (outgoing.get(u) || []).find(e => e.to === v);
+        if (edgeObj) pathEdges.add(edgeObj.edgeEl);
+      }
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (!pathNodes.has(id)) n.classList.add('is-dimmed');
+        else if (id === sourceId || id === targetId) n.classList.add('is-focused');
+      });
+
+      edges.forEach(e => {
+        if (pathEdges.has(e)) e.classList.add('is-highlighted', 'is-active-trace');
+        else e.classList.add('is-dimmed');
+      });
+    }
+
+    function cycleRoleLens() {
+      if (rolesList.length === 0) return;
+      state.activeLensIndex = (state.activeLensIndex + 1) % (rolesList.length + 1);
+
+      if (state.activeLensIndex === rolesList.length) {
+        clearHighlights();
+        state.activeLens = null;
+        return;
+      }
+
+      const roleName = rolesList[state.activeLensIndex];
+      clearHighlights();
+      state.activeLens = roleName;
+
+      nodes.forEach(n => {
+        const role = n.getAttribute('data-role');
+        if (role !== roleName) {
+          n.classList.add('is-dimmed');
+        } else {
+          n.classList.add('is-focused');
+        }
+      });
+    }
+
+    function cycleRoute() {
+      if (nodes.length < 2) return;
+      const src = nodes[0].getAttribute('data-node-id');
+      const dst = nodes[nodes.length - 1].getAttribute('data-node-id');
+      traceShortestRoute(src, dst);
+    }
+
+    function togglePresentation() {
+      state.isPresentation = !state.isPresentation;
+      root.classList.toggle('is-presentation', state.isPresentation);
+    }
+
+    function setChapter(index) {
+      const views = (irData.meta && irData.meta.views) || [];
+      if (views.length === 0) return;
+      if (index < 0) index = 0;
+      if (index >= views.length) index = views.length - 1;
+      state.currentChapterIndex = index;
+      const chapter = views[index];
+
+      if (chapterLabel) {
+        chapterLabel.textContent = `${index + 1}/${views.length}: ${chapter.title || chapter.id}`;
+      }
+
+      clearHighlights();
+      if (chapter.focus_nodes && chapter.focus_nodes.length > 0) {
+        focusNodes(chapter.focus_nodes);
+      } else if (chapter.highlight_route && chapter.highlight_route.length >= 2) {
+        traceShortestRoute(chapter.highlight_route[0], chapter.highlight_route[chapter.highlight_route.length - 1]);
+      }
+    }
+    const PRESET_THEME_PALETTES = {
+      'classic:light': {
+        '--ak-bg': '#ffffff', '--ak-surface': '#f8fafc', '--ak-surface-border': '#e2e8f0',
+        '--ak-text-primary': '#0f172a', '--ak-text-secondary': '#475569', '--ak-text-muted': '#94a3b8',
+        '--ak-accent': '#2563eb', '--ak-accent-light': '#dbeafe',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#cbd5e1',
+        '--ak-edge-stroke': '#64748b', '--ak-edge-active': '#2563eb',
+        '--ak-badge-bg': '#f1f5f9', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'classic:dark': {
+        '--ak-bg': '#090d16', '--ak-surface': '#0f172a', '--ak-surface-border': '#1e293b',
+        '--ak-text-primary': '#f8fafc', '--ak-text-secondary': '#94a3b8', '--ak-text-muted': '#64748b',
+        '--ak-accent': '#38bdf8', '--ak-accent-light': '#0369a1',
+        '--ak-node-bg': '#0f172a', '--ak-node-border': '#334155',
+        '--ak-edge-stroke': '#475569', '--ak-edge-active': '#38bdf8',
+        '--ak-badge-bg': '#1e293b', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'signal-flow:light': {
+        '--ak-bg': '#f0fdf4', '--ak-surface': '#dcfce7', '--ak-surface-border': '#86efac',
+        '--ak-text-primary': '#14532d', '--ak-text-secondary': '#166534', '--ak-text-muted': '#4ade80',
+        '--ak-accent': '#059669', '--ak-accent-light': '#d1fae5',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#10b981',
+        '--ak-edge-stroke': '#059669', '--ak-edge-active': '#047857',
+        '--ak-badge-bg': '#dcfce7', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'signal-flow:dark': {
+        '--ak-bg': '#031c18', '--ak-surface': '#064e3b', '--ak-surface-border': '#047857',
+        '--ak-text-primary': '#ecfdf5', '--ak-text-secondary': '#a7f3d0', '--ak-text-muted': '#34d399',
+        '--ak-accent': '#34d399', '--ak-accent-light': '#065f46',
+        '--ak-node-bg': '#064e3b', '--ak-node-border': '#10b981',
+        '--ak-edge-stroke': '#34d399', '--ak-edge-active': '#6ee7b7',
+        '--ak-badge-bg': '#064e3b', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'blueprint:light': {
+        '--ak-bg': '#f0f9ff', '--ak-surface': '#e0f2fe', '--ak-surface-border': '#7dd3fc',
+        '--ak-text-primary': '#0369a1', '--ak-text-secondary': '#0284c7', '--ak-text-muted': '#38bdf8',
+        '--ak-accent': '#0284c7', '--ak-accent-light': '#bae6fd',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#0ea5e9',
+        '--ak-edge-stroke': '#0284c7', '--ak-edge-active': '#0369a1',
+        '--ak-badge-bg': '#e0f2fe', '--ak-font-sans': 'ui-monospace, monospace',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'blueprint:dark': {
+        '--ak-bg': '#081d33', '--ak-surface': '#0c2a4a', '--ak-surface-border': '#1e4976',
+        '--ak-text-primary': '#e0f2fe', '--ak-text-secondary': '#bae6fd', '--ak-text-muted': '#38bdf8',
+        '--ak-accent': '#38bdf8', '--ak-accent-light': '#0369a1',
+        '--ak-node-bg': '#0c213a', '--ak-node-border': '#38bdf8',
+        '--ak-edge-stroke': '#7dd3fc', '--ak-edge-active': '#38bdf8',
+        '--ak-badge-bg': '#0c213a', '--ak-font-sans': 'ui-monospace, monospace',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'editorial:light': {
+        '--ak-bg': '#faf8f5', '--ak-surface': '#f3efe6', '--ak-surface-border': '#e2dacb',
+        '--ak-text-primary': '#1c1917', '--ak-text-secondary': '#57534e', '--ak-text-muted': '#a8a29e',
+        '--ak-accent': '#991b1b', '--ak-accent-light': '#fecaca',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#d6cfc4',
+        '--ak-edge-stroke': '#78716c', '--ak-edge-active': '#991b1b',
+        '--ak-badge-bg': '#f3efe6', '--ak-font-sans': 'system-ui, serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'editorial:dark': {
+        '--ak-bg': '#1c1917', '--ak-surface': '#292524', '--ak-surface-border': '#44403c',
+        '--ak-text-primary': '#fafaf9', '--ak-text-secondary': '#d6d3d1', '--ak-text-muted': '#78716c',
+        '--ak-accent': '#ef4444', '--ak-accent-light': '#7f1d1d',
+        '--ak-node-bg': '#292524', '--ak-node-border': '#78716c',
+        '--ak-edge-stroke': '#a8a29e', '--ak-edge-active': '#f87171',
+        '--ak-badge-bg': '#292524', '--ak-font-sans': 'system-ui, serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      }
+    };
+
+    function exportShareCard() {
+      const svg = root.querySelector('.ak-diagram-svg');
+      if (!svg) return;
+
+      const title = (irData.meta && irData.meta.title) || 'AgentKit System Map';
+      const preset = root.getAttribute('data-preset') || 'classic';
+      const theme = root.getAttribute('data-theme') || 'light';
+
+      const VAR_WHITELIST = [
+        '--ak-bg', '--ak-surface', '--ak-surface-border',
+        '--ak-text-primary', '--ak-text-secondary', '--ak-text-muted',
+        '--ak-accent', '--ak-accent-light',
+        '--ak-node-bg', '--ak-node-border',
+        '--ak-edge-stroke', '--ak-edge-active',
+        '--ak-badge-bg', '--ak-font-sans', '--ak-font-mono'
+      ];
+
+      const paletteKey = `${preset}:${theme}`;
+      const fallbackPalette = PRESET_THEME_PALETTES[paletteKey] || PRESET_THEME_PALETTES['classic:light'];
+
+      let computed = null;
+      if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+        try { computed = window.getComputedStyle(root); } catch (e) { computed = null; }
+      }
+
+      const resolvedVars = {};
+      VAR_WHITELIST.forEach(varName => {
+        let val = '';
+        if (computed && typeof computed.getPropertyValue === 'function') {
+          val = computed.getPropertyValue(varName);
+        }
+        resolvedVars[varName] = (val && val.trim()) ? val.trim() : (fallbackPalette[varName] || '#000000');
+      });
+
+      const cardBg = resolvedVars['--ak-bg'];
+      const cardSurface = resolvedVars['--ak-surface'];
+      const cardBorder = resolvedVars['--ak-surface-border'];
+      const textPrimary = resolvedVars['--ak-text-primary'];
+      const textMuted = resolvedVars['--ak-text-muted'];
+      const accent = resolvedVars['--ak-accent'];
+
+      const cssDeclarations = Object.entries(resolvedVars)
+        .map(([k, v]) => `${k}: ${v};`)
+        .join(' ');
+
+      const styleBlock = `<style>
+        svg {
+          ${cssDeclarations}
+          font-family: var(--ak-font-sans);
+        }
+      </style>`;
+
+      // Construct canonical 1200x630 Share Card SVG with self-contained resolved variables
+      const shareCardSvg = `<svg viewBox="0 0 1200 630" width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          ${styleBlock}
+        </defs>
+        <rect width="1200" height="630" fill="${cardBg}" rx="12" stroke="${cardBorder}" stroke-width="2"/>
+        <g transform="translate(48, 56)">
+          <text x="0" y="0" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="${textPrimary}">${escapeXml(title)}</text>
+          <text x="0" y="28" font-family="system-ui, sans-serif" font-size="14" fill="${textMuted}">AgentKit System Map • Preset: ${escapeXml(preset)} • Theme: ${escapeXml(theme)}</text>
+        </g>
+        <g transform="translate(48, 120)">
+          <rect width="1104" height="450" fill="${cardSurface}" rx="8" stroke="${cardBorder}" stroke-width="1.5"/>
+          <svg x="20" y="20" width="1064" height="410" viewBox="${svg.getAttribute('viewBox') || '0 0 1000 600'}">
+            ${svg.innerHTML}
+          </svg>
+        </g>
+        <g transform="translate(1050, 595)">
+          <text x="0" y="0" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="${accent}">AgentKit • Archify v2.16</text>
+        </g>
+      </svg>`;
+
+      const blob = new Blob([shareCardSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-share-card-1200x630.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Attach Node Click Handlers
+    nodes.forEach(nodeEl => {
+      nodeEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = nodeEl.getAttribute('data-node-id');
+        if (state.focusedNodeId === id) {
+          clearHighlights();
+        } else {
+          focusNode(id);
+        }
+      });
+    });
+
+    const viewport = container.querySelector('.ak-diagram-viewport');
+    if (viewport) {
+      viewport.addEventListener('click', () => {
+        clearHighlights();
+      });
+    }
+
+    // Search Input (Searches Label, ID, Description, Role)
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        if (!q) {
+          clearHighlights();
+          return;
+        }
+        clearHighlights();
+        nodes.forEach(n => {
+          const label = (n.getAttribute('data-label') || '').toLowerCase();
+          const id = (n.getAttribute('data-node-id') || '').toLowerCase();
+          const desc = (n.getAttribute('data-desc') || '').toLowerCase();
+          const role = (n.getAttribute('data-role') || '').toLowerCase();
+          if (label.includes(q) || id.includes(q) || desc.includes(q) || role.includes(q)) {
+            n.classList.remove('is-dimmed');
+            n.classList.add('is-focused');
+          } else {
+            n.classList.add('is-dimmed');
+          }
+        });
+      });
+    }
+
+    // Control Buttons
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const currentTheme = root.getAttribute('data-theme') || 'light';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', nextTheme);
+        themeBtn.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
+      });
+    }
+
+    if (presentBtn) presentBtn.addEventListener('click', togglePresentation);
+    if (shareBtn) shareBtn.addEventListener('click', exportShareCard);
+    if (reachDownBtn) reachDownBtn.addEventListener('click', () => traceReach(null, 'downstream'));
+    if (reachUpBtn) reachUpBtn.addEventListener('click', () => traceReach(null, 'upstream'));
+    if (routeBtn) routeBtn.addEventListener('click', cycleRoute);
+    if (lensBtn) lensBtn.addEventListener('click', cycleRoleLens);
+
+    if (chapterPrevBtn) {
+      chapterPrevBtn.addEventListener('click', () => setChapter(state.currentChapterIndex - 1));
+    }
+    if (chapterNextBtn) {
+      chapterNextBtn.addEventListener('click', () => setChapter(state.currentChapterIndex + 1));
+    }
+
+    // Global Scoped Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
+        if (e.key === 'Escape') activeEl.blur();
+        return;
+      }
+
+      if (e.key === '/') {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        togglePresentation();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        cycleRoute();
+      } else if (e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        cycleRoleLens();
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        replayMotion();
+      } else if (e.key === '[') {
+        e.preventDefault();
+        setChapter(state.currentChapterIndex - 1);
+      } else if (e.key === ']') {
+        e.preventDefault();
+        setChapter(state.currentChapterIndex + 1);
+      } else if (e.key === 'Escape') {
+        if (state.isPresentation) {
+          togglePresentation();
+        } else {
+          clearHighlights();
+        }
+      }
+    });
+
+    if (irData.meta && irData.meta.views && irData.meta.views.length > 0) {
+      setChapter(0);
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.ak-diagram-root').forEach(initDiagram);
+      });
+    } else {
+      document.querySelectorAll('.ak-diagram-root').forEach(initDiagram);
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.AgentKitDiagram = { init: initDiagram };
+  }
+})();
+</script>
+  </div>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>Bước Pipeline</th>
+            <th>Trạng thái</th>
+            <th>Bằng chứng &amp; Quyết định điều phối</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Intake &amp; Mode</code></td>
+            <td><span class="pill ok">RUN</span></td>
+            <td>Trích xuất <code>--html</code> + <code>--ak-render</code>; chạy <strong>Local Pipeline</strong> theo lựa chọn của Đạt (do <code>gh</code> chưa đăng nhập) + đóng gói <strong>Lab Gói Kép</strong>.</td>
+          </tr>
+          <tr>
+            <td><code>Research</code> <em>(Conditional)</em></td>
+            <td><span class="pill ok">RUN</span></td>
+            <td>Đối chiếu toàn bộ 36 slides <code>5. Networking.md</code>, kiểm tra 17 ảnh PNG trong suốt và xác minh cấu hình thật tại <code>omnipos-finledger-hub/docker-compose.yaml:8</code> &amp; <code>apps/api/src/main.ts:29,52</code>.</td>
+          </tr>
+          <tr>
+            <td><code>Plan &amp; Red-Team</code></td>
+            <td><span class="pill ok">RUN</span></td>
+            <td>Hoàn tất <code>plans/261111-1935-lesson-05-networking-teacher-guide/plan.md</code> (<code>status: completed</code>) với 5 chốt chặn <code>RT-01..RT-05</code>.</td>
+          </tr>
+          <tr>
+            <td><code>Test &amp; Debug</code> <em>(Conditional)</em></td>
+            <td><span class="pill ok">RUN</span></td>
+            <td>Chạy <code>npm run demo</code>, kiểm thử khởi đầu <code>1/5 PASS + 4 TODO</code>, kiểm thử nghiêm ngặt <code>5/5 PASS (--strict)</code> và bộ test biên âm tính cho Nginx parser &amp; HTTP Gateway.</td>
+          </tr>
+          <tr>
+            <td><code>Code Review</code> <em>(Subagent)</em></td>
+            <td><span class="pill ok">APPROVED</span></td>
+            <td>Subagent độc lập <code>code-reviewer</code> kiểm tra 2 vòng: Vòng 1 bắt <code>1C / 3I / 4M</code> ➔ Vá triệt để ➔ Vòng 2 xác nhận <code>0 Critical / 0 Important / 0 Minor</code>.</td>
+          </tr>
+          <tr>
+            <td><code>Docs &amp; Ship</code> <em>(Conditional)</em></td>
+            <td><span class="pill warn">LOCAL SYNC</span></td>
+            <td>Đã đồng bộ <code>TONG_QUAN_KHOA_HOC_ADVANCED_BACKEND.md</code> &amp; <code>README.md</code>; bỏ qua tạo PR GitHub theo cấu hình Local Mode.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="topology">
+    <div class="sec-head">
+      <h2>3. Bản Đồ Hệ Thống Mạng Bài 05 &amp; Homework Slide 35 (<code>ak:diagram</code> Architecture)</h2>
+      <span class="eyebrow">Typed IR · Signal-Flow Preset</span>
+    </div>
+    <div class="diagram-frame">
+      <p class="diagram-hint">💡 <strong>4 Chương dẫn chuyện (<code>1/4</code> ➔ <code>4/4</code>):</strong> (1) Phân giải DNS &amp; <code>hosts</code> ➔ (2) NAT Overload &amp; bắt tay TCP/TLS ➔ (3) Nginx <code>:80</code> <code>gw-routing</code> ➔ (4) Vùng Intranet &amp; PostgreSQL Loopback <code>127.0.0.1:5434</code>. Hỗ trợ phím <code>/</code> tìm kiếm, <code>R</code> tìm tuyến, <code>L</code> lọc vai trò, <code>F</code> toàn màn hình.</p>
+      <div class="ak-diagram-root" data-instance-id="361de3ee" data-preset="signal-flow" data-theme="dark" data-animation="trace">
+    <style>/* AgentKit Diagram Reader Styles & Presets (Archify-informed) */
+
+.ak-diagram-root {
+  --ak-bg: #ffffff;
+  --ak-surface: #f8fafc;
+  --ak-surface-border: #e2e8f0;
+  --ak-text-primary: #0f172a;
+  --ak-text-secondary: #475569;
+  --ak-text-muted: #94a3b8;
+  --ak-accent: #2563eb;
+  --ak-accent-light: #dbeafe;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #cbd5e1;
+  --ak-edge-stroke: #64748b;
+  --ak-edge-active: #2563eb;
+  --ak-badge-bg: #f1f5f9;
+  --ak-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ak-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ak-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  font-family: var(--ak-font-sans);
+  background-color: var(--ak-bg);
+  color: var(--ak-text-primary);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ak-surface-border);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Preset: Classic (Light / Dark) */
+.ak-diagram-root[data-preset="classic"][data-theme="light"],
+.ak-diagram-root[data-preset="classic"]:not([data-theme="dark"]) {
+  --ak-bg: #ffffff;
+  --ak-surface: #f8fafc;
+  --ak-surface-border: #e2e8f0;
+  --ak-text-primary: #0f172a;
+  --ak-text-secondary: #475569;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #cbd5e1;
+  --ak-edge-stroke: #64748b;
+  --ak-edge-active: #2563eb;
+}
+.ak-diagram-root[data-preset="classic"][data-theme="dark"] {
+  --ak-bg: #090d16;
+  --ak-surface: #0f172a;
+  --ak-surface-border: #1e293b;
+  --ak-text-primary: #f8fafc;
+  --ak-text-secondary: #94a3b8;
+  --ak-node-bg: #0f172a;
+  --ak-node-border: #334155;
+  --ak-edge-stroke: #475569;
+  --ak-edge-active: #38bdf8;
+}
+
+/* Preset: Signal Flow (Light / Dark) */
+.ak-diagram-root[data-preset="signal-flow"][data-theme="light"],
+.ak-diagram-root[data-preset="signal-flow"]:not([data-theme="dark"]) {
+  --ak-bg: #f0fdf4;
+  --ak-surface: #dcfce7;
+  --ak-surface-border: #86efac;
+  --ak-text-primary: #14532d;
+  --ak-text-secondary: #166534;
+  --ak-accent: #059669;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #10b981;
+  --ak-edge-stroke: #059669;
+  --ak-edge-active: #047857;
+}
+.ak-diagram-root[data-preset="signal-flow"][data-theme="dark"] {
+  --ak-bg: #031c18;
+  --ak-surface: #064e3b;
+  --ak-surface-border: #047857;
+  --ak-text-primary: #ecfdf5;
+  --ak-text-secondary: #a7f3d0;
+  --ak-accent: #34d399;
+  --ak-node-bg: #064e3b;
+  --ak-node-border: #10b981;
+  --ak-edge-stroke: #34d399;
+  --ak-edge-active: #6ee7b7;
+}
+
+/* Preset: Blueprint (Light / Dark) */
+.ak-diagram-root[data-preset="blueprint"][data-theme="light"],
+.ak-diagram-root[data-preset="blueprint"]:not([data-theme="dark"]) {
+  --ak-bg: #f0f9ff;
+  --ak-surface: #e0f2fe;
+  --ak-surface-border: #7dd3fc;
+  --ak-text-primary: #0369a1;
+  --ak-text-secondary: #0284c7;
+  --ak-accent: #0284c7;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #0ea5e9;
+  --ak-edge-stroke: #0284c7;
+  --ak-edge-active: #0369a1;
+  --ak-font-sans: var(--ak-font-mono);
+}
+.ak-diagram-root[data-preset="blueprint"][data-theme="dark"] {
+  --ak-bg: #081d33;
+  --ak-surface: #0c2a4a;
+  --ak-surface-border: #1e4976;
+  --ak-text-primary: #e0f2fe;
+  --ak-text-secondary: #bae6fd;
+  --ak-accent: #38bdf8;
+  --ak-node-bg: #0c213a;
+  --ak-node-border: #38bdf8;
+  --ak-edge-stroke: #7dd3fc;
+  --ak-edge-active: #38bdf8;
+  --ak-font-sans: var(--ak-font-mono);
+}
+
+/* Preset: Editorial (Light / Dark) */
+.ak-diagram-root[data-preset="editorial"][data-theme="light"],
+.ak-diagram-root[data-preset="editorial"]:not([data-theme="dark"]) {
+  --ak-bg: #faf8f5;
+  --ak-surface: #f3efe6;
+  --ak-surface-border: #e2dacb;
+  --ak-text-primary: #1c1917;
+  --ak-text-secondary: #57534e;
+  --ak-accent: #991b1b;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #d6cfc4;
+  --ak-edge-stroke: #78716c;
+  --ak-edge-active: #991b1b;
+}
+.ak-diagram-root[data-preset="editorial"][data-theme="dark"] {
+  --ak-bg: #1c1917;
+  --ak-surface: #292524;
+  --ak-surface-border: #44403c;
+  --ak-text-primary: #fafaf9;
+  --ak-text-secondary: #d6d3d1;
+  --ak-accent: #ef4444;
+  --ak-node-bg: #292524;
+  --ak-node-border: #78716c;
+  --ak-edge-stroke: #a8a29e;
+  --ak-edge-active: #f87171;
+}
+
+/* Toolbar & Reader Controls */
+.ak-diagram-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: var(--ak-surface);
+  border-bottom: 1px solid var(--ak-surface-border);
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ak-diagram-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ak-text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ak-diagram-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ak-chapter-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.ak-chapter-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ak-text-secondary);
+}
+
+.ak-diagram-btn {
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  color: var(--ak-text-primary);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+.ak-diagram-btn:hover {
+  background-color: var(--ak-surface);
+  border-color: var(--ak-accent);
+}
+.ak-diagram-btn:focus-visible {
+  outline: 2px solid var(--ak-accent);
+  outline-offset: 1px;
+}
+
+.ak-diagram-search-input {
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  color: var(--ak-text-primary);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  width: 140px;
+}
+.ak-diagram-search-input:focus {
+  outline: 2px solid var(--ak-accent);
+  border-color: transparent;
+}
+
+/* Main Viewport */
+.ak-diagram-viewport {
+  position: relative;
+  overflow: auto;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--ak-bg);
+}
+
+.ak-diagram-svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Node, Boundary & Edge Styling */
+.ak-node {
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.ak-node:hover {
+  transform: translateY(-2px);
+}
+.ak-node.is-dimmed {
+  opacity: 0.25;
+}
+.ak-node.is-focused rect,
+.ak-node.is-focused circle {
+  stroke: var(--ak-accent) !important;
+  stroke-width: 3px !important;
+}
+
+.ak-edge path,
+.ak-edge line,
+.ak-edge polyline {
+  transition: stroke 0.2s ease, opacity 0.2s ease;
+}
+.ak-edge.is-dimmed {
+  opacity: 0.15;
+}
+.ak-edge.is-highlighted path,
+.ak-edge.is-highlighted line,
+.ak-edge.is-highlighted polyline {
+  stroke: var(--ak-edge-active) !important;
+  stroke-width: 2.5px !important;
+}
+.ak-edge text {
+  stroke: none !important;
+  stroke-width: 0 !important;
+  stroke-dasharray: none !important;
+  animation: none !important;
+  fill: var(--ak-text-secondary);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Trace Motion Animation (Finite, <= 8s) */
+@keyframes ak-trace-stroke {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace path,
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace line,
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace polyline {
+  stroke-dasharray: 6 4;
+  animation: ak-trace-stroke 2.5s ease-in-out forwards;
+}
+
+/* Presentation Stage (F) */
+.ak-diagram-root.is-presentation {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  border-radius: 0;
+  border: none;
+  height: 100vh;
+  width: 100vw;
+}
+.ak-diagram-root.is-presentation .ak-diagram-viewport {
+  height: calc(100vh - 48px);
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .ak-node, .ak-edge, .ak-diagram-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.ak-diagram-root,svg.ak-diagram-svg{--ak-role-client-stroke:#0e7490;--ak-role-client-fill:rgba(14,116,144,0.1);--ak-role-service-stroke:#4f46e5;--ak-role-service-fill:rgba(79,70,229,0.1);--ak-role-data-stroke:#b45309;--ak-role-data-fill:rgba(180,83,9,0.1);--ak-role-queue-stroke:#7c3aed;--ak-role-queue-fill:rgba(124,58,237,0.1);--ak-role-cache-stroke:#c2410c;--ak-role-cache-fill:rgba(194,65,12,0.1);--ak-role-gateway-stroke:#0369a1;--ak-role-gateway-fill:rgba(3,105,161,0.1);--ak-role-security-stroke:#be123c;--ak-role-security-fill:rgba(190,18,60,0.1);--ak-role-external-stroke:#475569;--ak-role-external-fill:rgba(71,85,105,0.1);--ak-role-worker-stroke:#0f766e;--ak-role-worker-fill:rgba(15,118,110,0.1);--ak-role-start-stroke:#047857;--ak-role-start-fill:rgba(4,120,87,0.1);--ak-role-success-stroke:#059669;--ak-role-success-fill:rgba(5,150,105,0.1);--ak-role-failure-stroke:#b91c1c;--ak-role-failure-fill:rgba(185,28,28,0.1);--ak-role-waiting-stroke:#a16207;--ak-role-waiting-fill:rgba(161,98,7,0.1);--ak-role-decision-stroke:#a21caf;--ak-role-decision-fill:rgba(162,28,175,0.1);--ak-role-process-stroke:#1d4ed8;--ak-role-process-fill:rgba(29,78,216,0.1);--ak-role-governance-stroke:#6d28d9;--ak-role-governance-fill:rgba(109,40,217,0.1);--ak-role-transform-stroke:#4338ca;--ak-role-transform-fill:rgba(67,56,202,0.1);--ak-role-filter-stroke:#4d7c0f;--ak-role-filter-fill:rgba(77,124,15,0.1);}
+.ak-diagram-root[data-theme="dark"],svg.ak-diagram-svg[data-theme="dark"]{--ak-role-client-stroke:#22d3ee;--ak-role-client-fill:rgba(34,211,238,0.16);--ak-role-service-stroke:#818cf8;--ak-role-service-fill:rgba(129,140,248,0.16);--ak-role-data-stroke:#fbbf24;--ak-role-data-fill:rgba(251,191,36,0.16);--ak-role-queue-stroke:#a78bfa;--ak-role-queue-fill:rgba(167,139,250,0.16);--ak-role-cache-stroke:#fb923c;--ak-role-cache-fill:rgba(251,146,60,0.16);--ak-role-gateway-stroke:#38bdf8;--ak-role-gateway-fill:rgba(56,189,248,0.16);--ak-role-security-stroke:#fb7185;--ak-role-security-fill:rgba(251,113,133,0.16);--ak-role-external-stroke:#94a3b8;--ak-role-external-fill:rgba(148,163,184,0.16);--ak-role-worker-stroke:#2dd4bf;--ak-role-worker-fill:rgba(45,212,191,0.16);--ak-role-start-stroke:#34d399;--ak-role-start-fill:rgba(52,211,153,0.16);--ak-role-success-stroke:#34d399;--ak-role-success-fill:rgba(52,211,153,0.16);--ak-role-failure-stroke:#f87171;--ak-role-failure-fill:rgba(248,113,113,0.16);--ak-role-waiting-stroke:#facc15;--ak-role-waiting-fill:rgba(250,204,21,0.16);--ak-role-decision-stroke:#e879f9;--ak-role-decision-fill:rgba(232,121,249,0.16);--ak-role-process-stroke:#60a5fa;--ak-role-process-fill:rgba(96,165,250,0.16);--ak-role-governance-stroke:#c4b5fd;--ak-role-governance-fill:rgba(196,181,253,0.16);--ak-role-transform-stroke:#a5b4fc;--ak-role-transform-fill:rgba(165,180,252,0.16);--ak-role-filter-stroke:#a3e635;--ak-role-filter-fill:rgba(163,230,53,0.16);}
+.ak-node[data-family="client"]{--ak-node-stroke:var(--ak-role-client-stroke);--ak-node-fill:var(--ak-role-client-fill);}.ak-legend-item[data-family="client"] .ak-legend-swatch{fill:var(--ak-role-client-fill);stroke:var(--ak-role-client-stroke);}
+.ak-node[data-family="service"]{--ak-node-stroke:var(--ak-role-service-stroke);--ak-node-fill:var(--ak-role-service-fill);}.ak-legend-item[data-family="service"] .ak-legend-swatch{fill:var(--ak-role-service-fill);stroke:var(--ak-role-service-stroke);}
+.ak-node[data-family="data"]{--ak-node-stroke:var(--ak-role-data-stroke);--ak-node-fill:var(--ak-role-data-fill);}.ak-legend-item[data-family="data"] .ak-legend-swatch{fill:var(--ak-role-data-fill);stroke:var(--ak-role-data-stroke);}
+.ak-node[data-family="queue"]{--ak-node-stroke:var(--ak-role-queue-stroke);--ak-node-fill:var(--ak-role-queue-fill);}.ak-legend-item[data-family="queue"] .ak-legend-swatch{fill:var(--ak-role-queue-fill);stroke:var(--ak-role-queue-stroke);}
+.ak-node[data-family="cache"]{--ak-node-stroke:var(--ak-role-cache-stroke);--ak-node-fill:var(--ak-role-cache-fill);}.ak-legend-item[data-family="cache"] .ak-legend-swatch{fill:var(--ak-role-cache-fill);stroke:var(--ak-role-cache-stroke);}
+.ak-node[data-family="gateway"]{--ak-node-stroke:var(--ak-role-gateway-stroke);--ak-node-fill:var(--ak-role-gateway-fill);}.ak-legend-item[data-family="gateway"] .ak-legend-swatch{fill:var(--ak-role-gateway-fill);stroke:var(--ak-role-gateway-stroke);}
+.ak-node[data-family="security"]{--ak-node-stroke:var(--ak-role-security-stroke);--ak-node-fill:var(--ak-role-security-fill);}.ak-legend-item[data-family="security"] .ak-legend-swatch{fill:var(--ak-role-security-fill);stroke:var(--ak-role-security-stroke);}
+.ak-node[data-family="external"]{--ak-node-stroke:var(--ak-role-external-stroke);--ak-node-fill:var(--ak-role-external-fill);}.ak-legend-item[data-family="external"] .ak-legend-swatch{fill:var(--ak-role-external-fill);stroke:var(--ak-role-external-stroke);}
+.ak-node[data-family="worker"]{--ak-node-stroke:var(--ak-role-worker-stroke);--ak-node-fill:var(--ak-role-worker-fill);}.ak-legend-item[data-family="worker"] .ak-legend-swatch{fill:var(--ak-role-worker-fill);stroke:var(--ak-role-worker-stroke);}
+.ak-node[data-family="start"]{--ak-node-stroke:var(--ak-role-start-stroke);--ak-node-fill:var(--ak-role-start-fill);}.ak-legend-item[data-family="start"] .ak-legend-swatch{fill:var(--ak-role-start-fill);stroke:var(--ak-role-start-stroke);}
+.ak-node[data-family="success"]{--ak-node-stroke:var(--ak-role-success-stroke);--ak-node-fill:var(--ak-role-success-fill);}.ak-legend-item[data-family="success"] .ak-legend-swatch{fill:var(--ak-role-success-fill);stroke:var(--ak-role-success-stroke);}
+.ak-node[data-family="failure"]{--ak-node-stroke:var(--ak-role-failure-stroke);--ak-node-fill:var(--ak-role-failure-fill);}.ak-legend-item[data-family="failure"] .ak-legend-swatch{fill:var(--ak-role-failure-fill);stroke:var(--ak-role-failure-stroke);}
+.ak-node[data-family="waiting"]{--ak-node-stroke:var(--ak-role-waiting-stroke);--ak-node-fill:var(--ak-role-waiting-fill);}.ak-legend-item[data-family="waiting"] .ak-legend-swatch{fill:var(--ak-role-waiting-fill);stroke:var(--ak-role-waiting-stroke);}
+.ak-node[data-family="decision"]{--ak-node-stroke:var(--ak-role-decision-stroke);--ak-node-fill:var(--ak-role-decision-fill);}.ak-legend-item[data-family="decision"] .ak-legend-swatch{fill:var(--ak-role-decision-fill);stroke:var(--ak-role-decision-stroke);}
+.ak-node[data-family="process"]{--ak-node-stroke:var(--ak-role-process-stroke);--ak-node-fill:var(--ak-role-process-fill);}.ak-legend-item[data-family="process"] .ak-legend-swatch{fill:var(--ak-role-process-fill);stroke:var(--ak-role-process-stroke);}
+.ak-node[data-family="governance"]{--ak-node-stroke:var(--ak-role-governance-stroke);--ak-node-fill:var(--ak-role-governance-fill);}.ak-legend-item[data-family="governance"] .ak-legend-swatch{fill:var(--ak-role-governance-fill);stroke:var(--ak-role-governance-stroke);}
+.ak-node[data-family="transform"]{--ak-node-stroke:var(--ak-role-transform-stroke);--ak-node-fill:var(--ak-role-transform-fill);}.ak-legend-item[data-family="transform"] .ak-legend-swatch{fill:var(--ak-role-transform-fill);stroke:var(--ak-role-transform-stroke);}
+.ak-node[data-family="filter"]{--ak-node-stroke:var(--ak-role-filter-stroke);--ak-node-fill:var(--ak-role-filter-fill);}.ak-legend-item[data-family="filter"] .ak-legend-swatch{fill:var(--ak-role-filter-fill);stroke:var(--ak-role-filter-stroke);}
+/* ak:diagram core SVG styles: shared by the reader fragment and standalone SVG.
+   Colour comes from --ak-* palette variables and --ak-role-* family tokens. */
+
+.ak-diagram-svg { font-family: var(--ak-font-sans); display: block; }
+.ak-diagram-svg text { user-select: none; }
+
+.ak-canvas { fill: var(--ak-bg); }
+.ak-grid-dot { fill: var(--ak-text-muted); opacity: 0.28; }
+
+.ak-title { font-size: 16px; font-weight: 700; fill: var(--ak-text-primary); letter-spacing: -0.01em; }
+.ak-subtitle { font-size: 11px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Frames: boundaries, lanes, stages */
+.ak-frame { fill: var(--ak-surface); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-frame-boundary { fill: transparent; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.ak-frame-stage { stroke-dasharray: 4 3; }
+.ak-frame-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-secondary); }
+.ak-frame-role { font-size: 10px; fill: var(--ak-text-muted); }
+
+/* Nodes */
+.ak-node { cursor: pointer; }
+.ak-node-mask { fill: var(--ak-node-bg); }
+.ak-node-card { fill: var(--ak-node-fill, var(--ak-node-bg)); stroke: var(--ak-node-stroke, var(--ak-node-border)); stroke-width: 1.5; transition: stroke-width 160ms ease; }
+.ak-node[data-shape="notch"] .ak-node-card { stroke-width: 2; }
+.ak-node-accent { fill: var(--ak-node-stroke, var(--ak-accent)); }
+.ak-sigil path { fill: none; stroke: var(--ak-node-stroke, var(--ak-accent)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-node-label { font-size: 13px; font-weight: 600; fill: var(--ak-text-primary); }
+.ak-node-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-muted); }
+.ak-node:hover .ak-node-card, .ak-node:focus-visible .ak-node-card { stroke-width: 2.5; }
+.ak-node:focus-visible { outline: none; }
+
+/* Edges */
+.ak-edge-path { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, stroke-width 160ms ease; }
+.ak-edge-dashed { stroke-dasharray: 5 4; }
+.ak-edge[data-tone="failure"] .ak-edge-path { stroke: var(--ak-role-failure-stroke); }
+.ak-edge[data-tone="decision"] .ak-edge-path { stroke: var(--ak-role-decision-stroke); }
+.ak-edge-flow { fill: none; stroke: var(--ak-edge-active); stroke-width: 2.25; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.ak-edge-label-mask { fill: var(--ak-bg); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-edge-label text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+.ak-arrowhead { fill: var(--ak-edge-stroke); }
+.ak-arrowhead-open { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.25; }
+
+/* Sequence extras */
+.ak-lifeline { stroke: var(--ak-edge-stroke); stroke-width: 1.25; stroke-dasharray: 4 4; opacity: 0.55; }
+.ak-activation { fill: var(--ak-accent-light); stroke: var(--ak-accent); stroke-width: 1; }
+
+/* Legend */
+.ak-legend-swatch { stroke-width: 1.5; }
+.ak-legend-item text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Motion: staggered entrance, edge draw, optional finite trace pass.
+   Total budget stays under 8 s because --step is capped at 40 by the compiler. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="play"] [data-animate="node"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ak-node-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--step, 0) * 110ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: ak-edge-draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 140ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-dashed {
+    animation-name: ak-edge-draw-dashed;
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-label {
+    opacity: 0;
+    animation: ak-fade-in 0.4s ease forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 520ms);
+  }
+  [data-motion="play"] [data-animate="frame"] {
+    opacity: 0;
+    animation: ak-fade-in 0.5s ease forwards;
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="edge"] .ak-edge-flow,
+  [data-motion="play"] [data-animation="trace"] [data-animate="edge"] .ak-edge-flow {
+    stroke-dasharray: 5 9;
+    animation: ak-edge-flow 1.3s linear 3;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="node"] .ak-node-card,
+  [data-motion="play"] [data-animation="trace"] [data-animate="node"] .ak-node-card {
+    animation: ak-node-pulse 1.6s ease-in-out 1;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-diagram-svg *, .ak-diagram-svg { animation: none !important; transition: none !important; }
+}
+
+@keyframes ak-node-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ak-edge-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-edge-draw-dashed {
+  to { stroke-dashoffset: 0; stroke-dasharray: 5 4; }
+}
+@keyframes ak-fade-in {
+  to { opacity: 1; }
+}
+@keyframes ak-edge-flow {
+  0% { stroke-dashoffset: 28; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ak-node-pulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 3; }
+}
+</style>
+    <div class="ak-diagram-toolbar">
+      <h4 class="ak-diagram-title"><span>&#128202;</span> Kiến Trúc Mạng Bài 05 — Hành Trình URL, Nginx gw-routing &amp; Intranet<span class="ak-diagram-subtitle"> - Slide 5, 13, 15, 19, 27–31 &amp; Homework Slide 35</span></h4>
+      <div class="ak-diagram-controls">
+        <input type="text" class="ak-diagram-search-input" placeholder="Search (/) ..." aria-label="Search diagram nodes and descriptions" />
+        <button type="button" class="ak-diagram-btn ak-btn-reach-down" title="Downstream Reach">&#8595; Reach</button>
+        <button type="button" class="ak-diagram-btn ak-btn-reach-up" title="Upstream Reach">&#8593; Reach</button>
+        <button type="button" class="ak-diagram-btn ak-btn-route" title="Route Inspection (R)">&#128205; Route</button>
+        <button type="button" class="ak-diagram-btn ak-btn-lens" title="Role Lens (L)">&#128269; Lens</button>
+        <div class="ak-chapter-controls">
+    <button type="button" class="ak-diagram-btn ak-btn-prev-chapter" title="Previous Chapter ([)">&#8249;</button>
+    <span class="ak-chapter-label">1/4</span>
+    <button type="button" class="ak-diagram-btn ak-btn-next-chapter" title="Next Chapter (])">&#8250;</button>
+  </div>
+        <button type="button" class="ak-diagram-btn ak-btn-motion" title="Replay motion (M)">&#9654; Replay</button>
+        <button type="button" class="ak-diagram-btn ak-btn-theme" title="Toggle Light/Dark">&#9728;&#65039;</button>
+        <button type="button" class="ak-diagram-btn ak-btn-present" title="Presentation Stage (F)">&#9974;</button>
+        <button type="button" class="ak-diagram-btn ak-btn-share" title="Export 1200x630 Share Card">&#128228; Card</button>
+      </div>
+    </div>
+    <div class="ak-diagram-viewport">
+      <svg class="ak-diagram-svg" viewBox="0 0 1863.8 360" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kiến Trúc Mạng Bài 05 — Hành Trình URL, Nginx gw-routing &amp; Intranet" data-diagram-type="architecture" data-preset="signal-flow" data-theme="dark" data-animation="trace" data-motion="play"><title>Kiến Trúc Mạng Bài 05 — Hành Trình URL, Nginx gw-routing &amp; Intranet</title><defs><marker id="ak-arrowhead-361de3ee" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead" d="M0 0L9 3.5L0 7z"/></marker><marker id="ak-arrowhead-open-361de3ee" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead-open" d="M0 0L8 3.5L0 7"/></marker><pattern id="ak-grid-361de3ee" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="ak-grid-dot" cx="1" cy="1" r="1"/></pattern></defs><rect class="ak-canvas" x="0" y="0" width="1863.8" height="360"/><rect class="ak-canvas-grid" x="0" y="0" width="1863.8" height="360" fill="url(#ak-grid-361de3ee)"/><g class="ak-header"><text class="ak-title" x="40" y="34">Kiến Trúc Mạng Bài 05 — Hành Trình URL, Nginx gw-routing &amp; Intranet</text><text class="ak-subtitle" x="40" y="52">Slide 5, 13, 15, 19, 27–31 &amp; Homework Slide 35</text></g><g class="ak-boundary" data-boundary-id="lan-zone" data-animate="frame"><rect class="ak-frame ak-frame-boundary" x="24" y="92" width="520.1" height="182" rx="12"/><text class="ak-frame-label" x="38" y="113">Client &amp; Home LAN (RFC 1918: 192.168.1.0/24)</text><text class="ak-frame-role" x="344.1" y="113">private-network</text></g><g class="ak-boundary" data-boundary-id="wan-zone" data-animate="frame"><rect class="ak-frame ak-frame-boundary" x="604.1" y="92" width="273.5" height="182" rx="12"/><text class="ak-frame-label" x="618.1" y="113">Public Internet &amp; DNS Hierarchy</text><text class="ak-frame-role" x="856.5" y="113">external-zone</text></g><g class="ak-boundary" data-boundary-id="dmz-edge" data-animate="frame"><rect class="ak-frame ak-frame-boundary" x="937.6" y="134" width="249.8" height="98" rx="12"/><text class="ak-frame-label" x="951.6" y="155">DMZ Edge (Host 127.0.0.1:8080 -&gt; Container :80)</text><text class="ak-frame-role" x="1280.5" y="155">trust-boundary</text></g><g class="ak-boundary" data-boundary-id="intranet-zone" data-animate="frame"><rect class="ak-frame ak-frame-boundary" x="1247.4" y="92" width="576.4" height="182" rx="12"/><text class="ak-frame-label" x="1261.4" y="113">Backend Intranet / Docker Internal Network</text><text class="ak-frame-role" x="1592" y="113">vpc</text></g><g class="ak-edge" data-from="browser" data-to="hosts-os" data-edge-id="e0" data-kind="forward" data-animate="edge" data-route="205.4,184 245.4,184 245.4,149 297.4,149" style="--step:1"><path class="ak-edge-path" d="M205.4 184 L235.4 184 Q245.4 184 245.4 174 L245.4 159 Q245.4 149 255.4 149 L297.4 149" pathLength="100" marker-end="url(#ak-arrowhead-361de3ee)"/><path class="ak-edge-flow" d="M205.4 184 L235.4 184 Q245.4 184 245.4 174 L245.4 159 Q245.4 149 255.4 149 L297.4 149" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="211.1" y="128" width="120.7" height="18" rx="9"/><text x="271.4" y="140.5" text-anchor="middle">1. Tra hosts &amp; route -n</text></g></g><g class="ak-edge" data-from="hosts-os" data-to="dns-resolver" data-edge-id="e1" data-kind="forward" data-animate="edge" data-route="528.1,149 620.1,149" style="--step:2"><path class="ak-edge-path" d="M528.1 149 L620.1 149" pathLength="100" marker-end="url(#ak-arrowhead-361de3ee)"/><path class="ak-edge-flow" d="M528.1 149 L620.1 149" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="508.8" y="128" width="130.8" height="18" rx="9"/><text x="574.1" y="140.5" text-anchor="middle">2. Cache Miss (UDP :53)</text></g></g><g class="ak-edge" data-from="browser" data-to="home-nat" data-edge-id="e2" data-kind="forward" data-animate="edge" data-route="205.4,198 257.4,198 257.4,233 297.4,233" style="--step:1"><path class="ak-edge-path" d="M205.4 198 L247.4 198 Q257.4 198 257.4 208 L257.4 223 Q257.4 233 267.4 233 L297.4 233" pathLength="100" marker-end="url(#ak-arrowhead-361de3ee)"/><path class="ak-edge-flow" d="M205.4 198 L247.4 198 Q257.4 198 257.4 208 L257.4 223 Q257.4 233 267.4 233 L297.4 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="177.1" y="177" width="108.7" height="18" rx="9"/><text x="231.4" y="189.5" text-anchor="middle">3. Private IP Packet</text></g></g><g class="ak-edge" data-from="home-nat" data-to="isp-routers" data-edge-id="e3" data-kind="forward" data-animate="edge" data-route="528.1,233 620.1,233" style="--step:2"><path class="ak-edge-path" d="M528.1 233 L620.1 233" pathLength="100" marker-end="url(#ak-arrowhead-361de3ee)"/><path class="ak-edge-flow" d="M528.1 233 L620.1 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="513.2" y="212" width="121.9" height="18" rx="9"/><text x="574.1" y="224.5" text-anchor="middle">4. NAT Overload (PAT)</text></g></g><g class="ak-edge" data-from="isp-routers" data-to="nginx-gw" data-edge-id="e4" data-kind="forward" data-animate="edge" data-route="861.6,233 907.6,233 907.6,191 953.6,191" style="--step:3"><path class="ak-edge-path" d="M861.6 233 L897.6 233 Q907.6 233 907.6 223 L907.6 201 Q907.6 191 917.6 191 L953.6 191" pathLength="100" marker-end="url(#ak-arrowhead-361de3ee)"/><path class="ak-edge-flow" d="M861.6 233 L897.6 233 Q907.6 233 907.6 223 L907.6 201 Q907.6 191 917.6 191 L953.6 191" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="827.2" y="212" width="114.8" height="18" rx="9"/><text x="884.6" y="224.5" text-anchor="middle">5. TCP 3-Way + TLS</text></g></g><g class="ak-edge" data-from="nginx-gw" data-to="orders-be" data-edge-id="e5" data-kind="forward" data-animate="edge" data-route="1171.4,184 1211.4,184 1211.4,149 1263.4,149" style="--step:4"><path class="ak-edge-path" d="M1171.4 184 L1201.4 184 Q1211.4 184 1211.4 174 L1211.4 159 Q1211.4 149 1221.4 149 L1263.4 149" pathLength="100" marker-end="url(#ak-arrowhead-361de3ee)"/><path class="ak-edge-flow" d="M1171.4 184 L1201.4 184 Q1211.4 184 1211.4 174 L1211.4 159 Q1211.4 149 1221.4 149 L1263.4 149" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1170.8" y="128" width="133.3" height="18" rx="9"/><text x="1237.4" y="140.5" text-anchor="middle">gw-routing: /api/orders/</text></g></g><g class="ak-edge" data-from="nginx-gw" data-to="core-be" data-edge-id="e6" data-kind="forward" data-animate="edge" data-route="1171.4,198 1223.4,198 1223.4,233 1263.4,233" style="--step:4"><path class="ak-edge-path" d="M1171.4 198 L1213.4 198 Q1223.4 198 1223.4 208 L1223.4 223 Q1223.4 233 1233.4 233 L1263.4 233" pathLength="100" marker-end="url(#ak-arrowhead-361de3ee)"/><path class="ak-edge-flow" d="M1171.4 198 L1213.4 198 Q1223.4 198 1223.4 208 L1223.4 223 Q1223.4 233 1233.4 233 L1263.4 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1147.9" y="177" width="99" height="18" rx="9"/><text x="1197.4" y="189.5" text-anchor="middle">default: location /</text></g></g><g class="ak-edge" data-from="core-be" data-to="redis-ratelimit" data-edge-id="e7" data-kind="forward" data-animate="edge" data-route="1479.2,240 1537.2,240 1537.2,233 1571.2,233" style="--step:5"><path class="ak-edge-path" d="M1479.2 240 L1533.7 240 Q1537.2 240 1537.2 236.5 L1537.2 236.5 Q1537.2 233 1540.7 233 L1571.2 233" pathLength="100" marker-end="url(#ak-arrowhead-361de3ee)"/><path class="ak-edge-flow" d="M1479.2 240 L1533.7 240 Q1537.2 240 1537.2 236.5 L1537.2 236.5 Q1537.2 233 1540.7 233 L1571.2 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1452.3" y="219" width="111.9" height="18" rx="9"/><text x="1508.2" y="231.5" text-anchor="middle">X-Forwarded-For IP</text></g></g><g class="ak-edge" data-from="core-be" data-to="omnipos-pg" data-edge-id="e8" data-kind="forward" data-animate="edge" data-route="1479.2,226 1525.2,226 1525.2,156 1571.2,156" style="--step:5"><path class="ak-edge-path" d="M1479.2 226 L1515.2 226 Q1525.2 226 1525.2 216 L1525.2 166 Q1525.2 156 1535.2 156 L1571.2 156" pathLength="100" marker-end="url(#ak-arrowhead-361de3ee)"/><path class="ak-edge-flow" d="M1479.2 226 L1515.2 226 Q1525.2 226 1525.2 216 L1525.2 166 Q1525.2 156 1535.2 156 L1571.2 156" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1456.7" y="249" width="91.1" height="18" rx="9"/><text x="1502.2" y="261.5" text-anchor="middle">TCP :5432 (FIN)</text></g></g><g class="ak-edge" data-from="orders-be" data-to="omnipos-pg" data-edge-id="e9" data-kind="forward" data-animate="edge" data-route="1479.2,149 1513.2,149 1513.2,142 1571.2,142" style="--step:5"><path class="ak-edge-path" d="M1479.2 149 L1509.7 149 Q1513.2 149 1513.2 145.5 L1513.2 145.5 Q1513.2 142 1516.7 142 L1571.2 142" pathLength="100" marker-end="url(#ak-arrowhead-361de3ee)"/><path class="ak-edge-flow" d="M1479.2 149 L1509.7 149 Q1513.2 149 1513.2 145.5 L1513.2 145.5 Q1513.2 142 1516.7 142 L1571.2 142" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1500.2" y="121" width="84.1" height="18" rx="9"/><text x="1542.2" y="133.5" text-anchor="middle">Order Tx :5432</text></g></g><g class="ak-node" data-node-id="browser" data-label="Browser / curl -v" data-role="frontend" data-desc="Tách URL (Slide 26), cắt Segment MSS 1460B vừa khung MTU 1500B (Slide 13), khởi tạo TCP + TLS." data-family="client" data-shape="card" tabindex="0" data-animate="node" style="--step:0"><rect class="ak-node-mask" x="40" y="164" width="165.4" height="54" rx="10"/><rect class="ak-node-card" x="40" y="164" width="165.4" height="54" rx="10"/><rect class="ak-node-accent" x="41" y="174" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(54 183)"><path d="M2 3h12v8H2zM6 14h4M8 11v3"/></g><text class="ak-node-label" x="80" y="189">Browser / curl -v</text><text class="ak-node-sub" x="80" y="204">Client</text></g><g class="ak-node" data-node-id="hosts-os" data-label="OS Cache &amp; hosts File" data-role="storage" data-desc="Tra /etc/hosts hoặc C:\Windows\System32\drivers\etc\hosts &amp; bảng Kernel route -n (Slide 28, 32)." data-family="data" data-shape="card" tabindex="0" data-animate="node" style="--step:1"><rect class="ak-node-mask" x="297.4" y="122" width="230.7" height="54" rx="10"/><rect class="ak-node-card" x="297.4" y="122" width="230.7" height="54" rx="10"/><rect class="ak-node-accent" x="298.4" y="132" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(311.4 141)"><path d="M3 4c0-1.5 10-1.5 10 0v8c0 1.5-10 1.5-10 0zM3 4c0 1.5 10 1.5 10 0M3 8c0 1.5 10 1.5 10 0"/></g><text class="ak-node-label" x="337.4" y="147">OS Cache &amp; hosts File</text><text class="ak-node-sub" x="337.4" y="162">Data store</text></g><g class="ak-node" data-node-id="home-nat" data-label="Modem 6-in-1 &amp; NAT (PAT)" data-role="gateway" data-desc="Đổi Private IP (192.168.1.x/24) sang 1 Public IP chung nhờ Port Address Translation (Slide 15, 24)." data-family="gateway" data-shape="card" tabindex="0" data-animate="node" style="--step:1"><rect class="ak-node-mask" x="297.4" y="206" width="230.7" height="54" rx="10"/><rect class="ak-node-card" x="297.4" y="206" width="230.7" height="54" rx="10"/><rect class="ak-node-accent" x="298.4" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(311.4 225)"><path d="M8 2v12M3 6l5-4 5 4M3 10l5 4 5-4"/></g><text class="ak-node-label" x="337.4" y="231">Modem 6-in-1 &amp; NAT (PAT)</text><text class="ak-node-sub" x="337.4" y="246">Gateway</text></g><g class="ak-node" data-node-id="dns-resolver" data-label="DNS 4 Tầng (Root/TLD/Auth)" data-role="external" data-desc="Recursive Query tới ISP/8.8.8.8 -&gt; Iterative Query qua Root (.), TLD (.com), Authoritative NS (Slide 27)." data-family="external" data-shape="card" tabindex="0" data-animate="node" style="--step:2"><rect class="ak-node-mask" x="620.1" y="122" width="241.5" height="54" rx="10"/><rect class="ak-node-card" x="620.1" y="122" width="241.5" height="54" rx="10"/><rect class="ak-node-accent" x="621.1" y="132" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(634.1 141)"><path d="M3 8a5 5 0 0 1 10 0 5 5 0 0 1-10 0zM3 8h10M8 3c-2 2-2 8 0 10M8 3c2 2 2 8 0 10"/></g><text class="ak-node-label" x="660.1" y="147">DNS 4 Tầng (Root/TLD/Auth)</text><text class="ak-node-sub" x="660.1" y="162">External</text></g><g class="ak-node" data-node-id="isp-routers" data-label="Internet Routers (OSPF/BGP)" data-role="external" data-desc="Định tuyến Packet liên vùng qua nhiều hop Router (giao thức IP tầng 3 Unreliable - Slide 8, 30)." data-family="external" data-shape="card" tabindex="0" data-animate="node" style="--step:2"><rect class="ak-node-mask" x="620.1" y="206" width="241.5" height="54" rx="10"/><rect class="ak-node-card" x="620.1" y="206" width="241.5" height="54" rx="10"/><rect class="ak-node-accent" x="621.1" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(634.1 225)"><path d="M3 8a5 5 0 0 1 10 0 5 5 0 0 1-10 0zM3 8h10M8 3c-2 2-2 8 0 10M8 3c2 2 2 8 0 10"/></g><text class="ak-node-label" x="660.1" y="231">Internet Routers (OSPF/BGP)</text><text class="ak-node-sub" x="660.1" y="246">External</text></g><g class="ak-node" data-node-id="nginx-gw" data-label="Nginx Reverse Proxy (:80)" data-role="gateway" data-desc="Chấm dứt TLS, gắn X-Real-IP / X-Forwarded-For, điều phối gw-routing (Homework Slide 35)." data-family="gateway" data-shape="card" tabindex="0" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="953.6" y="164" width="217.8" height="54" rx="10"/><rect class="ak-node-card" x="953.6" y="164" width="217.8" height="54" rx="10"/><rect class="ak-node-accent" x="954.6" y="174" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(967.6 183)"><path d="M8 2v12M3 6l5-4 5 4M3 10l5 4 5-4"/></g><text class="ak-node-label" x="993.6" y="189">Nginx Reverse Proxy (:80)</text><text class="ak-node-sub" x="993.6" y="204">Gateway</text></g><g class="ak-node" data-node-id="orders-be" data-label="Orders Backend (be:3001)" data-role="backend" data-desc="Nhánh gw-routing location /api/orders/ -&gt; xử lý đơn hàng tách biệt trong mạng nội bộ." data-family="service" data-shape="card" tabindex="0" data-animate="node" style="--step:4"><rect class="ak-node-mask" x="1263.4" y="122" width="215.8" height="54" rx="10"/><rect class="ak-node-card" x="1263.4" y="122" width="215.8" height="54" rx="10"/><rect class="ak-node-accent" x="1264.4" y="132" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1277.4 141)"><path d="M3 3h10v10H3zM6 6h4M6 8h4M6 10h2"/></g><text class="ak-node-label" x="1303.4" y="147">Orders Backend (be:3001)</text><text class="ak-node-sub" x="1303.4" y="162">Service</text></g><g class="ak-node" data-node-id="core-be" data-label="Core Backend (be:3000)" data-role="backend" data-desc="Nhánh mặc định location / -&gt; xử lý /api/products, /api/flights (không nuốt nhầm /api/orders-legacy)." data-family="service" data-shape="card" tabindex="0" data-animate="node" style="--step:4"><rect class="ak-node-mask" x="1263.4" y="206" width="215.8" height="54" rx="10"/><rect class="ak-node-card" x="1263.4" y="206" width="215.8" height="54" rx="10"/><rect class="ak-node-accent" x="1264.4" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1277.4 225)"><path d="M3 3h10v10H3zM6 6h4M6 8h4M6 10h2"/></g><text class="ak-node-label" x="1303.4" y="231">Core Backend (be:3000)</text><text class="ak-node-sub" x="1303.4" y="246">Service</text></g><g class="ak-node" data-node-id="redis-ratelimit" data-label="Redis Rate Limit (:6379)" data-role="cache" data-desc="Đọc IP khách hàng thật từ X-Forwarded-For khi bật trust proxy = 1 (Cầu nối sang Bài 06 Redis)." data-family="cache" data-shape="card" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1571.2" y="206" width="236.5" height="54" rx="10"/><rect class="ak-node-card" x="1571.2" y="206" width="236.5" height="54" rx="10"/><rect class="ak-node-accent" x="1572.2" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1585.2 225)"><path d="M2 8l6-5 6 5-6 5zM8 3v10"/></g><text class="ak-node-label" x="1611.2" y="231">Redis Rate Limit (:6379)</text><text class="ak-node-sub" x="1611.2" y="246">Cache</text></g><g class="ak-node" data-node-id="omnipos-pg" data-label="PostgreSQL (127.0.0.1:5434)" data-role="database" data-desc="Khóa chặt vào card ảo Loopback lo &amp; đóng kết nối lịch sự bằng gói TCP FIN (omnipos-finledger-hub)." data-family="data" data-shape="card" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1571.2" y="122" width="236.5" height="54" rx="10"/><rect class="ak-node-card" x="1571.2" y="122" width="236.5" height="54" rx="10"/><rect class="ak-node-accent" x="1572.2" y="132" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1585.2 141)"><path d="M3 4c0-1.5 10-1.5 10 0v8c0 1.5-10 1.5-10 0zM3 4c0 1.5 10 1.5 10 0M3 8c0 1.5 10 1.5 10 0"/></g><text class="ak-node-label" x="1611.2" y="147">PostgreSQL (127.0.0.1:5434)</text><text class="ak-node-sub" x="1611.2" y="162">Data store</text></g><g class="ak-legend"><g class="ak-legend-item" data-family="client"><rect class="ak-legend-swatch" x="40" y="314" width="12" height="12" rx="3"/><text x="58" y="324">Client</text></g><g class="ak-legend-item" data-family="service"><rect class="ak-legend-swatch" x="107.7" y="314" width="12" height="12" rx="3"/><text x="125.7" y="324">Service</text></g><g class="ak-legend-item" data-family="data"><rect class="ak-legend-swatch" x="183.6" y="314" width="12" height="12" rx="3"/><text x="201.6" y="324">Data store</text></g><g class="ak-legend-item" data-family="cache"><rect class="ak-legend-swatch" x="271.5" y="314" width="12" height="12" rx="3"/><text x="289.5" y="324">Cache</text></g><g class="ak-legend-item" data-family="gateway"><rect class="ak-legend-swatch" x="341.1" y="314" width="12" height="12" rx="3"/><text x="359.1" y="324">Gateway</text></g><g class="ak-legend-item" data-family="external"><rect class="ak-legend-swatch" x="422.9" y="314" width="12" height="12" rx="3"/><text x="440.9" y="324">External</text></g></g></svg>
+    </div>
+    <script type="application/json" class="ak-diagram-data">{"schema_version":1,"diagram_type":"architecture","meta":{"title":"Kiến Trúc Mạng Bài 05 — Hành Trình URL, Nginx gw-routing \u0026 Intranet","subtitle":"Slide 5, 13, 15, 19, 27–31 \u0026 Homework Slide 35","visual_preset":"signal-flow","theme":"dark","animation":"trace","locale":"vi","views":[{"id":"ch1","title":"1. Phân giải DNS 4 tầng \u0026 hosts file (Slide 27, 32)","narrative":"Trình duyệt kiểm tra Browser Cache -\u003e OS Cache \u0026 file hosts (127.0.0.1 api.omnipos.local) trước khi gửi Recursive Query ra DNS Resolver ngoài Internet.","focus_nodes":["browser","hosts-os","dns-resolver"],"highlight_route":["browser","hosts-os","dns-resolver"]},{"id":"ch2","title":"2. NAT Overload (PAT), Định tuyến \u0026 Bắt tay TCP/TLS (Slide 15, 19, 28–31)","narrative":"Gói tin cắt theo MSS 1460B (MTU 1500B), đi từ Private IP qua Modem NAT ra Public IP, nhảy qua các Router Internet và bắt tay TCP 3-Way + TLS Session Key tại cổng biên.","focus_nodes":["browser","home-nat","isp-routers","nginx-gw"],"highlight_route":["browser","home-nat","isp-routers","nginx-gw"]},{"id":"ch3","title":"3. Homework Slide 35: Nginx Reverse Proxy :80 \u0026 gw-routing","narrative":"Nginx đóng dấu X-Real-IP / X-Forwarded-For rồi rẽ nhánh /api/orders/ sang Orders BE (:3001) và mặc định / sang Core BE (:3000), chống bẫy tiền tố /api/orders-legacy.","focus_nodes":["nginx-gw","core-be","orders-be"],"highlight_route":["nginx-gw","orders-be"]},{"id":"ch4","title":"4. Bảo vệ vùng Intranet \u0026 OmniPOS Loopback (127.0.0.1)","narrative":"Các dịch vụ Backend, Redis Rate Limit và PostgreSQL (127.0.0.1:5434) nằm kín trong Intranet; NestJS bật trust proxy = 1 và enableShutdownHooks (TCP FIN).","focus_nodes":["core-be","orders-be","redis-ratelimit","omnipos-pg"],"highlight_route":["nginx-gw","core-be","omnipos-pg"]}]},"components":[{"id":"browser","label":"Browser / curl -v","role":"frontend","layer":0,"description":"Tách URL (Slide 26), cắt Segment MSS 1460B vừa khung MTU 1500B (Slide 13), khởi tạo TCP + TLS."},{"id":"hosts-os","label":"OS Cache \u0026 hosts File","role":"storage","layer":1,"description":"Tra /etc/hosts hoặc C:\\Windows\\System32\\drivers\\etc\\hosts \u0026 bảng Kernel route -n (Slide 28, 32)."},{"id":"home-nat","label":"Modem 6-in-1 \u0026 NAT (PAT)","role":"gateway","layer":1,"description":"Đổi Private IP (192.168.1.x/24) sang 1 Public IP chung nhờ Port Address Translation (Slide 15, 24)."},{"id":"dns-resolver","label":"DNS 4 Tầng (Root/TLD/Auth)","role":"external","layer":2,"description":"Recursive Query tới ISP/8.8.8.8 -\u003e Iterative Query qua Root (.), TLD (.com), Authoritative NS (Slide 27)."},{"id":"isp-routers","label":"Internet Routers (OSPF/BGP)","role":"external","layer":2,"description":"Định tuyến Packet liên vùng qua nhiều hop Router (giao thức IP tầng 3 Unreliable - Slide 8, 30)."},{"id":"nginx-gw","label":"Nginx Reverse Proxy (:80)","role":"gateway","layer":3,"description":"Chấm dứt TLS, gắn X-Real-IP / X-Forwarded-For, điều phối gw-routing (Homework Slide 35)."},{"id":"orders-be","label":"Orders Backend (be:3001)","role":"backend","layer":4,"description":"Nhánh gw-routing location /api/orders/ -\u003e xử lý đơn hàng tách biệt trong mạng nội bộ."},{"id":"core-be","label":"Core Backend (be:3000)","role":"backend","layer":4,"description":"Nhánh mặc định location / -\u003e xử lý /api/products, /api/flights (không nuốt nhầm /api/orders-legacy)."},{"id":"redis-ratelimit","label":"Redis Rate Limit (:6379)","role":"cache","layer":5,"description":"Đọc IP khách hàng thật từ X-Forwarded-For khi bật trust proxy = 1 (Cầu nối sang Bài 06 Redis)."},{"id":"omnipos-pg","label":"PostgreSQL (127.0.0.1:5434)","role":"database","layer":5,"description":"Khóa chặt vào card ảo Loopback lo \u0026 đóng kết nối lịch sự bằng gói TCP FIN (omnipos-finledger-hub)."}],"boundaries":[{"id":"lan-zone","label":"Client \u0026 Home LAN (RFC 1918: 192.168.1.0/24)","role":"private-network","components":["browser","hosts-os","home-nat"]},{"id":"wan-zone","label":"Public Internet \u0026 DNS Hierarchy","role":"external-zone","components":["dns-resolver","isp-routers"]},{"id":"dmz-edge","label":"DMZ Edge (Host 127.0.0.1:8080 -\u003e Container :80)","role":"trust-boundary","components":["nginx-gw"]},{"id":"intranet-zone","label":"Backend Intranet / Docker Internal Network","role":"vpc","components":["orders-be","core-be","redis-ratelimit","omnipos-pg"]}],"connections":[{"from":"browser","to":"hosts-os","kind":"sync","label":"1. Tra hosts \u0026 route -n"},{"from":"hosts-os","to":"dns-resolver","kind":"fallback","label":"2. Cache Miss (UDP :53)"},{"from":"browser","to":"home-nat","kind":"sync","label":"3. Private IP Packet"},{"from":"home-nat","to":"isp-routers","kind":"sync","label":"4. NAT Overload (PAT)"},{"from":"isp-routers","to":"nginx-gw","kind":"sync","label":"5. TCP 3-Way + TLS"},{"from":"nginx-gw","to":"orders-be","kind":"sync","label":"gw-routing: /api/orders/"},{"from":"nginx-gw","to":"core-be","kind":"sync","label":"default: location /"},{"from":"core-be","to":"redis-ratelimit","kind":"sync","label":"X-Forwarded-For IP"},{"from":"core-be","to":"omnipos-pg","kind":"sync","label":"TCP :5432 (FIN)"},{"from":"orders-be","to":"omnipos-pg","kind":"sync","label":"Order Tx :5432"}]}</script>
+    <script>/**
+ * AgentKit Diagram Reader Runtime (Archify-informed)
+ * Pure vanilla JavaScript, zero runtime dependencies.
+ */
+(function() {
+  function escapeXml(unsafe) {
+    if (typeof unsafe !== 'string') return '';
+    return unsafe
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function initDiagram(container) {
+    if (!container || container.__ak_initialized) return;
+    container.__ak_initialized = true;
+
+    const dataEl = container.querySelector('script[type="application/json"].ak-diagram-data');
+    if (!dataEl) return;
+
+    let irData;
+    try {
+      irData = JSON.parse(dataEl.textContent);
+    } catch (e) {
+      console.error('Failed to parse diagram data:', e);
+      return;
+    }
+
+    const state = {
+      focusedNodeId: null,
+      activeReach: null, // 'upstream' | 'downstream'
+      activeRoute: null,
+      activeLensIndex: -1,
+      currentChapterIndex: 0,
+      isPresentation: false
+    };
+
+    // DOM Elements
+    const root = container;
+    const searchInput = container.querySelector('.ak-diagram-search-input');
+    const nodes = Array.from(container.querySelectorAll('.ak-node'));
+    const edges = Array.from(container.querySelectorAll('.ak-edge'));
+    const themeBtn = container.querySelector('.ak-btn-theme');
+    const presentBtn = container.querySelector('.ak-btn-present');
+    const shareBtn = container.querySelector('.ak-btn-share');
+    const reachDownBtn = container.querySelector('.ak-btn-reach-down');
+    const reachUpBtn = container.querySelector('.ak-btn-reach-up');
+    const routeBtn = container.querySelector('.ak-btn-route');
+    const lensBtn = container.querySelector('.ak-btn-lens');
+    const chapterPrevBtn = container.querySelector('.ak-btn-prev-chapter');
+    const chapterNextBtn = container.querySelector('.ak-btn-next-chapter');
+    const chapterLabel = container.querySelector('.ak-chapter-label');
+    const motionBtn = container.querySelector('.ak-btn-motion');
+    const svgEl = container.querySelector('.ak-diagram-svg');
+
+    // Replay the finite entrance/trace motion by re-arming data-motion on the svg.
+    function replayMotion() {
+      if (!svgEl) return;
+      svgEl.removeAttribute('data-motion');
+      void svgEl.getBoundingClientRect();
+      svgEl.setAttribute('data-motion', 'play');
+    }
+    if (motionBtn) motionBtn.addEventListener('click', replayMotion);
+
+    // Build Graph Adjacency & Distinct Roles
+    const outgoing = new Map();
+    const incoming = new Map();
+    const allRoles = new Set();
+
+    nodes.forEach(n => {
+      const role = n.getAttribute('data-role');
+      if (role) allRoles.add(role);
+    });
+    const rolesList = Array.from(allRoles).sort();
+
+    edges.forEach(edgeEl => {
+      const from = edgeEl.getAttribute('data-from');
+      const to = edgeEl.getAttribute('data-to');
+      const edgeId = edgeEl.getAttribute('data-edge-id') || `${from}->${to}`;
+      if (from && to) {
+        if (!outgoing.has(from)) outgoing.set(from, []);
+        outgoing.get(from).push({ to, edgeEl, edgeId });
+
+        if (!incoming.has(to)) incoming.set(to, []);
+        incoming.get(to).push({ from, edgeEl, edgeId });
+      }
+    });
+
+    function clearHighlights() {
+      nodes.forEach(n => {
+        n.classList.remove('is-focused', 'is-dimmed');
+      });
+      edges.forEach(e => {
+        e.classList.remove('is-highlighted', 'is-dimmed', 'is-active-trace');
+      });
+      state.focusedNodeId = null;
+      state.activeReach = null;
+      state.activeRoute = null;
+    }
+
+    function focusNodes(nodeIds) {
+      const ids = (nodeIds || []).filter(Boolean);
+      clearHighlights();
+      if (ids.length === 0) {
+        state.focusedNodeId = null;
+        return;
+      }
+      state.focusedNodeId = ids[0];
+
+      const focusSet = new Set(ids);
+      const connectedNodeIds = new Set(ids);
+      ids.forEach(id => {
+        (outgoing.get(id) || []).forEach(e => connectedNodeIds.add(e.to));
+        (incoming.get(id) || []).forEach(e => connectedNodeIds.add(e.from));
+      });
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (focusSet.has(id)) {
+          n.classList.add('is-focused');
+        } else if (!connectedNodeIds.has(id)) {
+          n.classList.add('is-dimmed');
+        }
+      });
+
+      edges.forEach(e => {
+        const from = e.getAttribute('data-from');
+        const to = e.getAttribute('data-to');
+        if (focusSet.has(from) || focusSet.has(to)) {
+          e.classList.add('is-highlighted');
+        } else {
+          e.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    function focusNode(nodeId) {
+      focusNodes(nodeId ? [nodeId] : []);
+    }
+
+    function traceReach(nodeId, direction) {
+      const targetId = nodeId || state.focusedNodeId || (nodes[0] ? nodes[0].getAttribute('data-node-id') : null);
+      if (!targetId) return;
+      clearHighlights();
+      state.focusedNodeId = targetId;
+      state.activeReach = direction;
+
+      const reachedNodes = new Set([targetId]);
+      const reachedEdges = new Set();
+      const queue = [targetId];
+
+      while (queue.length > 0) {
+        const current = queue.shift();
+        const neighbors = (direction === 'downstream') ? (outgoing.get(current) || []) : (incoming.get(current) || []);
+        neighbors.forEach(item => {
+          const nextNode = (direction === 'downstream') ? item.to : item.from;
+          reachedEdges.add(item.edgeEl);
+          if (!reachedNodes.has(nextNode)) {
+            reachedNodes.add(nextNode);
+            queue.push(nextNode);
+          }
+        });
+      }
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (id === targetId) {
+          n.classList.add('is-focused');
+        } else if (!reachedNodes.has(id)) {
+          n.classList.add('is-dimmed');
+        }
+      });
+
+      edges.forEach(e => {
+        if (reachedEdges.has(e)) {
+          e.classList.add('is-highlighted', 'is-active-trace');
+        } else {
+          e.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    function traceShortestRoute(sourceId, targetId) {
+      if (!sourceId || !targetId || sourceId === targetId) return;
+      clearHighlights();
+
+      const queue = [[sourceId]];
+      const visited = new Set([sourceId]);
+      let shortestPath = null;
+
+      while (queue.length > 0) {
+        const path = queue.shift();
+        const current = path[path.length - 1];
+        if (current === targetId) {
+          shortestPath = path;
+          break;
+        }
+        const neighbors = outgoing.get(current) || [];
+        const sorted = [...neighbors].sort((a, b) => a.to.localeCompare(b.to));
+        for (const item of sorted) {
+          if (!visited.has(item.to)) {
+            visited.add(item.to);
+            queue.push([...path, item.to]);
+          }
+        }
+      }
+
+      if (!shortestPath) return;
+
+      const pathNodes = new Set(shortestPath);
+      const pathEdges = new Set();
+
+      for (let i = 0; i < shortestPath.length - 1; i++) {
+        const u = shortestPath[i];
+        const v = shortestPath[i + 1];
+        const edgeObj = (outgoing.get(u) || []).find(e => e.to === v);
+        if (edgeObj) pathEdges.add(edgeObj.edgeEl);
+      }
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (!pathNodes.has(id)) n.classList.add('is-dimmed');
+        else if (id === sourceId || id === targetId) n.classList.add('is-focused');
+      });
+
+      edges.forEach(e => {
+        if (pathEdges.has(e)) e.classList.add('is-highlighted', 'is-active-trace');
+        else e.classList.add('is-dimmed');
+      });
+    }
+
+    function cycleRoleLens() {
+      if (rolesList.length === 0) return;
+      state.activeLensIndex = (state.activeLensIndex + 1) % (rolesList.length + 1);
+
+      if (state.activeLensIndex === rolesList.length) {
+        clearHighlights();
+        state.activeLens = null;
+        return;
+      }
+
+      const roleName = rolesList[state.activeLensIndex];
+      clearHighlights();
+      state.activeLens = roleName;
+
+      nodes.forEach(n => {
+        const role = n.getAttribute('data-role');
+        if (role !== roleName) {
+          n.classList.add('is-dimmed');
+        } else {
+          n.classList.add('is-focused');
+        }
+      });
+    }
+
+    function cycleRoute() {
+      if (nodes.length < 2) return;
+      const src = nodes[0].getAttribute('data-node-id');
+      const dst = nodes[nodes.length - 1].getAttribute('data-node-id');
+      traceShortestRoute(src, dst);
+    }
+
+    function togglePresentation() {
+      state.isPresentation = !state.isPresentation;
+      root.classList.toggle('is-presentation', state.isPresentation);
+    }
+
+    function setChapter(index) {
+      const views = (irData.meta && irData.meta.views) || [];
+      if (views.length === 0) return;
+      if (index < 0) index = 0;
+      if (index >= views.length) index = views.length - 1;
+      state.currentChapterIndex = index;
+      const chapter = views[index];
+
+      if (chapterLabel) {
+        chapterLabel.textContent = `${index + 1}/${views.length}: ${chapter.title || chapter.id}`;
+      }
+
+      clearHighlights();
+      if (chapter.focus_nodes && chapter.focus_nodes.length > 0) {
+        focusNodes(chapter.focus_nodes);
+      } else if (chapter.highlight_route && chapter.highlight_route.length >= 2) {
+        traceShortestRoute(chapter.highlight_route[0], chapter.highlight_route[chapter.highlight_route.length - 1]);
+      }
+    }
+    const PRESET_THEME_PALETTES = {
+      'classic:light': {
+        '--ak-bg': '#ffffff', '--ak-surface': '#f8fafc', '--ak-surface-border': '#e2e8f0',
+        '--ak-text-primary': '#0f172a', '--ak-text-secondary': '#475569', '--ak-text-muted': '#94a3b8',
+        '--ak-accent': '#2563eb', '--ak-accent-light': '#dbeafe',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#cbd5e1',
+        '--ak-edge-stroke': '#64748b', '--ak-edge-active': '#2563eb',
+        '--ak-badge-bg': '#f1f5f9', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'classic:dark': {
+        '--ak-bg': '#090d16', '--ak-surface': '#0f172a', '--ak-surface-border': '#1e293b',
+        '--ak-text-primary': '#f8fafc', '--ak-text-secondary': '#94a3b8', '--ak-text-muted': '#64748b',
+        '--ak-accent': '#38bdf8', '--ak-accent-light': '#0369a1',
+        '--ak-node-bg': '#0f172a', '--ak-node-border': '#334155',
+        '--ak-edge-stroke': '#475569', '--ak-edge-active': '#38bdf8',
+        '--ak-badge-bg': '#1e293b', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'signal-flow:light': {
+        '--ak-bg': '#f0fdf4', '--ak-surface': '#dcfce7', '--ak-surface-border': '#86efac',
+        '--ak-text-primary': '#14532d', '--ak-text-secondary': '#166534', '--ak-text-muted': '#4ade80',
+        '--ak-accent': '#059669', '--ak-accent-light': '#d1fae5',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#10b981',
+        '--ak-edge-stroke': '#059669', '--ak-edge-active': '#047857',
+        '--ak-badge-bg': '#dcfce7', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'signal-flow:dark': {
+        '--ak-bg': '#031c18', '--ak-surface': '#064e3b', '--ak-surface-border': '#047857',
+        '--ak-text-primary': '#ecfdf5', '--ak-text-secondary': '#a7f3d0', '--ak-text-muted': '#34d399',
+        '--ak-accent': '#34d399', '--ak-accent-light': '#065f46',
+        '--ak-node-bg': '#064e3b', '--ak-node-border': '#10b981',
+        '--ak-edge-stroke': '#34d399', '--ak-edge-active': '#6ee7b7',
+        '--ak-badge-bg': '#064e3b', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'blueprint:light': {
+        '--ak-bg': '#f0f9ff', '--ak-surface': '#e0f2fe', '--ak-surface-border': '#7dd3fc',
+        '--ak-text-primary': '#0369a1', '--ak-text-secondary': '#0284c7', '--ak-text-muted': '#38bdf8',
+        '--ak-accent': '#0284c7', '--ak-accent-light': '#bae6fd',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#0ea5e9',
+        '--ak-edge-stroke': '#0284c7', '--ak-edge-active': '#0369a1',
+        '--ak-badge-bg': '#e0f2fe', '--ak-font-sans': 'ui-monospace, monospace',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'blueprint:dark': {
+        '--ak-bg': '#081d33', '--ak-surface': '#0c2a4a', '--ak-surface-border': '#1e4976',
+        '--ak-text-primary': '#e0f2fe', '--ak-text-secondary': '#bae6fd', '--ak-text-muted': '#38bdf8',
+        '--ak-accent': '#38bdf8', '--ak-accent-light': '#0369a1',
+        '--ak-node-bg': '#0c213a', '--ak-node-border': '#38bdf8',
+        '--ak-edge-stroke': '#7dd3fc', '--ak-edge-active': '#38bdf8',
+        '--ak-badge-bg': '#0c213a', '--ak-font-sans': 'ui-monospace, monospace',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'editorial:light': {
+        '--ak-bg': '#faf8f5', '--ak-surface': '#f3efe6', '--ak-surface-border': '#e2dacb',
+        '--ak-text-primary': '#1c1917', '--ak-text-secondary': '#57534e', '--ak-text-muted': '#a8a29e',
+        '--ak-accent': '#991b1b', '--ak-accent-light': '#fecaca',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#d6cfc4',
+        '--ak-edge-stroke': '#78716c', '--ak-edge-active': '#991b1b',
+        '--ak-badge-bg': '#f3efe6', '--ak-font-sans': 'system-ui, serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'editorial:dark': {
+        '--ak-bg': '#1c1917', '--ak-surface': '#292524', '--ak-surface-border': '#44403c',
+        '--ak-text-primary': '#fafaf9', '--ak-text-secondary': '#d6d3d1', '--ak-text-muted': '#78716c',
+        '--ak-accent': '#ef4444', '--ak-accent-light': '#7f1d1d',
+        '--ak-node-bg': '#292524', '--ak-node-border': '#78716c',
+        '--ak-edge-stroke': '#a8a29e', '--ak-edge-active': '#f87171',
+        '--ak-badge-bg': '#292524', '--ak-font-sans': 'system-ui, serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      }
+    };
+
+    function exportShareCard() {
+      const svg = root.querySelector('.ak-diagram-svg');
+      if (!svg) return;
+
+      const title = (irData.meta && irData.meta.title) || 'AgentKit System Map';
+      const preset = root.getAttribute('data-preset') || 'classic';
+      const theme = root.getAttribute('data-theme') || 'light';
+
+      const VAR_WHITELIST = [
+        '--ak-bg', '--ak-surface', '--ak-surface-border',
+        '--ak-text-primary', '--ak-text-secondary', '--ak-text-muted',
+        '--ak-accent', '--ak-accent-light',
+        '--ak-node-bg', '--ak-node-border',
+        '--ak-edge-stroke', '--ak-edge-active',
+        '--ak-badge-bg', '--ak-font-sans', '--ak-font-mono'
+      ];
+
+      const paletteKey = `${preset}:${theme}`;
+      const fallbackPalette = PRESET_THEME_PALETTES[paletteKey] || PRESET_THEME_PALETTES['classic:light'];
+
+      let computed = null;
+      if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+        try { computed = window.getComputedStyle(root); } catch (e) { computed = null; }
+      }
+
+      const resolvedVars = {};
+      VAR_WHITELIST.forEach(varName => {
+        let val = '';
+        if (computed && typeof computed.getPropertyValue === 'function') {
+          val = computed.getPropertyValue(varName);
+        }
+        resolvedVars[varName] = (val && val.trim()) ? val.trim() : (fallbackPalette[varName] || '#000000');
+      });
+
+      const cardBg = resolvedVars['--ak-bg'];
+      const cardSurface = resolvedVars['--ak-surface'];
+      const cardBorder = resolvedVars['--ak-surface-border'];
+      const textPrimary = resolvedVars['--ak-text-primary'];
+      const textMuted = resolvedVars['--ak-text-muted'];
+      const accent = resolvedVars['--ak-accent'];
+
+      const cssDeclarations = Object.entries(resolvedVars)
+        .map(([k, v]) => `${k}: ${v};`)
+        .join(' ');
+
+      const styleBlock = `<style>
+        svg {
+          ${cssDeclarations}
+          font-family: var(--ak-font-sans);
+        }
+      </style>`;
+
+      // Construct canonical 1200x630 Share Card SVG with self-contained resolved variables
+      const shareCardSvg = `<svg viewBox="0 0 1200 630" width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          ${styleBlock}
+        </defs>
+        <rect width="1200" height="630" fill="${cardBg}" rx="12" stroke="${cardBorder}" stroke-width="2"/>
+        <g transform="translate(48, 56)">
+          <text x="0" y="0" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="${textPrimary}">${escapeXml(title)}</text>
+          <text x="0" y="28" font-family="system-ui, sans-serif" font-size="14" fill="${textMuted}">AgentKit System Map • Preset: ${escapeXml(preset)} • Theme: ${escapeXml(theme)}</text>
+        </g>
+        <g transform="translate(48, 120)">
+          <rect width="1104" height="450" fill="${cardSurface}" rx="8" stroke="${cardBorder}" stroke-width="1.5"/>
+          <svg x="20" y="20" width="1064" height="410" viewBox="${svg.getAttribute('viewBox') || '0 0 1000 600'}">
+            ${svg.innerHTML}
+          </svg>
+        </g>
+        <g transform="translate(1050, 595)">
+          <text x="0" y="0" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="${accent}">AgentKit • Archify v2.16</text>
+        </g>
+      </svg>`;
+
+      const blob = new Blob([shareCardSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-share-card-1200x630.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Attach Node Click Handlers
+    nodes.forEach(nodeEl => {
+      nodeEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = nodeEl.getAttribute('data-node-id');
+        if (state.focusedNodeId === id) {
+          clearHighlights();
+        } else {
+          focusNode(id);
+        }
+      });
+    });
+
+    const viewport = container.querySelector('.ak-diagram-viewport');
+    if (viewport) {
+      viewport.addEventListener('click', () => {
+        clearHighlights();
+      });
+    }
+
+    // Search Input (Searches Label, ID, Description, Role)
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        if (!q) {
+          clearHighlights();
+          return;
+        }
+        clearHighlights();
+        nodes.forEach(n => {
+          const label = (n.getAttribute('data-label') || '').toLowerCase();
+          const id = (n.getAttribute('data-node-id') || '').toLowerCase();
+          const desc = (n.getAttribute('data-desc') || '').toLowerCase();
+          const role = (n.getAttribute('data-role') || '').toLowerCase();
+          if (label.includes(q) || id.includes(q) || desc.includes(q) || role.includes(q)) {
+            n.classList.remove('is-dimmed');
+            n.classList.add('is-focused');
+          } else {
+            n.classList.add('is-dimmed');
+          }
+        });
+      });
+    }
+
+    // Control Buttons
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const currentTheme = root.getAttribute('data-theme') || 'light';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', nextTheme);
+        themeBtn.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
+      });
+    }
+
+    if (presentBtn) presentBtn.addEventListener('click', togglePresentation);
+    if (shareBtn) shareBtn.addEventListener('click', exportShareCard);
+    if (reachDownBtn) reachDownBtn.addEventListener('click', () => traceReach(null, 'downstream'));
+    if (reachUpBtn) reachUpBtn.addEventListener('click', () => traceReach(null, 'upstream'));
+    if (routeBtn) routeBtn.addEventListener('click', cycleRoute);
+    if (lensBtn) lensBtn.addEventListener('click', cycleRoleLens);
+
+    if (chapterPrevBtn) {
+      chapterPrevBtn.addEventListener('click', () => setChapter(state.currentChapterIndex - 1));
+    }
+    if (chapterNextBtn) {
+      chapterNextBtn.addEventListener('click', () => setChapter(state.currentChapterIndex + 1));
+    }
+
+    // Global Scoped Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
+        if (e.key === 'Escape') activeEl.blur();
+        return;
+      }
+
+      if (e.key === '/') {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        togglePresentation();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        cycleRoute();
+      } else if (e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        cycleRoleLens();
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        replayMotion();
+      } else if (e.key === '[') {
+        e.preventDefault();
+        setChapter(state.currentChapterIndex - 1);
+      } else if (e.key === ']') {
+        e.preventDefault();
+        setChapter(state.currentChapterIndex + 1);
+      } else if (e.key === 'Escape') {
+        if (state.isPresentation) {
+          togglePresentation();
+        } else {
+          clearHighlights();
+        }
+      }
+    });
+
+    if (irData.meta && irData.meta.views && irData.meta.views.length > 0) {
+      setChapter(0);
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.ak-diagram-root').forEach(initDiagram);
+      });
+    } else {
+      document.querySelectorAll('.ak-diagram-root').forEach(initDiagram);
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.AgentKitDiagram = { init: initDiagram };
+  }
+})();
+</script>
+  </div>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>Chặng</th>
+            <th>Thành phần xử lý</th>
+            <th>Biến đổi Địa chỉ / Gói tin</th>
+            <th>Cơ chế cốt lõi &amp; Bẫy phỏng vấn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. DNS &amp; Routing</strong></td>
+            <td>Browser ➔ <code>hosts</code> ➔ Kernel <code>route -n</code></td>
+            <td><code>api.omnipos.local</code> ➔ <code>127.0.0.1</code> (hoặc Public IP)</td>
+            <td>Tra 4 tầng (Browser ➔ OS/<code>hosts</code> ➔ Recursive Resolver ➔ Root/TLD/Auth NS). Bảng định tuyến Kernel chọn card mạng (<code>lo</code> vs <code>wlan0</code>) &amp; gắn <code>Source IP</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Đóng gói &amp; NAT</strong></td>
+            <td>OS Stack ➔ Modem 6-in-1 (PAT)</td>
+            <td><code>192.168.1.227:51234</code> ➔ <code>PublicIP:61002</code></td>
+            <td>Cắt payload theo <code>MSS = 1460B</code> (vừa <code>MTU 1500B - 20B IP - 20B TCP</code>). Router nhà dùng bảng NAT Overload để hàng chục thiết bị xài chung 1 Public IP.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Bắt tay L4 + L6</strong></td>
+            <td>Client &#8644; Nginx Biên (<code>:80/:443</code>)</td>
+            <td><code>SYN</code> ➔ <code>SYN-ACK</code> ➔ <code>ACK</code> + TLS</td>
+            <td>TLS dùng Bất đối xứng lúc đầu để thỏa thuận <code>Session Key</code> đối xứng tốc độ cao (TLS 1.2 trên Slide 19 tốn <code>2 RTT</code>; TLS 1.3 rút còn <code>1 RTT</code>).</td>
+          </tr>
+          <tr class="hl">
+            <td><strong>4. <code>gw-routing</code></strong></td>
+            <td>Nginx Reverse Proxy (Slide 35)</td>
+            <td><code>/api/orders/*</code> ➔ <code>be:3001</code><br><code>/</code> (còn lại) ➔ <code>be:3000</code></td>
+            <td>Phải dùng <code>location /api/orders/</code> (có dấu <code>/</code> cuối) để <code>/api/orders-legacy</code> không rẽ nhầm sang <code>:3001</code>, và gắn <code>X-Real-IP</code> + nối đuôi <code>X-Forwarded-For</code>!</td>
+          </tr>
+          <tr>
+            <td><strong>5. Intranet &amp; DB</strong></td>
+            <td>NestJS API ➔ Redis / Postgres</td>
+            <td>Socket tới BE luôn mang IP của Proxy!</td>
+            <td><code>omnipos-finledger-hub</code> khóa Postgres ở <code>127.0.0.1:5434</code>, cần bật <code>trust proxy = 1</code> trên <code>NestExpressApplication</code> và đóng kết nối bằng <code>TCP FIN</code> (<code>enableShutdownHooks</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="gates">
+    <div class="sec-head">
+      <h2>4. Ma Trận 5 Cổng Kiểm Định Lab &amp; Ranh Giới Vai 3 Cột (<code>AGENTS.md</code>)</h2>
+      <span class="eyebrow">labs/lesson-05-networking/</span>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>Cổng kiểm định</th>
+            <th>File phụ trách</th>
+            <th>Phân vai Sư phạm</th>
+            <th>Starter (Hiện tại)</th>
+            <th>Bản chuẩn Nấc 0 (<code>--strict</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hl">
+            <td><strong>Cổng 0</strong> — OSI MTU &amp; 2 Cụm Backend</td>
+            <td><code>cidr-and-dns.demo.ts</code>, <code>be-server.ts</code></td>
+            <td><span class="pill acc">[Làm mẫu] + [AI Code Luôn]</span></td>
+            <td><span class="pill ok">✅ PASS</span></td>
+            <td><span class="pill ok">✅ PASS</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cổng 1</strong> — Máy tính Subnet CIDR 32-bit</td>
+            <td><code>subnet-calc.ts</code> (~15 dòng)</td>
+            <td><span class="pill warn">[TODO(Đạt) Bước 1/3 · Nấc 0]</span></td>
+            <td><span class="pill warn">⏳ TODO_STEP_1</span></td>
+            <td><span class="pill ok">✅ PASS</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cổng 2</strong> — Luật <code>gw-routing</code> &amp; <code>X-Forwarded-*</code></td>
+            <td><code>gw-router.ts</code> (~18 dòng)</td>
+            <td><span class="pill warn">[TODO(Đạt) Bước 2/3 · Nấc 0]</span></td>
+            <td><span class="pill warn">⏳ TODO_STEP_2</span></td>
+            <td><span class="pill ok">✅ PASS</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cổng 3</strong> — Bắn thật HTTP qua L7 Reverse Proxy</td>
+            <td><code>gateway-server.ts</code> + <code>gw-router.ts</code></td>
+            <td><span class="pill acc">[AI Code Luôn] + Bước 2</span></td>
+            <td><span class="pill warn">⏳ Chờ Bước 2</span></td>
+            <td><span class="pill ok">✅ PASS</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cổng 4</strong> — Cấu hình Nginx 1.27 thật (Slide 35)</td>
+            <td><code>nginx/nginx.conf</code> (~14 dòng)</td>
+            <td><span class="pill warn">[TODO(Đạt) Bước 3/3 · Nấc 0]</span></td>
+            <td><span class="pill warn">⏳ TODO_STEP_3</span></td>
+            <td><span class="pill ok">✅ PASS</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmd-grid">
+      <div class="cmd-box">
+        <header>
+          <h3>1. Chạy bản Làm Mẫu &amp; Chấm 5 Cổng (Zero-Install)</h3>
+          <button type="button" class="copy-btn" data-copy="npm --prefix labs/lesson-05-networking run demo&#10;npm --prefix labs/lesson-05-networking test">Sao chép</button>
+        </header>
+        <pre><code>npm --prefix labs/lesson-05-networking run demo
+npm --prefix labs/lesson-05-networking test</code></pre>
+      </div>
+      <div class="cmd-box">
+        <header>
+          <h3>2. Bật Gateway :8080 &amp; Soi Header bằng curl.exe -v</h3>
+          <button type="button" class="copy-btn" data-copy="npm --prefix labs/lesson-05-networking start&#10;curl.exe -v -H &quot;X-Forwarded-For: 203.113.10.5&quot; http://localhost:8080/api/orders/ORD-101">Sao chép</button>
+        </header>
+        <pre><code>npm --prefix labs/lesson-05-networking start
+curl.exe -v -H "X-Forwarded-For: 203.113.10.5" http://localhost:8080/api/orders/ORD-101</code></pre>
+      </div>
+      <div class="cmd-box">
+        <header>
+          <h3>3. Bật Cụm Docker Nginx 1.27 Thật (Slide 35)</h3>
+          <button type="button" class="copy-btn" data-copy="docker compose -f labs/lesson-05-networking/docker-compose.yml up -d&#10;curl.exe -i http://localhost:8080/api/orders/ORD-999&#10;docker compose -f labs/lesson-05-networking/docker-compose.yml down">Sao chép</button>
+        </header>
+        <pre><code>docker compose -f labs/lesson-05-networking/docker-compose.yml up -d
+curl.exe -i http://localhost:8080/api/orders/ORD-999
+docker compose -f labs/lesson-05-networking/docker-compose.yml down</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="review">
+    <div class="sec-head">
+      <h2>5. Nhật Ký Phản Biện Độc Lập 2 Vòng (<code>code-reviewer</code>)</h2>
+      <span class="eyebrow">Round 1: 1C / 3I / 4M &#8594; Round 2: 0 / 0 / 0 APPROVED</span>
+    </div>
+
+    <div class="details-stack">
+      <details open>
+        <summary>
+          <span>[C-01] Tương thích đường dẫn POSIX/Windows cho <code>isMain</code> trong Docker Alpine</span>
+          <span class="pill ok">FIXED &amp; VERIFIED</span>
+        </summary>
+        <div class="details-body">
+          <div><strong>Phát hiện ở Vòng 1:</strong> Trong container Linux <code>node:22-alpine</code>, <code>process.argv[1]</code> bắt đầu bằng dấu <code>/</code> (<code>/app/be-server.ts</code>), khiến chuỗi <code>file:///${process.argv[1]}</code> sinh ra 4 dấu gạch chéo (<code>file:////app/...</code>) làm <code>be-server.ts</code> thoát sớm khi chạy <code>docker compose up</code>.</div>
+          <div><strong>Cách xử lý:</strong> Chuẩn hóa toàn bộ 4 entrypoint (<code>be-server.ts</code>, <code>gateway-server.ts</code>, <code>check-lab.ts</code>, <code>cidr-and-dns.demo.ts</code>) sang <code>fileURLToPath(import.meta.url) === path.resolve(process.argv[1])</code> — chạy chuẩn xác trên cả Windows, Linux Docker, WSL và đường dẫn có khoảng trắng.</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>[I-01] Siết chặt bộ kiểm định <code>validateNginxConfText()</code> trong <code>check-lab.ts</code></span>
+          <span class="pill ok">FIXED &amp; VERIFIED</span>
+        </summary>
+        <div class="details-body">
+          <div><strong>Phát hiện ở Vòng 1:</strong> Regex ban đầu cho phép lọt <code>location /api/orders</code> (thiếu dấu <code>/</code> cuối gây lỗi trùng tiền tố <code>/api/orders-legacy</code>), lọt <code>proxy_pass http://orders_be/;</code> (gây cắt mất tiền tố URI), chưa kiểm tra <code>proxy_set_header</code> ở cả 2 khối <code>location</code>, và báo lỗi giả khi gặp modifier <code>^~</code> hoặc chỉ thị nhiều dòng.</div>
+          <div><strong>Cách xử lý:</strong> Bổ sung <code>extractBalancedBlock()</code> bóc tách đúng khối <code>server { ... }</code>, hỗ trợ <code>^~</code>/<code>=</code>, bắt riêng thông báo lỗi giáo dục cho bẫy <code>location /api/orders</code> &amp; <code>http://orders_be/;</code>, đồng thời kiểm tra chính xác luật kế thừa <code>proxy_set_header</code> của Nginx.</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>[I-02 &amp; I-03] Chống sập L7 Gateway &amp; Chuẩn hóa cầu nối TypeScript <code>omnipos-finledger-hub</code></span>
+          <span class="pill ok">FIXED &amp; VERIFIED</span>
+        </summary>
+        <div class="details-body">
+          <div><strong>Phát hiện ở Vòng 1:</strong> (1) <code>new URL(...)</code> nằm ngoài <code>try/catch</code> khi gặp header <code>Host</code> dị dạng và thiếu chốt <code>!clientRes.headersSent</code> trong <code>proxyReq.on('error')</code>; (2) Số dòng tham chiếu <code>main.ts</code> bị lệch (<code>32/55</code> so với thực tế <code>29/52</code>) và thiếu generic <code>NestExpressApplication</code> khi gọi <code>app.set('trust proxy', 1)</code>.</div>
+          <div><strong>Cách xử lý:</strong> Bọc <code>new URL</code> trả mã <code>400</code>, kiểm tra <code>!clientRes.headersSent</code> trước khi trả <code>502</code>, gắn <code>clientReq.on('error')</code>, và cập nhật chính xác dòng <code>29</code>, dòng <code>52</code> cùng cú pháp <code>NestFactory.create&lt;NestExpressApplication&gt;(...)</code>.</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>[M-01..M-04] Làm rõ lót phao Nấc 0, công thức TLS Session Key, đồng bộ nút Preset &amp; mục lục <code>summaries/</code></span>
+          <span class="pill ok">FIXED &amp; VERIFIED</span>
+        </summary>
+        <div class="details-body">
+          <div>Đã bổ sung khởi tạo <code>existingRealIp / existingXff / existingProto</code> trong <code>gw-router.ts</code> + test header chữ hoa/thường ở Cổng 2; ghi rõ <code>Pre-master Secret / ECDHE Shared Secret</code> khi sinh Session Key; đồng bộ trạng thái nút <code>#w2-presets</code> khi gõ tay; và thêm mục <code>summaries/</code> vào <code>README.md</code>.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="sec-head">
+      <h2>6. Lộ Trình Học Kèm Record &amp; Từ Điển Tiếng Việt Bình Dân</h2>
+      <span class="eyebrow">Ready For Live-Coding</span>
+    </div>
+
+    <div class="callout">
+      <h3>3 bước sử dụng hiệu quả nhất cho Đạt:</h3>
+      <ul>
+        <li><strong>Bước 1 (Chia đôi màn hình với Video Record):</strong> Mở <a href="../../../reports/advanced_backend/lesson_05_networking_teacher_guide.html"><code>lesson_05_networking_teacher_guide.html</code></a> kế bên cửa sổ video bài giảng, kéo tương tác 4 Widget theo từng chặng và tích vào ô hoàn thành bên cột trái.</li>
+        <li><strong>Bước 2 (Code 3 thử thách ~47 dòng chuẩn phỏng vấn):</strong> Hoàn thành lần lượt <code>subnet-calc.ts</code> (Cổng 1) &#8594; <code>gw-router.ts</code> (Cổng 2 &amp; 3) &#8594; <code>nginx/nginx.conf</code> (Cổng 4). Gõ <code>/thay watch</code> trong chat bất cứ khi nào muốn bật chế độ thầy kèm tự động khi lưu file!</li>
+        <li><strong>Bước 3 (Ôn nhanh trước phỏng vấn):</strong> Đọc lại 10 câu hỏi phỏng vấn cuối Sổ tay HTML hoặc file <a href="../../../summaries/05-networking.md"><code>summaries/05-networking.md</code></a> trước khi bước sang <strong>Bài 06 — Redis Mastery</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="callout" style="border-left-color: var(--accent)">
+      <h3>Giải nghĩa nhanh Thuật ngữ Mạng hay gặp trong Lab (Plain-Vietnamese Glossary):</h3>
+      <ul>
+        <li><code>&gt;&gt;&gt; 0 (Unsigned Right Shift 0)</code>: Mẹo trong JavaScript ép số nguyên 32-bit về dạng <strong>không dấu</strong> (<code>0 .. 4,294,967,295</code>), giúp địa chỉ IP bắt đầu từ <code>128.x.x.x</code> trở lên (như <code>192.168.1.0</code>) không bị biến thành số âm.</li>
+        <li><code>MTU (1500B) vs MSS (1460B)</code>: <code>MTU</code> là sức chứa tối đa của 1 khung dây mạng Ethernet; trừ đi <code>20B IP Header</code> và <code>20B TCP Header</code> thì phần ruột dữ liệu thực tế mỗi chuyến còn <code>1460B (MSS)</code>.</li>
+        <li><code>Prefix Collision (/api/orders vs /api/orders/)</code>: Nếu chỉ kiểm tra bắt đầu bằng <code>/api/orders</code> không có dấu <code>/</code> chặn biên, đường dẫn <code>/api/orders-legacy</code> của hệ thống cũ sẽ bị đẩy nhầm sang cụm Orders Service mới.</li>
+        <li><code>Trust Proxy = 1</code>: Dặn NestJS/Express tin tưởng đúng 1 trạm Reverse Proxy đứng ngay trước nó (Nginx nội bộ) để đọc IP khách hàng thật từ <code>X-Forwarded-For</code> mà không sợ người ngoài giả mạo header.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>Báo cáo HTML: <code>plans/reports/vibe-261111-lesson-05-networking.html</code> · Bản gốc Plan Visual: <code>plans/261111-1935-lesson-05-networking-teacher-guide/visuals/vibe-lesson-05-networking.html</code></span>
+    <span>100% Offline · ak:diagram v3.0.0 · 0 External Requests</span>
+  </footer>
+
+</main>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const btn = document.getElementById('pageThemeBtn');
+  const syncDiagrams = (theme) => {
+    document.querySelectorAll('.ak-diagram-root').forEach((el) => {
+      el.setAttribute('data-theme', theme);
+    });
+  };
+  try {
+    const saved = localStorage.getItem('vibe-l05-theme');
+    if (saved === 'light' || saved === 'dark') {
+      root.setAttribute('data-theme', saved);
+      syncDiagrams(saved);
+    }
+  } catch {}
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const cur = root.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      syncDiagrams(next);
+      try { localStorage.setItem('vibe-l05-theme', next); } catch {}
+    });
+  }
+
+  document.querySelectorAll('.copy-btn').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const text = b.getAttribute('data-copy') || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = b.textContent;
+        b.textContent = 'Đã chép ✓';
+        setTimeout(() => { b.textContent = old; }, 1400);
+      } catch {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

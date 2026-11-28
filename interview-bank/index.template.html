@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phòng ôn phỏng vấn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f5f1; --surface: #ffffff; --surface-2: #efede6; --fg: #1d1c19; --muted: #6b6860;
+  --line: #e2dfd6; --accent: #2f5bd3; --accent-soft: #e6ecfb;
+  --junior: #1f8a4c; --junior-soft: #e3f3e9; --middle: #b26a00; --middle-soft: #fbeed8;
+  --senior: #c0392b; --senior-soft: #f9e3e0; --code-bg: #f1efe8; --shadow: 0 1px 2px rgba(30,28,20,.06), 0 4px 16px rgba(30,28,20,.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131416; --surface: #1b1d20; --surface-2: #24272b; --fg: #ecebe6; --muted: #9a988f;
+  --line: #2e3136; --accent: #7d9df5; --accent-soft: #1f2a46;
+  --junior: #5cc98a; --junior-soft: #173326; --middle: #f0b456; --middle-soft: #3a2a12;
+  --senior: #f08074; --senior-soft: #3d1c19; --code-bg: #22252a; --shadow: none; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1b1d20; --surface-2: #24272b; --fg: #ecebe6; --muted: #9a988f;
+  --line: #2e3136; --accent: #7d9df5; --accent-soft: #1f2a46;
+  --junior: #5cc98a; --junior-soft: #173326; --middle: #f0b456; --middle-soft: #3a2a12;
+  --senior: #f08074; --senior-soft: #3d1c19; --code-bg: #22252a; --shadow: none; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 "Be Vietnam Pro", system-ui, "Segoe UI", sans-serif; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: .86em; font-variant-ligatures: none; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+.wrap { max-width: 980px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+
+header { padding-block: 28px 8px; }
+.top { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 1.7rem; letter-spacing: -.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.theme { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 10px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 18px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); cursor: pointer; text-align: left; }
+.stat[aria-pressed="true"] { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
+.stat b { display: block; font-size: .95rem; }
+.stat small { color: var(--muted); font-size: .78rem; }
+.bar { height: 6px; background: var(--surface-2); border-radius: 99px; margin-top: 8px; overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; }
+.bar .k { background: var(--junior); } .bar .r { background: var(--middle); }
+
+.controls { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 12px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 5px 12px; font-size: .86rem; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip.lv-Junior[aria-pressed="true"] { background: var(--junior); border-color: var(--junior); color: var(--surface); }
+.chip.lv-Middle[aria-pressed="true"] { background: var(--middle); border-color: var(--middle); color: var(--surface); }
+.chip.lv-Senior[aria-pressed="true"] { background: var(--senior); border-color: var(--senior); color: var(--surface); }
+.search { flex: 1 1 220px; min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 12px; font: inherit; color: var(--fg); }
+.primary { background: var(--accent); color: var(--surface); border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 600; }
+.ghost { background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; }
+.count { color: var(--muted); font-size: .85rem; margin-left: auto; }
+.sep { width: 1px; height: 22px; background: var(--line); }
+
+main { padding-block: 16px 60px; display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); min-width: 0; }
+.card.st-known { border-left: 4px solid var(--junior); }
+.card.st-review { border-left: 4px solid var(--middle); }
+.meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .78rem; color: var(--muted); }
+.lv { font-weight: 600; padding: 1px 8px; border-radius: 99px; font-size: .74rem; letter-spacing: .03em; text-transform: uppercase; }
+.lv.Junior { color: var(--junior); background: var(--junior-soft); }
+.lv.Middle { color: var(--middle); background: var(--middle-soft); }
+.lv.Senior { color: var(--senior); background: var(--senior-soft); }
+.q { font-size: 1.06rem; font-weight: 600; margin: 8px 0 10px; text-wrap: balance; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.actions button { border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; padding: 5px 11px; font-size: .85rem; }
+.actions .on-known { background: var(--junior-soft); color: var(--junior); border-color: transparent; font-weight: 600; }
+.actions .on-review { background: var(--middle-soft); color: var(--middle); border-color: transparent; font-weight: 600; }
+.panel { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); min-width: 0; }
+.panel h4 { margin: 0 0 4px; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.panel.follow { background: var(--accent-soft); }
+.panel ul { margin: 4px 0; padding-left: 20px; } .panel li { margin: 3px 0; }
+.panel p { margin: 6px 0; }
+.panel code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.panel pre { background: var(--code-bg); padding: 10px 12px; border-radius: 8px; overflow-x: auto; margin: 8px 0; }
+.panel pre code { background: none; padding: 0; }
+.panel blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--line); color: var(--muted); }
+.src { font-size: .76rem; color: var(--muted); margin-top: 8px; overflow-wrap: anywhere; }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* Chế độ luyện */
+.drill { display: flex; flex-direction: column; gap: 12px; }
+.drill .card { padding: 22px; }
+.drill .q { font-size: 1.3rem; }
+.timer { font-family: "JetBrains Mono", monospace; font-size: .9rem; color: var(--muted); }
+.timer.over { color: var(--senior); font-weight: 600; }
+.drill-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.keys { color: var(--muted); font-size: .78rem; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .75rem; background: var(--surface); }
+@media (max-width: 560px) { h1 { font-size: 1.35rem; } .count { margin-left: 0; width: 100%; } .sep { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <h1>Phòng ôn phỏng vấn</h1>
+        <p class="sub">Node.js · NestJS · React · Next.js. Mỗi công cụ 50 câu: 20 Junior, 20 Middle, 10 Senior.</p>
+      </div>
+      <button class="theme" id="theme" title="Đổi giao diện sáng/tối">◐ Giao diện</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="controls">
+    <div class="row" id="levels"></div>
+    <div class="row">
+      <input class="search" id="search" type="search" placeholder="Tìm câu hỏi, ví dụ: guard, hydration, event loop…">
+      <select class="ghost" id="status" aria-label="Lọc theo trạng thái">
+        <option value="all">Mọi trạng thái</option>
+        <option value="new">Chưa đánh dấu</option>
+        <option value="review">Cần ôn lại</option>
+        <option value="known">Đã thuộc</option>
+      </select>
+    </div>
+    <div class="row">
+      <button class="primary" id="drillBtn">▶ Luyện từng câu</button>
+      <button class="ghost" id="expandBtn">Mở hết đáp án</button>
+      <span class="sep"></span>
+      <button class="ghost" id="resetBtn">Xoá đánh dấu</button>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+
+  <main id="main"></main>
+</div>
+
+<script>
+const TOOLS = /*__TOOLS__*/[];
+const DATA = /*__DATA__*/[];
+const LEVELS = ['Junior', 'Middle', 'Senior'];
+const LV_VI = { Junior: 'Junior · dễ', Middle: 'Middle · trung bình', Senior: 'Senior · khó' };
+
+// ---- lưu trạng thái trên máy (localStorage có thể bị chặn → vẫn chạy bình thường) ----
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+let marks = store.get('ib-marks', {});
+const ui = Object.assign({ tool: 'all', levels: [...LEVELS], status: 'all', q: '' }, store.get('ib-ui', {}));
+let expandAll = false, mode = 'list', drill = null;
+const opened = new Set();
+
+const $ = (s) => document.querySelector(s);
+const toolName = (id) => (TOOLS.find((t) => t.id === id) || {}).name || id;
+const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
+
+function filtered() {
+  const q = fold(ui.q.trim());
+  return DATA.filter((d) =>
+    (ui.tool === 'all' || d.tool === ui.tool) &&
+    ui.levels.includes(d.level) &&
+    (ui.status === 'all' || (ui.status === 'new' ? !marks[d.id] : marks[d.id] === ui.status)) &&
+    (!q || fold(d.plain).includes(q) || fold(d.answer.replace(/<[^>]+>/g, '')).includes(q)));
+}
+
+function saveUi() { store.set('ib-ui', ui); }
+
+function renderStats() {
+  const cards = [{ id: 'all', name: 'Tất cả', version: '4 công cụ' }, ...TOOLS].map((t) => {
+    const qs = DATA.filter((d) => t.id === 'all' || d.tool === t.id);
+    const k = qs.filter((d) => marks[d.id] === 'known').length;
+    const r = qs.filter((d) => marks[d.id] === 'review').length;
+    return `<button class="stat" data-tool="${t.id}" aria-pressed="${ui.tool === t.id}">
+      <b>${t.name}</b><small>${t.version} · thuộc ${k}/${qs.length}${r ? ` · cần ôn ${r}` : ''}</small>
+      <div class="bar"><i class="k" style="width:${(k / qs.length) * 100}%"></i><i class="r" style="width:${(r / qs.length) * 100}%"></i></div>
+    </button>`;
+  });
+  $('#stats').innerHTML = cards.join('');
+}
+
+function renderLevels() {
+  $('#levels').innerHTML = LEVELS.map((l) =>
+    `<button class="chip lv-${l}" data-level="${l}" aria-pressed="${ui.levels.includes(l)}">${LV_VI[l]}</button>`).join('');
+}
+
+function markBtns(d) {
+  const m = marks[d.id];
+  return `<button data-mark="known" data-id="${d.id}" class="${m === 'known' ? 'on-known' : ''}">✓ Đã thuộc</button>
+    <button data-mark="review" data-id="${d.id}" class="${m === 'review' ? 'on-review' : ''}">↻ Cần ôn lại</button>`;
+}
+
+function cardHtml(d, showAll) {
+  const open = showAll || opened.has(d.id);
+  return `<article class="card ${marks[d.id] ? 'st-' + marks[d.id] : ''}" id="c-${d.id}">
+    <div class="meta"><span class="lv ${d.level}">${d.level}</span><span>${toolName(d.tool)} · câu ${d.num}</span></div>
+    <div class="q">${d.title}</div>
+    <div class="actions">
+      <button data-toggle="${d.id}">${open ? 'Ẩn đáp án' : 'Xem ý trả lời'}</button>
+      ${markBtns(d)}
+    </div>
+    ${open ? `<div class="panel"><h4>Ý trả lời</h4>${d.answer}</div>
+      ${d.follow ? `<div class="panel follow"><h4>Hỏi xoáy tiếp</h4>${d.follow}</div>` : ''}
+      <div class="src">Nguồn: ${d.source}</div>` : ''}
+  </article>`;
+}
+
+function renderList() {
+  const list = filtered();
+  $('#count').textContent = `${list.length} câu`;
+  $('#main').innerHTML = list.length ? list.map((d) => cardHtml(d, expandAll)).join('')
+    : '<p class="empty">Không có câu nào khớp bộ lọc.</p>';
+}
+
+// ---- chế độ luyện từng câu: đọc câu, tự nói 60 giây, rồi mở đáp án ----
+let tick = null;
+function startDrill() {
+  const list = filtered();
+  if (!list.length) return;
+  const order = list.map((d) => d.id).sort(() => Math.random() - 0.5);
+  drill = { order, i: 0, stage: 0, started: Date.now() };
+  mode = 'drill'; $('#drillBtn').textContent = '✕ Thoát luyện';
+  renderDrill();
+}
+function stopDrill() { mode = 'list'; drill = null; clearInterval(tick); $('#drillBtn').textContent = '▶ Luyện từng câu'; render(); }
+function renderDrill() {
+  clearInterval(tick);
+  const d = DATA.find((x) => x.id === drill.order[drill.i]);
+  $('#count').textContent = `Câu ${drill.i + 1}/${drill.order.length}`;
+  const stage = drill.stage; // 0: chỉ câu hỏi · 1: + ý trả lời · 2: + hỏi xoáy
+  $('#main').innerHTML = `<section class="drill">
+    <article class="card ${marks[d.id] ? 'st-' + marks[d.id] : ''}">
+      <div class="meta"><span class="lv ${d.level}">${d.level}</span><span>${toolName(d.tool)} · câu ${d.num}</span>
+        <span class="timer" id="timer"></span></div>
+      <div class="q">${d.title}</div>
+      ${stage >= 1 ? `<div class="panel"><h4>Ý trả lời</h4>${d.answer}</div>` : '<p class="sub">Tự trả lời thành tiếng khoảng 30–60 giây rồi mới mở đáp án.</p>'}
+      ${stage >= 2 && d.follow ? `<div class="panel follow"><h4>Hỏi xoáy tiếp</h4>${d.follow}</div>` : ''}
+      ${stage >= 1 ? `<div class="src">Nguồn: ${d.source}</div>` : ''}
+    </article>
+    <div class="drill-nav">
+      <button class="ghost" data-drill="prev">← Trước</button>
+      <button class="primary" data-drill="reveal">${stage === 0 ? 'Mở ý trả lời' : stage === 1 ? 'Mở hỏi xoáy' : 'Câu tiếp →'}</button>
+      <span class="actions">${markBtns(d)}</span>
+      <button class="ghost" data-drill="next">Bỏ qua →</button>
+    </div>
+    <p class="keys"><kbd>Space</kbd> mở tiếp · <kbd>←</kbd>/<kbd>→</kbd> chuyển câu · <kbd>K</kbd> đã thuộc · <kbd>R</kbd> cần ôn · <kbd>Esc</kbd> thoát</p>
+  </section>`;
+  const t0 = Date.now();
+  const upd = () => { const el = $('#timer'); if (!el) return; const s = Math.floor((Date.now() - t0) / 1000);
+    el.textContent = `⏱ ${s}s`; el.classList.toggle('over', s > 60); };
+  upd(); if (stage === 0) tick = setInterval(upd, 1000);
+}
+function drillStep(dir) {
+  if (dir === 'reveal') { const d = DATA.find((x) => x.id === drill.order[drill.i]);
+    if (drill.stage < (d.follow ? 2 : 1)) { drill.stage++; return renderDrill(); } dir = 'next'; }
+  drill.i = (drill.i + (dir === 'prev' ? -1 : 1) + drill.order.length) % drill.order.length;
+  drill.stage = 0; renderDrill();
+}
+
+function setMark(id, m) {
+  marks[id] === m ? delete marks[id] : (marks[id] = m);
+  store.set('ib-marks', marks); renderStats();
+  mode === 'drill' ? renderDrill() : renderList();
+}
+
+function render() { renderStats(); renderLevels(); $('#search').value = ui.q; $('#status').value = ui.status; mode === 'drill' ? renderDrill() : renderList(); }
+
+// ---- sự kiện ----
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tool) { ui.tool = b.dataset.tool; saveUi(); if (mode === 'drill') stopDrill(); else render(); }
+  else if (b.dataset.level) { const l = b.dataset.level;
+    ui.levels = ui.levels.includes(l) ? ui.levels.filter((x) => x !== l) : [...ui.levels, l];
+    if (!ui.levels.length) ui.levels = [l]; saveUi(); render(); }
+  else if (b.dataset.toggle) { const id = b.dataset.toggle; opened.has(id) ? opened.delete(id) : opened.add(id); renderList(); }
+  else if (b.dataset.mark) setMark(b.dataset.id, b.dataset.mark);
+  else if (b.dataset.drill) drillStep(b.dataset.drill);
+});
+$('#search').addEventListener('input', (e) => { ui.q = e.target.value; saveUi(); if (mode === 'list') renderList(); });
+$('#status').addEventListener('change', (e) => { ui.status = e.target.value; saveUi(); if (mode === 'list') renderList(); });
+$('#drillBtn').addEventListener('click', () => (mode === 'drill' ? stopDrill() : startDrill()));
+$('#expandBtn').addEventListener('click', () => { expandAll = !expandAll; $('#expandBtn').textContent = expandAll ? 'Thu gọn đáp án' : 'Mở hết đáp án'; if (mode === 'list') renderList(); });
+$('#resetBtn').addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  if (b.dataset.confirm) { marks = {}; store.set('ib-marks', marks); delete b.dataset.confirm; b.textContent = 'Xoá đánh dấu'; render(); }
+  else { b.dataset.confirm = '1'; b.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { delete b.dataset.confirm; b.textContent = 'Xoá đánh dấu'; }, 3000); }
+});
+$('#theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; store.set('ib-theme', root.dataset.theme);
+});
+document.addEventListener('keydown', (e) => {
+  if (mode !== 'drill' || e.target.matches('input, select')) return;
+  const d = DATA.find((x) => x.id === drill.order[drill.i]);
+  if (e.key === ' ') { e.preventDefault(); drillStep('reveal'); }
+  else if (e.key === 'ArrowRight') drillStep('next');
+  else if (e.key === 'ArrowLeft') drillStep('prev');
+  else if (e.key.toLowerCase() === 'k') setMark(d.id, 'known');
+  else if (e.key.toLowerCase() === 'r') setMark(d.id, 'review');
+  else if (e.key === 'Escape') stopDrill();
+});
+
+const savedTheme = store.get('ib-theme', null); if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+render();
+</script>
+</body>
+</html>

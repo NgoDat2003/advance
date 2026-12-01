@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngày 1 Thực Chiến (29/11/2026) — 21 Câu Cốt Lõi + Patch 1 &amp; Lab 06</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #ede9df;
+      --bg-code: #f1efe8;
+      --ink: #151921;
+      --ink-secondary: #3f4756;
+      --ink-muted: #555e6e;
+      --border: #d8d2c5;
+      --border-strong: #b8b09f;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-soft: #ffedd5;
+      --accent-border: #fdba74;
+      --pass: #15803d;
+      --pass-soft: #dcfce7;
+      --pass-border: #86efac;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --danger-border: #fca5a5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+      --shadow-sm: 0 1px 2px rgba(21, 25, 33, 0.06);
+      --shadow-md: 0 6px 18px rgba(21, 25, 33, 0.08);
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Cascadia Mono", "JetBrains Mono", Consolas, ui-monospace, monospace;
+    }
+    html[data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-elevated: #161b22;
+      --bg-subtle: #1f2630;
+      --bg-code: #090d12;
+      --ink: #e6edf3;
+      --ink-secondary: #adbac7;
+      --ink-muted: #8b949e;
+      --border: #30363d;
+      --border-strong: #484f58;
+      --accent: #fb923c;
+      --accent-hover: #fdba74;
+      --accent-soft: rgba(251, 146, 60, 0.14);
+      --accent-border: rgba(251, 146, 60, 0.45);
+      --pass: #4ade80;
+      --pass-soft: rgba(74, 222, 128, 0.13);
+      --pass-border: rgba(74, 222, 128, 0.4);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.45);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: var(--accent-hover); }
+    code, pre, .mono { font-family: var(--font-mono); }
+    code {
+      font-size: 0.87em;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 8px 0;
+      padding: 12px 14px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    pre code { border: none; padding: 0; background: transparent; font-size: inherit; }
+    button { font-family: inherit; font-size: inherit; cursor: pointer; }
+
+    /* Sticky HUD */
+    .hud {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .hud-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hud-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .timer-box {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      min-width: 72px;
+      text-align: center;
+    }
+    .timer-box.done { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--border); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .progress-pill {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--pass-soft);
+      color: var(--pass);
+      border: 1px solid var(--pass-border);
+    }
+
+    /* Layout */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .side { position: static !important; }
+    }
+    .side {
+      position: sticky;
+      top: 74px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .side h3 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-muted); }
+    .side nav a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 9px;
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .side nav a:hover { background: var(--bg-subtle); }
+    .nav-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+    .side-links {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero {
+      border-left: 5px solid var(--accent);
+      background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-subtle) 100%);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.55rem; line-height: 1.28; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .chip.green { background: var(--pass-soft); color: var(--pass); border-color: var(--pass-border); }
+    .chip.red { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .chip.amber { background: var(--warn-soft); color: var(--warn); border-color: #fcd34d; }
+    .chip.blue { background: var(--info-soft); color: var(--info); border-color: #93c5fd; }
+
+    h2 { margin: 0 0 12px; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+    .slot-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      background: var(--bg-subtle);
+    }
+    .slot-box h4 { margin: 0 0 6px; font-size: 14px; color: var(--accent); }
+    .slot-box ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+
+    /* Checklists */
+    .check-row {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 9px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .check-row:hover { border-color: var(--accent-border); }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--pass);
+      flex-shrink: 0;
+    }
+    .check-row.checked { opacity: 0.72; background: var(--pass-soft); border-color: var(--pass-border); }
+    .check-title { font-weight: 700; display: block; margin-bottom: 2px; }
+
+    /* Question Cards (Guided Recall) */
+    .q-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--bg);
+      transition: border-color .15s;
+    }
+    .q-card.is-red { border-left: 4px solid var(--danger); }
+    .q-card.is-amber { border-left: 4px solid var(--warn); }
+    .q-card.is-green { border-left: 4px solid var(--pass); }
+    .q-card.is-indigo, .q-card.is-teal { border-left: 4px solid var(--info); }
+    .q-card.is-skip { opacity: 0.62; border-style: dashed; }
+    .q-card.is-done { border-color: var(--pass-border); background: var(--pass-soft); }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .q-id {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+    }
+    .q-title { font-size: 15.5px; font-weight: 700; margin: 2px 0 8px; }
+    .q-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .q-answer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      display: none;
+    }
+    .q-answer.open { display: block; }
+    .q-prob {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      font-size: 13.5px;
+    }
+    .q-followup {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--info-soft);
+      border: 1px solid #93c5fd;
+      font-size: 13.5px;
+    }
+    .code-wrap { margin: 8px 0; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-muted); margin-bottom: 3px; }
+    .copy-btn { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg-elevated); font-size: 12px; }
+    .q-chip {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+    .q-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .q-card.jump-flash { outline: 2px solid var(--accent); box-shadow: var(--shadow-md); }
+
+    /* Sample code blur box */
+    .sample-box {
+      border: 1px dashed var(--info);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      margin: 10px 0 14px;
+    }
+    .sample-code.hidden {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      max-height: 64px;
+      overflow: hidden;
+      opacity: 0.35;
+    }
+
+    /* Comparison table */
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--bg-subtle); font-weight: 700; }
+
+    .cmd-row {
+      position: relative;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 80px 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      margin: 8px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .cmd-copy {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+    }
+    .note-box {
+      width: 100%;
+      min-height: 76px;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hud">
+    <div class="hud-inner">
+      <div class="hud-group">
+        <strong>🎙️ Đồng Hồ Nói To:</strong>
+        <span id="timerReadout" class="timer-box">01:30</span>
+        <button type="button" class="btn" data-sec="60">60s Tech</button>
+        <button type="button" class="btn" data-sec="90">90s HEMIDI</button>
+        <button type="button" class="btn" id="timerStartBtn">▶ Bắt đầu</button>
+        <button type="button" class="btn" id="timerResetBtn">↺</button>
+      </div>
+      <div class="hud-group">
+        <span id="progressPill" class="progress-pill">0 / 0 hoàn thành</span>
+        <button type="button" class="btn" id="toggleSkipBtn">👁 Hiện 5 câu SKIP Senior</button>
+        <button type="button" class="btn" id="themeBtn">🌙 Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="side">
+      <h3>Bản Đồ Ngày 1 (Laptop)</h3>
+      <nav>
+        <a href="#plan-today"><span>⏱️ Lịch Chạy Từ 11:35</span><span class="nav-tag">3 Ca</span></a>
+        <a href="#block1"><span>🔴 Block 1: HEMIDI Đỏ/Xanh</span><span class="nav-tag">8 câu</span></a>
+        <a href="#block2"><span>🐘 Block 2A: PostgreSQL</span><span class="nav-tag">7+2</span></a>
+        <a href="#patch1"><span>🛠️ Block 2B: Patch 1 &amp; Lab 06</span><span class="nav-tag">0% AI</span></a>
+        <a href="#block3"><span>⚡ Block 3: Redis &amp; Outbox</span><span class="nav-tag">6+3</span></a>
+        <a href="#anti-sabotage"><span>🛡️ Chốt Chặn Ngôn Từ</span><span class="nav-tag">4 câu</span></a>
+      </nav>
+      <div class="side-links">
+        <strong>Liên kết mở nhanh:</strong>
+        <a href="./phong-on-phong-van-fullstack-260-cau.html" target="_blank">🧠 Phòng Ôn 260 Câu (SRS)</a>
+        <a href="./brainstorm-261127-fulltime-7day-sprint-ultra.html" target="_blank">🗺️ Cockpit Toàn Khóa 7+2 Ngày</a>
+        <a href="../../interview-bank/index.html" target="_blank">🇻🇳 Ngân hàng câu hỏi VI</a>
+        <a href="http://127.0.0.1:4321" target="_blank">📡 FB Job Radar (:4321)</a>
+        <a href="file:///D:/h%E1%BB%8Dc/advance-be/labs/lesson-06-redis/my-solution.mjs">📝 my-solution.mjs:47</a>
+        <a href="file:///D:/h%E1%BB%8Dc/nest/prisma/schema.prisma">🗃️ nest/prisma/schema.prisma</a>
+      </div>
+    </aside>
+
+    <main>
+      <section class="card hero">
+        <h1>Ngày 1 — Xóa Tử Huyệt SQL, Chạy Prisma Migration Đầu Tiên &amp; Vá Redis Lua Lock</h1>
+        <p style="margin:0;color:var(--ink-secondary);">
+          Bản thực thi dành riêng cho máy laptop (<strong>Chủ nhật 29/11/2026</strong>, bắt đầu từ <strong>11:35 trưa</strong>). Môi trường đã dựng sẵn 100%: <code>nest-ecom-postgres</code> (:5436), <code>nest-ecom-redis</code> (:6380), <code>advance-be-redis</code> (:6379), <code>pnpm test</code> 23/23 xanh.
+        </p>
+        <div class="hero-meta">
+          <span class="chip green">21 câu Thực Chiến (26 câu Focus - 5 SKIP Senior)</span>
+          <span class="chip red">5 Tử Huyệt Đỏ HEMIDI (hmd-1, 7, 8, 12, 13)</span>
+          <span class="chip blue">Patch 1: Lab 06 Lua + Prisma @unique Migrate</span>
+          <span class="chip amber">Luật thép: Nói thành tiếng 60–90s · Tắt AI khi gõ code</span>
+        </div>
+      </section>
+
+      <section id="plan-today" class="card">
+        <h2>⏱️ Lịch Trình Điều Chỉnh Hôm Nay (Bắt Đầu Ngay Từ 11:35)</h2>
+        <div class="slot-grid">
+          <div class="slot-box">
+            <h4>1. Block 1 (11:35 – 12:45 · 70p)</h4>
+            <ul>
+              <li>Dứt điểm <strong>8 câu HEMIDI</strong> (<code>hmd-1, 7, 8, 12, 13, 16, 17, 18</code>).</li>
+              <li><strong>Bắt buộc:</strong> Đọc đề → bấm đồng hồ 90s + thu âm điện thoại nói to → mới bấm <em>Mở đáp án</em>.</li>
+              <li><strong>12:45–13:45 (60p):</strong> Ăn trưa, nghe lại 3 đoạn thu âm <code>hmd-1, 7, 8</code> kiểm lỗi nói ngược + ngủ trưa 25 phút.</li>
+            </ul>
+          </div>
+          <div class="slot-box">
+            <h4>2. Block 2 (13:45 – 16:45 · 3.0h)</h4>
+            <ul>
+              <li><strong>13:45–14:45 (60p):</strong> Nói to 7 câu <strong>P3 PostgreSQL</strong> (<code>app-21..27</code>).</li>
+              <li><strong>14:45–16:45 (120p · 0% AI):</strong> Sửa bug dòng 47 ở <code>my-solution.mjs</code> + chạy <code>hw-check.sh</code> → thêm <code>@unique</code> trong <code>nest/prisma/schema.prisma</code> → chạy <code>prisma migrate dev</code> &amp; soi bảng <code>_prisma_migrations</code>.</li>
+            </ul>
+          </div>
+          <div class="slot-box">
+            <h4>3. Block 3 (19:30 – 21:15 · 1.75h)</h4>
+            <ul>
+              <li><strong>19:30–20:30:</strong> Nói to 6 câu <strong>P2 Caching/Redis/Outbox</strong> (<code>app-11..14, 16, 17</code>).</li>
+              <li><strong>20:30–21:00 (Cold Recall):</strong> Tắt hết đáp án, nói lại 4 câu chốt <code>hmd-1, 7, 8, app-11</code> + giải thích Lua Lock &amp; <code>_prisma_migrations</code>.</li>
+              <li><strong>21:00–21:15:</strong> Chấm thẻ SRS ở Phòng Ôn 260 câu &amp; xuất JSON backup.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin:18px 0 8px;font-size:15px;">Checklist Khóa Sổ Ngày 1</h3>
+        <label class="check-row"><input type="checkbox" data-check="day1-b1" /><span><span class="check-title">Block 1 (11:35–12:45): Hoàn thành 8 câu HEMIDI có thu âm + nghe sửa lại <code>hmd-1, 7, 8</code></span>Tuyệt đối không còn nhầm <code>INNER</code> sinh NULL hay JWT có mã hóa.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="day1-b2a" /><span><span class="check-title">Block 2A (13:45–14:45): Nói to 7 câu P3 PostgreSQL (<code>app-21..27</code>)</span>Nắm vững Cursor Pagination, N+1, Zero-Downtime Expand–Contract, Partial Unique Index, lý do cấm gọi API ngoài trong <code>$transaction</code>.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="day1-lab06" /><span><span class="check-title">Block 2B-1 (Lab 06 Redis): Sửa dòng 47 <code>my-solution.mjs</code> &amp; chạy <code>hw-check.sh</code> PASS 5/5 (H1..H5)</span>Chạy trên container <code>advance-be-redis</code> (<code>:6379</code>).</span></label>
+        <label class="check-row"><input type="checkbox" data-check="day1-patch1" /><span><span class="check-title">Block 2B-2 (Patch 1 Nest): Thêm <code>@unique</code> ở <code>User.email</code> + chạy <code>prisma migrate dev</code> + soi <code>_prisma_migrations</code></span>Thấy tận mắt thư mục <code>prisma/migrations/</code> và checksum trên Postgres <code>:5436</code>.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="day1-b3" /><span><span class="check-title">Block 3 (19:30–21:15): Nói to 6 câu P2 Caching (<code>app-11..14, 16, 17</code>) + Cold Recall 4 câu + Xuất backup JSON SRS</span>Khóa ngày trước 21:30 để ngủ đủ giấc chuyển sang trí nhớ dài hạn.</span></label>
+      </section>
+
+      <div id="question-blocks"></div>
+
+      <section id="patch1" class="card">
+        <h2>🛠️ Block 2B (14:45 – 16:45) · Cầm Tay Chỉ Việc Patch 1 &amp; Lab 06 (0% AI Autocomplete)</h2>
+        <p style="margin-top:0;color:var(--ink-secondary);">
+          <strong>Quy trình Guided Recall:</strong> Tắt Copilot/Inline AI trong VS Code → Bấm <strong>👁 Hiện Code Mẫu</strong> → Đọc 3 phút → Bấm <strong>🙈 Ẩn Code Mẫu</strong> → Tự gõ bằng tay &amp; chạy lệnh test thật.
+        </p>
+
+        <div class="sample-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>📖 Code Mẫu Đối Chiếu (Mặc định ẩn để chống liếc trộm — chỉ mở 3 phút rồi bấm Ẩn trước khi gõ)</strong>
+            <button type="button" class="btn btn-primary" id="toggleSampleBtn">👁 Hiện Code Mẫu (đọc 3 phút rồi Ẩn)</button>
+          </div>
+          <div id="sampleCodeContent" class="sample-code hidden">
+            <pre><code>// 1) Sửa bug tại D:\học\advance-be\labs\lesson-06-redis\my-solution.mjs (dòng 47)
+// Sai hiện tại: await client.rPush(BOOKINGS, `A34_S012C} ${token}`)
+// Sửa đúng thành:
+await client.rPush(BOOKINGS, `A34_S012C ${token}`)
+
+// Nhớ lại luồng 3 bước của hàm book():
+//   1. SET LOCK token NX PX TTL_MS  (chỉ 1 request treo được thẻ, tự rơi sau TTL_MS)
+//   2. Nếu null -> RPUSH LOG "REJECTED &lt;token&gt;" -> return đang có người giữ
+//   3. Nếu OK -> sleep(HOLD_MS) -> RPUSH BOOKINGS "A34_S012C &lt;token&gt;" -> RPUSH LOG "BOOKED &lt;token&gt;"
+//      finally: EVAL Lua "if GET == ARGV[1] then DEL end"
+
+// 2) Thêm @unique tại D:\học\nest\prisma\schema.prisma (dòng 40, model User)
+model User {
+  id          Int     @id @default(autoincrement())
+  email       String  @unique
+  ...
+}</code></pre>
+          </div>
+        </div>
+
+        <h3 style="margin:14px 0 6px;">Bước 1 · Vá &amp; Chấm Tự Động Bài Lab 06 (Redis Lua Lock)</h3>
+        <p>Mở <a href="file:///D:/h%E1%BB%8Dc/advance-be/labs/lesson-06-redis/my-solution.mjs">D:/học/advance-be/labs/lesson-06-redis/my-solution.mjs</a> dòng 47, xóa đúng ký tự <code>}</code> thừa, lưu file rồi chạy bằng Git Bash (container <code>advance-be-redis</code> trên cổng <code>6379</code> đã được bật sẵn):</p>
+        <div class="cmd-row">cd "/d/học/advance-be/labs/lesson-06-redis"
+HW_CMD="node my-solution.mjs" bash hw-check.sh<button type="button" class="btn copy-btn cmd-copy">Copy</button></div>
+        <p style="font-size:13.5px;color:var(--ink-muted);">Tiêu chí đạt: Pass đủ cả <strong>5/5 dòng ✔ H1..H5</strong> (đặc biệt <code>H5</code> chứng minh khóa hết hạn giữa chừng không bị request chậm xóa nhầm nhờ Lua script <code>GET == ARGV[1]</code>).</p>
+
+        <h3 style="margin:14px 0 6px;">Bước 2 · Thêm <code>@unique</code> cho <code>User.email</code> &amp; Chạy Prisma Migration Đầu Tiên</h3>
+        <p>Mở <a href="file:///D:/h%E1%BB%8Dc/nest/prisma/schema.prisma">D:/học/nest/prisma/schema.prisma</a> dòng 40, tự gõ thêm <code>@unique</code> cạnh <code>email String</code>, rồi chạy trên PowerShell:</p>
+        <div class="cmd-row">cd "D:\học\nest"
+npx prisma migrate dev --name add_user_email_unique<button type="button" class="btn copy-btn cmd-copy">Copy</button></div>
+        <p style="font-size:13.5px;color:var(--ink-muted);">Nếu <code>prisma migrate dev</code> báo <em>drift</em> do lúc đầu ta vừa đẩy schema bằng <code>db push</code> chưa có lịch sử migration, xem thông báo của CLI (có thể chạy reset dev DB trống + re-seed ngay bằng lệnh dưới):</p>
+        <div class="cmd-row">npx prisma migrate reset --force; npx prisma migrate dev --name add_user_email_unique; pnpm db:seed<button type="button" class="btn copy-btn cmd-copy">Copy</button></div>
+
+        <h3 style="margin:14px 0 6px;">Bước 3 · Soi Tận Mắt File SQL &amp; Bảng <code>_prisma_migrations</code> Trong PostgreSQL :5436</h3>
+        <p>Mở đọc file SQL mới sinh tại <code>D:\học\nest\prisma\migrations\&lt;timestamp&gt;_add_user_email_unique\migration.sql</code>, sau đó chạy truy vấn kiểm tra bảng lịch sử ngay trên container <code>nest-ecom-postgres</code>:</p>
+        <div class="cmd-row">docker exec nest-ecom-postgres psql -U nest -d nest_ecom -c "SELECT migration_name, checksum, finished_at, applied_steps_count FROM _prisma_migrations;"<button type="button" class="btn copy-btn cmd-copy">Copy</button></div>
+        <p style="font-size:13.5px;color:var(--ink-muted);">Cuối cùng chạy <code>pnpm --dir "D:\học\nest" test</code> để chắc chắn 23/23 test vẫn xanh.</p>
+      </section>
+
+      <section id="anti-sabotage" class="card">
+        <h2>🛡️ Chốt Chặn Ngôn Từ Cho Các Câu Ngày 1 (Học Thuộc Để Không Tự Hủy)</h2>
+        <table>
+          <thead>
+            <tr><th>Chủ đề</th><th>❌ Tuyệt đối không lặp lại (Lỗi PV HEMIDI 26/11)</th><th>✅ Câu chốt chuẩn 30–45 giây</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>hmd-1</code><br/>Migration</strong></td>
+              <td><em>"Lúc làm em dùng AI gen ra nên không nhớ cấu trúc bên trong..."</em> / đáp bừa <em>"Dạ đúng ạ"</em>.</td>
+              <td><em>"Em luôn tạo migration qua CLI như <code>prisma migrate dev</code> hoặc <code>typeorm migration:generate</code> để có timestamp đặt thứ tự và lưu checksum vào bảng <code>_prisma_migrations</code>. File có phần <code>up</code>/<code>down</code>; dù có dùng AI gợi ý SQL nháp, em luôn tự đọc lại từng lệnh DDL tránh <code>DROP</code> mất dữ liệu và khóa <code>synchronize: false</code> trên prod."</em></td>
+            </tr>
+            <tr>
+              <td><strong><code>hmd-7</code><br/>5 phép JOIN</strong></td>
+              <td><em>"INNER sinh ra bảng B là NULL, OUTER bỏ NULL luôn"</em>.</td>
+              <td><em>"<code>INNER JOIN</code> chỉ lấy phần giao khớp cả 2 bảng và loại bỏ dòng lẻ (không sinh NULL). Nhóm <code>OUTER JOIN</code> (<code>LEFT</code>, <code>RIGHT</code>, <code>FULL</code>) mới giữ dòng lẻ và điền <code>NULL</code> cho phía thiếu; thêm <code>CROSS JOIN</code> là tích Đề-các N×M."</em></td>
+            </tr>
+            <tr>
+              <td><strong><code>hmd-8</code><br/><code>NULL = NULL</code></strong></td>
+              <td><em>"Vì NULL có nhiều kiểu dữ liệu khác nhau..."</em></td>
+              <td><em>"<code>NULL = NULL</code> ra <code>UNKNOWN</code> theo logic 3 giá trị (<code>TRUE / FALSE / UNKNOWN</code>) vì <code>NULL</code> nghĩa là chưa biết giá trị, không phải 0 hay chuỗi rỗng. Trong <code>WHERE</code> phải viết <code>IS NULL</code> hoặc <code>IS NOT DISTINCT FROM</code>."</em></td>
+            </tr>
+            <tr>
+              <td><strong><code>hmd-12</code><br/>Tối ưu &amp; AI SQL</strong></td>
+              <td><em>"Em hay nhờ AI gen rồi..."</em> (thiếu bước kiểm chứng độc lập).</td>
+              <td><em>"Em chỉ gửi schema ẩn danh (không đưa dữ liệu thật), chạy <code>EXPLAIN (ANALYZE, BUFFERS)</code> soi <code>Index Scan</code> và <code>shared read</code>, giữ nguyên tắc Sargable không bọc hàm lên cột index, phân trang Keyset thay OFFSET và đối chiếu tổng số với dữ liệu đối soát Finance."</em></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin:16px 0 6px;">📝 Nhật Ký Tổng Kết Cuối Ngày 1 (Lưu Tự Động Trong Trình Duyệt)</h3>
+        <textarea id="day1Notes" class="note-box" placeholder="Ghi lại 3 câu bạn còn vấp lúc nói to hôm nay để sáng Ngày 2 xả nợ đầu tiên..."></textarea>
+      </section>
+    </main>
+  </div>
+
+  <script id="day1-data" type="application/json">[{"key":"block1","title":"Block 1 (11:35 – 12:45) · Xóa Tử Huyệt Đỏ HEMIDI \u0026 Giữ Phong Độ","badge":"8 câu thực chiến · Nói to + Ghi âm 60–90s","ids":["hmd-1","hmd-7","hmd-8","hmd-12","hmd-13","hmd-16","hmd-17","hmd-18"],"items":[{"id":"hmd-1","badgeCode":"HEMIDI #01","level":"Junior","color":"red","skip":false,"isHot":true,"plainTitle":"Cấu trúc \u0026 Format của File SQL Migration (TypeORM / Prisma) và quy trình tạo bằng CLI?","probLabel":"🎤 Nguyên văn câu hỏi \u0026 Thực tế lúc PV tại HEMIDI (07:22 → 08:11 · Anh Vương (Sub-lead))","problemHtml":"\u003cp\u003e\u003cstrong\u003eCâu hỏi nguyên văn (Anh Vương (Sub-lead)):\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003e“SQL thì... migration sao? Em có thể mô tả cấu trúc một file migration không?”\u003c/li\u003e\u003cli\u003e“Thế... toàn bộ migration là do AI gen, hay là... khi mà tạo file migration là như nào?”\u003c/li\u003e\u003cli\u003e“Tức là nó sẽ không có theo format của... [name file / name type] do migration tạo ra đúng không?”\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eThực tế lúc PV (26/11):\u003c/strong\u003e Nói \u003cem\u003e“cái này em sử dụng AI hỗ trợ làm nên cũng không có nhớ phần migration nữa”\u003c/em\u003e, rồi câu format không rõ ý nên đáp \u003cem\u003e“Dạ đúng ạ”\u003c/em\u003e (Anh Vương lắc đầu).\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eTại sao phải có Migration:\u003c/strong\u003e Quản lý thay đổi schema DB theo version (ai cũng chạy lại được đúng thứ tự từ dev → staging → prod), không sửa tay trực tiếp trên DB production.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCấu trúc file Migration chuẩn:\u003c/strong\u003e\n  \u003cul\u003e\n    \u003cli\u003e\u003cstrong\u003eTên file có timestamp chuẩn do CLI sinh\u003c/strong\u003e (TypeORM: \u003ccode\u003e1732600000000-CreateOrdersTable.ts\u003c/code\u003e; Prisma: \u003ccode\u003e20261126_create_orders/migration.sql\u003c/code\u003e) để engine biết thứ tự chạy và ghi nhận vào bảng lịch sử (\u003ccode\u003emigrations\u003c/code\u003e / \u003ccode\u003e_prisma_migrations\u003c/code\u003e) — không tự đặt tên bừa hay để AI tự bịa timestamp.\u003c/li\u003e\n    \u003cli\u003e\u003cstrong\u003eTrong TypeORM:\u003c/strong\u003e Class implements \u003ccode\u003eMigrationInterface\u003c/code\u003e với 2 hàm \u003cstrong\u003e\u003ccode\u003eup(queryRunner)\u003c/code\u003e\u003c/strong\u003e (thực thi thay đổi, vd \u003ccode\u003eCREATE TABLE\u003c/code\u003e, \u003ccode\u003eALTER TABLE\u003c/code\u003e) và \u003cstrong\u003e\u003ccode\u003edown(queryRunner)\u003c/code\u003e\u003c/strong\u003e (hoàn tác / rollback ngược lại, vd \u003ccode\u003eDROP TABLE\u003c/code\u003e).\u003c/li\u003e\n  \u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eQuy trình chuẩn:\u003c/strong\u003e Sửa Entity/Schema → chạy CLI sinh migration (\u003ccode\u003etypeorm migration:generate\u003c/code\u003e hoặc \u003ccode\u003eprisma migrate dev\u003c/code\u003e) → \u003cstrong\u003eđọc lại SQL trong file migration\u003c/strong\u003e (kiểm tra có vô tình \u003ccode\u003eDROP COLUMN\u003c/code\u003e mất dữ liệu không) → chạy \u003ccode\u003emigration:run\u003c/code\u003e trên prod (tuyệt đối đặt \u003ccode\u003esynchronize: false\u003c/code\u003e trên production).\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cp\u003e\u003cstrong\u003eHỏi xoáy (Dùng AI hỗ trợ viết migration có sao không?):\u003c/strong\u003e AI chỉ nên dùng để gợi ý SQL hoặc kiểm tra side-effect; việc \u003cstrong\u003etạo file bắt buộc phải chạy qua CLI\u003c/strong\u003e để đúng timestamp \u0026amp; format, và dev phải tự review kỹ \u003ccode\u003eup()\u003c/code\u003e / \u003ccode\u003edown()\u003c/code\u003e (đặc biệt lệnh \u003ccode\u003eDROP\u003c/code\u003e hoặc sửa cột bảng lớn) trước khi chạy lên production.\u003c/p\u003e\u003cdiv style=\"margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;\"\u003e\u003cbutton type=\"button\" class=\"q-chip\" data-jump=\"app-23\"\u003e\u003cb\u003eThực chiến #23\u003c/b\u003e\u003cspan\u003eMigration bảng 50M dòng Zero-Downtime\u003c/span\u003e\u003c/button\u003e\u003c/div\u003e"},{"id":"hmd-7","badgeCode":"HEMIDI #07","level":"Junior","color":"red","skip":false,"isHot":true,"plainTitle":"Có bao nhiêu phép JOIN trong SQL? Phân biệt INNER JOIN vs OUTER / LEFT / RIGHT / FULL?","probLabel":"🎤 Nguyên văn câu hỏi \u0026 Thực tế lúc PV tại HEMIDI (31:51 → 32:56 · Anh Vương (Sub-lead))","problemHtml":"\u003cp\u003e\u003cstrong\u003eCâu hỏi nguyên văn (Anh Vương (Sub-lead)):\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003e“Rồi trong SQL là có bao nhiêu phép JOIN? Có thể kể tên.”\u003c/li\u003e\u003cli\u003e“Còn LEFT JOIN với RIGHT JOIN thì sao?”\u003c/li\u003e\u003cli\u003e“Vậy INNER với OUTER nó khác gì?”\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eThực tế lúc PV (26/11):\u003c/strong\u003e Kể \u003cem\u003e“3 phép: JOIN, INNER JOIN, OUTER JOIN”\u003c/em\u003e và \u003cstrong\u003enói ngược 180°\u003c/strong\u003e: bảo \u003ccode\u003eINNER\u003c/code\u003e sinh NULL bên B, còn \u003ccode\u003eOUTER\u003c/code\u003e bỏ NULL luôn.\u003c/p\u003e","answerHtml":"\u003cp\u003eTrong SQL có \u003cstrong\u003e5 loại JOIN phổ biến\u003c/strong\u003e (từ khóa \u003ccode\u003eJOIN\u003c/code\u003e viết trần chính là viết tắt của \u003ccode\u003eINNER JOIN\u003c/code\u003e):\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003e\u003ccode\u003eINNER JOIN\u003c/code\u003e:\u003c/strong\u003e Chỉ lấy các dòng \u003cstrong\u003ekhớp ở cả bảng A và bảng B\u003c/strong\u003e. Dòng nào không khớp thì \u003cstrong\u003ebị loại bỏ\u003c/strong\u003e, KHÔNG sinh \u003ccode\u003eNULL\u003c/code\u003e do lệch bảng.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e\u003ccode\u003eLEFT (OUTER) JOIN\u003c/code\u003e:\u003c/strong\u003e Giữ \u003cstrong\u003etoàn bộ dòng bảng bên trái (A)\u003c/strong\u003e + phần khớp bên B; dòng nào của A không có bên B thì các cột của B mang giá trị \u003cstrong\u003e\u003ccode\u003eNULL\u003c/code\u003e\u003c/strong\u003e.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e\u003ccode\u003eRIGHT (OUTER) JOIN\u003c/code\u003e:\u003c/strong\u003e Ngược lại — giữ \u003cstrong\u003etoàn bộ dòng bảng bên phải (B)\u003c/strong\u003e; dòng nào không khớp bên A thì cột của A là \u003cstrong\u003e\u003ccode\u003eNULL\u003c/code\u003e\u003c/strong\u003e.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e\u003ccode\u003eFULL (OUTER) JOIN\u003c/code\u003e:\u003c/strong\u003e Giữ \u003cstrong\u003etoàn bộ dòng của cả A và B\u003c/strong\u003e; bên nào thiếu thì điền \u003cstrong\u003e\u003ccode\u003eNULL\u003c/code\u003e\u003c/strong\u003e.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e\u003ccode\u003eCROSS JOIN\u003c/code\u003e:\u003c/strong\u003e Tích Đề-các (mỗi dòng A ghép với mọi dòng B, tổng \u003ccode\u003eN × M\u003c/code\u003e dòng).\u003c/li\u003e\n\u003c/ol\u003e\n\u003cp\u003e\u003cstrong\u003eMẹo nhớ vĩnh viễn:\u003c/strong\u003e \u003cstrong\u003e\u003ccode\u003eINNER\u003c/code\u003e = Giao nhau (bỏ lẻ); \u003ccode\u003eOUTER\u003c/code\u003e = Lấy ra ngoài (giữ lẻ + điền \u003ccode\u003eNULL\u003c/code\u003e)\u003c/strong\u003e. \u003ccode\u003eLEFT / RIGHT / FULL\u003c/code\u003e đều thuộc nhóm \u003cstrong\u003e\u003ccode\u003eOUTER JOIN\u003c/code\u003e\u003c/strong\u003e.\u003c/p\u003e","followupHtml":"\u003cp\u003e\u003cstrong\u003eHỏi xoáy (Viết điều kiện \u003ccode\u003eWHERE b.status = 'PAID'\u003c/code\u003e khi dùng \u003ccode\u003eLEFT JOIN\u003c/code\u003e thì chuyện gì xảy ra?):\u003c/strong\u003e Nếu lọc cột của bảng phải B trong \u003ccode\u003eWHERE\u003c/code\u003e, mọi dòng có \u003ccode\u003eb.* = NULL\u003c/code\u003e sẽ bị loại sạch — biến \u003ccode\u003eLEFT JOIN\u003c/code\u003e thành \u003ccode\u003eINNER JOIN\u003c/code\u003e ngầm! Muốn giữ các dòng bên trái thì phải đẩy điều kiện lọc đó vào mệnh đề \u003cstrong\u003e\u003ccode\u003eON\u003c/code\u003e\u003c/strong\u003e của \u003ccode\u003eLEFT JOIN\u003c/code\u003e.\u003c/p\u003e"},{"id":"hmd-8","badgeCode":"HEMIDI #08","level":"Junior","color":"red","skip":false,"isHot":true,"plainTitle":"Trong SQL, NULL có bằng NULL không (NULL = NULL)? Tại sao và xử lý đúng thế nào?","probLabel":"🎤 Nguyên văn câu hỏi \u0026 Thực tế lúc PV tại HEMIDI (33:07 → 33:41 · Anh Vương (Sub-lead))","problemHtml":"\u003cp\u003e\u003cstrong\u003eCâu hỏi nguyên văn (Anh Vương (Sub-lead)):\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003e“Trong SQL thì NULL có bằng NULL không? Tại sao?”\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eThực tế lúc PV (26/11):\u003c/strong\u003e Trả lời đúng là \u003cem\u003e“không”\u003c/em\u003e, nhưng giải thích sai: \u003cem\u003e“NULL này nó còn có nhiều kiểu dữ liệu khác nữa”\u003c/em\u003e.\u003c/p\u003e","answerHtml":"\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eKết quả:\u003c/strong\u003e \u003cstrong\u003eKHÔNG\u003c/strong\u003e — biểu thức \u003ccode\u003eNULL = NULL\u003c/code\u003e không trả về \u003ccode\u003eTRUE\u003c/code\u003e (cũng không trả \u003ccode\u003eFALSE\u003c/code\u003e), mà trả về \u003cstrong\u003e\u003ccode\u003eUNKNOWN\u003c/code\u003e\u003c/strong\u003e. Trong mệnh đề \u003ccode\u003eWHERE\u003c/code\u003e, giá trị \u003ccode\u003eUNKNOWN\u003c/code\u003e bị coi như không thỏa nên câu query không trả về dòng nào.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eTại sao:\u003c/strong\u003e Trong SQL, \u003ccode\u003eNULL\u003c/code\u003e \u003cstrong\u003ekhông phải một giá trị\u003c/strong\u003e (không phải số \u003ccode\u003e0\u003c/code\u003e, không phải chuỗi rỗng \u003ccode\u003e\"\"\u003c/code\u003e), mà biểu thị trạng thái \u003cstrong\u003e“chưa biết / không tồn tại giá trị” (Unknown)\u003c/strong\u003e. Hai thứ đều chưa biết thì không thể khẳng định bằng nhau được — SQL vận hành theo \u003cstrong\u003eLogic 3 giá trị (Three-Valued Logic: \u003ccode\u003eTRUE\u003c/code\u003e, \u003ccode\u003eFALSE\u003c/code\u003e, \u003ccode\u003eUNKNOWN\u003c/code\u003e)\u003c/strong\u003e.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCách xử lý đúng:\u003c/strong\u003e\n  \u003cul\u003e\n    \u003cli\u003eKiểm tra rỗng bằng \u003cstrong\u003e\u003ccode\u003eIS NULL\u003c/code\u003e\u003c/strong\u003e hoặc \u003cstrong\u003e\u003ccode\u003eIS NOT NULL\u003c/code\u003e\u003c/strong\u003e (tuyệt đối không viết \u003ccode\u003e= NULL\u003c/code\u003e hay \u003ccode\u003e!= NULL\u003c/code\u003e).\u003c/li\u003e\n    \u003cli\u003eMuốn so sánh coi 2 giá trị \u003ccode\u003eNULL\u003c/code\u003e là giống nhau (null-safe equality) trong PostgreSQL dùng \u003cstrong\u003e\u003ccode\u003eIS NOT DISTINCT FROM\u003c/code\u003e\u003c/strong\u003e (hoặc \u003ccode\u003eCOALESCE(...)\u003c/code\u003e).\u003c/li\u003e\n  \u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e","followupHtml":"\u003cp\u003e\u003cstrong\u003eHỏi xoáy (Cẩn thận bẫy \u003ccode\u003eNOT IN (1, 2, NULL)\u003c/code\u003e trong SQL?):\u003c/strong\u003e Nếu tập con chứa dù chỉ 1 giá trị \u003ccode\u003eNULL\u003c/code\u003e, câu lệnh \u003ccode\u003eWHERE x NOT IN (1, 2, NULL)\u003c/code\u003e sẽ tương đương \u003ccode\u003ex != 1 AND x != 2 AND x != NULL\u003c/code\u003e → \u003ccode\u003eUNKNOWN\u003c/code\u003e với mọi dòng → \u003cstrong\u003etrả về 0 kết quả luôn!\u003c/strong\u003e Hãy luôn dùng \u003ccode\u003eNOT EXISTS\u003c/code\u003e hoặc lọc bỏ \u003ccode\u003eNULL\u003c/code\u003e trước.\u003c/p\u003e"},{"id":"hmd-12","badgeCode":"HEMIDI #12","level":"Middle","color":"amber","skip":false,"isHot":false,"plainTitle":"Tối ưu SQL trên DB dữ liệu lớn (1 triệu dòng/ngày) \u0026 Kiểm chứng SQL do AI gen?","probLabel":"🎤 Nguyên văn câu hỏi \u0026 Thực tế lúc PV tại HEMIDI (27:32 → 31:36 · Anh Xuân Đạt \u0026amp; Anh Vương)","problemHtml":"\u003cp\u003e\u003cstrong\u003eCâu hỏi nguyên văn (Anh Xuân Đạt \u0026amp; Anh Vương):\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003e“Có tự tin về tối ưu dữ liệu, tối ưu SQL khi mà database mình có dữ liệu lớn?”\u003c/li\u003e\u003cli\u003e“Hàng ngày luôn có 1 triệu dòng record vào trong DB thì dùng AI gen SQL hay kinh nghiệm cá nhân? Còn phần tính đúng đắn thì verify như thế nào?”\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eThực tế lúc PV (26/11):\u003c/strong\u003e Trả lời tốt phần không đưa data thật cho AI, chạy \u003ccode\u003eANALYZE\u003c/code\u003e kiểm index/buffer và đối chiếu số liệu lịch sử Finance.\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eChẩn đoán bằng \u003ccode\u003eEXPLAIN (ANALYZE, BUFFERS)\u003c/code\u003e:\u003c/strong\u003e Kiểm tra query đang dùng \u003cstrong\u003e\u003ccode\u003eIndex Scan\u003c/code\u003e / \u003ccode\u003eIndex Only Scan\u003c/code\u003e\u003c/strong\u003e hay bị \u003cstrong\u003e\u003ccode\u003eSeq Scan\u003c/code\u003e\u003c/strong\u003e (quét toàn bảng), xem kỹ \u003ccode\u003eactual time\u003c/code\u003e, số dòng ước lượng vs thực tế (\u003ccode\u003erows\u003c/code\u003e) và lượng block đọc từ RAM/đĩa (\u003ccode\u003eshared hit/read\u003c/code\u003e).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e4 kỹ thuật cho bảng triệu dòng/ngày:\u003c/strong\u003e\n  \u003cul\u003e\n    \u003cli\u003e\u003cstrong\u003eComposite Index đúng thứ tự:\u003c/strong\u003e Cột lọc bằng (\u003ccode\u003e=\u003c/code\u003e) đặt trước cột lọc khoảng (\u003ccode\u003eBETWEEN / \u0026gt; / \u0026lt;\u003c/code\u003e) và cột \u003ccode\u003eORDER BY\u003c/code\u003e; tránh đánh quá nhiều index làm chậm tốc độ \u003ccode\u003eINSERT\u003c/code\u003e 1 triệu dòng/ngày.\u003c/li\u003e\n    \u003cli\u003e\u003cstrong\u003eTránh làm gãy Index (Sargable):\u003c/strong\u003e Không bọc hàm lên cột đã index — vd thay \u003ccode\u003eWHERE DATE(created_at) = '2026-11-26'\u003c/code\u003e bằng \u003ccode\u003ecreated_at \u0026gt;= '2026-11-26' AND created_at \u0026lt; '2026-11-27'\u003c/code\u003e.\u003c/li\u003e\n    \u003cli\u003e\u003cstrong\u003eCursor / Keyset Pagination:\u003c/strong\u003e Dùng \u003ccode\u003eWHERE id \u0026gt; last_id ORDER BY id LIMIT 1000\u003c/code\u003e thay cho \u003ccode\u003eOFFSET\u003c/code\u003e càng sâu càng chậm.\u003c/li\u003e\n    \u003cli\u003e\u003cstrong\u003eTable Partitioning \u0026amp; Summary Table:\u003c/strong\u003e Partition bảng log/đơn theo ngày/tháng (dễ dọn hoặc drop partition cũ không lock bảng) và dùng Materialized View / bảng tổng hợp cho báo cáo dashboard.\u003c/li\u003e\n  \u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eKết hợp AI \u0026amp; Verify tính đúng đắn:\u003c/strong\u003e Chỉ đưa \u003cstrong\u003eschema ẩn danh (không đưa dữ liệu thật)\u003c/strong\u003e để AI gợi ý câu SQL khung; luôn chạy \u003ccode\u003eEXPLAIN (ANALYZE, BUFFERS)\u003c/code\u003e trên bản sao staging, viết test edge case (\u003ccode\u003eNULL\u003c/code\u003e, múi giờ, làm tròn thập phân tiền tệ) và đối soát chéo số tổng với dữ liệu lịch sử của team Finance.\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cp\u003e\u003cstrong\u003eHỏi xoáy (Cẩn thận bẫy gì khi chạy \u003ccode\u003eEXPLAIN ANALYZE\u003c/code\u003e với câu lệnh \u003ccode\u003eUPDATE\u003c/code\u003e hay \u003ccode\u003eDELETE\u003c/code\u003e?):\u003c/strong\u003e \u003ccode\u003eEXPLAIN ANALYZE\u003c/code\u003e \u003cstrong\u003ethực thi thật câu lệnh lên dữ liệu!\u003c/strong\u003e Muốn đo thử câu ghi trên DB test/staging mà không làm hỏng dữ liệu, phải bọc nó trong \u003ccode\u003eBEGIN; EXPLAIN ANALYZE DELETE ...; ROLLBACK;\u003c/code\u003e.\u003c/p\u003e\u003cdiv style=\"margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;\"\u003e\u003cbutton type=\"button\" class=\"q-chip\" data-jump=\"app-21\"\u003e\u003cb\u003eThực chiến #21\u003c/b\u003e\u003cspan\u003eDeep Pagination OFFSET 500k\u003c/span\u003e\u003c/button\u003e\u003cbutton type=\"button\" class=\"q-chip\" data-jump=\"app-22\"\u003e\u003cb\u003eThực chiến #22\u003c/b\u003e\u003cspan\u003eLỗi N+1 Query\u003c/span\u003e\u003c/button\u003e\u003c/div\u003e"},{"id":"hmd-13","badgeCode":"HEMIDI #13","level":"Middle","color":"amber","skip":false,"isHot":false,"plainTitle":"Làm việc với Transaction trong SQL như thế nào (BEGIN / COMMIT / ROLLBACK)?","probLabel":"🎤 Nguyên văn câu hỏi \u0026 Thực tế lúc PV tại HEMIDI (33:48 → 34:13 · Anh Vương (Sub-lead))","problemHtml":"\u003cp\u003e\u003cstrong\u003eCâu hỏi nguyên văn (Anh Vương (Sub-lead)):\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003e“Trong SQL thì làm việc với transaction như thế nào? ... Bắt đầu transaction, rồi begin, rồi khi mà nó lỗi thì xử lý sao?”\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eThực tế lúc PV (26/11):\u003c/strong\u003e Bị khựng lúc đầu vì chưa hiểu ý, sau khi anh Vương nhắc \u003ccode\u003ebegin\u003c/code\u003e mới đáp được \u003ccode\u003erollback\u003c/code\u003e và \u003ccode\u003ecommit\u003c/code\u003e.\u003c/p\u003e","answerHtml":"\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eVòng đời cơ bản của 1 Transaction:\u003c/strong\u003e\n  \u003col\u003e\n    \u003cli\u003eGọi \u003cstrong\u003e\u003ccode\u003eBEGIN\u003c/code\u003e\u003c/strong\u003e (hoặc qua ORM: \u003ccode\u003eprisma.$transaction(async (tx) =\u0026gt; ...)\u003c/code\u003e / TypeORM \u003ccode\u003equeryRunner.startTransaction()\u003c/code\u003e).\u003c/li\u003e\n    \u003cli\u003eThực thi tuần tự các thao tác liên quan trên \u003cstrong\u003ecùng 1 DB connection\u003c/strong\u003e (vd: tạo đơn + trừ kho + ghi sổ cái).\u003c/li\u003e\n    \u003cli\u003eNếu tất cả thành công → gọi \u003cstrong\u003e\u003ccode\u003eCOMMIT\u003c/code\u003e\u003c/strong\u003e để ghi vĩnh viễn; nếu có bất kỳ lỗi nào → \u003ccode\u003ecatch\u003c/code\u003e gọi \u003cstrong\u003e\u003ccode\u003eROLLBACK\u003c/code\u003e\u003c/strong\u003e hoàn tác sạch mọi thay đổi trước đó (hoặc dùng \u003cstrong\u003e\u003ccode\u003eSAVEPOINT\u003c/code\u003e\u003c/strong\u003e nếu chỉ muốn rollback một phần).\u003c/li\u003e\n  \u003c/ol\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eNguyên tắc ACID \u0026amp; Thực chiến Production:\u003c/strong\u003e Đảm bảo Atomicity (được cả hoặc hủy hết). Khi cần chống race condition đồng thời thì kết hợp \u003ccode\u003eSELECT ... FOR UPDATE\u003c/code\u003e, và luôn \u003cstrong\u003egiữ transaction ngắn nhất có thể\u003c/strong\u003e — tuyệt đối không gọi HTTP API bên ngoài hay gửi mail trong lúc đang giữ transaction.\u003c/li\u003e\n\u003c/ul\u003e","followupHtml":"\u003cp\u003e\u003cstrong\u003eHỏi xoáy (Lỡ chạy câu query bằng biến \u003ccode\u003eprisma\u003c/code\u003e gốc thay vì biến \u003ccode\u003etx\u003c/code\u003e bên trong \u003ccode\u003eprisma.$transaction(async (tx) =\u0026gt; ...)\u003c/code\u003e thì bị gì?):\u003c/strong\u003e Câu query gọi bằng \u003ccode\u003eprisma\u003c/code\u003e gốc chạy trên \u003cstrong\u003e1 connection khác ngoài transaction\u003c/strong\u003e — nên khi các bước sau lỗi và \u003ccode\u003eROLLBACK\u003c/code\u003e, thay đổi của câu đó \u003cstrong\u003evẫn bị ghi chết vào DB\u003c/strong\u003e không rollback được, thậm chí dễ gây tự deadlock chính mình!\u003c/p\u003e\u003cdiv style=\"margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;\"\u003e\u003cbutton type=\"button\" class=\"q-chip\" data-jump=\"app-25\"\u003e\u003cb\u003eThực chiến #25\u003c/b\u003e\u003cspan\u003eCấm gọi HTTP API trong $transaction\u003c/span\u003e\u003c/button\u003e\u003cbutton type=\"button\" class=\"q-chip\" data-jump=\"app-27\"\u003e\u003cb\u003eThực chiến #27\u003c/b\u003e\u003cspan\u003e3 mức Isolation Postgres\u003c/span\u003e\u003c/button\u003e\u003c/div\u003e"},{"id":"hmd-16","badgeCode":"HEMIDI #16","level":"Middle","color":"green","skip":false,"isHot":false,"plainTitle":"🟢 Phát huy: Mô tả tính năng tâm đắc (Chu kỳ thanh toán hợp đồng, Phụ lục, Thanh lý, Gia hạn)","probLabel":"🎤 Nguyên văn câu hỏi \u0026 Thực tế lúc PV tại HEMIDI (03:30 → 06:17 · Anh Xuân Đạt \u0026amp; Anh Vương)","problemHtml":"\u003cp\u003e\u003cstrong\u003eCâu hỏi nguyên văn (Anh Xuân Đạt \u0026amp; Anh Vương):\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003eMô tả tính năng phức tạp/tâm đắc nhất trong dự án quản lý hợp đồng \u0026amp; chu kỳ thanh toán (QLHD).\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eThực tế lúc PV (26/11):\u003c/strong\u003e \u003cstrong\u003eĐã làm tốt:\u003c/strong\u003e Trình bày rõ nghiệp vụ thật, rành rọt 3 trường hợp (phụ lục đổi tiền / thanh lý / gia hạn) và nguyên tắc khóa chu kỳ đã thanh toán.\u003c/p\u003e","answerHtml":"\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eNâng cấp phần mở đầu (45 giây chuẩn Senior trước khi vào chi tiết):\u003c/strong\u003e Đi theo đúng khung \u003cstrong\u003eBài toán → Kiến trúc DB → Luật bất biến (Invariants)\u003c/strong\u003e:\n  \u003col\u003e\n    \u003cli\u003e\u003cstrong\u003eBài toán:\u003c/strong\u003e Hợp đồng chia nhiều kỳ thanh toán, trong vòng đời thực tế có thể phát sinh phụ lục đổi giá, gia hạn thêm kỳ hoặc thanh lý sớm.\u003c/li\u003e\n    \u003cli\u003e\u003cstrong\u003eKiến trúc DB:\u003c/strong\u003e Bảng \u003ccode\u003econtracts\u003c/code\u003e (1–N) \u003ccode\u003epayment_cycles\u003c/code\u003e (mỗi kỳ giữ trạng thái \u003ccode\u003eOPEN / LOCKED / PAID\u003c/code\u003e) + bảng \u003ccode\u003eappendices\u003c/code\u003e lưu vết lịch sử biến động.\u003c/li\u003e\n    \u003cli\u003e\u003cstrong\u003eLuật bất biến \u0026amp; 3 kịch bản:\u003c/strong\u003e Mọi kỳ đã \u003ccode\u003ePAID/EXPORTED\u003c/code\u003e bị \u003cstrong\u003ekhóa bất biến (immutable)\u003c/strong\u003e không được sửa đè lịch sử; phụ lục đổi giá chỉ tính bù trừ chênh lệch hoặc áp vào các kỳ còn mở; gia hạn sinh thêm kỳ mới; thanh lý kết thúc hợp đồng và chốt kỳ cuối.\u003c/li\u003e\n  \u003c/ol\u003e\n\u003c/li\u003e\n\u003c/ul\u003e","followupHtml":"\u003cp\u003e\u003cstrong\u003eHỏi xoáy (Tại sao phải lưu bảng \u003ccode\u003eappendices\u003c/code\u003e riêng và khóa kỳ đã thanh toán thay vì \u003ccode\u003eUPDATE\u003c/code\u003e thẳng số tiền hợp đồng cũ?):\u003c/strong\u003e Để đảm bảo \u003cstrong\u003eAudit Trail (truy vết kiểm toán)\u003c/strong\u003e cho kế toán và đối chiếu sổ sách tài chính — không bao giờ làm sai lệch báo cáo doanh thu của các tháng/quý đã chốt.\u003c/p\u003e"},{"id":"hmd-17","badgeCode":"HEMIDI #17","level":"Middle","color":"green","skip":false,"isHot":false,"plainTitle":"🟢 Phát huy: Tool đối soát dữ liệu tự động bằng n8n (+ câu hỏi nhắc tích hợp Redis)","probLabel":"🎤 Nguyên văn câu hỏi \u0026 Thực tế lúc PV tại HEMIDI (08:12 → 09:01 · Anh Xuân Đạt \u0026amp; Anh Vương)","problemHtml":"\u003cp\u003e\u003cstrong\u003eCâu hỏi nguyên văn (Anh Xuân Đạt \u0026amp; Anh Vương):\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003eKể về automation/n8n tối ưu quy trình làm việc — và anh phỏng vấn nhắc thêm: \u003cem\u003e“Redis với n8n, mô tả tích hợp.”\u003c/em\u003e\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eThực tế lúc PV (26/11):\u003c/strong\u003e \u003cstrong\u003eĐã làm tốt:\u003c/strong\u003e Nói rõ xuất phát từ nỗi đau thực tế của kế toán (kiểm tra tay), quy trình phối hợp lấy edge case, và lịch chạy 8h00 sáng. \u003cstrong\u003eCần nhớ sửa:\u003c/strong\u003e Đừng quên trả lời đủ cả vế \u003cstrong\u003eRedis\u003c/strong\u003e khi được nhắc.\u003c/p\u003e","answerHtml":"\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eVế 1 — Động lực \u0026amp; Workflow \u003ccode\u003en8n\u003c/code\u003e:\u003c/strong\u003e Xuất phát từ nỗi đau kế toán phải dò tay từng file rất mất thời gian \u0026amp; dễ sót; chủ động ngồi cùng kế toán thu thập đủ edge case, dựng workflow \u003ccode\u003en8n\u003c/code\u003e tự động chạy 8h00 sáng hằng ngày để kéo dữ liệu 2 nguồn, so khớp lệch và bắn cảnh báo ngay nếu có bất thường.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eVế 2 — Vai trò của \u003ccode\u003eRedis\u003c/code\u003e khi tích hợp cùng \u003ccode\u003en8n\u003c/code\u003e (không bỏ sót):\u003c/strong\u003e\n  \u003cul\u003e\n    \u003cli\u003e\u003cstrong\u003eChống chạy chồng / chống trùng (Distributed Lock / Idempotency):\u003c/strong\u003e Lưu lock key trên Redis (\u003ccode\u003eSET key 1 NX EX ...\u003c/code\u003e) để nếu vừa chạy lịch 8h00 vừa có người bấm trigger tay thì workflow không chạy song song 2 lần gây gửi cảnh báo trùng hoặc đụng dữ liệu.\u003c/li\u003e\n    \u003cli\u003e\u003cstrong\u003eCache / Checkpoint trạng thái tạm:\u003c/strong\u003e Lưu mốc cursor lần đối soát trước hoặc danh sách ID đã cảnh báo trong ngày để tránh spam thông báo lặp đi lặp lại mỗi lần rerun.\u003c/li\u003e\n  \u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e","followupHtml":"\u003cp\u003e\u003cstrong\u003eHỏi xoáy (Nếu workflow \u003ccode\u003en8n\u003c/code\u003e bị lỗi mạng giữa chừng khi đang đối soát 1.000 dòng thì xử lý sao?):\u003c/strong\u003e Chia batch xử lý từng cụm nhỏ, đánh dấu checkpoint đã đối soát vào Redis/DB, bật Error Workflow riêng trong \u003ccode\u003en8n\u003c/code\u003e để bắn alert tức thì cho dev/kế toán biết đúng bước lỗi mà không âm thầm bỏ qua.\u003c/p\u003e"},{"id":"hmd-18","badgeCode":"HEMIDI #18","level":"Middle","color":"green","skip":false,"isHot":false,"plainTitle":"🟢 Phát huy: Chống trùng xuất SAP B1 (3 lớp), Phụ lục sửa giá kỳ đã xuất \u0026 Rate Limit","probLabel":"🎤 Nguyên văn câu hỏi \u0026 Thực tế lúc PV tại HEMIDI (14:55 → 17:17 \u0026amp; 18:46 → 19:26 · Anh Xuân Đạt \u0026amp; Anh Vương)","problemHtml":"\u003cp\u003e\u003cstrong\u003eCâu hỏi nguyên văn (Anh Xuân Đạt \u0026amp; Anh Vương):\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003eCách chống xuất trùng chứng từ sang hệ thống kế toán SAP B1, xử lý phụ lục đổi giá của kỳ đã xuất, và xử lý rate limit khi đồng bộ.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eThực tế lúc PV (26/11):\u003c/strong\u003e \u003cstrong\u003eĐã làm xuất sắc:\u003c/strong\u003e Trình bày 3 lớp chống trùng (cờ trạng thái + Redis lock + DB Unique Key), phân biệt với \u003ccode\u003eSELECT ... FOR UPDATE\u003c/code\u003e, giữ bất biến kỳ đã xuất bằng bù trừ kỳ sau, và tách lỗi dữ liệu vs \u003ccode\u003e429 Too Many Requests\u003c/code\u003e.\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eKiến trúc 3 lớp chống trùng xuất SAP B1 (giữ nguyên khung đã làm tốt):\u003c/strong\u003e\n  \u003cul\u003e\n    \u003cli\u003e\u003cstrong\u003eLớp 1 (Cờ trạng thái + Atomic DB Lock / State check):\u003c/strong\u003e Kiểm soát chuyển trạng thái hợp lệ (\u003ccode\u003ePENDING → EXPORTING → EXPORTED\u003c/code\u003e) tránh 2 request bấm cùng lúc.\u003c/li\u003e\n    \u003cli\u003e\u003cstrong\u003eLớp 2 (Distributed Lock trên Redis):\u003c/strong\u003e Dùng lệnh nguyên tử chuẩn \u003cstrong\u003e\u003ccode\u003eSET lock:sap:{id} {token} NX PX 30000\u003c/code\u003e\u003c/strong\u003e (\u003ccode\u003eNX\u003c/code\u003e chỉ set khi chưa tồn tại, \u003ccode\u003ePX\u003c/code\u003e đặt TTL tránh kẹt lock khi server crash), và \u003cstrong\u003egiải phóng lock trong block \u003ccode\u003efinally\u003c/code\u003e bằng Lua script kiểm tra đúng \u003ccode\u003e{token}\u003c/code\u003e của chính mình\u003c/strong\u003e (không xóa nhầm lock nếu task chạy quá TTL và worker khác đã lấy lock mới).\u003c/li\u003e\n    \u003cli\u003e\u003cstrong\u003eLớp 3 (Lưới an toàn cuối ở DB):\u003c/strong\u003e Ràng buộc \u003cstrong\u003e\u003ccode\u003eUNIQUE(doc_type, source_id)\u003c/code\u003e\u003c/strong\u003e / \u003ccode\u003eidempotency_key\u003c/code\u003e trong DB để chắc chắn 100% không ghi trùng chứng từ.\u003c/li\u003e\n  \u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePhụ lục sửa giá kỳ đã xuất \u0026amp; Rate Limit:\u003c/strong\u003e Giữ nguyên bất biến kỳ đã xuất sang SAP, tính phần chênh lệch thành dòng điều chỉnh/bù trừ sang kỳ chưa xuất; đồng thời tách riêng lỗi dữ liệu không hợp lệ (dừng báo sửa) khỏi lỗi \u003ccode\u003e429\u003c/code\u003e (delay \u0026amp; retry theo backoff).\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cp\u003e\u003cstrong\u003eHỏi xoáy (Tại sao không chỉ gọi \u003ccode\u003eredis.del(lockKey)\u003c/code\u003e trong \u003ccode\u003efinally\u003c/code\u003e mà phải dùng Lua script kiểm tra \u003ccode\u003etoken\u003c/code\u003e?):\u003c/strong\u003e Giả sử lock có TTL 30s nhưng Worker A bị lag tận 35s mới xong — ở giây 30 Redis tự xóa lock và Worker B đã giữ lock mới; nếu giây 35 Worker A gọi \u003ccode\u003eDEL\u003c/code\u003e thẳng không check token thì sẽ \u003cstrong\u003exóa nhầm luôn lock của Worker B\u003c/strong\u003e khiến Worker C lao vào tạo ra trùng xuất sang SAP!\u003c/p\u003e\u003cdiv style=\"margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;\"\u003e\u003cbutton type=\"button\" class=\"q-chip\" data-jump=\"app-1\"\u003e\u003cb\u003eThực chiến #01\u003c/b\u003e\u003cspan\u003eAtomic Update vs FOR UPDATE\u003c/span\u003e\u003c/button\u003e\u003cbutton type=\"button\" class=\"q-chip\" data-jump=\"app-3\"\u003e\u003cb\u003eThực chiến #03\u003c/b\u003e\u003cspan\u003eIdempotency Key \u0026 23505\u003c/span\u003e\u003c/button\u003e\u003cbutton type=\"button\" class=\"q-chip\" data-jump=\"app-16\"\u003e\u003cb\u003eThực chiến #16\u003c/b\u003e\u003cspan\u003eDistributed Rate Limiter\u003c/span\u003e\u003c/button\u003e\u003c/div\u003e"}]},{"key":"block2","title":"Block 2A (13:45 – 14:45) · P3 PostgreSQL / Prisma Thực Chiến","badge":"7 câu thực chiến (+2 SKIP Senior)","ids":["app-21","app-22","app-23","app-24","app-25","app-26","app-27","app-28","app-29"],"items":[{"id":"app-21","badgeCode":"Thực chiến #21","level":"Middle","color":"indigo","skip":false,"isHot":true,"plainTitle":"Deep Pagination: Truy vấn `SELECT * FROM orders ORDER BY created_at DESC LIMIT 20 OFFSET 500000` chạy mất 4 giây. Tại sao nó chậm và bạn tối ưu thế nào?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eNhiều người lầm tưởng \u003ccode\u003eOFFSET 500000\u003c/code\u003e sẽ \"nhảy thẳng\" tới dòng thứ 500.001. Thực tế PostgreSQL vẫn phải đọc và sắp xếp toàn bộ \u003cstrong\u003e500.020 dòng\u003c/strong\u003e, sau đó vứt bỏ 500.000 dòng đầu để lấy 20 dòng cuối. Càng lật trang sâu càng chậm theo tuyến tính \u003ccode\u003eO(N)\u003c/code\u003e. Ngoài ra, nếu có đơn hàng mới chèn vào lúc user đang bấm sang trang 2, kết quả sẽ bị \u003cstrong\u003elặp dòng hoặc nhảy cóc dòng\u003c/strong\u003e.\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eGiải pháp chuẩn — Keyset / Cursor-based Pagination:\u003c/strong\u003e\u003cp\u003eDùng giá trị của dòng cuối cùng ở trang trước làm \"con trỏ\" (\u003ccode\u003ecursor\u003c/code\u003e) thay vì số trang:\u003c/p\u003e\u003cdiv class=\"code-wrap\"\u003e\u003cdiv class=\"code-head\"\u003e\u003cspan class=\"code-lang\"\u003eSQL\u003c/span\u003e\u003cbutton type=\"button\" class=\"copy-btn\" data-copy\u003eSao chép\u003c/button\u003e\u003c/div\u003e\u003cpre\u003e\u003ccode\u003e   -- Tạo Composite Index khớp đúng thứ tự ORDER BY\n   CREATE INDEX idx_orders_created_id ON orders (created_at DESC, id DESC);\n\n   -- Trang tiếp theo (dùng cặp (created_at, id) để tránh trùng khi 2 đơn cùng mili-giây)\n   SELECT * FROM orders\n   WHERE (created_at, id) \u0026lt; ($lastCreatedAt, $lastId)\n   ORDER BY created_at DESC, id DESC\n   LIMIT 20;\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\u003cp\u003ePostgreSQL nhảy thẳng bằng B-Tree Index tới đúng vị trí con trỏ và chỉ quét đúng 20 dòng → độ phức tạp \u003ccode\u003eO(log N)\u003c/code\u003e, trang thứ 1 hay trang thứ 100.000 đều nhanh như nhau (~1–2ms) và không bị trùng dòng khi có dữ liệu mới chèn vào.\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eNếu nghiệp vụ (Admin Dashboard) BẮT BUỘC phải có nút nhảy trang \u003ccode\u003e1, 2, ... 50\u003c/code\u003e:\u003c/strong\u003e\u003cul\u003e\u003cli\u003eGiới hạn tối đa chỉ cho xem tới trang 100 (giống Google / Shopee) và buộc lọc thêm theo ngày/từ khóa.\u003c/li\u003e\u003cli\u003eTối ưu \u003cstrong\u003eDeferred Join (Late Row Lookup):\u003c/strong\u003e Chỉ chạy \u003ccode\u003eOFFSET/LIMIT\u003c/code\u003e trên cột \u003ccode\u003eid\u003c/code\u003e nhỏ gọn (Index-Only Scan), sau đó mới \u003ccode\u003eJOIN\u003c/code\u003e ngược lại bảng chính để lấy toàn bộ cột dữ liệu:\u003c/li\u003e\u003c/ul\u003e\u003cdiv class=\"code-wrap\"\u003e\u003cdiv class=\"code-head\"\u003e\u003cspan class=\"code-lang\"\u003eSQL\u003c/span\u003e\u003cbutton type=\"button\" class=\"copy-btn\" data-copy\u003eSao chép\u003c/button\u003e\u003c/div\u003e\u003cpre\u003e\u003ccode\u003e     SELECT o.* FROM orders o\n     JOIN (\n       SELECT id FROM orders ORDER BY created_at DESC LIMIT 20 OFFSET 500000\n     ) sub ON o.id = sub.id;\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\u003cul\u003e\u003cli\u003eKhông chạy \u003ccode\u003eSELECT COUNT(*)\u003c/code\u003e thật mỗi lần lật trang trên bảng 10 triệu dòng — dùng số ước lượng từ \u003ccode\u003epg_class.reltuples\u003c/code\u003e, cache count, hoặc chỉ hiện nút \u003cem\u003e\"Trang sau\"\u003c/em\u003e.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eTại sao trong Cursor Pagination phải dùng cặp \u003ccode\u003e(created_at, id)\u003c/code\u003e mà không dùng mỗi \u003ccode\u003ecreated_at\u003c/code\u003e?\u003c/em\u003e → Vì nhiều đơn hàng có thể được tạo cùng một mili-giây (\u003ccode\u003ecreated_at\u003c/code\u003e giống hệt nhau); nếu chỉ so \u003ccode\u003ecreated_at \u0026lt; $last\u003c/code\u003e bạn sẽ bỏ sót mất các đơn cùng thời điểm đó! Thêm \u003ccode\u003eid\u003c/code\u003e (unique) đóng vai trò \u003cem\u003etie-breaker\u003c/em\u003e giúp thứ tự tuyệt đối duy nhất.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-22","badgeCode":"Thực chiến #22","level":"Middle","color":"indigo","skip":false,"isHot":true,"plainTitle":"Lỗi N+1 Query trong Prisma / TypeORM / GraphQL là gì? Cách phát hiện và xử lý triệt để trên production?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eBạn chạy 1 câu query lấy 100 đơn hàng (\u003ccode\u003eSELECT * FROM orders LIMIT 100\u003c/code\u003e), sau đó trong vòng lặp \u003ccode\u003efor\u003c/code\u003e lại gọi thêm 100 câu query lẻ lấy thông tin người mua (\u003ccode\u003eSELECT * FROM users WHERE id = ?\u003c/code\u003e). Tổng cộng \u003cstrong\u003e101 round-trip\u003c/strong\u003e qua mạng tới PostgreSQL cho 1 API request — làm tăng độ trễ và cạn connection pool khi tải cao.\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eCách phát hiện chủ động:\u003c/strong\u003e\u003cul\u003e\u003cli\u003eBật query logging ở môi trường dev/staging (Prisma \u003ccode\u003e$on(\u0026#x27;query\u0026#x27;)\u003c/code\u003e) và gắn middleware đếm số lượng query trên mỗi HTTP request (cảnh báo ngay nếu 1 endpoint phát sinh \u0026gt;10–15 queries).\u003c/li\u003e\u003cli\u003eDùng APM (Datadog, OpenTelemetry, Sentry Performance) để soi waterfall query trên production.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCách xử lý triệt để:\u003c/strong\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eREST API với Prisma / ORM:\u003c/strong\u003e Dùng \u003ccode\u003einclude\u003c/code\u003e / \u003ccode\u003eselect\u003c/code\u003e gọn các trường cần thiết. Lưu ý: Prisma mặc định đôi khi tách \u003ccode\u003einclude\u003c/code\u003e thành 2 câu query (\u003ccode\u003eSELECT orders\u003c/code\u003e + \u003ccode\u003eSELECT users WHERE id IN (...)\u003c/code\u003e — tức là 1+1 = 2 query chứ không phải N+1), hoặc có thể bật \u003ccode\u003erelationLoadStrategy: \u0026#x27;join\u0026#x27;\u003c/code\u003e để chạy đúng 1 câu \u003ccode\u003eLEFT JOIN\u003c/code\u003e trên PostgreSQL.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eGraphQL / Nested Resolvers:\u003c/strong\u003e Bắt buộc dùng \u003cstrong\u003eDataLoader\u003c/strong\u003e (tạo mới theo từng request) để tự động gom toàn bộ các lời gọi \u003ccode\u003eload(userId)\u003c/code\u003e trong cùng 1 tick Event Loop thành duy nhất 1 câu \u003ccode\u003eWHERE id IN (...)\u003c/code\u003e.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eTránh bẫy ngược lại (Over-fetching / Cartesian Explosion):\u003c/strong\u003e Không \u003ccode\u003eJOIN\u003c/code\u003e bừa bãi 4–5 bảng quan hệ 1-nhiều trong cùng 1 câu SQL (vì 10 đơn × 10 items × 10 logs = 1.000 dòng nhân chéo!). Lúc đó tách thành 2–3 câu query \u003ccode\u003eWHERE id IN (...)\u003c/code\u003e lại nhanh hơn rất nhiều so với 1 câu \u003ccode\u003eJOIN\u003c/code\u003e khổng lồ.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eNếu DataLoader là Singleton dùng chung toàn app NestJS thì có nguy hiểm gì không?\u003c/em\u003e → Cực kỳ nguy hiểm! DataLoader có cache kết quả bên trong; nếu làm Singleton thì dữ liệu User A có thể lộ sang User B và dữ liệu cũ bị kẹt vĩnh viễn trong RAM gây Memory Leak. DataLoader bắt buộc phải khởi tạo mới theo từng request.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-23","badgeCode":"Thực chiến #23","level":"Senior","color":"indigo","skip":false,"isHot":true,"plainTitle":"Bảng `orders` đang có 50 triệu dòng chạy production 24/7. Bạn cần thêm cột mới, tạo index và đổi tên một cột cũ mà KHÔNG ĐƯỢC DOWNTIME — bạn thực hiện từng bước thế nào?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eChạy migration bình thường (\u003ccode\u003eCREATE INDEX\u003c/code\u003e, \u003ccode\u003eALTER TABLE ADD COLUMN ... NOT NULL\u003c/code\u003e có giá trị phức tạp, hay \u003ccode\u003eALTER TABLE RENAME COLUMN\u003c/code\u003e) sẽ xin khóa \u003ccode\u003eACCESS EXCLUSIVE LOCK\u003c/code\u003e trên PostgreSQL. Ngay cả khi lệnh đó chỉ chờ 1 query đọc đang chạy mất 30 giây, nó sẽ chặn xếp hàng toàn bộ mọi lệnh \u003ccode\u003eSELECT/INSERT/UPDATE\u003c/code\u003e đến sau → \u003cstrong\u003esập toàn bộ website\u003c/strong\u003e.\u003c/p\u003e","answerHtml":"\u003cp\u003eÁp dụng chiến lược \u003cstrong\u003eZero-Downtime Migration (Expand-and-Contract)\u003c/strong\u003e:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eTạo Index không chặn ghi:\u003c/strong\u003e Luôn dùng \u003ccode\u003eCREATE INDEX CONCURRENTLY idx_name ON orders (col);\u003c/code\u003e (chạy chậm hơn chút nhưng không khóa thao tác đọc/ghi của ứng dụng; lưu ý không chạy trong transaction block).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eThêm ràng buộc \u003ccode\u003eNOT NULL\u003c/code\u003e hoặc \u003ccode\u003eCHECK\u003c/code\u003e không khóa bảng:\u003c/strong\u003e\u003cul\u003e\u003cli\u003eBước 1: Tạo cột mới dạng \u003ccode\u003eNULLABLE\u003c/code\u003e trước (nhanh tức thì).\u003c/li\u003e\u003cli\u003eBước 2: Backfill dữ liệu cũ theo từng lô nhỏ (batch 1.000–5.000 dòng, có sleep ngắn để không làm đầy I/O và replication lag).\u003c/li\u003e\u003cli\u003eBước 3: Thêm constraint với từ khóa \u003cstrong\u003e\u003ccode\u003eNOT VALID\u003c/code\u003e\u003c/strong\u003e (không quét dữ liệu cũ, chỉ áp dụng cho dữ liệu mới nên không khóa lâu):\u003c/li\u003e\u003c/ul\u003e\u003cdiv class=\"code-wrap\"\u003e\u003cdiv class=\"code-head\"\u003e\u003cspan class=\"code-lang\"\u003eSQL\u003c/span\u003e\u003cbutton type=\"button\" class=\"copy-btn\" data-copy\u003eSao chép\u003c/button\u003e\u003c/div\u003e\u003cpre\u003e\u003ccode\u003e     ALTER TABLE orders ADD CONSTRAINT chk_status_not_null CHECK (status IS NOT NULL) NOT VALID;\n     ALTER TABLE orders VALIDATE CONSTRAINT chk_status_not_null; -- Quét nền với ShareUpdateExclusiveLock, KHÔNG chặn đọc/ghi!\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eĐổi tên hoặc xóa cột theo mô hình Expand-and-Contract (4 pha deploy):\u003c/strong\u003e\u003cul\u003e\u003cli\u003e\u003cem\u003ePha 1 (Expand):\u003c/em\u003e Thêm cột \u003ccode\u003enew_col\u003c/code\u003e (nullable).\u003c/li\u003e\u003cli\u003e\u003cem\u003ePha 2 (Dual-Write):\u003c/em\u003e Deploy code mới ghi đồng thời vào cả \u003ccode\u003eold_col\u003c/code\u003e và \u003ccode\u003enew_col\u003c/code\u003e, đọc ưu tiên \u003ccode\u003enew_col ?? old_col\u003c/code\u003e; chạy job backfill dữ liệu cũ sang \u003ccode\u003enew_col\u003c/code\u003e.\u003c/li\u003e\u003cli\u003e\u003cem\u003ePha 3 (Switch):\u003c/em\u003e Deploy code chỉ đọc và ghi \u003ccode\u003enew_col\u003c/code\u003e.\u003c/li\u003e\u003cli\u003e\u003cem\u003ePha 4 (Contract):\u003c/em\u003e Sau khi chắc chắn không còn pod bản cũ nào chạy, xóa \u003ccode\u003eold_col\u003c/code\u003e.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eLuôn đặt \u003ccode\u003elock_timeout\u003c/code\u003e ngắn (ví dụ \u003ccode\u003eSET lock_timeout = \u0026#x27;3s\u0026#x27;;\u003c/code\u003e):\u003c/strong\u003e Nếu không xin được khóa trong 3 giây thì hủy migration ngay để retry sau, tuyệt đối không đứng xếp hàng chặn traffic production.\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eTừ PostgreSQL 11 trở đi, \u003ccode\u003eALTER TABLE ADD COLUMN col TEXT NOT NULL DEFAULT \u0026#x27;abc\u0026#x27;\u003c/code\u003e có còn rewrite toàn bộ bảng 50 triệu dòng không?\u003c/em\u003e → Với hằng số tĩnh (constant default), PostgreSQL 11+ chỉ ghi vào metadata nên chạy cực nhanh (\u0026lt;10ms). Nhưng nếu \u003ccode\u003eDEFAULT\u003c/code\u003e là hàm động (như \u003ccode\u003erandom()\u003c/code\u003e hoặc \u003ccode\u003egen_random_uuid()\u003c/code\u003e tùy trường hợp) thì vẫn gây rewrite bảng — và vẫn cần \u003ccode\u003elock_timeout\u003c/code\u003e vì nó vẫn cần lấy \u003ccode\u003eACCESS EXCLUSIVE LOCK\u003c/code\u003e thoáng qua!\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-24","badgeCode":"Thực chiến #24","level":"Middle","color":"indigo","skip":false,"isHot":false,"plainTitle":"Bảng `users` dùng Soft Delete (`deleted_at`) và có ràng buộc `UNIQUE(email)`. Khi user xóa tài khoản rồi đăng ký lại bằng đúng email cũ thì bị lỗi trùng khóa. Xử lý sao cho sạch?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eNếu đặt \u003ccode\u003eUNIQUE(email)\u003c/code\u003e thông thường, bản ghi đã xóa mềm vẫn nằm trong bảng nên user không thể đăng ký lại. Nhiều người sửa bằng cách đặt \u003ccode\u003eUNIQUE(email, deleted_at)\u003c/code\u003e, nhưng trong SQL chuẩn \u003ccode\u003eNULL != NULL\u003c/code\u003e, nên 2 user \u003cstrong\u003eđang hoạt động\u003c/strong\u003e có cùng \u003ccode\u003eemail = \u0026#x27;a@b.com\u0026#x27;\u003c/code\u003e và \u003ccode\u003edeleted_at = NULL\u003c/code\u003e lại \u003cstrong\u003ekhông bị coi là trùng\u003c/strong\u003e → thủng lỗ hổng tạo trùng tài khoản!\u003c/p\u003e","answerHtml":"\u003cp\u003eCó 2 cách chuẩn mực trên PostgreSQL:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eCách khuyên dùng nhất — Partial Unique Index (Chỉ mục duy nhất có điều kiện):\u003c/strong\u003e\u003cp\u003eChỉ áp dụng ràng buộc duy nhất cho các bản ghi \u003cstrong\u003echưa bị xóa\u003c/strong\u003e:\u003c/p\u003e\u003cdiv class=\"code-wrap\"\u003e\u003cdiv class=\"code-head\"\u003e\u003cspan class=\"code-lang\"\u003eSQL\u003c/span\u003e\u003cbutton type=\"button\" class=\"copy-btn\" data-copy\u003eSao chép\u003c/button\u003e\u003c/div\u003e\u003cpre\u003e\u003ccode\u003e   CREATE UNIQUE INDEX uq_users_active_email\n   ON users (LOWER(email))\n   WHERE deleted_at IS NULL;\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\u003cul\u003e\u003cli\u003eHai tài khoản đang hoạt động (\u003ccode\u003edeleted_at IS NULL\u003c/code\u003e) tuyệt đối không thể trùng email (kể cả khác chữ hoa/thường nhờ \u003ccode\u003eLOWER(email)\u003c/code\u003e).\u003c/li\u003e\u003cli\u003eKhi tài khoản bị xóa mềm (\u003ccode\u003edeleted_at = NOW()\u003c/code\u003e), nó tự động ra khỏi phạm vi index → user hoàn toàn có thể đăng ký lại bằng email đó, và lịch sử tài khoản cũ vẫn giữ nguyên vẹn.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCách thay thế (nếu dùng MySQL cũ không có Partial Index hoặc muốn 1 dòng constraint chuẩn PG 15+):\u003c/strong\u003e\u003cul\u003e\u003cli\u003eTrên PostgreSQL 15+, có thể dùng \u003ccode\u003eUNIQUE NULLS NOT DISTINCT (email, deleted_at)\u003c/code\u003e (coi các giá trị \u003ccode\u003eNULL\u003c/code\u003e là bằng nhau — khi đó chỉ 1 dòng \u003ccode\u003edeleted_at IS NULL\u003c/code\u003e được tồn tại, còn các dòng đã xóa có timestamp khác nhau thì thoải mái).\u003c/li\u003e\u003cli\u003eHoặc khi xóa mềm, đổi email thành \u003ccode\u003edeleted_{timestamp}_{email}\u003c/code\u003e (lưu ý: cách này làm bẩn dữ liệu gốc nếu cần khôi phục tài khoản).\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003ePrisma schema có viết trực tiếp Partial Unique Index được không?\u003c/em\u003e → Prisma schema truyền thống chưa sinh trực tiếp cú pháp \u003ccode\u003eWHERE deleted_at IS NULL\u003c/code\u003e bằng \u003ccode\u003e@unique\u003c/code\u003e, nên bạn tạo migration với \u003ccode\u003e--create-only\u003c/code\u003e rồi tự thêm câu lệnh \u003ccode\u003eCREATE UNIQUE INDEX ... WHERE deleted_at IS NULL\u003c/code\u003e bằng SQL thuần trong file migration!\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-25","badgeCode":"Thực chiến #25","level":"Middle","color":"indigo","skip":false,"isHot":true,"plainTitle":"Tại sao KHÔNG BAO GIỜ được gọi HTTP API bên ngoài (Stripe, gửi email, gọi microservice khác) bên trong một `prisma.$transaction()`?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cdiv class=\"code-wrap\"\u003e\u003cdiv class=\"code-head\"\u003e\u003cspan class=\"code-lang\"\u003eTS\u003c/span\u003e\u003cbutton type=\"button\" class=\"copy-btn\" data-copy\u003eSao chép\u003c/button\u003e\u003c/div\u003e\u003cpre\u003e\u003ccode\u003eawait this.prisma.$transaction(async (tx) =\u0026gt; {\n  await tx.order.create(...);\n  await this.stripe.charges.create(...); // Mất 3–10 giây qua Internet!\n  await tx.order.update({ status: \u0026#x27;PAID\u0026#x27; });\n});\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\u003cp\u003eNhìn có vẻ tiện vì \"nếu Stripe lỗi thì tự rollback DB\", nhưng trên production đây là \u003cstrong\u003emột quả bom hẹn giờ\u003c/strong\u003e.\u003c/p\u003e","answerHtml":"\u003cp\u003eCó \u003cstrong\u003e3 thảm họa\u003c/strong\u003e xảy ra khi gọi external I/O trong DB Transaction:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eCạn kiệt Connection Pool cực nhanh:\u003c/strong\u003e Suốt 5 giây chờ Stripe phản hồi, transaction ôm chết 1 kết nối PostgreSQL mà không làm gì cả. Nếu pool của bạn có 20 kết nối và 20 người thanh toán cùng lúc, toàn bộ website (kể cả xem sản phẩm, đăng nhập) bị treo cứng \u003ccode\u003eTimeout acquiring connection\u003c/code\u003e!\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eGiữ Row Lock lâu gây nghẽn \u0026amp; Deadlock dây chuyền:\u003c/strong\u003e Mọi dòng dữ liệu vừa chạm tới trong transaction bị giữ khóa suốt 5 giây, làm mọi truy vấn khác đụng vào các dòng đó phải đứng chờ.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eKhông thực sự đảm bảo tính nguyên tử (False Atomicity):\u003c/strong\u003e Nếu Stripe trừ tiền thành công xong mạng rớt ngay lúc về hoặc lệnh \u003ccode\u003eCOMMIT\u003c/code\u003e PostgreSQL thất bại, database rollback nhưng \u003cstrong\u003etiền trong thẻ khách đã bị Stripe trừ thật rồi\u003c/strong\u003e — mất luôn dấu vết đơn hàng trong DB!\u003c/li\u003e\n\u003c/ol\u003e\n\u003cp\u003e\u003cstrong\u003eCách thiết kế đúng (Tách làm 2 pha + Idempotency):\u003c/strong\u003e\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cem\u003ePha 1 (Transaction ngắn \u0026lt;10ms):\u003c/em\u003e Tạo \u003ccode\u003eorder\u003c/code\u003e trạng thái \u003ccode\u003ePENDING_PAYMENT\u003c/code\u003e + sinh \u003ccode\u003eidempotency_key\u003c/code\u003e → \u003ccode\u003eCOMMIT\u003c/code\u003e và trả kết nối ngay về pool.\u003c/li\u003e\n\u003cli\u003e\u003cem\u003ePha 2 (Ngoài Transaction):\u003c/em\u003e Gọi API Stripe kèm \u003ccode\u003eidempotency_key\u003c/code\u003e.\u003c/li\u003e\n\u003cli\u003e\u003cem\u003ePha 3 (Transaction ngắn \u0026lt;10ms hoặc qua Webhook):\u003c/em\u003e Nhận kết quả/webhook, cập nhật \u003ccode\u003eorder\u003c/code\u003e sang \u003ccode\u003ePAID\u003c/code\u003e hoặc \u003ccode\u003eFAILED\u003c/code\u003e kèm đối soát định kỳ.\u003c/li\u003e\n\u003c/ul\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eVới Prisma, nếu lỡ quên không kiểm soát thời gian transaction thì cấu hình gì để chặn hậu quả?\u003c/em\u003e → Cấu hình \u003ccode\u003etimeout\u003c/code\u003e ngắn (mặc định Prisma interactive transaction là 5s), đặt \u003ccode\u003eidle_in_transaction_session_timeout\u003c/code\u003e và \u003ccode\u003estatement_timeout\u003c/code\u003e ở PostgreSQL để DB tự ngắt các transaction treo quá lâu.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-26","badgeCode":"Thực chiến #26","level":"Middle","color":"indigo","skip":false,"isHot":false,"plainTitle":"Hệ thống chạy 20 pod NestJS (hoặc Next.js Serverless) bắt đầu báo lỗi `Too many clients already` / `Timeout acquiring connection from pool` vào giờ cao điểm. Bạn xử lý thế nào?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eMỗi kết nối PostgreSQL tiêu tốn một tiến trình OS riêng (~5–10MB RAM + chi phí context switch CPU). Nếu cấu hình mặc định \u003ccode\u003econnection_limit = 20\u003c/code\u003e trên 20 pod NestJS = \u003cstrong\u003e400 kết nối đồng thời\u003c/strong\u003e, vượt ngưỡng \u003ccode\u003emax_connections\u003c/code\u003e của PostgreSQL (thường 100–200), làm giảm throughput nghiêm trọng hoặc từ chối kết nối mới. Với Next.js Serverless (Vercel/Lambda), tải đột biến mở hàng trăm function cùng lúc sẽ giết chết DB trong vài giây.\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eKhông tăng mù quáng \u003ccode\u003emax_connections\u003c/code\u003e lên 2.000:\u003c/strong\u003e Quá nhiều kết nối chạy song song khiến CPU DB chỉ lo chuyển ngữ cảnh (context switching) và tranh chấp khóa → chậm hơn cả ít kết nối. Số kết nối hoạt động tối ưu thường chỉ quanh \u003ccode\u003e(số lõi CPU × 2) + số ổ đĩa\u003c/code\u003e.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eĐặt Connection Pooler trung gian — PgBouncer (hoặc Supavisor / RDS Proxy):\u003c/strong\u003e\u003cul\u003e\u003cli\u003eChạy PgBouncer ở chế độ \u003cstrong\u003eTransaction Pooling\u003c/strong\u003e: hàng nghìn kết nối từ 20 pod NestJS / Serverless nối vào PgBouncer rất nhẹ, còn PgBouncer chỉ giữ đúng 30–50 kết nối thật xuống PostgreSQL và xoay vòng cấp phát theo từng transaction cực nhanh.\u003c/li\u003e\u003cli\u003e\u003cem\u003e(Lưu ý thực chiến với Prisma + PgBouncer transaction mode: phải thêm \u003ccode\u003e?pgbouncer=true\u003c/code\u003e vào \u003ccode\u003eDATABASE_URL\u003c/code\u003e để tắt prepared statements cấp session hoặc nâng lên PgBouncer 1.21+ hỗ trợ protocol-level prepared statements).\u003c/em\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eTính toán lại \u003ccode\u003econnection_limit\u003c/code\u003e mỗi pod:\u003c/strong\u003e \u003ccode\u003econnection_limit = floor(tổng_ngân_sách_kết_nối / số_pod_tối_đa)\u003c/code\u003e (thường mỗi pod Node.js chỉ cần 5–10 kết nối là chạy rất khỏe).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eKiểm tra rò rỉ kết nối \u0026amp; slow queries:\u003c/strong\u003e Cắt ngắn transaction (Câu 25), thêm index cho query chậm (vì query chậm 2s chiếm dụng kết nối lâu gấp 200 lần query 10ms!), và bật \u003ccode\u003eidle_in_transaction_session_timeout\u003c/code\u003e.\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eKhi dùng PgBouncer ở chế độ Transaction Pooling, tính năng nào của PostgreSQL sẽ bị ảnh hưởng?\u003c/em\u003e → Các tính năng gắn với vòng đời \u003cem\u003esession\u003c/em\u003e như \u003ccode\u003eSET\u003c/code\u003e (phải đổi sang \u003ccode\u003eSET LOCAL\u003c/code\u003e bên trong transaction cho RLS), \u003ccode\u003eLISTEN/NOTIFY\u003c/code\u003e, advisory lock cấp session, và temporary tables cấp session.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-27","badgeCode":"Thực chiến #27","level":"Senior","color":"indigo","skip":false,"isHot":false,"plainTitle":"Giải thích sự khác nhau thực tế giữa 3 mức Transaction Isolation trong PostgreSQL (`READ COMMITTED`, `REPEATABLE READ`, `SERIALIZABLE`) — khi nào cần nâng mức cô lập?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eNhiều dev chỉ thuộc bảng lý thuyết Dirty Read / Phantom Read nhưng không biết mặc định PostgreSQL dùng mức nào và lỗi nào thực sự xảy ra trong code hằng ngày.\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003e\u003ccode\u003eREAD COMMITTED\u003c/code\u003e (Mặc định của PostgreSQL):\u003c/strong\u003e\u003cul\u003e\u003cli\u003eKhông bao giờ đọc dữ liệu chưa commit (không có Dirty Read).\u003c/li\u003e\u003cli\u003eTuy nhiên, \u003cstrong\u003emỗi câu lệnh SQL trong cùng 1 transaction nhìn thấy một ảnh chụp (snapshot) mới nhất tại thời điểm câu lệnh đó chạy\u003c/strong\u003e.\u003c/li\u003e\u003cli\u003e\u003cem\u003eRủi ro thực tế:\u003c/em\u003e Dính \u003cstrong\u003eLost Update\u003c/strong\u003e nếu đọc lên app rồi tính toán rồi ghi lại; dính \u003cstrong\u003eNon-Repeatable Read\u003c/strong\u003e (đọc số dư ở dòng 1 là 100k, dòng 5 đọc lại trong cùng transaction bỗng thành 50k vì có người khác vừa commit xen giữa).\u003c/li\u003e\u003cli\u003e\u003cem\u003eCách dùng thực tế:\u003c/em\u003e Giữ mức mặc định này cho 95% hệ thống để đạt hiệu năng cao nhất, và xử lý tranh chấp bằng \u003cstrong\u003eAtomic Update\u003c/strong\u003e hoặc \u003cstrong\u003e\u003ccode\u003eSELECT ... FOR UPDATE\u003c/code\u003e\u003c/strong\u003e tại đúng điểm nóng.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e\u003ccode\u003eREPEATABLE READ\u003c/code\u003e (Snapshot Isolation trong PostgreSQL):\u003c/strong\u003e\u003cul\u003e\u003cli\u003eCả transaction chỉ nhìn thấy \u003cstrong\u003e1 ảnh chụp dữ liệu cố định\u003c/strong\u003e ngay lúc bắt đầu câu query đầu tiên → chống được Non-Repeatable Read, Phantom Read và Lost Update (nếu 2 transaction sửa cùng 1 dòng, PostgreSQL báo lỗi serialization failure \u003ccode\u003e40001\u003c/code\u003e cho người sau).\u003c/li\u003e\u003cli\u003e\u003cem\u003eRủi ro vẫn còn:\u003c/em\u003e Vẫn bị \u003cstrong\u003eWrite Skew\u003c/strong\u003e (2 transaction đọc điều kiện chung rồi ghi vào 2 dòng \u003cem\u003ekhác nhau\u003c/em\u003e, như bài đặt phòng họp ở Câu 9 hoặc 2 bác sĩ cùng xin nghỉ trực).\u003c/li\u003e\u003cli\u003e\u003cem\u003eKhi nào dùng:\u003c/em\u003e Xuất báo cáo tài chính nhất quán tại một thời điểm (cần các bảng khớp nhau) hoặc đối soát sổ cái.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e\u003ccode\u003eSERIALIZABLE\u003c/code\u003e (Serializable Snapshot Isolation — SSI):\u003c/strong\u003e\u003cul\u003e\u003cli\u003eMức an toàn cao nhất, đảm bảo kết quả tương đương chạy tuần tự từng giao dịch một → chặn được cả \u003cstrong\u003eWrite Skew\u003c/strong\u003e.\u003c/li\u003e\u003cli\u003e\u003cem\u003eTrade-off:\u003c/em\u003e Chi phí theo dõi xung đột cao hơn và ứng dụng \u003cstrong\u003ebắt buộc phải viết vòng lặp retry\u003c/strong\u003e khi PostgreSQL ném lỗi \u003ccode\u003e40001 (could not serialize access)\u003c/code\u003e. Chỉ dùng cho các luồng cực kỳ phức tạp không thể dùng khóa dòng hay constraint (ví dụ nghiệp vụ phân bổ ngân sách đa điều kiện).\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eMySQL InnoDB mặc định là \u003ccode\u003eREPEATABLE READ\u003c/code\u003e, còn PostgreSQL mặc định là \u003ccode\u003eREAD COMMITTED\u003c/code\u003e — có điểm khác biệt gì cần nhớ khi chuyển DB?\u003c/em\u003e → Đúng! Chuyển từ MySQL sang PostgreSQL mà code cũ dựa vào việc đọc lặp lại 2 lần trong transaction cho ra cùng kết quả sẽ gặp bất ngờ nếu không chủ động khóa hoặc nâng isolation.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-28","badgeCode":"Thực chiến #28","level":"Senior","color":"indigo","skip":true,"isHot":false,"plainTitle":"Một bảng đếm lượt xem bài viết / trạng thái ví tổng bị `UPDATE` hàng nghìn lần mỗi giây. Sau vài tuần, bảng chỉ có 10.000 dòng nhưng chiếm 20GB ổ đĩa và truy vấn cực chậm (Table Bloat). Tại sao và xử lý sao?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003ePostgreSQL hoạt động theo cơ chế \u003cstrong\u003eMVCC (Multi-Version Concurrency Control)\u003c/strong\u003e: lệnh \u003ccode\u003eUPDATE\u003c/code\u003e trong PostgreSQL \u003cstrong\u003ekhông ghi đè tại chỗ\u003c/strong\u003e mà thực chất đánh dấu phiên bản dòng cũ là \u003cem\u003edead tuple\u003c/em\u003e và \u003cstrong\u003etạo ra một bản ghi mới\u003c/strong\u003e (tương đương \u003ccode\u003eDELETE\u003c/code\u003e + \u003ccode\u003eINSERT\u003c/code\u003e). Khi bị \u003ccode\u003eUPDATE\u003c/code\u003e liên tục quá nhanh, \u003ccode\u003eAutovacuum\u003c/code\u003e dọn không kịp, bảng và toàn bộ index trên bảng phình to khủng khiếp (\u003cstrong\u003eTable \u0026amp; Index Bloat\u003c/strong\u003e).\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eChẩn đoán:\u003c/strong\u003e Kiểm tra \u003ccode\u003en_dead_tup\u003c/code\u003e trong \u003ccode\u003epg_stat_user_tables\u003c/code\u003e và dung lượng thực so với số dòng bằng \u003ccode\u003epgstattuple\u003c/code\u003e.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCách xử lý ở tầng kiến trúc (Hiệu quả nhất — tránh đập \u003ccode\u003eUPDATE\u003c/code\u003e trực tiếp liên tục vào PostgreSQL):\u003c/strong\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eVới bộ đếm lượt xem / lượt thích (chịu được trễ vài giây):\u003c/strong\u003e Gom tăng đếm trên \u003cstrong\u003eRedis (\u003ccode\u003eINCR\u003c/code\u003e)\u003c/strong\u003e, sau đó cứ mỗi 10–30 giây chạy worker \u003cstrong\u003eflush hàng loạt (batch update)\u003c/strong\u003e xuống PostgreSQL một lần duy nhất → giảm 99% số lệnh \u003ccode\u003eUPDATE\u003c/code\u003e!\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eVới dữ liệu tài chính/sự kiện:\u003c/strong\u003e Dùng bảng \u003cstrong\u003eAppend-Only\u003c/strong\u003e (\u003ccode\u003eINSERT\u003c/code\u003e sự kiện mới thay vì \u003ccode\u003eUPDATE\u003c/code\u003e 1 dòng nóng liên tục).\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCách tối ưu ngay trong PostgreSQL (nếu bắt buộc phải \u003ccode\u003eUPDATE\u003c/code\u003e nhiều):\u003c/strong\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eTận dụng HOT Update (Heap-Only Tuple):\u003c/strong\u003e Không đánh index lên cột thường xuyên thay đổi (\u003ccode\u003eview_count\u003c/code\u003e, \u003ccode\u003eupdated_at\u003c/code\u003e), và hạ \u003ccode\u003efillfactor\u003c/code\u003e của bảng xuống \u003ccode\u003e70–80\u003c/code\u003e (\u003ccode\u003eALTER TABLE posts SET (fillfactor = 80);\u003c/code\u003e) để chừa chỗ trống trong mỗi trang bộ nhớ giúp PostgreSQL cập nhật ngay trong cùng page mà không phải ghi lại tất cả index.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eTinh chỉnh \u003ccode\u003eAutovacuum\u003c/code\u003e tích cực hơn\u003c/strong\u003e riêng cho bảng nóng đó (\u003ccode\u003eautovacuum_vacuum_scale_factor = 0.01\u003c/code\u003e) để dọn dead tuple sớm.\u003c/li\u003e\u003cli\u003eKhi bảng đã lỡ phình to 20GB, dùng \u003cstrong\u003e\u003ccode\u003epg_repack\u003c/code\u003e\u003c/strong\u003e để nén gọn lại bảng mà \u003cstrong\u003ekhông gây downtime\u003c/strong\u003e (không dùng \u003ccode\u003eVACUUM FULL\u003c/code\u003e trên production vì nó khóa cứng toàn bộ bảng!).\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eSự khác nhau giữa \u003ccode\u003eVACUUM\u003c/code\u003e thường và \u003ccode\u003eVACUUM FULL\u003c/code\u003e?\u003c/em\u003e → \u003ccode\u003eVACUUM\u003c/code\u003e thường chỉ đánh dấu chỗ trống để PostgreSQL tái sử dụng cho dữ liệu mới (không trả dung lượng về hệ điều hành, không khóa đọc/ghi); \u003ccode\u003eVACUUM FULL\u003c/code\u003e viết lại toàn bộ bảng để trả dung lượng về OS nhưng giữ \u003ccode\u003eACCESS EXCLUSIVE LOCK\u003c/code\u003e gây downtime toàn bảng.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-29","badgeCode":"Thực chiến #29","level":"Senior","color":"indigo","skip":true,"isHot":false,"plainTitle":"Xây dựng hệ thống SaaS đa khách hàng (Multi-Tenancy — nhiều công ty dùng chung ứng dụng). Làm sao đảm bảo lập trình viên quên điều kiện `WHERE tenant_id = ?` không bao giờ làm rò rỉ dữ liệu giữa công ty A và công ty B?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eChỉ cần 1 API báo cáo hoặc 1 hàm trong service quên truyền \u003ccode\u003etenantId\u003c/code\u003e vào điều kiện \u003ccode\u003ewhere\u003c/code\u003e của Prisma, nhân viên công ty A sẽ nhìn thấy toàn bộ doanh thu và khách hàng của đối thủ B — thảm họa bảo mật lớn nhất của SaaS.\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eSo sánh nhanh 3 mô hình Multi-Tenancy \u0026amp; Trade-off:\u003c/strong\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eDatabase-per-Tenant:\u003c/strong\u003e Cô lập tuyệt đối, dễ backup/restore riêng, không sợ \u003cem\u003enoisy neighbor\u003c/em\u003e (1 khách hàng chạy nặng làm chậm khách khác) — nhưng tốn chi phí hạ tầng và migration hàng trăm DB cực nhọc. Phù hợp khách Enterprise lớn.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eSchema-per-Tenant (trong 1 PostgreSQL):\u003c/strong\u003e Cô lập khá tốt, rẻ hơn tách DB — nhưng vượt quá vài trăm đến vài nghìn schema sẽ làm nặng catalog và migration chậm.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eShared Table (\u003ccode\u003etenant_id\u003c/code\u003e column — phổ biến nhất cho SaaS hàng nghìn khách):\u003c/strong\u003e Rẻ, dễ scale, migration 1 lần — nhưng rủi ro rò rỉ chéo nếu chỉ kiểm soát bằng tay ở tầng code.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eKhóa chặt an toàn cho Shared Table bằng PostgreSQL Row-Level Security (RLS):\u003c/strong\u003e\u003cul\u003e\u003cli\u003eBật RLS trên mọi bảng có \u003ccode\u003etenant_id\u003c/code\u003e và gắn chính sách trực tiếp ở database:\u003c/li\u003e\u003c/ul\u003e\u003cdiv class=\"code-wrap\"\u003e\u003cdiv class=\"code-head\"\u003e\u003cspan class=\"code-lang\"\u003eSQL\u003c/span\u003e\u003cbutton type=\"button\" class=\"copy-btn\" data-copy\u003eSao chép\u003c/button\u003e\u003c/div\u003e\u003cpre\u003e\u003ccode\u003e     ALTER TABLE orders ENABLE ROW LEVEL SECURITY;\n     CREATE POLICY tenant_isolation ON orders\n       USING (tenant_id = current_setting(\u0026#x27;app.current_tenant_id\u0026#x27;, true)::uuid);\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\u003cul\u003e\u003cli\u003eTrong NestJS, trích \u003ccode\u003etenantId\u003c/code\u003e từ JWT/Subdomain lưu vào \u003ccode\u003eAsyncLocalStorage\u003c/code\u003e, rồi dùng \u003cstrong\u003ePrisma Client Extension\u003c/strong\u003e tự động mở transaction ngắn và chạy \u003ccode\u003eSET LOCAL app.current_tenant_id = \u0026#x27;...\u0026#x27;\u003c/code\u003e trước mỗi truy vấn.\u003c/li\u003e\u003cli\u003eDù lập trình viên có viết \u003ccode\u003eSELECT * FROM orders\u003c/code\u003e quên \u003ccode\u003eWHERE\u003c/code\u003e, PostgreSQL vẫn tự động chỉ trả về dữ liệu của đúng tenant hiện tại (nhớ dùng DB user \u003cem\u003ekhông\u003c/em\u003e có quyền \u003ccode\u003eSUPERUSER\u003c/code\u003e/\u003ccode\u003eBYPASSRLS\u003c/code\u003e).\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePhòng vệ kép:\u003c/strong\u003e Viết integration test bắt buộc kiểm tra truy cập chéo tenant và gắn \u003ccode\u003etenant_id\u003c/code\u003e đứng đầu trong các Composite Index \u003ccode\u003e(tenant_id, created_at)\u003c/code\u003e để truy vấn nhanh.\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eTại sao phải dùng \u003ccode\u003eSET LOCAL\u003c/code\u003e chứ không dùng \u003ccode\u003eSET\u003c/code\u003e khi kết hợp Connection Pool / PgBouncer?\u003c/em\u003e → Vì \u003ccode\u003eSET\u003c/code\u003e tồn tại suốt vòng đời kết nối; khi kết nối trả về pool cho request của công ty B dùng lại, biến \u003ccode\u003eapp.current_tenant_id\u003c/code\u003e của công ty A vẫn còn dính ở đó gây lộ dữ liệu ngược! \u003ccode\u003eSET LOCAL\u003c/code\u003e tự động reset sạch ngay khi kết thúc transaction.\u003c/li\u003e\n\u003c/ul\u003e"}]},{"key":"block3","title":"Block 3 (19:30 – 20:35) · P2 Caching, Redis \u0026 Chống Mất Sự Kiện","badge":"6 câu thực chiến (+3 SKIP Senior)","ids":["app-11","app-12","app-13","app-14","app-15","app-16","app-17","app-18","app-19"],"items":[{"id":"app-11","badgeCode":"Thực chiến #11","level":"Middle","color":"teal","skip":false,"isHot":true,"plainTitle":"Cache Stampede (Thundering Herd) là gì? Khi một key siêu nóng trên Redis vừa hết hạn TTL, 10.000 request cùng trượt cache lao vào DB gây sập hệ thống — bạn giải quyết thế nào?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eTrang chủ hoặc sản phẩm hot có 10.000 req/s đọc từ Redis. Đúng giây TTL hết hạn, cả 10.000 request cùng nhận \u003ccode\u003enull\u003c/code\u003e từ Redis và đồng loạt chạy truy vấn nặng xuống PostgreSQL làm CPU DB vọt 100% và chết dây chuyền.\u003c/p\u003e","answerHtml":"\u003cp\u003eTrình bày 4 chiến lược thực chiến (tùy mức độ chấp nhận dữ liệu trễ):\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eDistributed Mutex Lock (Chỉ cho 1 người đi lấy hàng):\u003c/strong\u003e\u003cp\u003eKhi cache miss, thử lấy khóa Redis \u003ccode\u003eSET lock:key 1 NX PX 3000\u003c/code\u003e. Chỉ 1 request lấy được lock mới xuống DB query rồi nạp lại cache; các request khác ngủ ngắn (50–100ms) rồi đọc lại cache (kết hợp \u003cstrong\u003eSingleflight\u003c/strong\u003e trong cùng process Node.js để gom các request nội bộ trước khi hỏi Redis).\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eStale-While-Revalidate (Khuyên dùng cho trải nghiệm mượt nhất):\u003c/strong\u003e\u003cp\u003eLưu kèm mốc \u003ccode\u003elogical_expire\u003c/code\u003e ngắn hơn TTL thật trên Redis. Khi quá \u003ccode\u003elogical_expire\u003c/code\u003e, vẫn trả ngay dữ liệu cũ (stale) cho 9.999 người dùng với độ trễ \u0026lt;2ms, đồng thời kích hoạt duy nhất 1 tiến trình nền đi cập nhật cache mới.\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eProbabilistic Early Expiration (XFetch / Làm mới sớm theo xác suất):\u003c/strong\u003e\u003cp\u003eKhi key sắp hết hạn (ví dụ còn 10% TTL), request đọc có xác suất tăng dần sẽ chủ động làm mới cache trước khi nó thực sự biến mất.\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eBackground Pre-warming (Với trang chủ / Flash Sale):\u003c/strong\u003e\u003cp\u003eKhông để hết hạn tự nhiên — dùng worker định kỳ cứ 30 giây tự ghi đè dữ liệu mới lên Redis với TTL dài hơn (ví dụ 5 phút).\u003c/p\u003e\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eNếu request đang giữ Mutex Lock bị crash trước khi nạp cache xong thì 9.999 request kia có treo mãi không?\u003c/em\u003e → Không, vì lock bắt buộc phải có TTL ngắn (ví dụ 3 giây) và các request chờ phải có giới hạn số lần retry + timeout fallback.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-12","badgeCode":"Thực chiến #12","level":"Middle","color":"teal","skip":false,"isHot":false,"plainTitle":"Cache Penetration là gì? Kẻ xấu gửi hàng chục nghìn request với ID không tồn tại (`product_id = -999999`) xuyên thẳng qua Redis đập vào DB — xử lý sao?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eVì ID không tồn tại trong DB nên kết quả không được lưu vào Redis → mọi request độc hại đều là cache miss và đánh thẳng xuống PostgreSQL, biến API công khai thành công cụ DDoS chính database của bạn.\u003c/p\u003e","answerHtml":"\u003cp\u003eKết hợp phòng thủ theo lớp:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eValidate chặt ngay ở tầng API/Pipe:\u003c/strong\u003e Từ chối ngay lập tức các ID sai định dạng (số âm, không đúng format UUID/ULID) trước khi đụng tới Redis hay DB.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eNull-Object Caching (Cache giá trị rỗng):\u003c/strong\u003e\u003cp\u003eNếu DB không tìm thấy \u003ccode\u003eproduct_id = 999999\u003c/code\u003e, lưu chính giá trị đánh dấu \u003ccode\u003e\u0026quot;__NULL__\u0026quot;\u003c/code\u003e vào Redis với \u003cstrong\u003eTTL ngắn\u003c/strong\u003e (30–60 giây). Các request lặp lại cùng ID rác đó sẽ bị chặn ngay tại Redis. \u003cem\u003e(Lưu ý: TTL phải ngắn để nếu sau này ID đó thật sự được tạo thì không bị kẹt 404 lâu, hoặc xóa key đó khi tạo mới).\u003c/em\u003e\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eBloom Filter (Cho hệ thống quy mô lớn chống tấn công random ID vô hạn):\u003c/strong\u003e\u003cp\u003eNếu kẻ tấn công sinh mỗi request 1 UUID ngẫu nhiên khác nhau, Null Caching sẽ làm tràn RAM Redis. Khi đó đặt một \u003cstrong\u003eBloom Filter\u003c/strong\u003e (cấu trúc dữ liệu bit cực nhẹ, Redis Stack hỗ trợ sẵn \u003ccode\u003eBF.EXISTS\u003c/code\u003e) chứa tập hợp mọi ID hợp lệ: nếu Bloom Filter nói \u003cem\u003e\"KHÔNG tồn tại\"\u003c/em\u003e thì chắc chắn 100% không có trong DB → trả \u003ccode\u003e404\u003c/code\u003e ngay không cần query DB.\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eRate Limiting theo IP/Subnet\u003c/strong\u003e để chặn nguồn quét tự động.\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eBloom Filter có nhược điểm gì?\u003c/em\u003e → Có tỷ lệ \u003cstrong\u003eFalse Positive\u003c/strong\u003e nhỏ (nói \"có\" dù thực tế không có → chỉ lọt vài % xuống DB, hoàn toàn chấp nhận được) và Bloom Filter chuẩn không xóa phần tử được (nếu cần xóa phải dùng Counting Bloom Filter / Cuckoo Filter hoặc rebuild định kỳ).\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-13","badgeCode":"Thực chiến #13","level":"Middle","color":"teal","skip":false,"isHot":false,"plainTitle":"Cache Avalanche (Tuyết lở hết hạn hàng loạt) xảy ra khi nào và phòng tránh ra sao?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eXảy ra theo 2 kịch bản: (1) Hàng chục nghìn key được khởi tạo cùng thời điểm (ví dụ khi vừa restart hệ thống hoặc chạy batch import lúc 0h) với cùng một TTL \u003ccode\u003e3600s\u003c/code\u003e → đúng 1h sáng toàn bộ hết hạn đồng loạt; hoặc (2) Cả cụm Redis bị sập khiến 100% traffic dội thẳng vào DB.\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eChống hết hạn đồng loạt bằng TTL Jitter (Nhiễu ngẫu nhiên):\u003c/strong\u003e\u003cp\u003eKhông bao giờ đặt TTL cứng giống hệt nhau. Luôn cộng thêm khoảng ngẫu nhiên:\u003c/p\u003e\u003cp\u003e\u003ccode\u003ettl = baseTtl + random(0, baseTtl * 0.2)\u003c/code\u003e (ví dụ 3600s + ngẫu nhiên 0–600s) để thời điểm hết hạn rải đều theo thời gian.\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eChống sập toàn bộ cụm Redis:\u003c/strong\u003e\u003cul\u003e\u003cli\u003eChạy Redis ở chế độ High Availability (\u003cstrong\u003eRedis Sentinel\u003c/strong\u003e hoặc \u003cstrong\u003eRedis Cluster\u003c/strong\u003e có replica tự failover).\u003c/li\u003e\u003cli\u003eBổ sung \u003cstrong\u003eL1 Local In-Memory LRU Cache\u003c/strong\u003e (dung lượng nhỏ, TTL ngắn vài giây) trên từng pod NestJS để đỡ tải cho các dữ liệu cấu hình/hot.\u003c/li\u003e\u003cli\u003eĐặt \u003cstrong\u003eCircuit Breaker + Rate Limit\u003c/strong\u003e bảo vệ PostgreSQL: khi Redis chết, chấp nhận từ chối bớt traffic không thiết yếu (load shedding / trả lỗi 503 có kiểm soát) thay vì để DB sập theo làm mất luôn chức năng đặt hàng/thanh toán.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eNếu Redis chỉ dùng làm cache, khi Redis chết nên fail-open (đi thẳng xuống DB) hay fail-closed (trả lỗi)?\u003c/em\u003e → Tùy tải: với endpoint nhẹ thì fail-open có giới hạn đồng thời (bulkhead/semaphore); với endpoint tải cực lớn (trang chủ, tìm kiếm) phải kết hợp L1 cache + load shedding chứ không thể thả 100% traffic xuống DB.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-14","badgeCode":"Thực chiến #14","level":"Middle","color":"teal","skip":false,"isHot":true,"plainTitle":"Đồng bộ dữ liệu giữa PostgreSQL và Redis: Khi cập nhật sản phẩm, nên \"Update Cache\" hay \"Delete Cache\"? Và nên xóa cache TRƯỚC hay SAU khi update DB?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eGhi đồng thời 2 hệ thống lưu trữ khác nhau (PostgreSQL + Redis) không thể nằm trong cùng 1 ACID transaction, rất dễ sinh ra dữ liệu rác tồn tại dài hạn trên Redis.\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eNên chọn Delete Cache (Cache-Aside / Lazy Loading) thay vì Update Cache:\u003c/strong\u003e\u003cul\u003e\u003cli\u003e\u003cem\u003eLý do 1 (Tránh lãng phí):\u003c/em\u003e Nhiều bản ghi bị sửa 10 lần nhưng không ai đọc → update cache cả 10 lần rất phí công tính toán (đặc biệt nếu cache lưu object ghép từ nhiều bảng).\u003c/li\u003e\u003cli\u003e\u003cem\u003eLý do 2 (Tránh race condition ghi đè):\u003c/em\u003e Nếu Request A sửa giá thành 100k, Request B sửa thành 200k; DB chạy A rồi B (DB = 200k), nhưng do mạng trễ Redis chạy B trước rồi A sau → Redis kẹt ở giá sai 100k.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eNên Update DB TRƯỚC → Delete Cache SAU:\u003c/strong\u003e\u003cul\u003e\u003cli\u003e\u003cem\u003eNếu Delete Cache trước:\u003c/em\u003e Request A xóa cache → Request B đọc thấy miss liền lấy giá cũ từ DB nạp lại vào cache → Request A mới commit giá mới vào DB → cache bị kẹt giá cũ rất dễ xảy ra!\u003c/li\u003e\u003cli\u003e\u003cem\u003eNếu Update DB trước, Delete Cache sau:\u003c/em\u003e Xác suất lệch dữ liệu cực nhỏ (chỉ xảy ra khi 1 lệnh đọc bị cache miss chạy \u003cem\u003echậm hơn\u003c/em\u003e cả 1 lệnh ghi DB + xóa cache).\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eLưới an toàn bắt buộc:\u003c/strong\u003e\u003cul\u003e\u003cli\u003eMọi cache key \u003cstrong\u003ebắt buộc phải có TTL\u003c/strong\u003e (không bao giờ để TTL vô hạn) để đảm bảo tính nhất quán cuối cùng (eventual consistency).\u003c/li\u003e\u003cli\u003eNếu cần độ tin cậy rất cao (sợ bước Delete Redis bị rớt mạng): đẩy lệnh xóa cache qua \u003cstrong\u003eTransactional Outbox / CDC (Debezium đọc WAL của PostgreSQL)\u003c/strong\u003e để tự động retry xóa cache cho tới khi thành công.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eNếu có Read Replica của PostgreSQL bị trễ đồng bộ (replication lag 500ms) thì sao?\u003c/em\u003e → Sau khi update Primary và xóa cache, một request đọc tiếp theo có thể đọc từ Replica chưa kịp cập nhật rồi nạp dữ liệu cũ lên Redis. Khắc phục bằng \u003cstrong\u003eDelayed Double Delete\u003c/strong\u003e (xóa cache thêm 1 lần nữa sau 1–2 giây) hoặc route request đọc cache miss về Primary.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-15","badgeCode":"Thực chiến #15","level":"Senior","color":"teal","skip":true,"isHot":false,"plainTitle":"Hot Key trên Redis Cluster là gì? Một bài đăng của người nổi tiếng tạo 80% lưu lượng đọc dồn vào đúng 1 shard Redis làm node đó chạm 100% CPU — xử lý thế nào?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eRedis Cluster phân tán dữ liệu dựa trên \u003ccode\u003eCRC16(key) % 16384\u003c/code\u003e. Toàn bộ request của một key siêu nóng (ví dụ chi tiết sản phẩm iPhone mở bán) đều đánh vào duy nhất 1 shard Redis, làm nghẽn CPU đơn luồng và băng thông mạng của node đó trong khi 9 node còn lại ngồi chơi.\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003ePhát hiện Hot Key:\u003c/strong\u003e Dùng \u003ccode\u003eredis-cli --hotkeys\u003c/code\u003e (khi dùng chính sách LFU), giám sát CPU/network từng shard hoặc đếm cục bộ ở tầng ứng dụng.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eGiải pháp 1 — Tầng đệm L1 Local In-Memory Cache (Hiệu quả nhất \u0026amp; đơn giản nhất):\u003c/strong\u003e\u003cul\u003e\u003cli\u003eLưu tạm hot key ngay trong RAM của từng pod NestJS bằng \u003cstrong\u003eLRU Cache\u003c/strong\u003e (ví dụ \u003ccode\u003elru-cache\u003c/code\u003e giới hạn dung lượng 50MB) với \u003cstrong\u003eTTL rất ngắn (2–5 giây)\u003c/strong\u003e.\u003c/li\u003e\u003cli\u003e10 pod NestJS sẽ tự hấp thụ 99% lưu lượng đọc của hot key mà chỉ gọi lên Redis vài lần mỗi giây.\u003c/li\u003e\u003cli\u003e\u003cem\u003eTrade-off:\u003c/em\u003e Dữ liệu có thể trễ 2–5 giây giữa các pod → phù hợp cho thông tin sản phẩm, bài viết, không dùng cho số dư ví.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eGiải pháp 2 — Key Salting / Replication (Tán tải ra nhiều shard):\u003c/strong\u003e\u003cul\u003e\u003cli\u003eNhân bản hot key thành N bản sao gắn hậu tố (\u003ccode\u003ehot:post:123:0\u003c/code\u003e đến \u003ccode\u003ehot:post:123:9\u003c/code\u003e) để Redis Cluster phân bổ đều ra nhiều shard khác nhau. Khi đọc, ứng dụng chọn ngẫu nhiên 1 hậu tố \u003ccode\u003e0..9\u003c/code\u003e.\u003c/li\u003e\u003cli\u003e\u003cem\u003eTrade-off:\u003c/em\u003e Khi cập nhật phải xóa/cập nhật cả N bản sao.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eGiải pháp 3 — Read Replicas:\u003c/strong\u003e Đọc hot key từ nhiều Redis Replica nếu hệ thống chịu được chút trễ đồng bộ.\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eNếu key nóng đó là bộ đếm tồn kho (ghi rất nhiều, không chỉ đọc) thì L1 cache đâu dùng được?\u003c/em\u003e → Đúng! Lúc đó dùng \u003cstrong\u003eSharded Inventory (Chia giỏ tồn kho)\u003c/strong\u003e: chia 1.000 sản phẩm thành 10 key \u003ccode\u003estock:sku:0..9\u003c/code\u003e (mỗi key 100 cái) phân tán trên nhiều shard Redis; request đến random vào 1 bucket, bucket nào hết thì nhảy sang bucket kế tiếp.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-16","badgeCode":"Thực chiến #16","level":"Middle","color":"teal","skip":false,"isHot":true,"plainTitle":"Thiết kế Distributed Rate Limiter cho hệ thống chạy 10 instance NestJS sau Load Balancer. Tại sao dùng `@nestjs/throttler` mặc định bị lỗi và thuật toán nào tốt nhất?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eMặc định \u003ccode\u003e@nestjs/throttler\u003c/code\u003e lưu bộ đếm trong RAM của từng tiến trình Node.js. Nếu bạn đặt giới hạn 100 req/phút mà chạy 10 pod sau Load Balancer, mỗi user thực tế bắn được tới \u003cstrong\u003e1.000 req/phút\u003c/strong\u003e (mỗi pod đếm riêng 100).\u003c/p\u003e","answerHtml":"\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eĐưa trạng thái đếm ra Redis tập trung\u003c/strong\u003e (dùng Redis storage cho throttler hoặc middleware riêng tại API Gateway / Nginx / Cloudflare).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eChọn thuật toán phù hợp \u0026amp; hiểu bẫy của từng loại:\u003c/strong\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eFixed Window Counter\u003c/strong\u003e (\u003ccode\u003eINCR key\u003c/code\u003e + \u003ccode\u003eEXPIRE 60s\u003c/code\u003e): Rất nhẹ RAM, nhưng dính \u003cstrong\u003elỗi dồn lưu lượng ranh giới\u003c/strong\u003e (user bắn 100 req ở giây 0:59 và 100 req nữa ở giây 1:01 → thực tế 200 req trong 2 giây).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eToken Bucket (Khuyên dùng cho API thực tế):\u003c/strong\u003e Cho phép lưu lượng đột biến ngắn hợp lệ (burst) nhưng kiểm soát chặt tốc độ trung bình dài hạn; chỉ cần lưu 2 số (\u003ccode\u003etokens_remaining\u003c/code\u003e, \u003ccode\u003elast_refill_time\u003c/code\u003e) trên Redis → cực tiết kiệm RAM.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eSliding Window Counter:\u003c/strong\u003e Lấy trung bình có trọng số giữa cửa sổ hiện tại và cửa sổ trước → mượt hơn Fixed Window mà tốn ít RAM hơn nhiều so với Sliding Window Log (lưu toàn bộ timestamp trong Redis Sorted Set).\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eĐảm bảo tính nguyên tử bằng Redis Lua Script:\u003c/strong\u003e\u003cp\u003eTuyệt đối không \u003ccode\u003eGET\u003c/code\u003e về NestJS rồi kiểm tra rồi mới \u003ccode\u003eINCR\u003c/code\u003e (sẽ bị race condition vượt limit). Toàn bộ logic tính token / tăng counter / gắn TTL phải chạy gọn trong \u003cstrong\u003e1 Lua Script\u003c/strong\u003e trên Redis.\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eTrả chuẩn HTTP \u0026amp; chiến lược phân tầng:\u003c/strong\u003e Trả \u003ccode\u003e429 Too Many Requests\u003c/code\u003e kèm header \u003ccode\u003eRetry-After\u003c/code\u003e, \u003ccode\u003eX-RateLimit-Remaining\u003c/code\u003e; áp dụng giới hạn kết hợp theo \u003ccode\u003euser_id\u003c/code\u003e, API key và IP (riêng endpoint login/OTP giới hạn cực chặt).\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eNếu Redis của Rate Limiter bị chết thì hệ thống nên cho request đi qua (Fail-Open) hay chặn hết (Fail-Closed)?\u003c/em\u003e → Với API kinh doanh thông thường (xem hàng, đặt hàng) nên \u003cstrong\u003eFail-Open\u003c/strong\u003e kèm cảnh báo khẩn và fallback sang local in-memory limit mềm để không tự giết doanh thu; với endpoint nhạy cảm (OTP, reset password, chuyển tiền) cân nhắc \u003cstrong\u003eFail-Closed\u003c/strong\u003e hoặc giảm ngưỡng chặt hơn.\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-17","badgeCode":"Thực chiến #17","level":"Senior","color":"teal","skip":false,"isHot":true,"plainTitle":"Bài toán Dual-Write: Đơn hàng đã `COMMIT` vào PostgreSQL thành công, nhưng ngay dòng code kế tiếp đẩy sự kiện sang BullMQ/Kafka bị crash tiến trình → mất sự kiện gửi mail / trừ kho. Giải quyết triệt để thế nào?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cdiv class=\"code-wrap\"\u003e\u003cdiv class=\"code-head\"\u003e\u003cspan class=\"code-lang\"\u003eTS\u003c/span\u003e\u003cbutton type=\"button\" class=\"copy-btn\" data-copy\u003eSao chép\u003c/button\u003e\u003c/div\u003e\u003cpre\u003e\u003ccode\u003eawait this.prisma.order.create({ data }); // Thành công!\nawait this.orderQueue.add(\u0026#x27;order.created\u0026#x27;, ...); // Server chết điện / Redis đứt mạng ngay dòng này!\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\u003cp\u003eBạn không thể gộp PostgreSQL và Kafka/Redis vào chung 1 transaction. Nếu đẩy queue trước rồi mới ghi DB, thì lúc DB rollback lại sinh ra \u003cstrong\u003esự kiện ma (phantom event)\u003c/strong\u003e!\u003c/p\u003e","answerHtml":"\u003cp\u003eÁp dụng \u003cstrong\u003eTransactional Outbox Pattern\u003c/strong\u003e:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eGhi chung vào 1 Database Transaction ACID:\u003c/strong\u003e\u003cp\u003eTạo bảng \u003ccode\u003eoutbox_events(id, aggregate_id, event_type, payload, status, created_at)\u003c/code\u003e nằm ngay trong chính database PostgreSQL đó. Khi tạo đơn hàng, chạy trong cùng \u003ccode\u003eprisma.$transaction()\u003c/code\u003e:\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003ccode\u003eINSERT INTO orders ...\u003c/code\u003e\u003c/li\u003e\u003cli\u003e\u003ccode\u003eINSERT INTO outbox_events (event_type = \u0026#x27;order.created\u0026#x27;, payload = ...)\u003c/code\u003e\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e→ Hoặc cả hai cùng thành công, hoặc cả hai cùng rollback — \u003cstrong\u003ekhông bao giờ mất sự kiện, không bao giờ có sự kiện ma\u003c/strong\u003e.\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eĐẩy sự kiện ra Queue/Kafka bằng Relay (2 cách):\u003c/strong\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eCách đơn giản (Polling Publisher):\u003c/strong\u003e Một background worker cứ mỗi 500ms–1s chạy:\u003c/li\u003e\u003c/ul\u003e\u003cdiv class=\"code-wrap\"\u003e\u003cdiv class=\"code-head\"\u003e\u003cspan class=\"code-lang\"\u003eSQL\u003c/span\u003e\u003cbutton type=\"button\" class=\"copy-btn\" data-copy\u003eSao chép\u003c/button\u003e\u003c/div\u003e\u003cpre\u003e\u003ccode\u003e     SELECT * FROM outbox_events WHERE status = \u0026#x27;PENDING\u0026#x27;\n     ORDER BY created_at ASC LIMIT 50\n     FOR UPDATE SKIP LOCKED;\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\u003cp\u003eĐẩy từng sự kiện sang BullMQ/Kafka rồi đánh dấu \u003ccode\u003ePROCESSED\u003c/code\u003e. (\u003ccode\u003eSKIP LOCKED\u003c/code\u003e giúp nhiều worker chạy song song mà không tranh nhau cùng 1 dòng).\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eCách quy mô lớn (CDC — Change Data Capture):\u003c/strong\u003e Dùng \u003cstrong\u003eDebezium\u003c/strong\u003e đọc thẳng luồng PostgreSQL WAL để đẩy \u003ccode\u003eoutbox_events\u003c/code\u003e sang Kafka với độ trễ mili-giây và không tốn tải polling lên DB.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eBắt buộc có Idempotent Consumer ở đầu nhận:\u003c/strong\u003e\u003cp\u003eVì Relay có thể đẩy xong sang Kafka rồi mới sập trước khi kịp cập nhật \u003ccode\u003ePROCESSED\u003c/code\u003e → sự kiện có thể bị gửi 2 lần (\u003cem\u003eat-least-once\u003c/em\u003e). Bên consumer phải lưu \u003ccode\u003eevent_id\u003c/code\u003e đã xử lý để chống xử lý trùng.\u003c/p\u003e\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eBảng \u003ccode\u003eoutbox_events\u003c/code\u003e phình to hàng triệu dòng sau vài tháng thì sao?\u003c/em\u003e → Partition bảng theo ngày/tuần để \u003ccode\u003eDROP PARTITION\u003c/code\u003e nhanh gọn hoặc chạy job dọn các bản ghi \u003ccode\u003ePROCESSED\u003c/code\u003e cũ hơn 7–30 ngày (hoặc dùng Debezium xóa ngay sau khi đã vào Kafka).\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-18","badgeCode":"Thực chiến #18","level":"Senior","color":"teal","skip":true,"isHot":false,"plainTitle":"Retry Storm \u0026 Cascading Failure là gì? Một dịch vụ đối tác bị chậm khiến hệ thống của bạn tự retry liên tục rồi sập dây chuyền toàn bộ API — phòng thủ thế nào?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eDịch vụ thanh toán/SMS đối tác bị chậm từ 100ms lên 15 giây. Nếu 100% request của bạn không có timeout chặt và tự động retry ngay lập tức 3 lần, lưu lượng đánh sang đối tác tăng gấp \u003cstrong\u003e4 lần\u003c/strong\u003e đúng lúc nó đang hấp hối, đồng thời toàn bộ worker/connection của chính hệ thống bạn bị nghẽn cứng chờ đợi → sập dây chuyền (Cascading Failure).\u003c/p\u003e","answerHtml":"\u003cp\u003eXây dựng 5 lớp phòng vệ chuẩn Resilience:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eTimeout chặt ở mọi lời gọi ngoài:\u003c/strong\u003e Không bao giờ để mặc định vô hạn. Đặt \u003ccode\u003econnectTimeout\u003c/code\u003e và \u003ccode\u003erequestTimeout\u003c/code\u003e rõ ràng (ví dụ 2–3 giây), và timeout tầng trong phải nhỏ hơn timeout tầng ngoài.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eExponential Backoff + Full Jitter:\u003c/strong\u003e\u003cp\u003eKhi retry, thời gian chờ tăng theo hàm mũ (1s → 2s → 4s) và \u003cstrong\u003ebắt buộc cộng nhiễu ngẫu nhiên (Jitter)\u003c/strong\u003e để tránh hàng nghìn client cùng thức dậy retry đúng một giây. Chỉ retry lỗi tạm thời (\u003ccode\u003e502/503/504/429\u003c/code\u003e/timeout), \u003cstrong\u003etuyệt đối không retry lỗi \u003ccode\u003e400/401/403/422\u003c/code\u003e\u003c/strong\u003e.\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCircuit Breaker (Cầu dao tự ngắt):\u003c/strong\u003e\u003cp\u003eNếu tỷ lệ lỗi gọi sang đối tác vượt ngưỡng (ví dụ \u0026gt;50% trong 30 giây), chuyển mạch sang trạng thái \u003ccode\u003eOPEN\u003c/code\u003e → trả lỗi/fallback \u003cstrong\u003engay lập tức trong 1ms\u003c/strong\u003e suốt 30 giây thay vì đứng chờ timeout; sau đó mở \u003ccode\u003eHALF-OPEN\u003c/code\u003e thả vài request thăm dò xem đối tác hồi phục chưa.\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eBulkhead Isolation (Vách ngăn khoang tàu):\u003c/strong\u003e\u003cp\u003eTách riêng connection pool và worker queue cho từng dịch vụ đối tác. Dịch vụ gửi SMS bị treo không được phép chiếm hết tài nguyên của luồng đặt hàng.\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eRetry Budget:\u003c/strong\u003e Giới hạn tổng lượng retry tối đa không vượt quá 10–20% tổng lưu lượng hiện tại.\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003ePhía client (React/Mobile) cũng retry và phía backend cũng retry — hậu quả là gì?\u003c/em\u003e → \u003cstrong\u003eRetry Amplification\u003c/strong\u003e (hệ số nhân): 3 lớp đều retry 3 lần sẽ biến 1 lỗi thành \u003cstrong\u003e3 × 3 × 3 = 27\u003c/strong\u003e lần gọi! Quy tắc vàng: chỉ nên đặt retry ở \u003cstrong\u003emột tầng duy nhất\u003c/strong\u003e (thường là tầng gần gốc lỗi hoặc tầng biên có kiểm soát).\u003c/li\u003e\n\u003c/ul\u003e"},{"id":"app-19","badgeCode":"Thực chiến #19","level":"Senior","color":"teal","skip":true,"isHot":false,"plainTitle":"Trong kiến trúc Microservices, quy trình đặt hàng chạm 3 service có DB riêng (Order → Payment → Inventory). Nếu Payment trừ tiền xong nhưng Inventory báo hết hàng thì rollback thế nào?","probLabel":"Vấn đề thực tế","problemHtml":"\u003cp\u003eKhi tách database theo từng service, không còn ACID transaction xuyên dịch vụ. Dùng giao thức khóa 2 pha (\u003cstrong\u003e2PC / Distributed Transaction\u003c/strong\u003e) sẽ giữ lock dài qua mạng, chậm và dễ kẹt toàn cụm khi 1 node sập.\u003c/p\u003e","answerHtml":"\u003cp\u003eÁp dụng \u003cstrong\u003eSaga Pattern\u003c/strong\u003e (chuỗi các local transaction kèm giao dịch bù trừ \u003cstrong\u003eCompensating Transactions\u003c/strong\u003e):\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eThiết kế luồng tiến \u0026amp; luồng bù trừ:\u003c/strong\u003e\u003cul\u003e\u003cli\u003eBước 1: Order Service tạo đơn trạng thái \u003ccode\u003ePENDING\u003c/code\u003e.\u003c/li\u003e\u003cli\u003eBước 2: Inventory Service giữ hàng (\u003ccode\u003eRESERVE_INVENTORY\u003c/code\u003e) — \u003cem\u003eBù trừ:\u003c/em\u003e nhả hàng (\u003ccode\u003eRELEASE_INVENTORY\u003c/code\u003e).\u003c/li\u003e\u003cli\u003eBước 3: Payment Service trừ tiền (\u003ccode\u003eCHARGE_PAYMENT\u003c/code\u003e) — \u003cem\u003eBù trừ:\u003c/em\u003e hoàn tiền (\u003ccode\u003eREFUND_PAYMENT\u003c/code\u003e).\u003c/li\u003e\u003cli\u003eBước 4: Order Service chuyển \u003ccode\u003eCONFIRMED\u003c/code\u003e.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cem\u003e(Mẹo phỏng vấn ghi điểm: Thực tế nên \u003cstrong\u003egiữ kho trước rồi mới trừ tiền\u003c/strong\u003e để giảm tối đa tỷ lệ phải hoàn tiền cho khách!)\u003c/em\u003e\u003c/p\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eChọn giữa 2 kiểu điều phối Saga:\u003c/strong\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eChoreography (Phân tán qua Event):\u003c/strong\u003e Service này bắn event xong service kia tự nghe. Dễ làm khi chỉ có 2–3 bước, nhưng khi lên 6–7 bước rất khó theo dõi luồng và dễ dính vòng lặp sự kiện.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eOrchestration (Có nhạc trưởng trung tâm — khuyên dùng cho luồng đặt hàng/thanh toán):\u003c/strong\u003e Một \u003ccode\u003eOrderSagaOrchestrator\u003c/code\u003e (hoặc workflow engine như Temporal) nắm toàn bộ trạng thái máy, gọi từng bước và chủ động gọi compensating transaction khi có bước fail.\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCác nguyên tắc bắt buộc để Saga không hỏng:\u003c/strong\u003e\u003cul\u003e\u003cli\u003eKết hợp \u003cstrong\u003eTransactional Outbox\u003c/strong\u003e ở mỗi service để không rơi sự kiện.\u003c/li\u003e\u003cli\u003eMọi bước tiến và bước bù trừ đều phải \u003cstrong\u003eIdempotent\u003c/strong\u003e (chạy lại 2 lần không hoàn tiền 2 lần).\u003c/li\u003e\u003cli\u003eChấp nhận không có \u003cstrong\u003eIsolation (I)\u003c/strong\u003e giữa các bước (khách có thể thấy đơn \u003ccode\u003ePENDING\u003c/code\u003e trong vài giây — dùng trạng thái trung gian rõ ràng để khóa thao tác xung đột).\u003c/li\u003e\u003c/ul\u003e\u003c/li\u003e\n\u003c/ol\u003e","followupHtml":"\u003cul\u003e\n\u003cli\u003e\u003cem\u003eNếu bước hoàn tiền (Compensating Transaction) cũng bị lỗi mạng thì sao?\u003c/em\u003e → Các bước bù trừ thuộc nhóm \u003cstrong\u003ePivot/Retryable\u003c/strong\u003e bắt buộc phải retry vô hạn (với backoff) cho đến khi thành công, và nếu thất bại vượt ngưỡng thời gian thì đẩy sang \u003cstrong\u003eDead Letter Queue + cảnh báo đội vận hành xử lý thủ công\u003c/strong\u003e.\u003c/li\u003e\n\u003c/ul\u003e"}]}]</script>
+  <script>
+    const STORAGE_KEY = 'dat_day1_exec_20261129_v1';
+    const state = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    })();
+    if (!state.checks) state.checks = {};
+    if (!state.doneQ) state.doneQ = {};
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    // Render Question Blocks
+    const blocks = JSON.parse(document.getElementById('day1-data').textContent);
+    const container = document.getElementById('question-blocks');
+
+    function levelBadge(lv) {
+      if (lv === 'Junior') return '<span class="chip green">Junior</span>';
+      if (lv === 'Senior') return '<span class="chip red">Senior</span>';
+      return '<span class="chip amber">Middle</span>';
+    }
+
+    blocks.forEach((blk) => {
+      const sec = document.createElement('section');
+      sec.id = blk.key;
+      sec.className = 'card';
+      sec.innerHTML = `
+        <div class="q-toolbar">
+          <h2 style="margin:0;">${blk.title}</h2>
+          <span class="chip blue">${blk.badge}</span>
+        </div>
+      `;
+
+      blk.items.forEach((q) => {
+        const card = document.createElement('article');
+        card.id = 'card-' + q.id;
+        const done = Boolean(state.doneQ[q.id]);
+        card.className = `q-card is-${q.color} ${q.skip ? 'is-skip' : ''} ${done ? 'is-done' : ''}`;
+        card.dataset.skip = q.skip ? '1' : '0';
+
+        const probBlock = q.problemHtml
+          ? `<div class="q-prob"><strong>${q.probLabel || 'Bối cảnh / Vấn đề'}:</strong>${q.problemHtml}</div>`
+          : '';
+        const followBlock = q.followupHtml
+          ? `<div class="q-followup"><strong>🔥 Câu hỏi xoáy kèm theo:</strong>${q.followupHtml}</div>`
+          : '';
+
+        card.innerHTML = `
+          <div class="q-head">
+            <div>
+              <div class="q-badges">
+                <span class="q-id">${q.id}</span>
+                <span class="chip">${q.badgeCode}</span>
+                ${levelBadge(q.level)}
+                ${q.isHot ? '<span class="chip red">🔥 TỦ / ĐINH</span>' : ''}
+                ${q.skip ? '<span class="chip">⚪ SKIP · 140Q</span>' : ''}
+              </div>
+              <div class="q-title">${q.plainTitle}</div>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">
+              <input type="checkbox" class="q-done-cb" data-qid="${q.id}" ${done ? 'checked' : ''} /> Đã nói trôi chảy
+            </label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn btn-primary toggle-ans-btn">👁 Mở đáp án (sau khi nói 60s)</button>
+            <button type="button" class="btn start-60-btn">⏱ Bấm 60s nói ngay</button>
+          </div>
+          <div class="q-answer">
+            ${probBlock}
+            <div style="margin-top:8px;">${q.answerHtml}</div>
+            ${followBlock}
+          </div>
+        `;
+
+        card.querySelector('.toggle-ans-btn').addEventListener('click', (e) => {
+          const ans = card.querySelector('.q-answer');
+          const open = ans.classList.toggle('open');
+          e.currentTarget.textContent = open ? '🙈 Ẩn đáp án' : '👁 Mở đáp án (sau khi nói 60s)';
+        });
+
+        card.querySelector('.start-60-btn').addEventListener('click', () => {
+          setTimer(q.id.startsWith('hmd-') ? 90 : 60, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        card.querySelector('.q-done-cb').addEventListener('change', (e) => {
+          state.doneQ[q.id] = e.target.checked;
+          card.classList.toggle('is-done', e.target.checked);
+          saveState();
+          updateProgress();
+        });
+
+        sec.appendChild(card);
+      });
+
+      container.appendChild(sec);
+    });
+
+    // Skip filter toggle (default hides 5 SKIP Senior rows so Day 1 is cleanly 21 questions)
+    let showSkipped = Boolean(state.showSkipped);
+    const toggleSkipBtn = document.getElementById('toggleSkipBtn');
+    function applySkipVisibility() {
+      document.querySelectorAll('.q-card[data-skip="1"]').forEach((el) => {
+        el.style.display = showSkipped ? 'block' : 'none';
+      });
+      toggleSkipBtn.textContent = showSkipped ? '🙈 Ẩn 5 câu SKIP Senior (giữ 21 câu)' : '👁 Hiện thêm 5 câu SKIP Senior';
+    }
+    toggleSkipBtn.addEventListener('click', () => {
+      showSkipped = !showSkipped;
+      state.showSkipped = showSkipped;
+      saveState();
+      applySkipVisibility();
+      updateProgress();
+    });
+    applySkipVisibility();
+
+    // Slot Checkboxes
+    document.querySelectorAll('input[data-check]').forEach((cb) => {
+      const k = cb.dataset.check;
+      cb.checked = Boolean(state.checks[k]);
+      cb.closest('.check-row').classList.toggle('checked', cb.checked);
+      cb.addEventListener('change', () => {
+        state.checks[k] = cb.checked;
+        cb.closest('.check-row').classList.toggle('checked', cb.checked);
+        saveState();
+        updateProgress();
+      });
+    });
+
+    // Progress counter
+    function updateProgress() {
+      const slotCbs = Array.from(document.querySelectorAll('input[data-check]'));
+      const qCbs = Array.from(document.querySelectorAll('.q-done-cb')).filter(
+        (cb) => showSkipped || cb.closest('.q-card').dataset.skip !== '1'
+      );
+      const all = [...slotCbs, ...qCbs];
+      const done = all.filter((c) => c.checked).length;
+      document.getElementById('progressPill').textContent = `${done} / ${all.length} mục xong`;
+    }
+    updateProgress();
+
+    // Sample code blur toggle
+    const sampleContent = document.getElementById('sampleCodeContent');
+    const toggleSampleBtn = document.getElementById('toggleSampleBtn');
+    toggleSampleBtn.addEventListener('click', () => {
+      const hidden = sampleContent.classList.toggle('hidden');
+      toggleSampleBtn.textContent = hidden ? '👁 Hiện Code Mẫu (đọc 3 phút rồi Ẩn)' : '🙈 Ẩn Code Mẫu';
+    });
+
+    // Cross-question jump chips inside answer/followup HTML
+    document.addEventListener('click', (e) => {
+      const chip = e.target.closest('.q-chip[data-jump]');
+      if (!chip) return;
+      const targetId = chip.dataset.jump;
+      const targetCard = document.getElementById('card-' + targetId);
+      if (targetCard) {
+        if (targetCard.dataset.skip === '1' && !showSkipped) {
+          showSkipped = true;
+          state.showSkipped = true;
+          saveState();
+          applySkipVisibility();
+          updateProgress();
+        }
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetCard.classList.add('jump-flash');
+        setTimeout(() => targetCard.classList.remove('jump-flash'), 1600);
+      } else {
+        window.open('./phong-on-phong-van-fullstack-260-cau.html', '_blank');
+      }
+    });
+
+    // Copy buttons (both inside commands and inside code-wrap blocks)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cmd-copy, .copy-btn');
+      if (!btn) return;
+      let text = '';
+      if (btn.classList.contains('cmd-copy')) {
+        const clone = btn.parentElement.cloneNode(true);
+        clone.querySelectorAll('.cmd-copy').forEach((b) => b.remove());
+        text = clone.textContent.trim();
+      } else {
+        const pre = btn.closest('.code-wrap')?.querySelector('pre');
+        text = pre ? pre.textContent.trim() : '';
+      }
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = '✓ Đã chép';
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      });
+    });
+
+    // Speech Timer
+    let remaining = 90;
+    let timerId = null;
+    const readout = document.getElementById('timerReadout');
+    const startBtn = document.getElementById('timerStartBtn');
+    function renderTimer() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const s = String(remaining % 60).padStart(2, '0');
+      readout.textContent = `${m}:${s}`;
+      readout.classList.toggle('done', remaining === 0);
+    }
+    function stopTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      startBtn.textContent = '▶ Bắt đầu';
+    }
+    function setTimer(sec, autostart = false) {
+      stopTimer();
+      remaining = sec;
+      renderTimer();
+      if (autostart) toggleTimer();
+    }
+    function toggleTimer() {
+      if (timerId) { stopTimer(); return; }
+      if (remaining <= 0) remaining = 90;
+      startBtn.textContent = '⏸ Tạm dừng';
+      timerId = setInterval(() => {
+        remaining = Math.max(0, remaining - 1);
+        renderTimer();
+        if (remaining === 0) stopTimer();
+      }, 1000);
+    }
+    document.querySelectorAll('[data-sec]').forEach((b) => {
+      b.addEventListener('click', () => setTimer(Number(b.dataset.sec), false));
+    });
+    startBtn.addEventListener('click', toggleTimer);
+    document.getElementById('timerResetBtn').addEventListener('click', () => setTimer(90, false));
+    renderTimer();
+
+    // Notes
+    const notesEl = document.getElementById('day1Notes');
+    notesEl.value = state.notes || '';
+    notesEl.addEventListener('input', () => {
+      state.notes = notesEl.value;
+      saveState();
+    });
+
+    // Theme
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+    }
+    applyTheme(state.theme || 'light');
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      state.theme = next;
+      saveState();
+      applyTheme(next);
+    });
+  </script>
+</body>
+</html>

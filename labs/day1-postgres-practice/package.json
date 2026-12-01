@@ -1,0 +1,13 @@
+{
+  "name": "day1-postgres-practice",
+  "private": true,
+  "type": "module",
+  "description": "Day 1 Block 2A labs (câu 21-26) trên schema day1_lab. Cần PG_URL như các bài trước.",
+  "scripts": {
+    "q22": "node q22-n-plus-one.mjs",
+    "q26": "node q26-connection-pool.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}
